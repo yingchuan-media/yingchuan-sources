@@ -1,15 +1,20 @@
 {
-  "last_checked_at": "2026-11-28T03:56:52+00:00",
+  "last_checked_at": "2026-11-29T03:05:14+00:00",
   "pending": {
+    "lovedan.net": {
+      "fingerprint": "264db36492b6c3e76d08e821414a74d49da92d30601c20efbf177c9c3bffe9a9",
+      "first_failed": "2026-11-29",
+      "last_failed": "2026-11-29"
+    },
     "yeguo": {
       "fingerprint": "8411dba99aff91425a57f15dc449f8fdc9edb00790c7ab45ad48ba193102bafb",
       "first_failed": "2026-11-28",
-      "last_failed": "2026-11-28"
+      "last_failed": "2026-11-29"
     },
     "huangguoai": {
       "fingerprint": "d4bf750a6a8f68075e69981013ba9891f565fe9baaba23cd54aefac33f31a717",
       "first_failed": "2026-11-25",
-      "last_failed": "2026-11-28"
+      "last_failed": "2026-11-29"
     }
   },
   "archived": [
