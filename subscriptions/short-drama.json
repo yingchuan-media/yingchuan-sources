@@ -187,59 +187,6 @@
           "www.yeguodj.com"
         ]
       }
-    },
-    "huangguoai": {
-      "name": "【不可用】黄果AI",
-      "api": "https://huangguoai.com",
-      "adapter": "huangguoai",
-      "native": {
-        "version": 1,
-        "description": "AI 短剧",
-        "mirrors": [
-          "https://huangguoai.com",
-          "https://ttvoij.ediayikma.cc",
-          "https://thu.ediayikma.cc",
-          "https://pku.ediayikma.cc",
-          "https://fdu.ediayikma.cc",
-          "https://thu.agdkczeyx.cc"
-        ],
-        "aliases": [
-          "huangguo",
-          "huangguoai",
-          "huangguoai.com"
-        ],
-        "allowedSuffixes": [
-          ".ediayikma.cc",
-          ".agdkczeyx.cc"
-        ],
-        "allowedHosts": [
-          "huangguoai.com",
-          "ttvoij.ediayikma.cc",
-          "thu.ediayikma.cc",
-          "pku.ediayikma.cc",
-          "fdu.ediayikma.cc",
-          "thu.agdkczeyx.cc"
-        ],
-        "categories": [
-          {
-            "id": "ai-duanju",
-            "name": "AI 短剧"
-          },
-          {
-            "id": "ai-manju",
-            "name": "AI 漫剧"
-          },
-          {
-            "id": "ai-huanlian",
-            "name": "AI 换脸"
-          },
-          {
-            "id": "ai-mogai",
-            "name": "AI 魔改"
-          }
-        ],
-        "generatedMirrorSuffix": "ediayikma.cc"
-      }
     }
   }
 }

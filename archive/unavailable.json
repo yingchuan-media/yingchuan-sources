@@ -1,25 +1,25 @@
 {
-  "last_checked_at": "2026-11-30T03:29:27+00:00",
+  "last_checked_at": "2026-12-01T10:57:47+00:00",
   "pending": {
-    "yszzq-243": {
-      "fingerprint": "8da426d675c6fce5fe41ecbbeae28fa96970d492dc6e1034f3878f35e1d85103",
-      "first_failed": "2026-11-30",
-      "last_failed": "2026-11-30"
-    },
-    "lovedan.net": {
-      "fingerprint": "264db36492b6c3e76d08e821414a74d49da92d30601c20efbf177c9c3bffe9a9",
-      "first_failed": "2026-11-29",
-      "last_failed": "2026-11-30"
+    "hanxiaoquan": {
+      "fingerprint": "59f713cf9ebef3d61dc0b9a31d3abffaf3757cbe581254c528a1104923411f19",
+      "first_failed": "2026-12-01",
+      "last_failed": "2026-12-01"
     },
     "yeguo": {
       "fingerprint": "8411dba99aff91425a57f15dc449f8fdc9edb00790c7ab45ad48ba193102bafb",
       "first_failed": "2026-11-28",
-      "last_failed": "2026-11-30"
+      "last_failed": "2026-12-01"
     },
-    "huangguoai": {
-      "fingerprint": "d4bf750a6a8f68075e69981013ba9891f565fe9baaba23cd54aefac33f31a717",
-      "first_failed": "2026-11-25",
-      "last_failed": "2026-11-30"
+    "f-1.cc": {
+      "fingerprint": "55053f71cfd2933d10793e3ca536086be22523b609cb939cee904b093a841030",
+      "first_failed": "2026-12-01",
+      "last_failed": "2026-12-01"
+    },
+    "souavzyw.com": {
+      "fingerprint": "88a0fd2ada94f104fd18fb38858ec4e540539d5b6366a5a84cdabe7d562ee8ce",
+      "first_failed": "2026-12-01",
+      "last_failed": "2026-12-01"
     }
   },
   "archived": [
@@ -295,6 +295,65 @@
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
+    },
+    {
+      "group": "short-drama",
+      "key": "huangguoai",
+      "site": {
+        "name": "黄果AI",
+        "api": "https://huangguoai.com",
+        "adapter": "huangguoai",
+        "native": {
+          "version": 1,
+          "description": "AI 短剧",
+          "mirrors": [
+            "https://huangguoai.com",
+            "https://ttvoij.ediayikma.cc",
+            "https://thu.ediayikma.cc",
+            "https://pku.ediayikma.cc",
+            "https://fdu.ediayikma.cc",
+            "https://thu.agdkczeyx.cc"
+          ],
+          "aliases": [
+            "huangguo",
+            "huangguoai",
+            "huangguoai.com"
+          ],
+          "allowedSuffixes": [
+            ".ediayikma.cc",
+            ".agdkczeyx.cc"
+          ],
+          "allowedHosts": [
+            "huangguoai.com",
+            "ttvoij.ediayikma.cc",
+            "thu.ediayikma.cc",
+            "pku.ediayikma.cc",
+            "fdu.ediayikma.cc",
+            "thu.agdkczeyx.cc"
+          ],
+          "categories": [
+            {
+              "id": "ai-duanju",
+              "name": "AI 短剧"
+            },
+            {
+              "id": "ai-manju",
+              "name": "AI 漫剧"
+            },
+            {
+              "id": "ai-huanlian",
+              "name": "AI 换脸"
+            },
+            {
+              "id": "ai-mogai",
+              "name": "AI 魔改"
+            }
+          ],
+          "generatedMirrorSuffix": "ediayikma.cc"
+        }
+      },
+      "first_failed": "2026-11-25",
+      "last_failed": "2026-12-01"
     }
   ]
 }

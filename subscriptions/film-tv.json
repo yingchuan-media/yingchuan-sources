@@ -494,8 +494,17 @@
       "name": "新芒果资源站",
       "api": "https://caiji.mgzyapi.com/api.php/provide/vod/at/xml/"
     },
+    "yszzq-243": {
+      "name": "无水印资源网",
+      "api": "https://api.wsyzy.net/api.php/provide/vod/from/wsym3u8/at/xml/"
+    },
+    "lovedan.net": {
+      "name": "艾旦影视",
+      "api": "https://lovedan.net/api.php/provide/vod",
+      "detail": "https://lovedan.net"
+    },
     "hanxiaoquan": {
-      "name": "韩小圈",
+      "name": "【不可用】韩小圈",
       "api": "https://www.jennyhow.com",
       "adapter": "hanxiaoquan",
       "native": {
@@ -530,15 +539,6 @@
           }
         ]
       }
-    },
-    "yszzq-243": {
-      "name": "【不可用】无水印资源网",
-      "api": "https://api.wsyzy.net/api.php/provide/vod/from/wsym3u8/at/xml/"
-    },
-    "lovedan.net": {
-      "name": "【不可用】艾旦影视",
-      "api": "https://lovedan.net/api.php/provide/vod",
-      "detail": "https://lovedan.net"
     },
     "p2100.net": {
       "name": "【不可用】飘零资源",

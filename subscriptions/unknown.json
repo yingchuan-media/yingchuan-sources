@@ -61,10 +61,6 @@
       "api": "https://xingba111.com/api.php/provide/vod",
       "detail": ""
     },
-    "f-1.cc": {
-      "name": "看看资源",
-      "api": "https://f-1.cc/api.php/provide/vod"
-    },
     "dsd": {
       "name": "帝果",
       "api": "https://dsd.com.se",
@@ -192,11 +188,6 @@
       "api": "https://www.jingpinx.com/api.php/provide/vod",
       "detail": "https://www.jingpinx.com"
     },
-    "souavzyw.com": {
-      "name": "SouavZY",
-      "api": "https://api.souavzyw.net/api.php/provide/vod",
-      "detail": "https://souavzyw.com"
-    },
     "api_57": {
       "name": "奥斯卡资源",
       "api": "https://aosikazy.com/api.php/provide/vod",
@@ -275,6 +266,15 @@
       "name": "黄色仓库",
       "api": "https://hsckzy.xyz/api.php/provide/vod",
       "detail": "https://hsckzy.xyz"
+    },
+    "f-1.cc": {
+      "name": "【不可用】看看资源",
+      "api": "https://f-1.cc/api.php/provide/vod"
+    },
+    "souavzyw.com": {
+      "name": "【不可用】SouavZY",
+      "api": "https://api.souavzyw.net/api.php/provide/vod",
+      "detail": "https://souavzyw.com"
     }
   }
 }
