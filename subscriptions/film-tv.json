@@ -406,45 +406,8 @@
       "api": "https://lovedan.net/api.php/provide/vod",
       "detail": "https://lovedan.net"
     },
-    "hanxiaoquan": {
-      "name": "韩小圈",
-      "api": "https://www.jennyhow.com",
-      "adapter": "hanxiaoquan",
-      "native": {
-        "version": 1,
-        "description": "韩剧 · 韩国电影 · 综艺动漫",
-        "warning": "仅支持 jennyhow.com 或 www.jennyhow.com；播放链接仍按原站协议校验",
-        "aliases": [
-          "hanxiaoquan",
-          "jennyhow.com",
-          "www.jennyhow.com"
-        ],
-        "allowedHosts": [
-          "jennyhow.com",
-          "www.jennyhow.com"
-        ],
-        "categories": [
-          {
-            "id": "1",
-            "name": "最新韩剧"
-          },
-          {
-            "id": "2",
-            "name": "韩国电影"
-          },
-          {
-            "id": "3",
-            "name": "韩国综艺"
-          },
-          {
-            "id": "4",
-            "name": "韩国动漫"
-          }
-        ]
-      }
-    },
     "guipian": {
-      "name": "【不可用】鬼片",
+      "name": "鬼片",
       "api": "https://guipianwu.com",
       "adapter": "guipian",
       "native": {
@@ -536,6 +499,43 @@
           {
             "id": "26",
             "name": "港台动漫"
+          }
+        ]
+      }
+    },
+    "hanxiaoquan": {
+      "name": "【不可用】韩小圈",
+      "api": "https://www.jennyhow.com",
+      "adapter": "hanxiaoquan",
+      "native": {
+        "version": 1,
+        "description": "韩剧 · 韩国电影 · 综艺动漫",
+        "warning": "仅支持 jennyhow.com 或 www.jennyhow.com；播放链接仍按原站协议校验",
+        "aliases": [
+          "hanxiaoquan",
+          "jennyhow.com",
+          "www.jennyhow.com"
+        ],
+        "allowedHosts": [
+          "jennyhow.com",
+          "www.jennyhow.com"
+        ],
+        "categories": [
+          {
+            "id": "1",
+            "name": "最新韩剧"
+          },
+          {
+            "id": "2",
+            "name": "韩国电影"
+          },
+          {
+            "id": "3",
+            "name": "韩国综艺"
+          },
+          {
+            "id": "4",
+            "name": "韩国动漫"
           }
         ]
       }

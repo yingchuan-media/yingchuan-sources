@@ -1,30 +1,25 @@
 {
-  "last_checked_at": "2026-12-02T17:31:10+00:00",
+  "last_checked_at": "2026-12-03T21:36:02+00:00",
   "pending": {
-    "guipian": {
-      "fingerprint": "f33b259877c475b43f66b7db8aec48f58205e1822738d9275a3a2d4815faa304",
-      "first_failed": "2026-12-03",
-      "last_failed": "2026-12-03"
+    "hanxiaoquan": {
+      "fingerprint": "59f713cf9ebef3d61dc0b9a31d3abffaf3757cbe581254c528a1104923411f19",
+      "first_failed": "2026-12-04",
+      "last_failed": "2026-12-04"
     },
     "yeguo": {
       "fingerprint": "8411dba99aff91425a57f15dc449f8fdc9edb00790c7ab45ad48ba193102bafb",
       "first_failed": "2026-12-03",
-      "last_failed": "2026-12-03"
-    },
-    "Naixxzy.com": {
-      "fingerprint": "3ef820a259d7433e8afb91a0ee522d4becb44e547e79eb9883ccffdbebdbd43c",
-      "first_failed": "2026-12-03",
-      "last_failed": "2026-12-03"
+      "last_failed": "2026-12-04"
     },
     "f-1.cc": {
       "fingerprint": "55053f71cfd2933d10793e3ca536086be22523b609cb939cee904b093a841030",
       "first_failed": "2026-12-03",
-      "last_failed": "2026-12-03"
+      "last_failed": "2026-12-04"
     },
     "souavzyw.com": {
       "fingerprint": "88a0fd2ada94f104fd18fb38858ec4e540539d5b6366a5a84cdabe7d562ee8ce",
       "first_failed": "2026-12-03",
-      "last_failed": "2026-12-03"
+      "last_failed": "2026-12-04"
     }
   },
   "archived": [
