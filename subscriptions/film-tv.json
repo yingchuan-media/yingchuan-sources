@@ -401,11 +401,6 @@
       "name": "无水印资源网",
       "api": "https://api.wsyzy.net/api.php/provide/vod/from/wsym3u8/at/xml/"
     },
-    "lovedan.net": {
-      "name": "艾旦影视",
-      "api": "https://lovedan.net/api.php/provide/vod",
-      "detail": "https://lovedan.net"
-    },
     "guipian": {
       "name": "鬼片",
       "api": "https://guipianwu.com",
@@ -502,6 +497,11 @@
           }
         ]
       }
+    },
+    "lovedan.net": {
+      "name": "【不可用】艾旦影视",
+      "api": "https://lovedan.net/api.php/provide/vod",
+      "detail": "https://lovedan.net"
     },
     "hanxiaoquan": {
       "name": "【不可用】韩小圈",

@@ -1,6 +1,11 @@
 {
-  "last_checked_at": "2026-12-03T21:36:02+00:00",
+  "last_checked_at": "2026-12-04T11:06:16+00:00",
   "pending": {
+    "lovedan.net": {
+      "fingerprint": "264db36492b6c3e76d08e821414a74d49da92d30601c20efbf177c9c3bffe9a9",
+      "first_failed": "2026-12-04",
+      "last_failed": "2026-12-04"
+    },
     "hanxiaoquan": {
       "fingerprint": "59f713cf9ebef3d61dc0b9a31d3abffaf3757cbe581254c528a1104923411f19",
       "first_failed": "2026-12-04",
