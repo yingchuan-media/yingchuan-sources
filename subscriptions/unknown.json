@@ -252,11 +252,6 @@
         ]
       }
     },
-    "huangseziy": {
-      "name": "黄色资源",
-      "api": "https://hsckzy888.com/api.php/provide/vod",
-      "detail": ""
-    },
     "hsckzy.xyz": {
       "name": "黄色仓库",
       "api": "https://hsckzy.xyz/api.php/provide/vod",
@@ -266,6 +261,11 @@
       "name": "奶香资源",
       "api": "https://Naixxzy.com/api.php/provide/vod",
       "detail": "https://Naixxzy.com"
+    },
+    "huangseziy": {
+      "name": "【不可用】黄色资源",
+      "api": "https://hsckzy888.com/api.php/provide/vod",
+      "detail": ""
     },
     "f-1.cc": {
       "name": "【不可用】看看资源",
