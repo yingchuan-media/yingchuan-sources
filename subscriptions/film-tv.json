@@ -236,10 +236,6 @@
       "name": "OK资源",
       "api": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/xml"
     },
-    "tvbox-97e66eee0051b4370190faa1": {
-      "name": "都司资源",
-      "api": "http://y.ds05.cn/zyapi.php"
-    },
     "tvbox-dfff5f69688040087c4fa032": {
       "name": "火速资源",
       "api": "https://api.huosuapi.cc/api.php/provide/vod",
@@ -539,6 +535,10 @@
           }
         ]
       }
+    },
+    "tvbox-97e66eee0051b4370190faa1": {
+      "name": "【不可用】都司资源",
+      "api": "http://y.ds05.cn/zyapi.php"
     },
     "p2100.net": {
       "name": "【不可用】飘零资源",
