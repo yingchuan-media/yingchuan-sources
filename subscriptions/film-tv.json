@@ -278,87 +278,6 @@
         }
       }
     },
-    "movy": {
-      "name": "Movy",
-      "api": "https://www.movy.sx",
-      "adapter": "movy",
-      "disabled": false,
-      "native": {
-        "version": 1,
-        "cdnUrl": "https://image.tmdb.org/t/p/w500",
-        "endpoints": {
-          "metadata": "https://db.wecollege.net/3",
-          "playerReferer": "https://www.vidy.st"
-        },
-        "categories": [
-          {
-            "id": "movie",
-            "name": "电影"
-          },
-          {
-            "id": "tv",
-            "name": "电视剧"
-          }
-        ],
-        "apiUrl": "https://api.wecollege.net",
-        "description": "电影 · 电视剧 · Vidy原声线路 · 实际画质 · 站源字幕",
-        "warning": "只使用公开播放会话，逐线路按需解析；画质和字幕依本集该线路实际返回，不保证每条线路或每部影片可用。",
-        "playbackLines": [
-          {
-            "id": "miami",
-            "name": "Miami"
-          },
-          {
-            "id": "boise",
-            "name": "Boise"
-          },
-          {
-            "id": "nashville",
-            "name": "Nashville"
-          },
-          {
-            "id": "chicago",
-            "name": "Chicago"
-          },
-          {
-            "id": "vegas",
-            "name": "Vegas"
-          },
-          {
-            "id": "reno",
-            "name": "Reno"
-          },
-          {
-            "id": "oakland",
-            "name": "Oakland"
-          },
-          {
-            "id": "seattle",
-            "name": "Seattle"
-          },
-          {
-            "id": "phoenix",
-            "name": "Phoenix"
-          },
-          {
-            "id": "atlanta",
-            "name": "Atlanta"
-          },
-          {
-            "id": "portland",
-            "name": "Portland"
-          },
-          {
-            "id": "austin",
-            "name": "Austin"
-          },
-          {
-            "id": "dallas",
-            "name": "Dallas"
-          }
-        ]
-      }
-    },
     "yszzq-156": {
       "name": "速播资源速博CJ",
       "api": "https://subocj.com/api.php/provide/vod"
@@ -532,6 +451,87 @@
           {
             "id": "4",
             "name": "韩国动漫"
+          }
+        ]
+      }
+    },
+    "movy": {
+      "name": "【不可用】Movy",
+      "api": "https://www.movy.sx",
+      "adapter": "movy",
+      "disabled": false,
+      "native": {
+        "version": 1,
+        "cdnUrl": "https://image.tmdb.org/t/p/w500",
+        "endpoints": {
+          "metadata": "https://db.wecollege.net/3",
+          "playerReferer": "https://www.vidy.st"
+        },
+        "categories": [
+          {
+            "id": "movie",
+            "name": "电影"
+          },
+          {
+            "id": "tv",
+            "name": "电视剧"
+          }
+        ],
+        "apiUrl": "https://api.wecollege.net",
+        "description": "电影 · 电视剧 · Vidy原声线路 · 实际画质 · 站源字幕",
+        "warning": "只使用公开播放会话，逐线路按需解析；画质和字幕依本集该线路实际返回，不保证每条线路或每部影片可用。",
+        "playbackLines": [
+          {
+            "id": "miami",
+            "name": "Miami"
+          },
+          {
+            "id": "boise",
+            "name": "Boise"
+          },
+          {
+            "id": "nashville",
+            "name": "Nashville"
+          },
+          {
+            "id": "chicago",
+            "name": "Chicago"
+          },
+          {
+            "id": "vegas",
+            "name": "Vegas"
+          },
+          {
+            "id": "reno",
+            "name": "Reno"
+          },
+          {
+            "id": "oakland",
+            "name": "Oakland"
+          },
+          {
+            "id": "seattle",
+            "name": "Seattle"
+          },
+          {
+            "id": "phoenix",
+            "name": "Phoenix"
+          },
+          {
+            "id": "atlanta",
+            "name": "Atlanta"
+          },
+          {
+            "id": "portland",
+            "name": "Portland"
+          },
+          {
+            "id": "austin",
+            "name": "Austin"
+          },
+          {
+            "id": "dallas",
+            "name": "Dallas"
           }
         ]
       }
