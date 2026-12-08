@@ -536,6 +536,11 @@
         ]
       }
     },
+    "caiji.jjzyapi.com": {
+      "name": "吉吉资源",
+      "api": "https://caiji.jjzyapi.com/api.php/provide/vod/",
+      "detail": ""
+    },
     "tvbox-97e66eee0051b4370190faa1": {
       "name": "【不可用】都司资源",
       "api": "http://y.ds05.cn/zyapi.php"

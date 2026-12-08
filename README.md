@@ -10,14 +10,16 @@
 
 | 分类 | 订阅地址 | 来源数 |
 | --- | --- | ---: |
-| 影视 | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/main/subscriptions/film-tv.json) | 69 |
+| 影视 | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/main/subscriptions/film-tv.json) | 70 |
 | 短剧 | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/main/subscriptions/short-drama.json) | 5 |
 | 动漫 | [subscriptions/animation.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/main/subscriptions/animation.json) | 3 |
 | 未知 | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/main/subscriptions/unknown.json) | 36 |
 
-当前共 **113 项订阅来源，全部默认启用**。数量和检测清单从四份 JSON 逐次生成，随来源新增、移除及名称变更更新。
+当前共 **114 项订阅来源，全部默认启用**。数量和检测清单从四份 JSON 逐次生成，随来源新增、移除及名称变更更新。
 
 <!-- source-inventory:end -->
+
+本次新增[吉吉资源](https://www.yszzq.com/ziyuan/api/255.html)，使用已复核的 HTTPS 采集入口。2026-12-08 的目录、详情与搜索文本采样通过；未读取图片或媒体，画质、播放速度、首帧及长期稳定性未验证。该新增项尚未包含在下方历史健康检测结果中。
 
 在客户端进入“设置 → 站源管理 → 添加 → 配置订阅”，选择分类或填写上表地址，读取预览后确认导入。首次导入只新增，更新已有配置需要检查差异并确认；个人停用、账号权限及观看下载资料由客户端管理。
 
