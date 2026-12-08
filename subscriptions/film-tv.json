@@ -456,7 +456,7 @@
       }
     },
     "movy": {
-      "name": "【不可用】Movy",
+      "name": "Movy",
       "api": "https://www.movy.sx",
       "adapter": "movy",
       "disabled": false,
