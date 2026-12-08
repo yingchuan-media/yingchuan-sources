@@ -15,6 +15,8 @@ class HealthArchiveTests(unittest.TestCase):
         self.directory = Path(temporary.name)
         self.root = self.directory / "checkout"
         (self.root / "subscriptions").mkdir(parents=True)
+        (self.root / 'builtins').mkdir()
+        (self.root / 'builtins/native-v1.json').write_bytes((subscriptions.ROOT / 'builtins/native-v1.json').read_bytes())
         archive = self.root / subscriptions.HEALTH_ARCHIVE
         archive.parent.mkdir()
         self.write(archive, {"last_checked_at": None, "pending": {}, "archived": []})

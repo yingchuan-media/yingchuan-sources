@@ -197,9 +197,11 @@ def check(root=ROOT):
         if path.is_file() and path.suffix.lower() == ".json"
         and ".git" not in path.relative_to(root).parts
     }
-    allowed = expected | {HEALTH_ARCHIVE}
+    from check_builtins import CATALOG_PATH, check as check_builtins
+    allowed = expected | {HEALTH_ARCHIVE, CATALOG_PATH}
     if actual != allowed:
-        raise ValueError(f"Expected four subscription JSON files and {HEALTH_ARCHIVE}; missing={sorted(allowed - actual)}, extra={sorted(actual - allowed)}")
+        raise ValueError(f"Expected four subscriptions, builtin configuration and {HEALTH_ARCHIVE}; missing={sorted(allowed - actual)}, extra={sorted(actual - allowed)}")
+    check_builtins(root)
     read_archive(root)
     keys, identities, summary = set(), set(), {}
     native_sources = 0

@@ -530,6 +530,8 @@ def prepare_publication(root, destination, rows, checked_at, decoder_version, su
     with tempfile.TemporaryDirectory(prefix="source-health-", dir=destination.parent) as temporary:
         candidate = Path(temporary) / "publication"
         (candidate / "subscriptions").mkdir(parents=True)
+        (candidate / 'builtins').mkdir()
+        shutil.copyfile(root / 'builtins/native-v1.json', candidate / 'builtins/native-v1.json')
         (candidate / HEALTH_ARCHIVE).parent.mkdir()
         files = {f"subscriptions/{group}.json": document for group, document in documents.items()}
         files[HEALTH_ARCHIVE] = state

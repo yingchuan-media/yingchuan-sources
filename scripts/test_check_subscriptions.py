@@ -16,6 +16,9 @@ class SubscriptionTests(unittest.TestCase):
         archive = self.root / checks.HEALTH_ARCHIVE
         archive.parent.mkdir()
         archive.write_text('{"last_checked_at":null,"pending":{},"archived":[]}', encoding="utf-8")
+        builtin = self.root / 'builtins/native-v1.json'
+        builtin.parent.mkdir()
+        builtin.write_bytes((checks.ROOT / 'builtins/native-v1.json').read_bytes())
         self.groups = dict(checks.GROUPS)
         self.documents = {
             group: {"cache_time": 7200, "api_site": {

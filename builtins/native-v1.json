@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sites": {
+    "kanju51": {
+      "baseUrl": "https://kanju51.com",
+      "mirrors": [],
+      "endpoints": {"permanent": "https://kanju.ai/"},
+      "parserSources": []
+    },
+    "jianpian": {
+      "baseUrl": "https://h5.jianpian.tv",
+      "mirrors": [],
+      "endpoints": {},
+      "parserSources": []
+    },
+    "netflixgc": {
+      "baseUrl": "https://www.netflixgc.com",
+      "mirrors": [],
+      "endpoints": {"catalog": "https://www.netflixgc.com/index.php/ds_api/vod", "parser": "https://cjbfq.netflixgc.tv/player/ec.php"},
+      "parserSources": ["NBY", "ntflixzx", "bfzym3u8", "wsym3u8", "ffm3u8", "dm295", "anfun2", "1080zyk", "lzm3u8", "dyttm3u8"]
+    }
+  }
+}
