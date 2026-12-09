@@ -1,56 +1,19 @@
 {
-  "cache_time": 7200,
-  "api_site": {
-    "caiji.moduapi.cc": {
+  "name": "映川 · 动漫",
+  "plugins": [],
+  "cms": [
+    {
+      "key": "caiji.moduapi.cc",
       "name": "魔都动漫",
       "api": "https://caiji.moduapi.cc/api.php/provide/vod",
-      "detail": "https://caiji.moduapi.cc"
+      "detail": "https://caiji.moduapi.cc",
+      "adult": false
     },
-    "yszzq-181": {
+    {
+      "key": "yszzq-181",
       "name": "魔都动漫资源采集网",
-      "api": "https://www.mdzyapi.com/api.php/provide/vod/at/xml/"
-    },
-    "sorani": {
-      "name": "青空",
-      "api": "https://www.sorani.net",
-      "adapter": "sorani",
-      "native": {
-        "version": 1,
-        "description": "番剧 · 剧场动画 · 特摄",
-        "apiUrl": "https://api.sorani.cc/sorani-cms/api",
-        "endpoints": {
-          "api": "https://api.sorani.cc/sorani-cms/api"
-        },
-        "aliases": [
-          "sorani",
-          "sorani.net",
-          "www.sorani.net",
-          "api.sorani.cc",
-          "sorani.cc"
-        ],
-        "allowedHosts": [
-          "sorani.net",
-          "www.sorani.net",
-          "api.sorani.cc",
-          "sorani.cc",
-          "www.sorani-vids.xyz"
-        ],
-        "categories": [
-          {
-            "id": "1",
-            "name": "TV番剧"
-          },
-          {
-            "id": "2",
-            "name": "剧场动画"
-          },
-          {
-            "id": "5",
-            "name": "特摄剧场"
-          }
-        ],
-        "playbackLine": "anime_jp_m3u8"
-      }
+      "api": "https://www.mdzyapi.com/api.php/provide/vod/at/xml/",
+      "adult": false
     }
-  }
+  ]
 }

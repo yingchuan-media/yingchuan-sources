@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
-from check_subscriptions import BUILTIN_ADAPTERS, GROUPS, HEALTH_ARCHIVE, ROOT, check, public_url, read_json
+from check_subscriptions import GROUPS, HEALTH_ARCHIVE, ROOT, check, public_url, read_json
 from source_health_archive import update_sources
 
 
@@ -481,7 +481,7 @@ def inventory_report(sites):
     lines = [INVENTORY_START, "", "| 分类 | 订阅地址 | 来源数 |", "| --- | --- | ---: |"]
     for group, name in GROUPS.items():
         count = sum(candidate == group for candidate, _, _ in sites)
-        address = f"https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/main/subscriptions/{group}.json"
+        address = f"https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/{group}.json"
         lines.append(f"| {name} | [subscriptions/{group}.json]({address}) | {count} |")
     lines += ["", f"当前共 **{len(sites)} 项订阅来源，全部默认启用**。数量和检测清单从四份 JSON 逐次生成，随来源新增、移除及名称变更更新。", "", INVENTORY_END]
     return "\n".join(lines)
@@ -523,8 +523,8 @@ def prepare_publication(root, destination, rows, checked_at, decoder_version, su
         raise ValueError("Publication output must be a new directory outside the checkout")
     documents = {group: read_json(root / "subscriptions" / f"{group}.json") for group in GROUPS}
     state, archived = update_sources(root, documents, rows, checked_at)
-    sites = [(group, key, site) for group, document in documents.items()
-             for key, site in document["api_site"].items()]
+    sites = [(group, site["key"], site) for group, document in documents.items()
+             for site in document["cms"]]
     rows_by_source = {(row["group"], row["key"]): row for row in rows}
     active_rows = [rows_by_source[group, key] for group, key, _ in sites]
     with tempfile.TemporaryDirectory(prefix="source-health-", dir=destination.parent) as temporary:
@@ -557,9 +557,8 @@ def main():
     parser.add_argument("--native-probe", type=Path, default=os.environ.get("YINGCHUAN_NATIVE_PROBE"), help="客户端原生协议检测程序")
     options = parser.parse_args()
     check(ROOT)
-    sites = [(group, key, site) for group in GROUPS
-             for key, site in read_json(ROOT / "subscriptions" / f"{group}.json")["api_site"].items()
-             if site.get("adapter") not in BUILTIN_ADAPTERS]
+    sites = [(group, site["key"], site) for group in GROUPS
+             for site in read_json(ROOT / "subscriptions" / f"{group}.json")["cms"]]
     if not options.initialize and any(site.get("adapter") for _, _, site in sites) and not options.native_probe:
         raise RuntimeError("订阅含原生协议来源，必须准备 --native-probe；未覆盖旧报告")
     executable = shutil.which("ffmpeg")

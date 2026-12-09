@@ -21,12 +21,6 @@ GROUPS = {
     "animation": "动漫",
     "unknown": "未知",
 }
-ADAPTERS = {
-    "tencent", "hanxiaoquan", "guipian", "cinejoy", "movy",
-    "huangdou", "huangju", "yeguo", "huangguoai", "jinguo", "jinguoduanju",
-    "sorani", "dsd", "huangguo-video", "cloudfront", "heitao", "beabox",
-}
-BUILTIN_ADAPTERS = {"bilibili", "hongguo", "kanju51", "jianpian", "netflixgc"}
 NAME_BLOCKS = re.compile(r"\[[^\[\]]*\]|［[^［］]*］|【[^【】]*】|\([^()]*\)|（[^（）]*）")
 NAME_LATENCY = re.compile(
     r"(?:测速|延迟|耗时|响应(?:时间)?)?\s*[:：]?\s*"
@@ -96,36 +90,32 @@ def base_source_name(name):
     return name
 
 
-def source_identity(site):
-    if not isinstance(site, dict) or set(site) - {"name", "api", "detail", "disabled", "adapter", "native"}:
+def source_identity(site, group=None, require_key=True):
+    required = {"key", "name", "api", "adult"} if require_key else {"name", "api", "adult"}
+    optional = {"detail"}
+    if (not isinstance(site, dict)
+            or not required <= set(site)
+            or set(site) - (required | optional)):
         raise ValueError("Invalid source schema")
+    if require_key:
+        key = site.get("key")
+        if not isinstance(key, str) or not key or re.search(r"[\s\x00-\x1f\x7f]", key):
+            raise ValueError("Invalid stable source key")
     if not isinstance(site.get("name"), str) or not site["name"].strip():
         raise ValueError("Source name is required")
     name = base_source_name(site["name"])
     if not name or name == LEGACY_UNAVAILABLE_PREFIX.strip() or name != base_source_name(name) or name != clean_source_name(name):
         raise ValueError("Source name must use plain words and numbers without decoration or latency")
+    if type(site.get("adult")) is not bool:
+        raise ValueError("Source adult flag must be boolean")
+    if group is not None and site["adult"] != (group == "unknown"):
+        raise ValueError("Source adult flag must match subscription group")
     parsed = public_url(site.get("api"))
-    if "disabled" in site and type(site["disabled"]) is not bool:
-        raise ValueError("Disabled state must be boolean")
-    if site.get("disabled", False):
-        raise ValueError("Published sources must be enabled by default")
     detail = site.get("detail", "")
     if not isinstance(detail, str):
         raise ValueError("Detail endpoint must be a string")
     if detail:
         public_url(detail)
-    if "adapter" in site:
-        adapter = site["adapter"]
-        if isinstance(adapter, str) and adapter in BUILTIN_ADAPTERS:
-            raise ValueError("Built-in adapters do not belong in source subscriptions")
-        if not isinstance(adapter, str) or adapter not in ADAPTERS:
-            raise ValueError("Unsupported native adapter")
-        native = site.get("native")
-        if not isinstance(native, dict) or type(native.get("version")) is not int or native["version"] != 1:
-            raise ValueError("Native configuration must use version 1")
-        return "native", adapter
-    if "native" in site:
-        raise ValueError("Native configuration requires an adapter")
     hostname = parsed.hostname.lower().rstrip(".")
     authority = f"[{hostname}]" if ":" in hostname else hostname
     if parsed.port is not None and parsed.port != {"http": 80, "https": 443}[parsed.scheme]:
@@ -184,7 +174,7 @@ def read_archive(root):
         first, last = parse_date(entry["first_failed"]), parse_date(entry["last_failed"])
         if last > last_day or (last - first).days != ARCHIVE_DAYS - 1:
             raise ValueError("Invalid archived failure period")
-        source_identity(entry["site"])
+        source_identity(entry["site"], group=entry["group"], require_key=False)
     return state
 
 
@@ -213,18 +203,17 @@ def check(root=ROOT):
         if path.is_symlink():
             raise ValueError("Subscription must be a regular repository file")
         document = read_json(path)
-        if (not isinstance(document, dict) or set(document) != {"cache_time", "api_site"}
-                or type(document["cache_time"]) is not int or document["cache_time"] != 7200
-                or not isinstance(document["api_site"], dict)):
+        if (not isinstance(document, dict) or set(document) != {"name", "plugins", "cms"}
+                or not isinstance(document["name"], str) or not document["name"].strip()
+                or not isinstance(document["plugins"], list) or len(document["plugins"]) > 0
+                or not isinstance(document["cms"], list)):
             raise ValueError("Invalid subscription envelope")
-        sites = document["api_site"]
+        sites = document["cms"]
         if len(sites) > 256:
             raise ValueError(f"Subscription exceeds 256 source entries: {group}")
-        for key, site in sites.items():
-            if not key or re.search(r"[\s\x00-\x1f\x7f]", key):
-                raise ValueError("Invalid stable source key")
-            identity = source_identity(site)
-            native_sources += identity[0] == "native"
+        for site in sites:
+            identity = source_identity(site, group=group, require_key=True)
+            key = site["key"]
             if key in keys or identity in identities:
                 raise ValueError(f"Duplicate source across subscriptions: {key}")
             keys.add(key)

@@ -6,11 +6,6 @@
       "first_failed": "2026-12-06",
       "last_failed": "2026-12-08"
     },
-    "yeguo": {
-      "fingerprint": "8411dba99aff91425a57f15dc449f8fdc9edb00790c7ab45ad48ba193102bafb",
-      "first_failed": "2026-12-03",
-      "last_failed": "2026-12-08"
-    },
     "huangseziy": {
       "fingerprint": "b8b610fbfa26848dd95c94b2b6508a280d6341d47ee1963219dc8668e88e1cff",
       "first_failed": "2026-12-08",
@@ -34,7 +29,8 @@
       "site": {
         "name": "豆瓣资源",
         "api": "https://caiji.dbzy5.com/api.php/provide/vod",
-        "detail": "https://dbzy.tv"
+        "detail": "https://dbzy.tv",
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -45,7 +41,8 @@
       "site": {
         "name": "卧龙资源",
         "api": "https://wolongzyw.com/api.php/provide/vod",
-        "detail": "https://wolongzyw.com"
+        "detail": "https://wolongzyw.com",
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -56,7 +53,8 @@
       "site": {
         "name": "小猫咪资源",
         "api": "https://zy.xmm.hk/api.php/provide/vod",
-        "detail": "https://zy.xmm.hk"
+        "detail": "https://zy.xmm.hk",
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -67,7 +65,8 @@
       "site": {
         "name": "魔爪资源",
         "api": "https://mozhuazy.com/api.php/provide/vod",
-        "detail": "https://mozhuazy.com"
+        "detail": "https://mozhuazy.com",
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -78,7 +77,7 @@
       "site": {
         "name": "快播资源",
         "api": "https://gayapi.com/api.php/provide/vod",
-        "detail": ""
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -89,7 +88,7 @@
       "site": {
         "name": "华为吧资源",
         "api": "https://huawei8.live/api.php/provide/vod",
-        "detail": ""
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -100,7 +99,7 @@
       "site": {
         "name": "淘片资源",
         "api": "https://taopianapi.com/cjapi/sda/vod",
-        "detail": ""
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -111,7 +110,7 @@
       "site": {
         "name": "蜂巢片库",
         "api": "https://api.fczy888.me/api.php/provide/vod",
-        "detail": ""
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -122,7 +121,7 @@
       "site": {
         "name": "金马资源",
         "api": "https://api.jmzy.com/api.php/provide/vod",
-        "detail": ""
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -133,7 +132,7 @@
       "site": {
         "name": "快车资源",
         "api": "https://caiji.kuaichezy.org/api.php/provide",
-        "detail": ""
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -144,7 +143,7 @@
       "site": {
         "name": "七七影视",
         "api": "https://www.qiqidys.com/api.php/provide/vod/",
-        "detail": ""
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -155,7 +154,7 @@
       "site": {
         "name": "饭团影视",
         "api": "https://www.fantuan.tv/api.php/provide/vod/",
-        "detail": ""
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -166,7 +165,7 @@
       "site": {
         "name": "Clun 在线 茅台 采集",
         "api": "https://mtzy.me/api.php/provide/vod",
-        "disabled": false
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -177,7 +176,7 @@
       "site": {
         "name": "官采 采集",
         "api": "https://cj.jusj.top/api.php/provide/vod?ac=list",
-        "disabled": false
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -187,7 +186,8 @@
       "key": "yszzq-192",
       "site": {
         "name": "麒麟资源站全站",
-        "api": "https://www.qilinzyz.com/api.php/provide/vod/at/json/"
+        "api": "https://www.qilinzyz.com/api.php/provide/vod/at/json/",
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -197,7 +197,8 @@
       "key": "yszzq-112",
       "site": {
         "name": "1717云资源网采集api",
-        "api": "http://zy.itono.cn/inc/api.php"
+        "api": "http://zy.itono.cn/inc/api.php",
+        "adult": false
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -208,7 +209,8 @@
       "site": {
         "name": "旺旺资源",
         "api": "https://api.wwzy.tv/api.php/provide/vod",
-        "detail": "https://api.wwzy.tv"
+        "detail": "https://api.wwzy.tv",
+        "adult": true
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -219,7 +221,8 @@
       "site": {
         "name": "旺旺短剧",
         "api": "https://wwzy.tv/api.php/provide/vod",
-        "detail": "https://wwzy.tv"
+        "detail": "https://wwzy.tv",
+        "adult": true
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -230,7 +233,7 @@
       "site": {
         "name": "爱短剧",
         "api": "https://www.aiduanju.cc/",
-        "detail": ""
+        "adult": true
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -241,7 +244,8 @@
       "site": {
         "name": "91精品",
         "api": "https://91jpzyw.com/api.php/provide/vod",
-        "detail": "https://91jpzyw.com"
+        "detail": "https://91jpzyw.com",
+        "adult": true
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -252,7 +256,8 @@
       "site": {
         "name": "Alvin",
         "api": "http://lbapiby.com/api.php/provide/vod",
-        "detail": "http://lbapiby.com"
+        "detail": "http://lbapiby.com",
+        "adult": true
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -263,7 +268,8 @@
       "site": {
         "name": "优优资源",
         "api": "https://www.yyzywcj.com/api.php/provide/vod",
-        "detail": "https://www.yyzywcj.com"
+        "detail": "https://www.yyzywcj.com",
+        "adult": true
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -274,7 +280,8 @@
       "site": {
         "name": "幸资源",
         "api": "https://xzybb2.com/api.php/provide/vod",
-        "detail": "https://xzytv.com"
+        "detail": "https://xzytv.com",
+        "adult": true
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -285,7 +292,8 @@
       "site": {
         "name": "百万资源",
         "api": "https://api.bwzyz.com/api.php/provide/vod",
-        "detail": "https://api.bwzym3u8.com"
+        "detail": "https://api.bwzym3u8.com",
+        "adult": true
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
@@ -296,69 +304,10 @@
       "site": {
         "name": "细胞采集",
         "api": "https://www.xxibaozyw.com/api.php/provide/vod",
-        "detail": ""
+        "adult": true
       },
       "first_failed": "2026-11-19",
       "last_failed": "2026-11-25"
-    },
-    {
-      "group": "short-drama",
-      "key": "huangguoai",
-      "site": {
-        "name": "黄果AI",
-        "api": "https://huangguoai.com",
-        "adapter": "huangguoai",
-        "native": {
-          "version": 1,
-          "description": "AI 短剧",
-          "mirrors": [
-            "https://huangguoai.com",
-            "https://ttvoij.ediayikma.cc",
-            "https://thu.ediayikma.cc",
-            "https://pku.ediayikma.cc",
-            "https://fdu.ediayikma.cc",
-            "https://thu.agdkczeyx.cc"
-          ],
-          "aliases": [
-            "huangguo",
-            "huangguoai",
-            "huangguoai.com"
-          ],
-          "allowedSuffixes": [
-            ".ediayikma.cc",
-            ".agdkczeyx.cc"
-          ],
-          "allowedHosts": [
-            "huangguoai.com",
-            "ttvoij.ediayikma.cc",
-            "thu.ediayikma.cc",
-            "pku.ediayikma.cc",
-            "fdu.ediayikma.cc",
-            "thu.agdkczeyx.cc"
-          ],
-          "categories": [
-            {
-              "id": "ai-duanju",
-              "name": "AI 短剧"
-            },
-            {
-              "id": "ai-manju",
-              "name": "AI 漫剧"
-            },
-            {
-              "id": "ai-huanlian",
-              "name": "AI 换脸"
-            },
-            {
-              "id": "ai-mogai",
-              "name": "AI 魔改"
-            }
-          ],
-          "generatedMirrorSuffix": "ediayikma.cc"
-        }
-      },
-      "first_failed": "2026-11-25",
-      "last_failed": "2026-12-01"
     }
   ]
 }

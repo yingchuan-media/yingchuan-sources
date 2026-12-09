@@ -244,12 +244,16 @@ class HealthTests(unittest.TestCase):
             archive.parent.mkdir()
             archive.write_text('{"last_checked_at":null,"pending":{},"archived":[]}', encoding="utf-8")
             (root / "README.md").write_text("Keep manual instructions\n" + health.INVENTORY_START + "\n" + health.INVENTORY_END + "\n", encoding="utf-8")
-            for group in groups:
+            for group, title in groups.items():
                 (root / "subscriptions" / f"{group}.json").write_text(json.dumps({
-                    "cache_time": 7200, "api_site": {group: {
+                    "name": f"映川 · {title}",
+                    "plugins": [],
+                    "cms": [{
+                        "key": group,
                         "name": "Synthetic " + group.replace("-", " "),
                         "api": f"https://{group}.example/vod",
-                    }},
+                        "adult": group == "unknown",
+                    }],
                 }), encoding="utf-8")
             before = {path: path.read_bytes() for path in (root / "subscriptions").glob("*.json")}
 

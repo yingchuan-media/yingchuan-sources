@@ -11,7 +11,7 @@ CLIENT_CHECK_HTTP = {"HTTP 401", "HTTP 403", "HTTP 407", "HTTP 429", "HTTP 451"}
 
 
 def unavailable_last(sites):
-    return dict(sorted(sites.items(), key=lambda item: item[1]["name"].startswith(UNAVAILABLE_PREFIX)))
+    return sorted(sites, key=lambda site: site["name"].startswith(UNAVAILABLE_PREFIX))
 
 
 def source_status(row):
@@ -33,23 +33,26 @@ def update_sources(root, documents, rows, checked_at):
     today = day.isoformat()
 
     by_source = {(row["group"], row["key"]): row for row in rows}
-    expected = {(group, key) for group, document in documents.items() for key in document["api_site"]}
+    expected = {(group, site["key"]) for group, document in documents.items() for site in document["cms"]}
     if len(by_source) != len(rows) or by_source.keys() != expected:
         raise ValueError("Health results do not match the subscription inventory")
 
     pending, archived = {}, state["archived"]
     archived_now = []
     for group, document in documents.items():
-        sites = document["api_site"]
-        for key, site in list(sites.items()):
+        remaining = []
+        for site in document["cms"]:
+            key = site["key"]
             row = by_source[group, key]
             status = source_status(row)
             name = base_source_name(site["name"])
             site["name"] = name if status == "ok" or row["catalog"].message == "检测环境触发浏览器验证，未验证" else UNAVAILABLE_PREFIX + name
             row["name"] = site["name"]
             if status != "unavailable":
+                remaining.append(site)
                 continue
-            config = {**site, "name": name}
+            config = {field: value for field, value in site.items() if field != "key"}
+            config["name"] = name
             identity = json.dumps([group, {field: value for field, value in config.items()
                                            if field != "name"}], sort_keys=True, ensure_ascii=False)
             fingerprint = hashlib.sha256(identity.encode("utf-8")).hexdigest()
@@ -61,9 +64,9 @@ def update_sources(root, documents, rows, checked_at):
             period = {"first_failed": first, "last_failed": today}
             if (day - parse_date(first)).days + 1 < ARCHIVE_DAYS:
                 pending[key] = {"fingerprint": fingerprint, **period}
+                remaining.append(site)
                 continue
             archived_now.append({"group": group, "key": key, "site": config, **period})
-            del sites[key]
-        document["api_site"] = unavailable_last(sites)
+        document["cms"] = unavailable_last(remaining)
     archived.extend(archived_now)
     return {"last_checked_at": checked_at, "pending": pending, "archived": archived}, archived_now

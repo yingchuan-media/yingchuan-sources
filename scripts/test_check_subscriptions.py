@@ -23,9 +23,18 @@ class SubscriptionTests(unittest.TestCase):
         shutil.copytree(checks.ROOT / 'plugins', self.root / 'plugins')
         self.groups = dict(checks.GROUPS)
         self.documents = {
-            group: {"cache_time": 7200, "api_site": {
-                group: {"name": name, "api": f"https://{group}.example.test/vod"}
-            }}
+            group: {
+                "name": f"映川 · {name}",
+                "plugins": [],
+                "cms": [
+                    {
+                        "key": group,
+                        "name": name,
+                        "api": f"https://{group}.example.test/vod",
+                        "adult": group == "unknown",
+                    }
+                ],
+            }
             for group, name in self.groups.items()
         }
 
@@ -36,7 +45,7 @@ class SubscriptionTests(unittest.TestCase):
             return checks.check(self.root)
 
     def sample(self):
-        return self.documents["film-tv"]["api_site"]["film-tv"]
+        return self.documents["film-tv"]["cms"][0]
 
     def test_four_current_subscriptions_pass(self):
         self.assertEqual(self.validate()["sources"], 4)
@@ -67,23 +76,23 @@ class SubscriptionTests(unittest.TestCase):
             self.validate()
 
     def test_inventory_additions_and_removals_update_counts(self):
-        self.documents["film-tv"]["api_site"]["additional"] = {"name": "Extra", "api": "https://other.example.test/vod"}
+        self.documents["film-tv"]["cms"].append({"key": "additional", "name": "Extra", "api": "https://other.example.test/vod", "adult": False})
         self.assertEqual(self.validate()["sources"], 5)
-        self.documents["animation"]["api_site"].clear()
+        self.documents["animation"]["cms"].clear()
         self.assertEqual(self.validate()["groups"]["动漫"]["sources"], 0)
 
     def test_duplicate_stable_key_is_rejected(self):
-        self.documents["unknown"]["api_site"] = {"film-tv": {"name": "Other", "api": "https://different.example.test/vod"}}
+        self.documents["unknown"]["cms"] = [{"key": "film-tv", "name": "Other", "api": "https://different.example.test/vod", "adult": True}]
         with self.assertRaisesRegex(ValueError, "Duplicate source"):
             self.validate()
 
     def test_equivalent_api_identity_is_rejected(self):
-        self.documents["unknown"]["api_site"]["unknown"]["api"] = "https://FILM-TV.example.test:443/vod/?ac=list"
+        self.documents["unknown"]["cms"][0]["api"] = "https://FILM-TV.example.test:443/vod/?ac=list"
         with self.assertRaisesRegex(ValueError, "Duplicate source"):
             self.validate()
 
     def test_protocol_query_detail_and_encoded_path_remain_distinct(self):
-        base = {"name": "Synthetic", "api": "https://catalog.example.test/vod%2Fdetail?ac=list"}
+        base = {"key": "synthetic", "name": "Synthetic", "api": "https://catalog.example.test/vod%2Fdetail?ac=list", "adult": False}
         for changes in (
             {"api": "http://catalog.example.test/vod%2Fdetail?ac=list"},
             {"api": "https://catalog.example.test/vod/detail?ac=list"},
@@ -95,13 +104,14 @@ class SubscriptionTests(unittest.TestCase):
 
     def test_duplicate_json_keys_are_rejected(self):
         self.validate()
-        (self.root / "subscriptions/film-tv.json").write_text('{"cache_time":7200,"cache_time":7200,"api_site":{}}', encoding="utf-8")
+        (self.root / "subscriptions/film-tv.json").write_text('{"name":"dup","name":"dup","plugins":[],"cms":[]}', encoding="utf-8")
         with patch.object(checks, "GROUPS", self.groups), self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
             checks.check(self.root)
 
     def test_envelope_requires_exact_keys_and_types(self):
-        for value in ([], {"cache_time": True, "api_site": {}}, {"cache_time": 7200, "api_site": []},
-                      {"cache_time": 7200, "api_site": {}, "index": {}}):
+        for value in ([], {"name": "", "plugins": [], "cms": []}, {"name": "x", "plugins": [{}], "cms": []},
+                      {"name": "x", "plugins": [], "cms": {}}, {"name": "x", "plugins": [], "cms": [], "extra": 1},
+                      {"cache_time": 7200, "api_site": {}}):
             with self.subTest(value=value):
                 previous = self.documents["film-tv"]
                 self.documents["film-tv"] = value
@@ -110,10 +120,11 @@ class SubscriptionTests(unittest.TestCase):
                 self.documents["film-tv"] = previous
 
     def test_invalid_source_schema_is_rejected(self):
-        for value in ([], {"api": "https://catalog.example.test/vod"},
-                      {"name": "Synthetic", "api": "https://catalog.example.test/vod", "script": "x"}):
+        for value in ([], {"key": "k", "api": "https://catalog.example.test/vod", "adult": False},
+                      {"key": "k", "name": "Synthetic", "api": "https://catalog.example.test/vod"},
+                      {"key": "k", "name": "Synthetic", "api": "https://catalog.example.test/vod", "adult": False, "script": "x"}):
             with self.subTest(value=value):
-                self.documents["film-tv"]["api_site"]["film-tv"] = value
+                self.documents["film-tv"]["cms"][0] = value
                 with self.assertRaises(ValueError):
                     self.validate()
 
@@ -129,45 +140,35 @@ class SubscriptionTests(unittest.TestCase):
         for field in ("api", "detail"):
             for address in addresses:
                 with self.subTest(field=field, address=address):
-                    site = {"name": "Synthetic", "api": "https://catalog.example.test/vod", field: address}
+                    site = {"key": "synthetic", "name": "Synthetic", "api": "https://catalog.example.test/vod", "adult": False, field: address}
                     with self.assertRaises(ValueError):
                         checks.source_identity(site)
 
-    def test_disabled_and_nonboolean_flags_are_rejected(self):
-        for disabled in (True, "false", 0, None):
-            with self.subTest(disabled=disabled):
-                self.sample()["disabled"] = disabled
+    def test_legacy_adapter_native_and_disabled_fields_are_rejected(self):
+        for field, value in (("disabled", False), ("adapter", "cinejoy"), ("native", {"version": 1})):
+            with self.subTest(field=field):
+                self.sample()[field] = value
+                with self.assertRaisesRegex(ValueError, "schema"):
+                    self.validate()
+                self.sample().pop(field)
+
+    def test_adult_flag_must_be_boolean_and_match_group(self):
+        for bad in ("true", 1, 0, None, True):
+            with self.subTest(bad=bad):
+                self.sample()["adult"] = bad
                 with self.assertRaises(ValueError):
                     self.validate()
-
-    def test_native_adapter_requires_supported_identity_and_version(self):
-        site = {"name": "Synthetic", "api": "https://catalog.example.test", "adapter": "tencent", "native": {"version": 1}}
-        self.assertEqual(checks.source_identity(site), ("native", "tencent"))
-        for changes in ({"adapter": "unsupported"}, {"adapter": []}, {"native": None},
-                        {"native": {}}, {"native": {"version": True}}, {"native": {"version": 2}}):
-            with self.subTest(changes=changes), self.assertRaises(ValueError):
-                checks.source_identity(site | changes)
-
-    def test_builtins_cannot_be_added_to_subscriptions(self):
-        for adapter in checks.BUILTIN_ADAPTERS:
-            site = {"name": "Synthetic", "api": "https://catalog.example.test", "adapter": adapter}
-            with self.subTest(adapter=adapter), self.assertRaisesRegex(ValueError, "Built-in"):
-                checks.source_identity(site)
+        self.sample()["adult"] = False
+        self.documents["unknown"]["cms"][0]["adult"] = False
+        with self.assertRaisesRegex(ValueError, "adult flag"):
+            self.validate()
 
     def test_document_capacity_is_still_bounded(self):
-        self.documents["film-tv"]["api_site"] = {str(i): {"name": "Sample", "api": f"https://site{i}.example/vod"} for i in range(257)}
+        self.documents["film-tv"]["cms"] = [
+            {"key": str(i), "name": "Sample", "api": f"https://site{i}.example/vod", "adult": False}
+            for i in range(257)
+        ]
         with self.assertRaisesRegex(ValueError, "256"):
-            self.validate()
-
-    def test_native_configuration_without_adapter_is_rejected(self):
-        self.sample()["native"] = {"version": 1}
-        with self.assertRaisesRegex(ValueError, "requires an adapter"):
-            self.validate()
-
-    def test_same_native_adapter_in_two_groups_is_rejected(self):
-        for group in ("film-tv", "unknown"):
-            self.documents[group]["api_site"][group].update(adapter="tencent", native={"version": 1})
-        with self.assertRaisesRegex(ValueError, "Duplicate source"):
             self.validate()
 
     def test_decorated_adult_marker_is_rejected(self):
@@ -209,20 +210,20 @@ class SubscriptionTests(unittest.TestCase):
                     self.validate()
 
     def test_unknown_names_reject_added_adult_prefixes(self):
-        self.documents["unknown"]["api_site"]["unknown"]["name"] = "成人 Synthetic"
+        self.documents["unknown"]["cms"][0]["name"] = "成人 Synthetic"
         with self.assertRaisesRegex(ValueError, "Source name"):
             self.validate()
 
     def test_duplicate_display_names_are_reported_without_merging(self):
         for document in self.documents.values():
-            next(iter(document["api_site"].values()))["name"] = "Same source"
+            document["cms"][0]["name"] = "Same source"
         result = self.validate()
         self.assertEqual(result["sources"], 4)
         self.assertEqual(len(result["duplicate_names"]["Same source"]), 4)
 
     def test_current_repository_inventory_passes(self):
         result = checks.check()
-        actual = sum(len(checks.read_json(checks.ROOT / "subscriptions" / f"{group}.json")["api_site"]) for group in checks.GROUPS)
+        actual = sum(len(checks.read_json(checks.ROOT / "subscriptions" / f"{group}.json")["cms"]) for group in checks.GROUPS)
         self.assertEqual(result["sources"], actual)
 
 

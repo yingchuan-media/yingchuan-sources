@@ -1,280 +1,218 @@
 {
-  "cache_time": 7200,
-  "api_site": {
-    "dadiziy": {
+  "name": "映川 · 未知",
+  "plugins": [],
+  "cms": [
+    {
+      "key": "dadiziy",
       "name": "大地资源",
       "api": "https://dadiapi.com/api.php/provide/vod",
-      "detail": ""
+      "adult": true
     },
-    "91md.me": {
+    {
+      "key": "91md.me",
       "name": "麻豆视频",
       "api": "https://91md.me/api.php/provide/vod",
-      "detail": "https://91md.me"
+      "detail": "https://91md.me",
+      "adult": true
     },
-    "155zy2.com": {
+    {
+      "key": "155zy2.com",
       "name": "155资源",
       "api": "https://155api.com/api.php/provide/vod",
-      "detail": "https://155zy2.com"
+      "detail": "https://155zy2.com",
+      "adult": true
     },
-    "apiyutu.com": {
+    {
+      "key": "apiyutu.com",
       "name": "玉兔资源",
       "api": "https://apiyutu.com/api.php/provide/vod",
-      "detail": "https://apiyutu.com"
+      "detail": "https://apiyutu.com",
+      "adult": true
     },
-    "fhapi9.com": {
+    {
+      "key": "fhapi9.com",
       "name": "番号资源",
       "api": "http://fhapi9.com/api.php/provide/vod",
-      "detail": "http://fhapi9.com"
+      "detail": "http://fhapi9.com",
+      "adult": true
     },
-    "apilsbzy1.com": {
+    {
+      "key": "apilsbzy1.com",
       "name": "老色逼",
       "api": "https://apilsbzy1.com/api.php/provide/vod",
-      "detail": "https://apilsbzy1.com"
+      "detail": "https://apilsbzy1.com",
+      "adult": true
     },
-    "apidanaizi.com": {
+    {
+      "key": "apidanaizi.com",
       "name": "大奶子",
       "api": "https://apidanaizi.com/api.php/provide/vod",
-      "detail": "https://apidanaizi.com"
+      "detail": "https://apidanaizi.com",
+      "adult": true
     },
-    "lbapi9.com": {
+    {
+      "key": "lbapi9.com",
       "name": "乐播资源",
       "api": "https://lbapi9.com/api.php/provide/vod",
-      "detail": "https://lbapi9.com"
+      "detail": "https://lbapi9.com",
+      "adult": true
     },
-    "slapibf.com": {
+    {
+      "key": "slapibf.com",
       "name": "森林资源",
       "api": "https://beiyong.slapibf.com/api.php/provide/vod",
-      "detail": "https://slapibf.com"
+      "detail": "https://slapibf.com",
+      "adult": true
     },
-    "apilj.com": {
+    {
+      "key": "apilj.com",
       "name": "辣椒资源",
       "api": "https://apilj.com/api.php/provide/vod",
-      "detail": "https://apilj.com"
+      "detail": "https://apilj.com",
+      "adult": true
     },
-    "shayuapi.com": {
+    {
+      "key": "shayuapi.com",
       "name": "鲨鱼资源",
       "api": "https://shayuapi.com/api.php/provide/vod",
-      "detail": "https://shayuapi.com"
+      "detail": "https://shayuapi.com",
+      "adult": true
     },
-    "xingbaziyuan": {
+    {
+      "key": "xingbaziyuan",
       "name": "杏吧资源",
       "api": "https://xingba111.com/api.php/provide/vod",
-      "detail": ""
+      "adult": true
     },
-    "dsd": {
-      "name": "帝果",
-      "api": "https://dsd.com.se",
-      "adapter": "dsd",
-      "native": {
-        "version": 1,
-        "description": "分类视频 · 在线搜索",
-        "aliases": [
-          "dsd",
-          "dsd.com.se",
-          "www.dsd.com.se"
-        ],
-        "allowedHosts": [
-          "dsd.com.se",
-          "www.dsd.com.se"
-        ]
-      }
-    },
-    "beabox": {
-      "name": "笔盒",
-      "api": "https://bh4066.top",
-      "adapter": "beabox",
-      "disabled": false,
-      "native": {
-        "version": 1,
-        "apiUrl": "https://bh4066.top/api",
-        "endpoints": {
-          "publish": "https://beabox.cc",
-          "permanent": "https://beabox.live"
-        },
-        "allowedHosts": [
-          "bh4066.top",
-          "beabox.cc",
-          "beabox.live"
-        ],
-        "playbackLine": "beabox-app",
-        "aliases": [
-          "beabox"
-        ],
-        "description": "最新视频 · 标签分类 · 在线搜索，内容范围待核实",
-        "warning": "需要支持 beabox 适配器的新版客户端。仅对配置允许的 HTTPS 域名切换或发现镜像，新增域名需更新订阅并确认。不绕过登录、付费、年龄确认或访问拒绝。当前仅完成合成协议验证，特殊封面封包仅用合成资料验证，未验证真实站源播放。"
-      }
-    },
-    "cloudfront": {
-      "name": "黄果旧版",
-      "api": "https://d2pypzndaqisk.cloudfront.net",
-      "adapter": "cloudfront",
-      "native": {
-        "version": 1,
-        "description": "旧 API 剧库",
-        "warning": "旧版使用固定入口与接口发现协议，地址不可修改",
-        "apiUrl": "https://dr6skssi3nxbk.cloudfront.net",
-        "endpoints": {
-          "api": "https://dr6skssi3nxbk.cloudfront.net",
-          "coverPrimary": "https://pic.zdmhyg.cn",
-          "coverFallback": "https://zzzznnn.lkkwip.cn",
-          "apiBackup1": "https://d18ka9rqpfd3lo.cloudfront.net",
-          "apiBackup2": "https://d37n0wjehmw08f.cloudfront.net",
-          "coverReferer": "https://huangguoai.com"
-        },
-        "cdnUrl": "https://sjljsla.lkkwip.cn",
-        "aliases": [
-          "cloudfront"
-        ],
-        "allowedSuffixes": [
-          ".cloudfront.net",
-          ".tuafjz.cn",
-          ".zdmhyg.cn",
-          ".lkkwip.cn",
-          ".bnfuiu.cn"
-        ],
-        "allowedHosts": [
-          "dr6skssi3nxbk.cloudfront.net",
-          "pic.zdmhyg.cn",
-          "zzzznnn.lkkwip.cn",
-          "d18ka9rqpfd3lo.cloudfront.net",
-          "d37n0wjehmw08f.cloudfront.net",
-          "sjljsla.lkkwip.cn",
-          "d2pypzndaqisk.cloudfront.net",
-          "pic.tuafjz.cn"
-        ],
-        "coverRefererHosts": [
-          ".zdmhyg.cn",
-          "pic.tuafjz.cn"
-        ]
-      }
-    },
-    "xiaojizy.live": {
+    {
+      "key": "xiaojizy.live",
       "name": "小鸡资源",
       "api": "https://api.xiaojizy.live/provide/vod",
-      "detail": "https://xiaojizy.live"
+      "detail": "https://xiaojizy.live",
+      "adult": true
     },
-    "jkunzyapi.com": {
+    {
+      "key": "jkunzyapi.com",
       "name": "JKUN资源",
       "api": "https://jkunzyapi.com/api.php/provide/vod",
-      "detail": "https://jkunzyapi.com"
+      "detail": "https://jkunzyapi.com",
+      "adult": true
     },
-    "doudouzy.com": {
+    {
+      "key": "doudouzy.com",
       "name": "豆豆资源",
       "api": "https://api.douapi.cc/api.php/provide/vod",
-      "detail": "https://doudouzy.com"
+      "detail": "https://doudouzy.com",
+      "adult": true
     },
-    "didizy.com": {
+    {
+      "key": "didizy.com",
       "name": "滴滴资源",
       "api": "https://api.ddapi.cc/api.php/provide/vod",
-      "detail": "https://didizy.com"
+      "detail": "https://didizy.com",
+      "adult": true
     },
-    "heiliaozy.cc": {
+    {
+      "key": "heiliaozy.cc",
       "name": "黑料资源",
       "api": "https://www.heiliaozyapi.com/api.php/provide/vod",
-      "detail": "https://heiliaozy.cc"
+      "detail": "https://heiliaozy.cc",
+      "adult": true
     },
-    "thzy8.me": {
+    {
+      "key": "thzy8.me",
       "name": "桃花资源",
       "api": "https://thzy1.me/api.php/provide/vod",
-      "detail": "https://thzy8.me"
+      "detail": "https://thzy8.me",
+      "adult": true
     },
-    "www.jingpinx.com": {
+    {
+      "key": "www.jingpinx.com",
       "name": "精品资源",
       "api": "https://www.jingpinx.com/api.php/provide/vod",
-      "detail": "https://www.jingpinx.com"
+      "detail": "https://www.jingpinx.com",
+      "adult": true
     },
-    "api_57": {
+    {
+      "key": "api_57",
       "name": "奥斯卡资源",
       "api": "https://aosikazy.com/api.php/provide/vod",
-      "detail": "https://aosikazy.com"
+      "detail": "https://aosikazy.com",
+      "adult": true
     },
-    "heitao": {
-      "name": "黑桃",
-      "api": "https://heitaodj.com",
-      "adapter": "heitao",
-      "disabled": false,
-      "native": {
-        "version": 1,
-        "description": "分类短剧 · 在线搜索；内容类型待核实",
-        "warning": "需要支持 heitao 适配器的客户端；默认启用。请在账号管理阅读原站访问声明并由本人确认，确认仅对当前用户会话有效，可随时撤销；登录、付费及其他授权仍需按原站要求完成。",
-        "aliases": [
-          "heitao",
-          "heitaodj.com"
-        ],
-        "allowedHosts": [
-          "heitaodj.com",
-          "play.djqiepian.app"
-        ]
-      }
-    },
-    "yszzq-254": {
+    {
+      "key": "yszzq-254",
       "name": "星夜资源站",
-      "api": "https://xyezy.com/api.php/provide/vod/?ac=list"
+      "api": "https://xyezy.com/api.php/provide/vod/?ac=list",
+      "adult": true
     },
-    "api_60": {
+    {
+      "key": "api_60",
       "name": "淫水机资源",
       "api": "https://www.xrbsp.com/api/json.php",
-      "detail": "https://www.xrbsp.com"
+      "detail": "https://www.xrbsp.com",
+      "adult": true
     },
-    "api_63": {
+    {
+      "key": "api_63",
       "name": "白嫖资源",
       "api": "https://www.kxgav.com/api/json.php",
-      "detail": "https://www.kxgav.com"
+      "detail": "https://www.kxgav.com",
+      "adult": true
     },
-    "api_65": {
+    {
+      "key": "api_65",
       "name": "美少女资源",
       "api": "https://www.msnii.com/api/json.php",
-      "detail": "https://www.msnii.com"
+      "detail": "https://www.msnii.com",
+      "adult": true
     },
-    "api_70": {
+    {
+      "key": "api_70",
       "name": "香奶儿资源",
       "api": "https://www.gdlsp.com/api/json.php",
-      "detail": "https://www.gdlsp.com"
+      "detail": "https://www.gdlsp.com",
+      "adult": true
     },
-    "api_72": {
+    {
+      "key": "api_72",
       "name": "黄AV资源",
       "api": "https://www.pgxdy.com/api/json.php",
-      "detail": "https://www.pgxdy.com"
+      "detail": "https://www.pgxdy.com",
+      "adult": true
     },
-    "huangguo-video": {
-      "name": "黄果视频",
-      "api": "https://huangguo.video",
-      "adapter": "huangguo-video",
-      "native": {
-        "version": 1,
-        "description": "视频剧集",
-        "aliases": [
-          "huangguo-video",
-          "huangguo.video"
-        ],
-        "allowedHosts": [
-          "huangguo.video"
-        ]
-      }
-    },
-    "hsckzy.xyz": {
+    {
+      "key": "hsckzy.xyz",
       "name": "黄色仓库",
       "api": "https://hsckzy.xyz/api.php/provide/vod",
-      "detail": "https://hsckzy.xyz"
+      "detail": "https://hsckzy.xyz",
+      "adult": true
     },
-    "Naixxzy.com": {
+    {
+      "key": "Naixxzy.com",
       "name": "奶香资源",
       "api": "https://Naixxzy.com/api.php/provide/vod",
-      "detail": "https://Naixxzy.com"
+      "detail": "https://Naixxzy.com",
+      "adult": true
     },
-    "huangseziy": {
+    {
+      "key": "huangseziy",
       "name": "【不可用】黄色资源",
       "api": "https://hsckzy888.com/api.php/provide/vod",
-      "detail": ""
+      "adult": true
     },
-    "f-1.cc": {
+    {
+      "key": "f-1.cc",
       "name": "【不可用】看看资源",
-      "api": "https://f-1.cc/api.php/provide/vod"
+      "api": "https://f-1.cc/api.php/provide/vod",
+      "adult": true
     },
-    "souavzyw.com": {
+    {
+      "key": "souavzyw.com",
       "name": "【不可用】SouavZY",
       "api": "https://api.souavzyw.net/api.php/provide/vod",
-      "detail": "https://souavzyw.com"
+      "detail": "https://souavzyw.com",
+      "adult": true
     }
-  }
+  ]
 }

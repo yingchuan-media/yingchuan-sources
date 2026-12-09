@@ -22,10 +22,10 @@ class HealthArchiveTests(unittest.TestCase):
         archive = self.root / subscriptions.HEALTH_ARCHIVE
         archive.parent.mkdir()
         self.write(archive, {"last_checked_at": None, "pending": {}, "archived": []})
-        self.site = {"name": "测试站", "api": "https://catalog.example.test/vod", "disabled": False}
-        for group in subscriptions.GROUPS:
-            sources = {"sample": self.site} if group == "film-tv" else {}
-            self.write(self.subscription(self.root, group), {"cache_time": 7200, "api_site": sources})
+        self.site = {"name": "测试站", "api": "https://catalog.example.test/vod", "adult": False}
+        for group, title in subscriptions.GROUPS.items():
+            sources = [{"key": "sample", **self.site}] if group == "film-tv" else []
+            self.write(self.subscription(self.root, group), {"name": f"映川 · {title}", "plugins": [], "cms": sources})
         (self.root / "README.md").write_text(
             f"Header\n{health.INVENTORY_START}\n{health.INVENTORY_END}\n", encoding="utf-8")
         self.sequence = 0
@@ -60,8 +60,8 @@ class HealthArchiveTests(unittest.TestCase):
             archived, state = self.publish(day, self.row(catalog=failure))
             self.assertEqual(archived, 0)
             self.assertEqual(state["pending"]["sample"]["first_failed"], "2026-11-01")
-            self.assertEqual(subscriptions.read_json(self.subscription(self.root))["api_site"]["sample"],
-                             {**self.site, "name": "【不可用】测试站"})
+            self.assertEqual(subscriptions.read_json(self.subscription(self.root))["cms"][0],
+                             {"key": "sample", **self.site, "name": "【不可用】测试站"})
         archived, state = self.publish(7, self.row(catalog=failure))
         self.assertEqual(archived, 1)
         self.assertEqual(state["archived"], [{"group": "film-tv", "key": "sample", "site": self.site,
@@ -79,14 +79,14 @@ class HealthArchiveTests(unittest.TestCase):
                 day, self.row(playback=health.Outcome("unknown", "加密流需客户端验证")))
             self.assertEqual(archived, 0)
             self.assertEqual(state["pending"], {})
-        self.assertEqual(subscriptions.read_json(self.subscription(self.root))["api_site"]["sample"], self.site)
+        self.assertEqual(subscriptions.read_json(self.subscription(self.root))["cms"][0], {"key": "sample", **self.site})
         self.publish(10, self.row(cover=health.Outcome("fail", "HTTP 404")))
-        self.assertEqual(subscriptions.read_json(self.subscription(self.root))["api_site"]["sample"], self.site)
+        self.assertEqual(subscriptions.read_json(self.subscription(self.root))["cms"][0], {"key": "sample", **self.site})
 
 
     def test_detection_environment_verification_does_not_mark_source_unavailable(self):
         self.publish(1, self.row(catalog=health.Outcome("unknown", "检测环境触发浏览器验证，未验证")))
-        self.assertEqual(subscriptions.read_json(self.subscription(self.root))["api_site"]["sample"], self.site)
+        self.assertEqual(subscriptions.read_json(self.subscription(self.root))["cms"][0], {"key": "sample", **self.site})
 
     def test_same_day_missing_day_and_configuration_change(self):
         failure = self.row(catalog=health.Outcome("fail", "HTTP 503"))
@@ -98,7 +98,7 @@ class HealthArchiveTests(unittest.TestCase):
         _, after_gap = self.publish(3, failure)
         self.assertEqual(after_gap["pending"]["sample"]["first_failed"], "2026-11-03")
         document = subscriptions.read_json(self.subscription(self.root))
-        document["api_site"]["sample"]["api"] = "https://replacement.example.test/vod"
+        document["cms"][0]["api"] = "https://replacement.example.test/vod"
         self.write(self.subscription(self.root), document)
         _, changed = self.publish(4, failure)
         self.assertEqual(changed["pending"]["sample"]["first_failed"], "2026-11-04")
@@ -120,19 +120,19 @@ class HealthArchiveTests(unittest.TestCase):
             ("third", "待复验站", "unknown"),
             ("fourth", "可用站", "ok"),
         ]
-        sites = {key: {**self.site, "name": name, "api": f"https://{key}.example.test/vod"}
-                 for key, name, _ in cases}
-        self.write(self.subscription(self.root), {"cache_time": 7200, "api_site": sites})
+        sites = [{"key": key, **self.site, "name": name, "api": f"https://{key}.example.test/vod"}
+                 for key, name, _ in cases]
+        self.write(self.subscription(self.root), {"name": "映川 · 影视", "plugins": [], "cms": sites})
         rows = [self.row(key=key, catalog=health.Outcome(status, "fixture"))
                 for key, _, status in cases]
         self.publish(1, *rows)
-        names = list(subscriptions.read_json(self.subscription(self.root))["api_site"].items())
-        self.assertEqual([(key, site["name"]) for key, site in names],
+        names = [(site["key"], site["name"]) for site in subscriptions.read_json(self.subscription(self.root))["cms"]]
+        self.assertEqual(names,
                          [("second", "恢复站"), ("fourth", "可用站"),
                           ("sample", "【不可用】测试站"), ("third", "【不可用】待复验站")])
         report = (self.root / "README.md").read_text(encoding="utf-8")
         report_rows = [line.split(" | ", 1)[0] for line in report.splitlines() if line.startswith("| ") and " · " in line]
-        self.assertEqual(report_rows, [f"| {site['name']} · {key}" for key, site in names])
+        self.assertEqual(report_rows, [f"| {name} · {key}" for key, name in names])
 
     def test_incomplete_or_duplicate_result_produces_no_candidate(self):
         for rows in ([], [self.row(), self.row()]):
