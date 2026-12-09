@@ -9,6 +9,51 @@
       "adult": false,
       "version": "1.4.0",
       "description": "B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转及弹幕；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。"
+    },
+    {
+      "id": "com.yingchuan.cloud.quark",
+      "name": "夸克网盘",
+      "manifest": "cloud-quark.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。"
+    },
+    {
+      "id": "com.yingchuan.cloud.uc",
+      "name": "UC网盘",
+      "manifest": "cloud-uc.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。"
+    },
+    {
+      "id": "com.yingchuan.cloud.baidu",
+      "name": "百度网盘",
+      "manifest": "cloud-baidu.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录外挂字幕自动挂载。"
+    },
+    {
+      "id": "com.yingchuan.cloud.aliyun",
+      "name": "阿里网盘",
+      "manifest": "cloud-aliyun.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录外挂字幕挂载。"
+    },
+    {
+      "id": "com.yingchuan.cloud.115",
+      "name": "115网盘",
+      "manifest": "cloud-115.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。"
     }
   ]
 }

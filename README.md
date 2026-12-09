@@ -45,6 +45,11 @@
 | 插件名称 | 插件 ID | 类型 | 版本 | 能力说明 |
 | --- | --- | --- | --- | --- |
 | B站 | `com.yingchuan.video.bilibili` | `video` | `1.4.0` | 推荐、热门、排行、番剧/影视多维筛选、搜索、分P详情、DASH 双轨高画质播放与弹幕；支持扫码与 Cookie 登录、历史与收藏追番同步、进度上报 |
+| 夸克网盘 | `com.yingchuan.cloud.quark` | `video` | `1.0.0` | 扫码或 Cookie 登录、多级目录浏览、盘内搜索、同目录外挂字幕自动挂载、原画并发分块加速与云端多清晰度播放 |
+| UC网盘 | `com.yingchuan.cloud.uc` | `video` | `1.0.0` | UC 扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、外挂字幕挂载 |
+| 百度网盘 | `com.yingchuan.cloud.baidu` | `video` | `1.0.0` | 百度网盘扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 并发分块加速与 M3U8 转码播放、外挂字幕挂载 |
+| 阿里网盘 | `com.yingchuan.cloud.aliyun` | `video` | `1.0.0` | 阿里云盘扫码或 `refresh_token` 登录、资源盘/备份盘多级浏览与搜片、原画并发分块加速与多清晰度转码、内嵌/外挂字幕挂载 |
+| 115网盘 | `com.yingchuan.cloud.115` | `video` | `1.0.0` | 115 扫码或 Cookie 登录、多级目录浏览与搜索、原画 RSA/XOR 直链并发分块加速与云端多清晰度转码、外挂字幕挂载 |
 
 除上方常规插件订阅外，[subscriptions/unknown.json](subscriptions/unknown.json) 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供直连 `yc1` 插件与 MacCMS 采集站：
 

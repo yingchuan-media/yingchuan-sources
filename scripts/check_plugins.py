@@ -82,11 +82,11 @@ def _validate_permissions(permissions, login_url):
     http_rules = [validate_domain_rule(item) for item in raw_http]
 
     raw_media = permissions.get("media")
+    media_rules = []
     if raw_media is not None:
         if not isinstance(raw_media, list):
             raise ValueError("permissions.media must be a list")
-        for item in raw_media:
-            validate_domain_rule(item)
+        media_rules = [validate_domain_rule(item) for item in raw_media]
 
     for flag in ("cloudflare", "storage", "login"):
         if flag in permissions and type(permissions[flag]) is not bool:
@@ -116,10 +116,11 @@ def _validate_permissions(permissions, login_url):
             to_list = rule["to"]
             if not isinstance(to_list, list) or not to_list:
                 raise ValueError("cookieShare.to must be a non-empty list")
+            allowed_to_rules = http_rules + media_rules
             for target in to_list:
                 to_rule = validate_domain_rule(target)
-                if not _policy_allows_host(http_rules, to_rule[1]):
-                    raise ValueError(f"cookieShare.to not allowed by permissions.http: {target}")
+                if not _policy_allows_host(allowed_to_rules, to_rule[1]):
+                    raise ValueError(f"cookieShare.to not allowed by permissions.http or permissions.media: {target}")
             names = rule["names"]
             if not isinstance(names, list) or not 1 <= len(names) <= 30:
                 raise ValueError("cookieShare.names must contain 1 to 30 names")

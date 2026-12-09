@@ -35,11 +35,19 @@ class PluginTests(unittest.TestCase):
 
     def test_current_repository_plugins_pass(self):
         manifests = plugins.check(subscriptions.ROOT)
-        self.assertGreaterEqual(len(manifests), 3)
+        self.assertGreaterEqual(len(manifests), 8)
         ids = [m["id"] for m in manifests]
-        self.assertIn("com.yingchuan.video.bilibili", ids)
-        self.assertIn("com.yingchuan.video.av01", ids)
-        self.assertIn("com.yingchuan.video.javgg", ids)
+        for expected in (
+            "com.yingchuan.video.bilibili",
+            "com.yingchuan.video.av01",
+            "com.yingchuan.video.javgg",
+            "com.yingchuan.cloud.quark",
+            "com.yingchuan.cloud.uc",
+            "com.yingchuan.cloud.baidu",
+            "com.yingchuan.cloud.aliyun",
+            "com.yingchuan.cloud.115",
+        ):
+            self.assertIn(expected, ids)
 
     def test_tampered_script_fails_integrity_check(self):
         self.bundle["files"]["main.js"] += "\n// tampered"
