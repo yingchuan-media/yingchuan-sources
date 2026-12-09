@@ -1,4 +1,5 @@
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,6 +20,7 @@ class SubscriptionTests(unittest.TestCase):
         builtin = self.root / 'builtins/native-v1.json'
         builtin.parent.mkdir()
         builtin.write_bytes((checks.ROOT / 'builtins/native-v1.json').read_bytes())
+        shutil.copytree(checks.ROOT / 'plugins', self.root / 'plugins')
         self.groups = dict(checks.GROUPS)
         self.documents = {
             group: {"cache_time": 7200, "api_site": {

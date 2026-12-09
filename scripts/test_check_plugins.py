@@ -1,0 +1,92 @@
+import copy
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+import check_plugins as plugins
+import check_subscriptions as subscriptions
+
+
+class PluginTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name) / "repo"
+        shutil.copytree(subscriptions.ROOT / "plugins", self.root / "plugins")
+        self.subscription = plugins.read_json(self.root / plugins.SUBSCRIPTION_PATH)
+        self.bundle_name = self.subscription["plugins"][0]["manifest"]
+        self.bundle = plugins.read_json(self.root / plugins.PLUGINS_DIR / self.bundle_name)
+
+    def _write_state(self):
+        (self.root / plugins.SUBSCRIPTION_PATH).write_text(
+            json.dumps(self.subscription, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        (self.root / plugins.PLUGINS_DIR / self.bundle_name).write_text(
+            json.dumps(self.bundle, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+
+    def test_current_repository_plugins_pass(self):
+        manifests = plugins.check(subscriptions.ROOT)
+        self.assertGreaterEqual(len(manifests), 1)
+        self.assertEqual(manifests[0]["id"], "com.yingchuan.video.bilibili")
+
+    def test_tampered_script_fails_integrity_check(self):
+        self.bundle["files"]["main.js"] += "\n// tampered"
+        self._write_state()
+        with self.assertRaisesRegex(ValueError, "integrity"):
+            plugins.check(self.root)
+
+    def test_cookie_share_from_outside_http_whitelist_is_rejected(self):
+        bundle = copy.deepcopy(self.bundle)
+        bundle["manifest"]["permissions"]["cookieShare"][0]["from"] = "*.bilibili.com"
+        with self.assertRaisesRegex(ValueError, "cookieShare\\.from"):
+            plugins.validate_bundle(bundle)
+
+    def test_subscription_and_bundle_metadata_mismatch_is_rejected(self):
+        for field, value in (("version", "9.9.9"), ("id", "com.yingchuan.video.other")):
+            with self.subTest(field=field):
+                self.subscription = plugins.read_json(self.root / plugins.SUBSCRIPTION_PATH)
+                self.subscription["plugins"][0][field] = value
+                self._write_state()
+                with self.assertRaisesRegex(ValueError, "mismatch"):
+                    plugins.check(self.root)
+
+    def test_path_traversal_and_orphan_bundle_are_rejected(self):
+        self.subscription["plugins"][0]["manifest"] = "../x.ycplugin"
+        self._write_state()
+        with self.assertRaisesRegex(ValueError, "Unsafe or invalid plugin archive filename"):
+            plugins.check(self.root)
+
+        self.subscription = plugins.read_json(subscriptions.ROOT / plugins.SUBSCRIPTION_PATH)
+        self._write_state()
+        (self.root / plugins.PLUGINS_DIR / "orphan.ycplugin").write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Unexpected files under plugins"):
+            plugins.check(self.root)
+
+    def test_missing_capabilities_and_unsafe_urls_are_rejected(self):
+        bad_caps = copy.deepcopy(self.bundle)
+        bad_caps["manifest"]["capabilities"] = ["home", "detail"]
+        with self.assertRaisesRegex(ValueError, "requires capability"):
+            plugins.validate_bundle(bad_caps)
+
+        bad_update = copy.deepcopy(self.bundle)
+        bad_update["manifest"]["update"]["url"] = "http://example.com/plugin.ycplugin"
+        with self.assertRaisesRegex(ValueError, "HTTPS"):
+            plugins.validate_bundle(bad_update)
+
+        for url in ("https://127.0.0.1/login", "https://localhost/login", "http://www.bilibili.com/login"):
+            with self.subTest(loginUrl=url):
+                bad_login = copy.deepcopy(self.bundle)
+                bad_login["manifest"]["loginUrl"] = url
+                with self.assertRaises(ValueError):
+                    plugins.validate_bundle(bad_login)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,5 +1,6 @@
 import datetime
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -17,6 +18,7 @@ class HealthArchiveTests(unittest.TestCase):
         (self.root / "subscriptions").mkdir(parents=True)
         (self.root / 'builtins').mkdir()
         (self.root / 'builtins/native-v1.json').write_bytes((subscriptions.ROOT / 'builtins/native-v1.json').read_bytes())
+        shutil.copytree(subscriptions.ROOT / 'plugins', self.root / 'plugins')
         archive = self.root / subscriptions.HEALTH_ARCHIVE
         archive.parent.mkdir()
         self.write(archive, {"last_checked_at": None, "pending": {}, "archived": []})

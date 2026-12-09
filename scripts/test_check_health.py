@@ -239,6 +239,7 @@ class HealthTests(unittest.TestCase):
             (root / "subscriptions").mkdir()
             (root / 'builtins').mkdir()
             (root / 'builtins/native-v1.json').write_bytes((subscriptions.ROOT / 'builtins/native-v1.json').read_bytes())
+            shutil.copytree(subscriptions.ROOT / 'plugins', root / 'plugins')
             archive = root / subscriptions.HEALTH_ARCHIVE
             archive.parent.mkdir()
             archive.write_text('{"last_checked_at":null,"pending":{},"archived":[]}', encoding="utf-8")

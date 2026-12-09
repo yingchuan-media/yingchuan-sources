@@ -35,6 +35,19 @@
 
 维护时运行 `python -B scripts/check_builtins.py` 和订阅检查；健康报告生成的候选目录原样带上内置配置，检测与归档仅处理四类可选订阅。
 
+## 插件订阅（yc1）
+
+除四类传统采集订阅外，[plugins/subscription.json](plugins/subscription.json) 单独维护映川 `yc1` 插件订阅及 `.ycplugin` 插件包，不计入上方四类订阅数量或健康检查列表：
+
+- **插件订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/main/plugins/subscription.json`
+- **B站单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/main/plugins/video-bilibili.ycplugin`
+
+| 插件名称 | 插件 ID | 类型 | 版本 | 能力说明 |
+| --- | --- | --- | --- | --- |
+| B站 | `com.yingchuan.video.bilibili` | `video` | `1.1.0` | 推荐、热门、追番、影视、直播；搜索、分P详情、播放与弹幕；支持扫码与 Cookie 登录、观看历史与追番收藏同步、播放进度上报 |
+
+桌面端、Android 与 iOS 客户端可在“管理 / 插件管理”中直接导入上方**插件订阅地址**或单独导入 `.ycplugin` **单插件直链**，均不计入旧四类采集订阅；插件包内的 `manifest.integrity.files` 哈希由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
+
 ## 维护规则
 
 - 固定使用影视、短剧、动漫、未知四类订阅。连续失败的站源统一保存在 [不可用站源归档](archive/unavailable.json)，归档文件不参与订阅导入。内容范围待确认的来源保留在未知类。
@@ -49,7 +62,10 @@
 ## 离线校验
 
 ```sh
+python -B scripts/check_plugins.py
+python -B scripts/check_builtins.py
 python -B scripts/check_subscriptions.py
+python -B scripts/test_check_plugins.py
 python -B scripts/test_check_subscriptions.py
 python -B scripts/test_check_health.py
 python -B scripts/test_setup_ffmpeg.py

@@ -1,6 +1,6 @@
 # 映川站源仓库维护约定
 
-- 当前仓库发布四份来源订阅 JSON：`subscriptions/film-tv.json`、`subscriptions/short-drama.json`、`subscriptions/animation.json`、`subscriptions/unknown.json`。非订阅 JSON 仅包括 `archive/unavailable.json` 和 `builtins/native-v1.json`：前者保存健康检查归档，后者维护影视、影视2、奈飞的入口、已支持端点、镜像及解析标识白名单。不恢复根目录旧配置、历史批次、合集、索引或额外报告 JSON。
+- 当前仓库发布四份来源订阅 JSON：`subscriptions/film-tv.json`、`subscriptions/short-drama.json`、`subscriptions/animation.json`、`subscriptions/unknown.json`。非采集订阅 JSON 仅包括 `archive/unavailable.json`、`builtins/native-v1.json` 与 `plugins/subscription.json`：前者保存健康检查归档，中间维护影视、影视2、奈飞的入口、已支持端点、镜像及解析标识白名单，`plugins/` 目录维护 `yc1` 插件订阅与 `.ycplugin` 插件包（独立于四类采集订阅与健康检测，由 `scripts/check_plugins.py` 离线校验）。不恢复根目录旧配置、历史批次、合集、索引或额外报告 JSON。
 - 四类固定为影视、短剧、动漫、未知，不新增协议、日期或题材分类。成人来源与待分类来源统一归未知，不在显示名前添加“成人 ”字样；不能按名称猜测接口协议或未经确认迁类。
 - 新增来源先按稳定键、适配器身份及规范化接口地址与独立详情配置去重，再追加到对应订阅的未标记来源末尾。保留已有条目的身份、名称、协议配置与同状态内的顺序；已有内容更新或迁类需明确任务要求。
 - 显示名使用站名文字、真实数字与单个空格，不加入“成人 ”前缀、装饰 emoji、特殊分隔符、测速延迟或列表批次标签。测速括号整块删除，其他括号中的有意义文字保留，来源仍在既有分类。英文大小写、真实数字和不能确认是否为排序号的数字保留。同名不同接口只报告，不合并来源、造编号或改变稳定键。

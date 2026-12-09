@@ -198,10 +198,12 @@ def check(root=ROOT):
         and ".git" not in path.relative_to(root).parts
     }
     from check_builtins import CATALOG_PATH, check as check_builtins
-    allowed = expected | {HEALTH_ARCHIVE, CATALOG_PATH}
+    from check_plugins import SUBSCRIPTION_PATH as PLUGIN_SUBSCRIPTION_PATH, check as check_plugins
+    allowed = expected | {HEALTH_ARCHIVE, CATALOG_PATH, PLUGIN_SUBSCRIPTION_PATH}
     if actual != allowed:
-        raise ValueError(f"Expected four subscriptions, builtin configuration and {HEALTH_ARCHIVE}; missing={sorted(allowed - actual)}, extra={sorted(actual - allowed)}")
+        raise ValueError(f"Expected four subscriptions, builtin configuration, plugin subscription and {HEALTH_ARCHIVE}; missing={sorted(allowed - actual)}, extra={sorted(actual - allowed)}")
     check_builtins(root)
+    check_plugins(root)
     read_archive(root)
     keys, identities, summary = set(), set(), {}
     native_sources = 0
