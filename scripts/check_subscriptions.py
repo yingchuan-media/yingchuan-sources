@@ -188,15 +188,20 @@ def check(root=ROOT):
         and ".git" not in path.relative_to(root).parts
     }
     from check_builtins import CATALOG_PATH, check as check_builtins
-    from check_plugins import SUBSCRIPTION_PATH as PLUGIN_SUBSCRIPTION_PATH, check as check_plugins
+    from check_plugins import (
+        SUBSCRIPTION_PATH as PLUGIN_SUBSCRIPTION_PATH,
+        check as check_plugins,
+        validate_plugin_entry,
+    )
     allowed = expected | {HEALTH_ARCHIVE, CATALOG_PATH, PLUGIN_SUBSCRIPTION_PATH}
     if actual != allowed:
         raise ValueError(f"Expected four subscriptions, builtin configuration, plugin subscription and {HEALTH_ARCHIVE}; missing={sorted(allowed - actual)}, extra={sorted(actual - allowed)}")
     check_builtins(root)
     check_plugins(root)
     read_archive(root)
-    keys, identities, summary = set(), set(), {}
+    keys, identities, plugin_ids, summary = set(), set(), set(), {}
     native_sources = 0
+    total_group_plugins = 0
     names = defaultdict(list)
     for group, name in GROUPS.items():
         path = root / "subscriptions" / f"{group}.json"
@@ -205,9 +210,22 @@ def check(root=ROOT):
         document = read_json(path)
         if (not isinstance(document, dict) or set(document) != {"name", "plugins", "cms"}
                 or not isinstance(document["name"], str) or not document["name"].strip()
-                or not isinstance(document["plugins"], list) or len(document["plugins"]) > 0
+                or not isinstance(document["plugins"], list)
                 or not isinstance(document["cms"], list)):
             raise ValueError("Invalid subscription envelope")
+        group_plugins = document["plugins"]
+        for entry in group_plugins:
+            _, manifest = validate_plugin_entry(
+                entry,
+                root / "plugins",
+                allow_parent_prefix=True,
+                expected_adult=(group == "unknown"),
+            )
+            pid = manifest["id"]
+            if pid in plugin_ids:
+                raise ValueError(f"Duplicate plugin across subscriptions: {pid}")
+            plugin_ids.add(pid)
+            total_group_plugins += 1
         sites = document["cms"]
         if len(sites) > 256:
             raise ValueError(f"Subscription exceeds 256 source entries: {group}")
@@ -219,8 +237,9 @@ def check(root=ROOT):
             keys.add(key)
             identities.add(identity)
             names[base_source_name(site["name"])].append(f"{group}:{key}")
-        summary[name] = {"sources": len(sites), "disabled": 0}
-    return {"status": "PASSED", "files": len(expected), "sources": len(keys), "native_sources": native_sources, "groups": summary,
+        summary[name] = {"sources": len(sites), "plugins": len(group_plugins), "disabled": 0}
+    return {"status": "PASSED", "files": len(expected), "sources": len(keys), "plugins": total_group_plugins,
+            "native_sources": native_sources, "groups": summary,
             "duplicate_names": {name: entries for name, entries in names.items() if len(entries) > 1}}
 
 

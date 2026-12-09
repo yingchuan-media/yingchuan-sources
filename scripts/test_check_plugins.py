@@ -15,6 +15,8 @@ class PluginTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name) / "repo"
         shutil.copytree(subscriptions.ROOT / "plugins", self.root / "plugins")
+        if (subscriptions.ROOT / "subscriptions").is_dir():
+            shutil.copytree(subscriptions.ROOT / "subscriptions", self.root / "subscriptions")
         self.subscription = plugins.read_json(self.root / plugins.SUBSCRIPTION_PATH)
         self.bundle_name = self.subscription["plugins"][0]["manifest"]
         self.bundle = plugins.read_json(self.root / plugins.PLUGINS_DIR / self.bundle_name)
@@ -33,8 +35,11 @@ class PluginTests(unittest.TestCase):
 
     def test_current_repository_plugins_pass(self):
         manifests = plugins.check(subscriptions.ROOT)
-        self.assertGreaterEqual(len(manifests), 1)
-        self.assertEqual(manifests[0]["id"], "com.yingchuan.video.bilibili")
+        self.assertGreaterEqual(len(manifests), 3)
+        ids = [m["id"] for m in manifests]
+        self.assertIn("com.yingchuan.video.bilibili", ids)
+        self.assertIn("com.yingchuan.video.av01", ids)
+        self.assertIn("com.yingchuan.video.javgg", ids)
 
     def test_tampered_script_fails_integrity_check(self):
         self.bundle["files"]["main.js"] += "\n// tampered"

@@ -18,7 +18,17 @@ class HealthArchiveTests(unittest.TestCase):
         (self.root / "subscriptions").mkdir(parents=True)
         (self.root / 'builtins').mkdir()
         (self.root / 'builtins/native-v1.json').write_bytes((subscriptions.ROOT / 'builtins/native-v1.json').read_bytes())
-        shutil.copytree(subscriptions.ROOT / 'plugins', self.root / 'plugins')
+        plugins_dir = self.root / "plugins"
+        plugins_dir.mkdir()
+        sub_doc = subscriptions.read_json(subscriptions.ROOT / "plugins/subscription.json")
+        (plugins_dir / "subscription.json").write_bytes(
+            (subscriptions.ROOT / "plugins/subscription.json").read_bytes()
+        )
+        for entry in sub_doc.get("plugins", []):
+            manifest_rel = entry["manifest"]
+            (plugins_dir / manifest_rel).write_bytes(
+                (subscriptions.ROOT / "plugins" / manifest_rel).read_bytes()
+            )
         archive = self.root / subscriptions.HEALTH_ARCHIVE
         archive.parent.mkdir()
         self.write(archive, {"last_checked_at": None, "pending": {}, "archived": []})

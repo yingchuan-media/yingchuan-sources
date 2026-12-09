@@ -14,6 +14,7 @@ MAX_PLUGINS = 64
 
 PLUGIN_ID_RE = re.compile(r"^[a-z0-9]+(?:\.[a-z0-9-]+){2,}$")
 MANIFEST_FILE_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*\.ycplugin$")
+SUBSCRIPTION_PLUGIN_REL_RE = re.compile(r"^\.\./plugins/[a-z0-9][a-z0-9._-]*\.ycplugin$")
 ENTRY_FILE_RE = re.compile(r"^[A-Za-z0-9_-]+\.js$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 LOOSE_SEMVER_RE = re.compile(r"^\d+(?:\.\d+){0,2}$")
@@ -243,7 +244,48 @@ def validate_bundle(bundle, expected_entry_meta=None):
     return manifest
 
 
-def validate_subscription(document, root):
+def validate_plugin_entry(item, plugins_dir, *, allow_parent_prefix=False, expected_adult=None):
+    plugins_dir = Path(plugins_dir)
+    if not isinstance(item, dict) or set(item) - ALLOWED_SUBSCRIPTION_ITEM_KEYS:
+        raise ValueError("Invalid plugin subscription entry schema")
+    for req_field in ("id", "name", "manifest", "type", "adult", "version"):
+        if req_field not in item:
+            raise ValueError(f"Missing required plugin subscription field: {req_field}")
+
+    pid = item["id"]
+    if not isinstance(pid, str) or len(pid) > 100 or not PLUGIN_ID_RE.fullmatch(pid):
+        raise ValueError(f"Invalid plugin id in subscription: {pid!r}")
+
+    if not isinstance(item["name"], str) or not item["name"].strip():
+        raise ValueError("Plugin entry name must be non-empty")
+    if item["type"] not in REQUIRED_CAPABILITIES:
+        raise ValueError(f"Unsupported plugin type in subscription: {item['type']!r}")
+    if type(item["adult"]) is not bool:
+        raise ValueError("Plugin entry adult flag must be boolean")
+    if expected_adult is not None and item["adult"] is not expected_adult:
+        raise ValueError(f"Plugin entry adult flag must match subscription group: {pid}")
+    if not isinstance(item["version"], str) or not SEMVER_RE.fullmatch(item["version"]):
+        raise ValueError("Plugin entry version must be x.y.z")
+
+    manifest_ref = item["manifest"]
+    if not isinstance(manifest_ref, str):
+        raise ValueError(f"Unsafe or invalid plugin archive filename: {manifest_ref!r}")
+    if allow_parent_prefix and SUBSCRIPTION_PLUGIN_REL_RE.fullmatch(manifest_ref):
+        manifest_rel = manifest_ref[len("../plugins/"):]
+    elif MANIFEST_FILE_RE.fullmatch(manifest_ref):
+        manifest_rel = manifest_ref
+    else:
+        raise ValueError(f"Unsafe or invalid plugin archive filename: {manifest_ref!r}")
+
+    bundle_path = plugins_dir / manifest_rel
+    if not bundle_path.is_file() or bundle_path.is_symlink():
+        raise ValueError(f"Referenced plugin bundle missing or is symlink: {manifest_ref}")
+    bundle = read_json(bundle_path, limit=BUNDLE_MAX_BYTES)
+    manifest = validate_bundle(bundle, expected_entry_meta=item)
+    return manifest_rel, manifest
+
+
+def validate_subscription(document, root, *, extra_referenced=None):
     root = Path(root).resolve()
     plugins_dir = root / PLUGINS_DIR
     if not isinstance(document, dict) or set(document) != {"name", "plugins"}:
@@ -259,40 +301,14 @@ def validate_subscription(document, root):
     validated_manifests = []
 
     for item in entries:
-        if not isinstance(item, dict) or set(item) - ALLOWED_SUBSCRIPTION_ITEM_KEYS:
-            raise ValueError("Invalid plugin subscription entry schema")
-        for req_field in ("id", "name", "manifest", "type", "adult", "version"):
-            if req_field not in item:
-                raise ValueError(f"Missing required plugin subscription field: {req_field}")
-
-        pid = item["id"]
-        if not isinstance(pid, str) or len(pid) > 100 or not PLUGIN_ID_RE.fullmatch(pid):
-            raise ValueError(f"Invalid plugin id in subscription: {pid!r}")
+        manifest_rel, manifest = validate_plugin_entry(item, plugins_dir)
+        pid = manifest["id"]
         if pid in seen_ids:
             raise ValueError(f"Duplicate plugin id in subscription: {pid}")
         seen_ids.add(pid)
-
-        if not isinstance(item["name"], str) or not item["name"].strip():
-            raise ValueError("Plugin entry name must be non-empty")
-        if item["type"] not in REQUIRED_CAPABILITIES:
-            raise ValueError(f"Unsupported plugin type in subscription: {item['type']!r}")
-        if type(item["adult"]) is not bool:
-            raise ValueError("Plugin entry adult flag must be boolean")
-        if not isinstance(item["version"], str) or not SEMVER_RE.fullmatch(item["version"]):
-            raise ValueError("Plugin entry version must be x.y.z")
-
-        manifest_rel = item["manifest"]
-        if not isinstance(manifest_rel, str) or not MANIFEST_FILE_RE.fullmatch(manifest_rel):
-            raise ValueError(f"Unsafe or invalid plugin archive filename: {manifest_rel!r}")
         if manifest_rel in referenced_files:
             raise ValueError(f"Duplicate plugin archive reference: {manifest_rel}")
         referenced_files.add(manifest_rel)
-
-        bundle_path = plugins_dir / manifest_rel
-        if not bundle_path.is_file() or bundle_path.is_symlink():
-            raise ValueError(f"Referenced plugin bundle missing or is symlink: {manifest_rel}")
-        bundle = read_json(bundle_path, limit=BUNDLE_MAX_BYTES)
-        manifest = validate_bundle(bundle, expected_entry_meta=item)
         validated_manifests.append(manifest)
 
     actual_files = set()
@@ -301,7 +317,7 @@ def validate_subscription(document, root):
             raise ValueError(f"Symbolic links are not allowed under plugins/: {path.relative_to(root).as_posix()}")
         if path.is_file():
             actual_files.add(path.relative_to(plugins_dir).as_posix())
-    expected_files = {"subscription.json"} | referenced_files
+    expected_files = {"subscription.json"} | referenced_files | set(extra_referenced or ())
     if actual_files != expected_files:
         raise ValueError(
             f"Unexpected files under plugins/; missing={sorted(expected_files - actual_files)}, extra={sorted(actual_files - expected_files)}"
@@ -312,11 +328,42 @@ def validate_subscription(document, root):
 
 def check(root):
     root = Path(root).resolve()
+    plugins_dir = root / PLUGINS_DIR
+    extra_referenced = set()
+    seen_ids = set()
+    extra_manifests = []
+    subs_dir = root / "subscriptions"
+    if subs_dir.is_dir():
+        for sub_path in sorted(subs_dir.glob("*.json")):
+            sub_doc = read_json(sub_path, limit=SUBSCRIPTION_MAX_BYTES)
+            group_plugins = sub_doc.get("plugins") if isinstance(sub_doc, dict) else None
+            if not isinstance(group_plugins, list):
+                continue
+            expected_adult = sub_path.stem == "unknown"
+            for item in group_plugins:
+                manifest_rel, manifest = validate_plugin_entry(
+                    item,
+                    plugins_dir,
+                    allow_parent_prefix=True,
+                    expected_adult=expected_adult,
+                )
+                pid = manifest["id"]
+                if pid in seen_ids:
+                    raise ValueError(f"Duplicate plugin id across subscriptions: {pid}")
+                seen_ids.add(pid)
+                extra_referenced.add(manifest_rel)
+                extra_manifests.append(manifest)
+
     sub_path = root / SUBSCRIPTION_PATH
     if not sub_path.is_file() or sub_path.is_symlink():
         raise ValueError("Plugin subscription must be a regular repository file")
     document = read_json(sub_path, limit=SUBSCRIPTION_MAX_BYTES)
-    return validate_subscription(document, root)
+    manifests = validate_subscription(document, root, extra_referenced=extra_referenced)
+    for manifest in manifests:
+        if manifest["id"] in seen_ids:
+            raise ValueError(f"Duplicate plugin id across subscriptions: {manifest['id']}")
+        seen_ids.add(manifest["id"])
+    return manifests + extra_manifests
 
 
 if __name__ == "__main__":

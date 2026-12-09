@@ -44,9 +44,16 @@
 
 | 插件名称 | 插件 ID | 类型 | 版本 | 能力说明 |
 | --- | --- | --- | --- | --- |
-| B站 | `com.yingchuan.video.bilibili` | `video` | `1.1.0` | 推荐、热门、追番、影视、直播；搜索、分P详情、播放与弹幕；支持扫码与 Cookie 登录、观看历史与追番收藏同步、播放进度上报 |
+| B站 | `com.yingchuan.video.bilibili` | `video` | `1.4.0` | 推荐、热门、排行、番剧/影视多维筛选、搜索、分P详情、DASH 双轨高画质播放与弹幕；支持扫码与 Cookie 登录、历史与收藏追番同步、进度上报 |
 
-桌面端、Android 与 iOS 客户端可在“管理 / 插件管理”中直接导入上方**插件订阅地址**或单独导入 `.ycplugin` **单插件直链**，均不计入旧四类采集订阅；插件包内的 `manifest.integrity.files` 哈希由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
+除上方常规插件订阅外，[subscriptions/unknown.json](subscriptions/unknown.json) 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供直连 `yc1` 插件与 MacCMS 采集站：
+
+| 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
+| --- | --- | --- | --- | --- | --- |
+| AV01 | `com.yingchuan.video.av01` | `video` | `1.0.0` | `plugins/video-av01.ycplugin` | 最新/热门/专题分类、制作商/女优/类别多维筛选、搜索与 HLS 签名清单播放 |
+| JAVGG | `com.yingchuan.video.javgg` | `video` | `1.0.0` | `plugins/video-javgg.ycplugin` | 最新/热门/类型/女优分类、搜索、HTML 详情解析与嵌入式播放器 HLS 解析 |
+
+桌面端、Android 与 iOS 客户端可在“管理 / 插件管理”中直接导入上方**插件订阅地址**、`.ycplugin` **单插件直链**或 `subscriptions/unknown.json` 等混合订阅地址；插件包内的 `manifest.integrity.files` 哈希由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
 
 ## 维护规则
 

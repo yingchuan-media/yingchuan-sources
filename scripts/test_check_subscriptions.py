@@ -20,7 +20,13 @@ class SubscriptionTests(unittest.TestCase):
         builtin = self.root / 'builtins/native-v1.json'
         builtin.parent.mkdir()
         builtin.write_bytes((checks.ROOT / 'builtins/native-v1.json').read_bytes())
-        shutil.copytree(checks.ROOT / 'plugins', self.root / 'plugins')
+        plugins_dir = self.root / "plugins"
+        plugins_dir.mkdir()
+        sub_doc = checks.read_json(checks.ROOT / "plugins/subscription.json")
+        (plugins_dir / "subscription.json").write_bytes((checks.ROOT / "plugins/subscription.json").read_bytes())
+        for entry in sub_doc.get("plugins", []):
+            manifest_rel = entry["manifest"]
+            (plugins_dir / manifest_rel).write_bytes((checks.ROOT / "plugins" / manifest_rel).read_bytes())
         self.groups = dict(checks.GROUPS)
         self.documents = {
             group: {
@@ -109,7 +115,7 @@ class SubscriptionTests(unittest.TestCase):
             checks.check(self.root)
 
     def test_envelope_requires_exact_keys_and_types(self):
-        for value in ([], {"name": "", "plugins": [], "cms": []}, {"name": "x", "plugins": [{}], "cms": []},
+        for value in ([], {"name": "", "plugins": [], "cms": []}, {"name": "x", "plugins": "bad", "cms": []},
                       {"name": "x", "plugins": [], "cms": {}}, {"name": "x", "plugins": [], "cms": [], "extra": 1},
                       {"cache_time": 7200, "api_site": {}}):
             with self.subTest(value=value):
@@ -220,6 +226,39 @@ class SubscriptionTests(unittest.TestCase):
         result = self.validate()
         self.assertEqual(result["sources"], 4)
         self.assertEqual(len(result["duplicate_names"]["Same source"]), 4)
+
+    def test_subscription_plugins_validate_schema_and_adult_flag(self):
+        bundle_name = "video-av01.ycplugin"
+        shutil.copy2(checks.ROOT / "plugins" / bundle_name, self.root / "plugins" / bundle_name)
+        av01_bundle = checks.read_json(self.root / "plugins" / bundle_name)
+        m = av01_bundle["manifest"]
+        self.documents["unknown"]["plugins"] = [{
+            "id": m["id"],
+            "name": m["name"],
+            "manifest": f"../plugins/{bundle_name}",
+            "type": m["type"],
+            "adult": True,
+            "version": m["version"],
+            "description": m["description"],
+        }]
+        result = self.validate()
+        self.assertEqual(result["plugins"], 1)
+
+        self.documents["unknown"]["plugins"] = [{}]
+        with self.assertRaisesRegex(ValueError, "plugin subscription"):
+            self.validate()
+
+        self.documents["film-tv"]["plugins"] = [{
+            "id": m["id"],
+            "name": m["name"],
+            "manifest": f"../plugins/{bundle_name}",
+            "type": m["type"],
+            "adult": True,
+            "version": m["version"],
+        }]
+        self.documents["unknown"]["plugins"] = []
+        with self.assertRaisesRegex(ValueError, "adult flag"):
+            self.validate()
 
     def test_current_repository_inventory_passes(self):
         result = checks.check()
