@@ -16,8 +16,8 @@
       "manifest": "../plugins/video-javgg.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
-      "description": "JAVGG 视频直连插件：支持最新/热门/类型/女优分类、搜索、HTML 详情解析与嵌入式播放器 HLS 解析。"
+      "version": "1.0.1",
+      "description": "JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情与 HLS 播放，支持导入浏览器 Cookie 或配置自建网关/镜像地址。"
     }
   ],
   "cms": [
