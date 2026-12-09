@@ -7,7 +7,7 @@
       "manifest": "../plugins/video-av01.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索与 HLS 签名播放。"
     },
     {
@@ -16,8 +16,539 @@
       "manifest": "../plugins/video-javgg.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.3",
       "description": "JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情与 HLS 播放，支持导入浏览器 Cookie 或配置自建网关/镜像地址。"
+    },
+    {
+      "id": "com.yingchuan.hp.drama91",
+      "name": "91短剧",
+      "manifest": "../plugins/hp-drama91.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AI短剧、漫剧与视频，支持推荐、分类、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.fyptt",
+      "name": "Fyptt",
+      "manifest": "../plugins/hp-fyptt.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "竖屏短视频，支持连续播放和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.popkontv-shortvideo",
+      "name": "PopkonTV 短视频",
+      "manifest": "../plugins/hp-popkontv-shortvideo.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "韩国主播短视频，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.shorties",
+      "name": "Pornhub Shorties",
+      "manifest": "../plugins/hp-shorties.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "竖屏短视频推荐，上下滑动连续播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.redgifs",
+      "name": "RedGifs",
+      "manifest": "../plugins/hp-redgifs.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "短视频热门、搜索与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.soop-shortvideo",
+      "name": "SOOP 短视频",
+      "manifest": "../plugins/hp-soop-shortvideo.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "SOOP 短视频（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.swag-shortvideo",
+      "name": "SWAG 短视频",
+      "manifest": "../plugins/hp-swag-shortvideo.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "台湾与日本成人短视频，支持原生播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.tikporn",
+      "name": "Tik.porn",
+      "manifest": "../plugins/hp-tikporn.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "竖屏短视频推荐，支持连续播放和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.rouvideo-drama",
+      "name": "肉视频短剧",
+      "manifest": "../plugins/hp-rouvideo-drama.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AI短剧，支持推荐、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.huangguo",
+      "name": "黄果短剧",
+      "manifest": "../plugins/shortdrama-huangguo.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.1.4",
+      "description": "黄果 AI 短剧：AI 站 + 视频站 + App 源三路子源，含成人内容，请确认已满 18 岁"
+    },
+    {
+      "id": "com.yingchuan.hp.huangdou",
+      "name": "黄豆短剧",
+      "manifest": "../plugins/hp-huangdou.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AI短剧与漫剧，支持分类、排行、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.av123",
+      "name": "123AV",
+      "manifest": "../plugins/hp-av123.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "JAV 视频，支持推荐、热门、搜索与 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.tx634",
+      "name": "634影视",
+      "manifest": "../plugins/video-tx634.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.2",
+      "description": "634.tv：12 分区、排序筛选、搜索联想、多线路按码率择优 ｜ 18+"
+    },
+    {
+      "id": "com.yingchuan.video.911bl",
+      "name": "911爆料",
+      "manifest": "../plugins/video-911bl.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.11",
+      "description": "911爆料：首页、今日大瓜、正文图文与多视频卡片、搜索和 HLS 播放。"
+    },
+    {
+      "id": "com.yingchuan.video.91porn",
+      "name": "91Porn",
+      "manifest": "../plugins/video-91porn.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.18",
+      "description": "91Porn 视频列表、分类、搜索、账号状态与播放地址解析。"
+    },
+    {
+      "id": "com.yingchuan.hp.cam4",
+      "name": "CAM4",
+      "manifest": "../plugins/hp-cam4.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.camwhoresbay-recording",
+      "name": "CamwhoresBay 亚洲录播",
+      "manifest": "../plugins/hp-camwhoresbay-recording.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "韩国、日本与中国主播录播，支持搜索和 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.eporner",
+      "name": "Eporner",
+      "manifest": "../plugins/video-eporner.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Eporner · 官方公开 API · HLS + MP4 多画质"
+    },
+    {
+      "id": "com.yingchuan.hp.eroasmr",
+      "name": "EroASMR",
+      "manifest": "../plugins/hp-eroasmr.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "真人 ASMR 视频，支持浏览和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.hqporner",
+      "name": "HQPorner",
+      "manifest": "../plugins/video-hqporner.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "HQPorner · MP4 多画质（mydaddy.cc 嵌入页，需代理）"
+    },
+    {
+      "id": "com.yingchuan.hp.hanime",
+      "name": "Hanime.tv",
+      "manifest": "../plugins/hp-hanime.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "里番目录、排行与搜索；支持应用内多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.hanime1",
+      "name": "Hanime1",
+      "manifest": "../plugins/video-hanime1.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Hanime1.me · 里番 / 泡面番 / 3DCG（MP4 直链，常需 Cloudflare 验证）"
+    },
+    {
+      "id": "com.yingchuan.hp.hentaihaven",
+      "name": "HentaiHaven",
+      "manifest": "../plugins/hp-hentaihaven.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "里番目录、搜索与 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.iwara",
+      "name": "Iwara",
+      "manifest": "../plugins/hp-iwara.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "动画与创作视频，支持搜索、分级与多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.jable",
+      "name": "Jable",
+      "manifest": "../plugins/video-jable.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Jable.TV · HLS 直连（镜像 jable.tv / fs1.app）"
+    },
+    {
+      "id": "com.yingchuan.hp.koreanbj-recording",
+      "name": "KoreanBJ.club 录播",
+      "manifest": "../plugins/hp-koreanbj-recording.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "韩国主播录播，支持热门、分页、搜索与原生播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.missav",
+      "name": "MissAV",
+      "manifest": "../plugins/video-missav.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "MissAV · HLS 1080P/720P/480P（5 镜像自动探测，c.surrit.com 直连播放）"
+    },
+    {
+      "id": "com.yingchuan.hp.popkontv-recording",
+      "name": "PopkonTV 录播",
+      "manifest": "../plugins/hp-popkontv-recording.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "韩国主播录播，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.pornhub",
+      "name": "Pornhub",
+      "manifest": "../plugins/video-pornhub.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Pornhub · HLS 1080P/720P/480P（需代理）"
+    },
+    {
+      "id": "com.yingchuan.video.redtube",
+      "name": "RedTube",
+      "manifest": "../plugins/video-redtube.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "RedTube · HLS + MP4 多画质（需代理）"
+    },
+    {
+      "id": "com.yingchuan.hp.rule34video",
+      "name": "Rule34Video",
+      "manifest": "../plugins/hp-rule34video.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.soop",
+      "name": "SOOP",
+      "manifest": "../plugins/hp-soop.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "韩国性感舞蹈与比基尼直播，按原站标签筛选 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.soop-recording",
+      "name": "SOOP 录播",
+      "manifest": "../plugins/hp-soop-recording.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "SOOP 录播（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.spankbang",
+      "name": "SpankBang",
+      "manifest": "../plugins/hp-spankbang.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "综合成人视频，支持推荐、搜索与多清晰度MP4；站点验证在后台处理 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.supjav",
+      "name": "SupJav",
+      "manifest": "../plugins/hp-supjav.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "JAV 视频，支持热门、搜索与多线路播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.thumbzilla",
+      "name": "Thumbzilla",
+      "manifest": "../plugins/hp-thumbzilla.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "成人视频，支持热门、搜索和多清晰度 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.tubesafari",
+      "name": "TubeSafari",
+      "manifest": "../plugins/hp-tubesafari.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.xnxx",
+      "name": "XNXX",
+      "manifest": "../plugins/video-xnxx.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "XNXX · HLS 自适应 + MP4（需代理）"
+    },
+    {
+      "id": "com.yingchuan.video.xvideos",
+      "name": "XVideos",
+      "manifest": "../plugins/video-xvideos.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "XVideos · HLS 自适应 + MP4（需代理）"
+    },
+    {
+      "id": "com.yingchuan.hp.xlovecam",
+      "name": "XloveCam",
+      "manifest": "../plugins/hp-xlovecam.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.youporn",
+      "name": "YouPorn",
+      "manifest": "../plugins/video-youporn.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "YouPorn · HLS + MP4 多画质（需代理）"
+    },
+    {
+      "id": "com.yingchuan.hp.ixxx",
+      "name": "iXXX",
+      "manifest": "../plugins/hp-ixxx.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.xhamster",
+      "name": "xHamster",
+      "manifest": "../plugins/hp-xhamster.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "综合成人视频，支持推荐、搜索和多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.thdh",
+      "name": "探花视频",
+      "manifest": "../plugins/video-thdh.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "探花视频（thdh.cc 系）：全量 CDN 封面镜像、真实 HLS 画质解析与干净无广告多线路直连"
+    },
+    {
+      "id": "com.yingchuan.hp.rouvideo",
+      "name": "肉视频",
+      "manifest": "../plugins/hp-rouvideo.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "成人视频库，支持分类、搜索与原生 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.comic.jm18comic",
+      "name": "18comic 禁漫",
+      "manifest": "../plugins/comic-jm18comic.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "18comic（禁漫天堂）中文成人漫画。自动轮换镜像（发布页 jmcomicgo.org），Cloudflare 在本插件独立的隐藏网页里验证，图片分段由 App 原生还原。"
+    },
+    {
+      "id": "com.yingchuan.hp.cosplaytele",
+      "name": "CosplayTele",
+      "manifest": "../plugins/hp-cosplaytele.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "CosplayTele（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.danbooru",
+      "name": "Danbooru",
+      "manifest": "../plugins/hp-danbooru.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "二次元图片图集，保留站内安全、擦边与 R18 分级 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.ehentai",
+      "name": "E-Hentai",
+      "manifest": "../plugins/hp-ehentai.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.gelbooru",
+      "name": "Gelbooru",
+      "manifest": "../plugins/hp-gelbooru.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "成人美图画廊，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.comic.komikindo",
+      "name": "Komikindo",
+      "manifest": "../plugins/comic-komikindo.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Komikindo（印尼语）成人漫画 / 同人 / 韩漫。图片需要 Referer，插件已处理。"
+    },
+    {
+      "id": "com.yingchuan.comic.manga18fx",
+      "name": "Manga18fx",
+      "manifest": "../plugins/comic-manga18fx.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Manga18fx 英文成人韩漫（Manhwa）。不需要登录。"
+    },
+    {
+      "id": "com.yingchuan.hp.nudecosplay",
+      "name": "NudeCosplay",
+      "manifest": "../plugins/hp-nudecosplay.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "NudeCosplay（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.pixibb",
+      "name": "PixiBB",
+      "manifest": "../plugins/hp-pixibb.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "PixiBB（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.pornpics",
+      "name": "PornPics",
+      "manifest": "../plugins/hp-pornpics.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "国际写真图集，支持评分榜、热门、搜索与整套原图阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.nhentai",
+      "name": "nhentai",
+      "manifest": "../plugins/hp-nhentai.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "海量同人志，官方 API，支持标签语法与语言过滤 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.yandere",
+      "name": "yande.re",
+      "manifest": "../plugins/hp-yandere.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "成人插画图库，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.comic.manwa",
+      "name": "漫蛙漫画",
+      "manifest": "../plugins/comic-manwa.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "漫蛙漫画（fuwbm.cc / manwaup.cc 镜像）：最近更新、分类筛选、榜单、搜索、章节阅读。章节图片由 App 原生 AES-128-CBC 解密。"
+    },
+    {
+      "id": "com.yingchuan.hp.wnacg",
+      "name": "绅士漫画",
+      "manifest": "../plugins/hp-wnacg.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "汉化漫画与图集，支持多话合集和自动切换线路 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     }
   ],
   "cms": [

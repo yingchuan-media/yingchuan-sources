@@ -37,28 +37,52 @@
 
 ## 插件订阅（yc1）
 
-除四类传统采集订阅外，[plugins/subscription.json](plugins/subscription.json) 单独维护映川 `yc1` 插件订阅及 `.ycplugin` 插件包，不计入上方四类订阅数量或健康检查列表：
+除四类传统采集订阅外，[plugins/subscription.json](plugins/subscription.json) 单独维护映川常规 `yc1` 插件订阅（共 **15** 个非 `18+` 插件，覆盖长视频、短剧、小说、音乐、漫画与五大网盘），不计入上方四类采集订阅数量或健康检查列表：
 
-- **插件订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json`
+- **常规插件订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json`
 - **B站单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin`
-
-| 插件名称 | 插件 ID | 类型 | 版本 | 能力说明 |
-| --- | --- | --- | --- | --- |
-| B站 | `com.yingchuan.video.bilibili` | `video` | `1.4.0` | 推荐、热门、排行、番剧/影视多维筛选、搜索、分P详情、DASH 双轨高画质播放与弹幕；支持扫码与 Cookie 登录、历史与收藏追番同步、进度上报 |
-| 夸克网盘 | `com.yingchuan.cloud.quark` | `video` | `1.0.0` | 扫码或 Cookie 登录、多级目录浏览、盘内搜索、同目录外挂字幕自动挂载、原画并发分块加速与云端多清晰度播放 |
-| UC网盘 | `com.yingchuan.cloud.uc` | `video` | `1.0.0` | UC 扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、外挂字幕挂载 |
-| 百度网盘 | `com.yingchuan.cloud.baidu` | `video` | `1.0.0` | 百度网盘扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 并发分块加速与 M3U8 转码播放、外挂字幕挂载 |
-| 阿里网盘 | `com.yingchuan.cloud.aliyun` | `video` | `1.0.0` | 阿里云盘扫码或 `refresh_token` 登录、资源盘/备份盘多级浏览与搜片、原画并发分块加速与多清晰度转码、内嵌/外挂字幕挂载 |
-| 115网盘 | `com.yingchuan.cloud.115` | `video` | `1.0.0` | 115 扫码或 Cookie 登录、多级目录浏览与搜索、原画 RSA/XOR 直链并发分块加速与云端多清晰度转码、外挂字幕挂载 |
-
-除上方常规插件订阅外，[subscriptions/unknown.json](subscriptions/unknown.json) 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供直连 `yc1` 插件与 MacCMS 采集站：
+- **红果短剧单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-hongguo.ycplugin`
 
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
-| AV01 | `com.yingchuan.video.av01` | `video` | `1.0.0` | `plugins/video-av01.ycplugin` | 最新/热门/专题分类、制作商/女优/类别多维筛选、搜索与 HLS 签名清单播放 |
-| JAVGG | `com.yingchuan.video.javgg` | `video` | `1.0.0` | `plugins/video-javgg.ycplugin` | 最新/热门/类型/女优分类、搜索、HTML 详情解析与嵌入式播放器 HLS 解析 |
+| B站 | `com.yingchuan.video.bilibili` | `video` | `1.4.1` | `plugins/video-bilibili.ycplugin` | 推荐、热门、排行、番剧/影视多维筛选、搜索、分P详情、DASH 双轨高画质播放与弹幕；支持扫码与 Cookie 登录、历史与收藏追番同步、进度上报 |
+| 红果短剧 | `com.yingchuan.hongguo` | `shortdrama` | `2.0.20` | `plugins/shortdrama-hongguo.ycplugin` | 全维度榜单与多维筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步 |
+| 番茄小说 | `com.yingchuan.novel.fanqie` | `novel` | `1.0.1` | `plugins/novel-fanqie.ycplugin` | 书城推荐、排行榜、详情、目录与正文（内置字体混淆解码与 `openfanqie` 搜索协议支持） |
+| 网易云音乐 | `com.yingchuan.music.netease` | `music` | `1.0.1` | `plugins/music-netease.ycplugin` | 搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步 |
+| 汽水音乐 | `com.yingchuan.music.qishui` | `music` | `1.0.2` | `plugins/music-qishui.ycplugin` | 官方热榜与歌单、原生扫码/网页登录、云歌单同步、歌词与高清音频直连解析 |
+| QQ 音乐 | `com.yingchuan.music.qq` | `music` | `1.0.1` | `plugins/music-qq.ycplugin` | 搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析 |
+| 酷狗音乐 | `com.yingchuan.music.kugou` | `music` | `1.0.0` | `plugins/music-kugou.ycplugin` | 搜歌、官方榜单、精准歌词、网页登录与音频解析 |
+| 全平台音乐目录（洛雪伴侣） | `com.yingchuan.music.catalog` | `music` | `1.0.1` | `plugins/music-catalog.ycplugin` | 免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单与歌词，搭配洛雪自定义音源（`.js`）播放直链 |
+| 包子漫画 | `com.yingchuan.comic.baozimh` | `comic` | `1.0.1` | `plugins/comic-baozimh.ycplugin` | 国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退） |
+| MangaDex | `com.yingchuan.comic.mangadex` | `comic` | `1.0.1` | `plugins/comic-mangadex.ycplugin` | MangaDex 官方公开 API · 全年龄/轻度分级 · 中文与英文章节 |
+| 夸克网盘 | `com.yingchuan.cloud.quark` | `video` | `1.0.1` | `plugins/cloud-quark.ycplugin` | 扫码或 Cookie 登录、多级目录浏览、盘内搜索、同目录外挂字幕自动挂载、原画并发分块加速与云端多清晰度播放 |
+| UC网盘 | `com.yingchuan.cloud.uc` | `video` | `1.0.1` | `plugins/cloud-uc.ycplugin` | UC 扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、外挂字幕挂载 |
+| 百度网盘 | `com.yingchuan.cloud.baidu` | `video` | `1.0.1` | `plugins/cloud-baidu.ycplugin` | 百度网盘扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 并发分块加速与 M3U8 转码播放、外挂字幕挂载 |
+| 阿里网盘 | `com.yingchuan.cloud.aliyun` | `video` | `1.0.1` | `plugins/cloud-aliyun.ycplugin` | 阿里云盘扫码或 `refresh_token` 登录、资源盘/备份盘多级浏览与搜片、原画并发分块加速与多清晰度转码、内嵌/外挂字幕挂载 |
+| 115网盘 | `com.yingchuan.cloud.115` | `video` | `1.0.1` | `plugins/cloud-115.ycplugin` | 115 扫码或 Cookie 登录、多级目录浏览与搜索、原画 RSA/XOR 直链并发分块加速与云端多清晰度转码、外挂字幕挂载 |
 
-桌面端、Android 与 iOS 客户端可在“管理 / 插件管理”中直接导入上方**插件订阅地址**、`.ycplugin` **单插件直链**或 `subscriptions/unknown.json` 等混合订阅地址；插件包内的 `manifest.integrity.files` 哈希由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
+除上方常规插件订阅外，[subscriptions/unknown.json](subscriptions/unknown.json) 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供 **61 个 `18+` 直连 `yc1` 插件**（含短剧 11 项、长视频 36 项、漫画与图集 14 项）与 MacCMS 采集站：
+
+| 分组 | 数量 | 代表插件与说明 |
+| --- | ---: | --- |
+| 短剧（`shortdrama`） | 11 | 黄果短剧（`com.yingchuan.huangguo`）、91短剧、黄豆短剧、肉视频短剧、SWAG 短视频、SOOP 短视频、PopkonTV 短视频、Pornhub Shorties、RedGifs、Tik.porn、Fyptt |
+| 长视频（`video`） | 36 | AV01（`com.yingchuan.video.av01`）、JAVGG（`com.yingchuan.video.javgg`）、探花视频（`com.yingchuan.video.thdh`）、911爆料（`com.yingchuan.video.911bl`）、91Porn（`com.yingchuan.video.91porn`）、634影视（`com.yingchuan.video.tx634`）、MissAV、Jable、Hanime1、Hanime.tv、123AV、SupJav、Iwara、Rule34Video、Pornhub、XVideos、XNXX、SpankBang 等 |
+| 漫画与图集（`comic`） | 14 | 漫蛙漫画（`com.yingchuan.comic.manwa`）、18comic 禁漫（`com.yingchuan.comic.jm18comic`）、绅士漫画（`com.yingchuan.hp.wnacg`）、E-Hentai、nhentai、Danbooru、Gelbooru、yande.re、CosplayTele、NudeCosplay、PixiBB、PornPics、Komikindo、Manga18fx |
+
+> 含 `18+` 标记的插件导入后需在客户端开启显示隐藏/成人内容后展示；部分海外或受 Cloudflare 保护的站点需配合代理环境、导入浏览器会话或配置自建网关使用。
+
+### 来源仓库与原作者致谢（Attribution）
+
+本仓库尊重每一位开源社区与插件作者的劳动成果，所有改编或收录的插件均在各自 `manifest.author` 与描述中明确保留原作者及来源仓库信息：
+
+| 来源 / 作者 | 仓库链接 | 收录范围与说明 |
+| --- | --- | --- |
+| **twobirdsfly / Hentai-Park** | https://github.com/twobirdsfly/Hentai-Park | `plugins/hp-*.ycplugin`（共 40 个 `com.yingchuan.hp.*` 插件）：基于 `Hentai-Park` 开源项目的站点解析规则适配封装为 `yc1` 格式，完整保留原作者及仓库链接。 |
+| **s949492225（syiyi）** | https://github.com/s949492225/91porn | `plugins/video-91porn.ycplugin`（`com.yingchuan.video.91porn`）：91Porn 视频源插件源码与维护版本，支持登录、最近加精与当前最热播放解析。 |
+| **s949492225（911爆料）** | https://github.com/s949492225/911bl | `plugins/video-911bl.ycplugin`（`com.yingchuan.video.911bl`）：911爆料独立插件，支持主分类、单一列表流、滚动分页、图文视频混排详情、二级列表、HLS 多线路播放与广告过滤。 |
+| **YingChuan 社区维护** | https://github.com/yingchuan-media/yingchuan-sources | 视频（B站、AV01、JAVGG、探花视频、634影视等）、短剧（红果短剧、黄果短剧）、网盘（夸克/UC/百度/阿里/115）、小说（番茄小说，内置 `openfanqie` MIT 搜索协议模块）、音乐（网易云、汽水、QQ、酷狗、全平台音乐目录）及漫画（包子漫画、MangaDex、漫蛙、18comic 等）。 |
+
+桌面端、Android 与 iOS 客户端可在“管理 / 插件管理”中直接导入上方**常规插件订阅地址**、`.ycplugin` **单插件直链**或 `subscriptions/unknown.json` 等混合订阅地址；全部 **76** 个插件包内的 `manifest.integrity.files` SHA-256 哈希由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
 
 ## 维护规则
 

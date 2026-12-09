@@ -10,7 +10,7 @@ SUBSCRIPTION_PATH = "plugins/subscription.json"
 PLUGINS_DIR = "plugins"
 SUBSCRIPTION_MAX_BYTES = 256 * 1024
 BUNDLE_MAX_BYTES = 2 * 1024 * 1024
-MAX_PLUGINS = 64
+MAX_PLUGINS = 128
 
 PLUGIN_ID_RE = re.compile(r"^[a-z0-9]+(?:\.[a-z0-9-]+){2,}$")
 MANIFEST_FILE_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*\.ycplugin$")

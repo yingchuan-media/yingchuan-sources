@@ -11,12 +11,93 @@
       "description": "B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转及弹幕；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。"
     },
     {
+      "id": "com.yingchuan.hongguo",
+      "name": "红果短剧",
+      "manifest": "shortdrama-hongguo.ycplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "2.0.20",
+      "description": "红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步"
+    },
+    {
+      "id": "com.yingchuan.novel.fanqie",
+      "name": "番茄小说",
+      "manifest": "novel-fanqie.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "番茄小说官网（fanqienovel.com）只读源：书城推荐、排行榜、详情、目录与正文；正文的字体混淆在插件内解码"
+    },
+    {
+      "id": "com.yingchuan.music.netease",
+      "name": "网易云音乐",
+      "manifest": "music-netease.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步"
+    },
+    {
+      "id": "com.yingchuan.music.qishui",
+      "name": "汽水音乐",
+      "manifest": "music-qishui.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.2",
+      "description": "汽水音乐外部插件：官方热榜与歌单、原生扫码/网页登录、云歌单同步、歌词与高清音频直连解析"
+    },
+    {
+      "id": "com.yingchuan.music.qq",
+      "name": "QQ 音乐",
+      "manifest": "music-qq.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析"
+    },
+    {
+      "id": "com.yingchuan.music.kugou",
+      "name": "酷狗音乐",
+      "manifest": "music-kugou.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "酷狗音乐外部插件：搜歌、官方榜单、精准歌词、网页登录与音频解析"
+    },
+    {
+      "id": "com.yingchuan.music.catalog",
+      "name": "全平台音乐目录（洛雪伴侣）",
+      "manifest": "music-catalog.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单与歌词，专为搭配洛雪自定义音源（.js）播放无损直链而设计"
+    },
+    {
+      "id": "com.yingchuan.comic.mangadex",
+      "name": "MangaDex",
+      "manifest": "comic-mangadex.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "MangaDex 官方公开 API · 仅全年龄/轻度分级 · 中文与英文章节"
+    },
+    {
+      "id": "com.yingchuan.comic.baozimh",
+      "name": "包子漫画",
+      "manifest": "comic-baozimh.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退）"
+    },
+    {
       "id": "com.yingchuan.cloud.quark",
       "name": "夸克网盘",
       "manifest": "cloud-quark.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。"
     },
     {
@@ -25,7 +106,7 @@
       "manifest": "cloud-uc.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。"
     },
     {
@@ -34,7 +115,7 @@
       "manifest": "cloud-baidu.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录外挂字幕自动挂载。"
     },
     {
@@ -43,7 +124,7 @@
       "manifest": "cloud-aliyun.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录外挂字幕挂载。"
     },
     {
@@ -52,7 +133,7 @@
       "manifest": "cloud-115.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。"
     }
   ]
