@@ -1,1 +1,2 @@
 archive/source_repository/** -text -whitespace
+*.ycplugin -text
