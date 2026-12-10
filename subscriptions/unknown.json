@@ -746,6 +746,30 @@
       "adult": true
     },
     {
+      "key": "tvbox-7e4af83619f78c22d88ecb24",
+      "name": "番茄",
+      "api": "https://fqzy.me/api.php/provide/vod",
+      "adult": true
+    },
+    {
+      "key": "tvbox-0cbc53f07e718c146dfc69fe",
+      "name": "ckbh",
+      "api": "https://ckbh1.xyz/api.php/provide/vod",
+      "adult": true
+    },
+    {
+      "key": "tvbox-14e6ae45581b8910065f099d",
+      "name": "湿妹",
+      "api": "http://www.afasu.com/api/xml.php",
+      "adult": true
+    },
+    {
+      "key": "tvbox-753466b99afe3f1652e7a18c",
+      "name": "嘿嘿",
+      "api": "https://api.heiapi.cc/api.php/provide/vod/",
+      "adult": true
+    },
+    {
       "key": "huangseziy",
       "name": "【不可用】黄色资源",
       "api": "https://hsckzy888.com/api.php/provide/vod",

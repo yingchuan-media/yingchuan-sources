@@ -13,9 +13,9 @@
 | 影视 | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 66 |
 | 短剧 | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 0 |
 | 动漫 | [subscriptions/animation.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/animation.json) | 2 |
-| 未知 | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | 31 |
+| 未知 | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | 35 |
 
-当前共 **99 项订阅来源，全部默认启用**。数量和检测清单从四份 JSON 逐次生成，随来源新增、移除及名称变更更新。
+当前共 **103 项订阅来源，全部默认启用**。数量和检测清单从四份 JSON 逐次生成，随来源新增、移除及名称变更更新。
 
 <!-- source-inventory:end -->
 
@@ -131,7 +131,7 @@ python -B scripts/test_setup_ffmpeg.py
 
 <!-- source-health:start -->
 
-检测时间：本版配置尚未执行在线检测；共 99 项，四项通过 0 项，含失败 0 项。
+检测时间：本版配置尚未执行在线检测；共 103 项，四项通过 0 项，含失败 0 项。
 
 解码工具：尚未执行。延迟为运行节点的目录请求耗时（含 DNS、TLS 与正文），不代表本地延迟。
 
@@ -220,7 +220,7 @@ python -B scripts/test_setup_ffmpeg.py
 | 魔都动漫 · caiji.moduapi.cc | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 魔都动漫资源采集网 · yszzq-181 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 
-### 未知（31 项）
+### 未知（35 项）
 
 | 站点 / 稳定键 | 目录 | 封面 | 搜索 | 能否播放 | 目录延迟 |
 | --- | --- | --- | --- | --- | ---: |
@@ -252,6 +252,10 @@ python -B scripts/test_setup_ffmpeg.py
 | 黄AV资源 · api&#95;72 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 黄色仓库 · hsckzy.xyz | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 奶香资源 · Naixxzy.com | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
+| 番茄 · tvbox-7e4af83619f78c22d88ecb24 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
+| ckbh · tvbox-0cbc53f07e718c146dfc69fe | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
+| 湿妹 · tvbox-14e6ae45581b8910065f099d | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
+| 嘿嘿 · tvbox-753466b99afe3f1652e7a18c | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 【不可用】黄色资源 · huangseziy | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 【不可用】看看资源 · f-1.cc | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 【不可用】SouavZY · souavzyw.com | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
