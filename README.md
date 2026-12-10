@@ -2,7 +2,16 @@
 
 # 映川 · 站源订阅
 
-本仓库维护映川可选站源的地址、协议配置、分类、镜像和固定线路。安装包与使用说明见 [yingchuan-releases](https://github.com/yingchuan-media/yingchuan-releases)。内置 B站、红果、影视、影视2、奈飞不在此重复发布。
+本仓库维护映川可选站源的地址、协议配置、分类、镜像和固定线路。安装包与使用说明见 [yingchuan-releases](https://github.com/yingchuan-media/yingchuan-releases)。当前 `main` 分支面向旧版 `0.1.x` 客户端（内置 B站、红果、影视、影视2、奈飞不在此重复发布）；映川 `v2` 客户端（`0.1.5-v2` 及以上）请切换到 [**`v2` 分支**](https://github.com/yingchuan-media/yingchuan-sources/tree/v2)。
+
+## 分支说明
+
+本仓库仅维护 **`main`** 与 **`v2`** 两个分支，请按所用客户端版本选择：
+
+| 分支 | 适用客户端 | 订阅与内容说明 |
+| --- | --- | --- |
+| **`main`**（当前分支） | 映川旧版 `0.1.x` 客户端 | `cache_time` / `api_site` 采集订阅（含原生适配器来源）、内置站源配置（`builtins/native-v1.json`）与每日健康检测写回 |
+| **[`v2`](https://github.com/yingchuan-media/yingchuan-sources/tree/v2)** | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 插件订阅（`plugins/subscription.json`，15 项常规插件）+ 四类 `yc1` 订阅（`{ "name", "plugins", "cms" }`，含 `unknown.json` 内 61 项 `18+` 插件与标准 MacCMS 采集站）· MIT 开源 |
 
 ## 订阅与导入
 
@@ -36,6 +45,8 @@
 维护时运行 `python -B scripts/check_builtins.py` 和订阅检查；健康报告生成的候选目录原样带上内置配置，检测与归档仅处理四类可选订阅。
 
 ## 插件订阅（yc1）
+
+> 完整 `yc1` 插件订阅（含 15 个常规插件与 61 个 `18+` 混合订阅插件，涵盖长视频、短剧、网盘、小说、音乐、漫画）统一维护于 [**`v2` 分支**](https://github.com/yingchuan-media/yingchuan-sources/tree/v2)；当前 `main` 分支仅保留早期兼容示例：
 
 除四类传统采集订阅外，[plugins/subscription.json](plugins/subscription.json) 单独维护映川 `yc1` 插件订阅及 `.ycplugin` 插件包，不计入上方四类订阅数量或健康检查列表：
 
