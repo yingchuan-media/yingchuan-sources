@@ -19,29 +19,29 @@
 
 ## 常规插件订阅（`yc1`）
 
-[plugins/subscription.json](plugins/subscription.json) 单独维护映川常规 `yc1` 插件订阅（共 **15** 个非 `18+` 插件，覆盖长视频、短剧、小说、音乐、漫画与五大网盘），独立于下方四类采集订阅及健康检测列表：
+[plugins/subscription.json](plugins/subscription.json) 单独维护映川常规 `yc1` 插件订阅（共 **15** 个非 `18+` 插件，覆盖长视频、短剧、网盘、小说、音乐与漫画），独立于下方四类采集订阅及健康检测列表。表中 **「分类」** 字段对应程序端 `v2` 工作台的几大内容分区（**长视频**、**短剧**、**网盘**、**小说**、**音乐**、**漫画**；协议另预留 **直播** `live`）：
 
 - **常规插件订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json`
 - **B站单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin`
 - **红果短剧单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-hongguo.ycplugin`
 
-| 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
-| --- | --- | --- | --- | --- | --- |
-| B站 | `com.yingchuan.video.bilibili` | `video` | `1.4.1` | `plugins/video-bilibili.ycplugin` | 推荐、热门、排行、番剧/影视多维筛选、搜索、分P详情、DASH 双轨高画质播放与弹幕；支持扫码与 Cookie 登录、历史与收藏追番同步、进度上报 |
-| 红果短剧 | `com.yingchuan.hongguo` | `shortdrama` | `2.0.21` | `plugins/shortdrama-hongguo.ycplugin` | 全维度榜单与多维筛选（兼容非 HEIC 封面）、搜索与联想、剧星榜与演员主页、多季切换与播完自动连刷下一季、官方弹幕、扫码登录与云端同步 |
-| 番茄小说 | `com.yingchuan.novel.fanqie` | `novel` | `1.0.1` | `plugins/novel-fanqie.ycplugin` | 书城推荐、排行榜、详情、目录与正文（内置字体混淆解码与 `openfanqie` 搜索协议支持，配合客户端分页/滚动阅读与系统 TTS 朗读） |
-| 网易云音乐 | `com.yingchuan.music.netease` | `music` | `1.0.1` | `plugins/music-netease.ycplugin` | 搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步 |
-| 汽水音乐 | `com.yingchuan.music.qishui` | `music` | `1.0.2` | `plugins/music-qishui.ycplugin` | 官方热榜与歌单、原生扫码/网页登录、云歌单同步、歌词与高清音频直连解析 |
-| QQ 音乐 | `com.yingchuan.music.qq` | `music` | `1.0.1` | `plugins/music-qq.ycplugin` | 搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析 |
-| 酷狗音乐 | `com.yingchuan.music.kugou` | `music` | `1.0.0` | `plugins/music-kugou.ycplugin` | 搜歌、官方榜单、精准歌词、网页登录与音频解析 |
-| 全平台音乐目录（洛雪伴侣） | `com.yingchuan.music.catalog` | `music` | `1.0.1` | `plugins/music-catalog.ycplugin` | 免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单与歌词，搭配洛雪自定义音源（`.js`）播放直链 |
-| MangaDex | `com.yingchuan.comic.mangadex` | `comic` | `1.0.1` | `plugins/comic-mangadex.ycplugin` | MangaDex 官方公开 API · 全年龄/轻度分级 · 中文与英文章节 |
-| 包子漫画 | `com.yingchuan.comic.baozimh` | `comic` | `1.0.1` | `plugins/comic-baozimh.ycplugin` | 国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退） |
-| 夸克网盘 | `com.yingchuan.cloud.quark` | `video` | `1.0.1` | `plugins/cloud-quark.ycplugin` | 扫码或 Cookie 登录、多级目录浏览、盘内搜索、同目录外挂字幕自动挂载、原画并发分块加速与云端多清晰度播放 |
-| UC网盘 | `com.yingchuan.cloud.uc` | `video` | `1.0.1` | `plugins/cloud-uc.ycplugin` | UC 扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、外挂字幕挂载 |
-| 百度网盘 | `com.yingchuan.cloud.baidu` | `video` | `1.0.2` | `plugins/cloud-baidu.ycplugin` | 百度网盘扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 并发分块加速与 HLS `adToken` 转码播放、外挂字幕挂载 |
-| 阿里网盘 | `com.yingchuan.cloud.aliyun` | `video` | `1.0.1` | `plugins/cloud-aliyun.ycplugin` | 阿里云盘扫码或 `refresh_token` 登录、资源盘/备份盘多级浏览与搜片、原画并发分块加速与多清晰度转码、内嵌/外挂字幕挂载 |
-| 115网盘 | `com.yingchuan.cloud.115` | `video` | `1.0.1` | `plugins/cloud-115.ycplugin` | 115 扫码或 Cookie 登录、多级目录浏览与搜索、原画 RSA/XOR 直链并发分块加速与云端多清晰度转码、外挂字幕挂载 |
+| 分类 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 长视频 | B站 | `com.yingchuan.video.bilibili` | `video` | `1.4.1` | `plugins/video-bilibili.ycplugin` | B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转及弹幕；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。 |
+| 短剧 | 红果短剧 | `com.yingchuan.hongguo` | `shortdrama` | `2.0.21` | `plugins/shortdrama-hongguo.ycplugin` | 红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步 |
+| 网盘 | 115网盘 | `com.yingchuan.cloud.115` | `video` | `1.0.1` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。 |
+| 网盘 | UC网盘 | `com.yingchuan.cloud.uc` | `video` | `1.0.1` | `plugins/cloud-uc.ycplugin` | UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。 |
+| 网盘 | 夸克网盘 | `com.yingchuan.cloud.quark` | `video` | `1.0.1` | `plugins/cloud-quark.ycplugin` | 夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。 |
+| 网盘 | 百度网盘 | `com.yingchuan.cloud.baidu` | `video` | `1.0.2` | `plugins/cloud-baidu.ycplugin` | 百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录外挂字幕自动挂载。 |
+| 网盘 | 阿里网盘 | `com.yingchuan.cloud.aliyun` | `video` | `1.0.1` | `plugins/cloud-aliyun.ycplugin` | 阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录外挂字幕挂载。 |
+| 小说 | 番茄小说 | `com.yingchuan.novel.fanqie` | `novel` | `1.0.1` | `plugins/novel-fanqie.ycplugin` | 番茄小说官网（fanqienovel.com）只读源：书城推荐、排行榜、详情、目录与正文；正文的字体混淆在插件内解码 |
+| 音乐 | QQ 音乐 | `com.yingchuan.music.qq` | `music` | `1.0.1` | `plugins/music-qq.ycplugin` | QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析 |
+| 音乐 | 全平台音乐目录（洛雪伴侣） | `com.yingchuan.music.catalog` | `music` | `1.0.1` | `plugins/music-catalog.ycplugin` | 免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单与歌词，专为搭配洛雪自定义音源（.js）播放无损直链而设计 |
+| 音乐 | 汽水音乐 | `com.yingchuan.music.qishui` | `music` | `1.0.2` | `plugins/music-qishui.ycplugin` | 汽水音乐外部插件：官方热榜与歌单、原生扫码/网页登录、云歌单同步、歌词与高清音频直连解析 |
+| 音乐 | 网易云音乐 | `com.yingchuan.music.netease` | `music` | `1.0.1` | `plugins/music-netease.ycplugin` | 网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步 |
+| 音乐 | 酷狗音乐 | `com.yingchuan.music.kugou` | `music` | `1.0.0` | `plugins/music-kugou.ycplugin` | 酷狗音乐外部插件：搜歌、官方榜单、精准歌词、网页登录与音频解析 |
+| 漫画 | MangaDex | `com.yingchuan.comic.mangadex` | `comic` | `1.0.1` | `plugins/comic-mangadex.ycplugin` | MangaDex 官方公开 API · 仅全年龄/轻度分级 · 中文与英文章节 |
+| 漫画 | 包子漫画 | `com.yingchuan.comic.baozimh` | `comic` | `1.0.1` | `plugins/comic-baozimh.ycplugin` | 国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退） |
 
 ## 采集站与混合订阅（`subscriptions/*.json`）
 
@@ -62,13 +62,71 @@
 
 - `subscriptions/film-tv.json`、`subscriptions/short-drama.json`、`subscriptions/animation.json` 仅包含标准公开 HTTP/HTTPS MacCMS 采集接口（`plugins` 为空数组，`cms` 每项固定 `adult: false`）。
 - 每项 `cms` 来源包含 `key`、`name`、`api`、`adult`（仅未知分类为 `true`）及可选公开 `detail` 地址，不再包含 `disabled`、`adapter` 或 `native` 字段。
-- **[subscriptions/unknown.json](subscriptions/unknown.json)** 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供 **61 个 `18+` 直连 `yc1` 插件**与未知/成人 MacCMS 采集站：
+- **[subscriptions/unknown.json](subscriptions/unknown.json)** 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供 **61 个 `18+` 直连 `yc1` 插件**（长视频 36 项、短剧 11 项、漫画 14 项）与未知/成人 MacCMS 采集站，完整插件清单如下：
 
-| 分组 | 数量 | 代表插件与说明 |
-| --- | ---: | --- |
-| 短剧（`shortdrama`） | 11 | 黄果短剧（`com.yingchuan.huangguo`）、91短剧、黄豆短剧、肉视频短剧、SWAG 短视频、SOOP 短视频、PopkonTV 短视频、Pornhub Shorties、RedGifs、Tik.porn、Fyptt |
-| 长视频（`video`） | 36 | AV01（`com.yingchuan.video.av01`）、JAVGG（`com.yingchuan.video.javgg`）、探花视频（`com.yingchuan.video.thdh`）、911爆料（`com.yingchuan.video.911bl`）、91Porn（`com.yingchuan.video.91porn`）、634影视（`com.yingchuan.video.tx634`）、MissAV、Jable、Hanime1、Hanime.tv、123AV、SupJav、Iwara、Rule34Video、Pornhub、XVideos、XNXX、SpankBang 等 |
-| 漫画与图集（`comic`） | 14 | 漫蛙漫画（`com.yingchuan.comic.manwa`）、18comic 禁漫（`com.yingchuan.comic.jm18comic`）、绅士漫画（`com.yingchuan.hp.wnacg`）、E-Hentai、nhentai、Danbooru、Gelbooru、yande.re、CosplayTele、NudeCosplay、PixiBB、PornPics、Komikindo、Manga18fx |
+| 分类 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 长视频 | 123AV | `com.yingchuan.hp.av123` | `video` | `1.0.0` | `plugins/hp-av123.ycplugin` | JAV 视频，支持推荐、热门、搜索与 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | 634影视 | `com.yingchuan.video.tx634` | `video` | `1.1.2` | `plugins/video-tx634.ycplugin` | 634.tv：12 分区、排序筛选、搜索联想、多线路按码率择优 ｜ 18+ |
+| 长视频 | 911爆料 | `com.yingchuan.video.911bl` | `video` | `1.0.11` | `plugins/video-911bl.ycplugin` | 911爆料：首页、今日大瓜、正文图文与多视频卡片、搜索和 HLS 播放。 |
+| 长视频 | 91Porn | `com.yingchuan.video.91porn` | `video` | `1.0.18` | `plugins/video-91porn.ycplugin` | 91Porn 视频列表、分类、搜索、账号状态与播放地址解析。 |
+| 长视频 | AV01 | `com.yingchuan.video.av01` | `video` | `1.0.1` | `plugins/video-av01.ycplugin` | AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索与 HLS 签名播放。 |
+| 长视频 | CAM4 | `com.yingchuan.hp.cam4` | `video` | `1.0.0` | `plugins/hp-cam4.ycplugin` | 公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | CamwhoresBay 亚洲录播 | `com.yingchuan.hp.camwhoresbay-recording` | `video` | `1.0.0` | `plugins/hp-camwhoresbay-recording.ycplugin` | 韩国、日本与中国主播录播，支持搜索和 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | Eporner | `com.yingchuan.video.eporner` | `video` | `1.0.0` | `plugins/video-eporner.ycplugin` | Eporner · 官方公开 API · HLS + MP4 多画质 |
+| 长视频 | EroASMR | `com.yingchuan.hp.eroasmr` | `video` | `1.0.0` | `plugins/hp-eroasmr.ycplugin` | 真人 ASMR 视频，支持浏览和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | Hanime.tv | `com.yingchuan.hp.hanime` | `video` | `1.0.0` | `plugins/hp-hanime.ycplugin` | 里番目录、排行与搜索；支持应用内多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | Hanime1 | `com.yingchuan.video.hanime1` | `video` | `1.0.0` | `plugins/video-hanime1.ycplugin` | Hanime1.me · 里番 / 泡面番 / 3DCG（MP4 直链，常需 Cloudflare 验证） |
+| 长视频 | HentaiHaven | `com.yingchuan.hp.hentaihaven` | `video` | `1.0.0` | `plugins/hp-hentaihaven.ycplugin` | 里番目录、搜索与 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | HQPorner | `com.yingchuan.video.hqporner` | `video` | `1.0.0` | `plugins/video-hqporner.ycplugin` | HQPorner · MP4 多画质（mydaddy.cc 嵌入页，需代理） |
+| 长视频 | Iwara | `com.yingchuan.hp.iwara` | `video` | `1.0.0` | `plugins/hp-iwara.ycplugin` | 动画与创作视频，支持搜索、分级与多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | iXXX | `com.yingchuan.hp.ixxx` | `video` | `1.0.0` | `plugins/hp-ixxx.ycplugin` | 综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | Jable | `com.yingchuan.video.jable` | `video` | `1.0.0` | `plugins/video-jable.ycplugin` | Jable.TV · HLS 直连（镜像 jable.tv / fs1.app） |
+| 长视频 | JAVGG | `com.yingchuan.video.javgg` | `video` | `1.0.3` | `plugins/video-javgg.ycplugin` | JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情与 HLS 播放，支持导入浏览器 Cookie 或配置自建网关/镜像地址。 |
+| 长视频 | KoreanBJ.club 录播 | `com.yingchuan.hp.koreanbj-recording` | `video` | `1.0.0` | `plugins/hp-koreanbj-recording.ycplugin` | 韩国主播录播，支持热门、分页、搜索与原生播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | MissAV | `com.yingchuan.video.missav` | `video` | `1.0.1` | `plugins/video-missav.ycplugin` | MissAV · HLS 1080P/720P/480P（5 镜像自动探测，c.surrit.com 直连播放） |
+| 长视频 | PopkonTV 录播 | `com.yingchuan.hp.popkontv-recording` | `video` | `1.0.0` | `plugins/hp-popkontv-recording.ycplugin` | 韩国主播录播，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | Pornhub | `com.yingchuan.video.pornhub` | `video` | `1.0.0` | `plugins/video-pornhub.ycplugin` | Pornhub · HLS 1080P/720P/480P（需代理） |
+| 长视频 | RedTube | `com.yingchuan.video.redtube` | `video` | `1.0.0` | `plugins/video-redtube.ycplugin` | RedTube · HLS + MP4 多画质（需代理） |
+| 长视频 | Rule34Video | `com.yingchuan.hp.rule34video` | `video` | `1.0.0` | `plugins/hp-rule34video.ycplugin` | 同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | SOOP | `com.yingchuan.hp.soop` | `video` | `1.0.0` | `plugins/hp-soop.ycplugin` | 韩国性感舞蹈与比基尼直播，按原站标签筛选 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | SOOP 录播 | `com.yingchuan.hp.soop-recording` | `video` | `1.0.0` | `plugins/hp-soop-recording.ycplugin` | SOOP 录播（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | SpankBang | `com.yingchuan.hp.spankbang` | `video` | `1.0.0` | `plugins/hp-spankbang.ycplugin` | 综合成人视频，支持推荐、搜索与多清晰度MP4；站点验证在后台处理 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | SupJav | `com.yingchuan.hp.supjav` | `video` | `1.0.0` | `plugins/hp-supjav.ycplugin` | JAV 视频，支持热门、搜索与多线路播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | Thumbzilla | `com.yingchuan.hp.thumbzilla` | `video` | `1.0.0` | `plugins/hp-thumbzilla.ycplugin` | 成人视频，支持热门、搜索和多清晰度 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | TubeSafari | `com.yingchuan.hp.tubesafari` | `video` | `1.0.0` | `plugins/hp-tubesafari.ycplugin` | 综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | xHamster | `com.yingchuan.hp.xhamster` | `video` | `1.0.0` | `plugins/hp-xhamster.ycplugin` | 综合成人视频，支持推荐、搜索和多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | XloveCam | `com.yingchuan.hp.xlovecam` | `video` | `1.0.0` | `plugins/hp-xlovecam.ycplugin` | 公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 长视频 | XNXX | `com.yingchuan.video.xnxx` | `video` | `1.0.0` | `plugins/video-xnxx.ycplugin` | XNXX · HLS 自适应 + MP4（需代理） |
+| 长视频 | XVideos | `com.yingchuan.video.xvideos` | `video` | `1.0.0` | `plugins/video-xvideos.ycplugin` | XVideos · HLS 自适应 + MP4（需代理） |
+| 长视频 | YouPorn | `com.yingchuan.video.youporn` | `video` | `1.0.0` | `plugins/video-youporn.ycplugin` | YouPorn · HLS + MP4 多画质（需代理） |
+| 长视频 | 探花视频 | `com.yingchuan.video.thdh` | `video` | `1.0.1` | `plugins/video-thdh.ycplugin` | 探花视频（thdh.cc 系）：全量 CDN 封面镜像、真实 HLS 画质解析与干净无广告多线路直连 |
+| 长视频 | 肉视频 | `com.yingchuan.hp.rouvideo` | `video` | `1.0.0` | `plugins/hp-rouvideo.ycplugin` | 成人视频库，支持分类、搜索与原生 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 短剧 | 91短剧 | `com.yingchuan.hp.drama91` | `shortdrama` | `1.0.0` | `plugins/hp-drama91.ycplugin` | AI短剧、漫剧与视频，支持推荐、分类、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 短剧 | Fyptt | `com.yingchuan.hp.fyptt` | `shortdrama` | `1.0.0` | `plugins/hp-fyptt.ycplugin` | 竖屏短视频，支持连续播放和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 短剧 | PopkonTV 短视频 | `com.yingchuan.hp.popkontv-shortvideo` | `shortdrama` | `1.0.0` | `plugins/hp-popkontv-shortvideo.ycplugin` | 韩国主播短视频，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 短剧 | Pornhub Shorties | `com.yingchuan.hp.shorties` | `shortdrama` | `1.0.0` | `plugins/hp-shorties.ycplugin` | 竖屏短视频推荐，上下滑动连续播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 短剧 | RedGifs | `com.yingchuan.hp.redgifs` | `shortdrama` | `1.0.0` | `plugins/hp-redgifs.ycplugin` | 短视频热门、搜索与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 短剧 | SOOP 短视频 | `com.yingchuan.hp.soop-shortvideo` | `shortdrama` | `1.0.0` | `plugins/hp-soop-shortvideo.ycplugin` | SOOP 短视频（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 短剧 | SWAG 短视频 | `com.yingchuan.hp.swag-shortvideo` | `shortdrama` | `1.0.0` | `plugins/hp-swag-shortvideo.ycplugin` | 台湾与日本成人短视频，支持原生播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 短剧 | Tik.porn | `com.yingchuan.hp.tikporn` | `shortdrama` | `1.0.0` | `plugins/hp-tikporn.ycplugin` | 竖屏短视频推荐，支持连续播放和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 短剧 | 肉视频短剧 | `com.yingchuan.hp.rouvideo-drama` | `shortdrama` | `1.0.0` | `plugins/hp-rouvideo-drama.ycplugin` | AI短剧，支持推荐、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 短剧 | 黄果短剧 | `com.yingchuan.huangguo` | `shortdrama` | `1.1.4` | `plugins/shortdrama-huangguo.ycplugin` | 黄果 AI 短剧：AI 站 + 视频站 + App 源三路子源，含成人内容，请确认已满 18 岁 |
+| 短剧 | 黄豆短剧 | `com.yingchuan.hp.huangdou` | `shortdrama` | `1.0.0` | `plugins/hp-huangdou.ycplugin` | AI短剧与漫剧，支持分类、排行、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 漫画 | 18comic 禁漫 | `com.yingchuan.comic.jm18comic` | `comic` | `1.0.1` | `plugins/comic-jm18comic.ycplugin` | 18comic（禁漫天堂）中文成人漫画。自动轮换镜像（发布页 jmcomicgo.org），Cloudflare 在本插件独立的隐藏网页里验证，图片分段由 App 原生还原。 |
+| 漫画 | CosplayTele | `com.yingchuan.hp.cosplaytele` | `comic` | `1.0.1` | `plugins/hp-cosplaytele.ycplugin` | CosplayTele（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 漫画 | Danbooru | `com.yingchuan.hp.danbooru` | `comic` | `1.0.0` | `plugins/hp-danbooru.ycplugin` | 二次元图片图集，保留站内安全、擦边与 R18 分级 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 漫画 | E-Hentai | `com.yingchuan.hp.ehentai` | `comic` | `1.0.0` | `plugins/hp-ehentai.ycplugin` | 历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 漫画 | Gelbooru | `com.yingchuan.hp.gelbooru` | `comic` | `1.0.0` | `plugins/hp-gelbooru.ycplugin` | 成人美图画廊，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 漫画 | Komikindo | `com.yingchuan.comic.komikindo` | `comic` | `1.0.0` | `plugins/comic-komikindo.ycplugin` | Komikindo（印尼语）成人漫画 / 同人 / 韩漫。图片需要 Referer，插件已处理。 |
+| 漫画 | Manga18fx | `com.yingchuan.comic.manga18fx` | `comic` | `1.0.0` | `plugins/comic-manga18fx.ycplugin` | Manga18fx 英文成人韩漫（Manhwa）。不需要登录。 |
+| 漫画 | nhentai | `com.yingchuan.hp.nhentai` | `comic` | `1.0.0` | `plugins/hp-nhentai.ycplugin` | 海量同人志，官方 API，支持标签语法与语言过滤 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 漫画 | NudeCosplay | `com.yingchuan.hp.nudecosplay` | `comic` | `1.0.1` | `plugins/hp-nudecosplay.ycplugin` | NudeCosplay（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 漫画 | PixiBB | `com.yingchuan.hp.pixibb` | `comic` | `1.0.1` | `plugins/hp-pixibb.ycplugin` | PixiBB（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 漫画 | PornPics | `com.yingchuan.hp.pornpics` | `comic` | `1.0.0` | `plugins/hp-pornpics.ycplugin` | 国际写真图集，支持评分榜、热门、搜索与整套原图阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 漫画 | yande.re | `com.yingchuan.hp.yandere` | `comic` | `1.0.0` | `plugins/hp-yandere.ycplugin` | 成人插画图库，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 漫画 | 漫蛙漫画 | `com.yingchuan.comic.manwa` | `comic` | `1.0.0` | `plugins/comic-manwa.ycplugin` | 漫蛙漫画（fuwbm.cc / manwaup.cc 镜像）：最近更新、分类筛选、榜单、搜索、章节阅读。章节图片由 App 原生 AES-128-CBC 解密。 |
+| 漫画 | 绅士漫画 | `com.yingchuan.hp.wnacg` | `comic` | `1.0.0` | `plugins/hp-wnacg.ycplugin` | 汉化漫画与图集，支持多话合集和自动切换线路 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 
 > 含 `18+` 标记的插件与采集站导入后默认隐藏，需在客户端开启显示成人/隐藏内容后展示；部分海外或受 Cloudflare 保护的站点需配合代理环境、导入浏览器会话或配置自建网关使用。全部 **76** 个插件包（15 常规 + 61 未知混合）的 `manifest.integrity.files` SHA-256 哈希均由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
 
@@ -99,6 +157,10 @@
 - 不查看、下载或处理站源图片；不提交账号、Cookie、密钥、个人配置或媒体，不绕过 TLS、登录、付费、DRM 或访问拒绝。
 
 原有内容更新、迁类或协议变化应有明确任务依据。健康检测只修改名称前缀和发布归档状态。完整约束见 [AGENTS.md](AGENTS.md)。
+
+## 开源协议
+
+本仓库 `v2` 分支采用 [MIT License](LICENSE) 开源。改编或引用自第三方开源项目的插件（详见上方「来源仓库与原作者致谢」），仍完整保留原作者署名与上游仓库链接，并遵循各自原有开源许可约定；本仓库仅维护公开配置、检测脚本与插件代码，不存储或分发任何受版权保护的第三方音视频、图片或文本内容。
 
 ## 离线校验
 
