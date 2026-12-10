@@ -6,6 +6,15 @@
 
 映川 `v2` 客户端本身为纯净空壳，**不内置任何片源、书源、漫画源、音乐源、网盘或插件**；首次启动仅展示基础壳界面，所有内容来源均由使用者自行导入并按需启用。客户端安装包与使用说明见 [yingchuan-releases](https://github.com/yingchuan-media/yingchuan-releases) 与 [yingchuan Releases](https://github.com/yingchuan-media/yingchuan/releases)。
 
+## 分支说明
+
+本仓库仅维护 **`v2`** 与 **`main`** 两个分支，请按所用客户端版本选择：
+
+| 分支 | 适用客户端 | 订阅与内容说明 |
+| --- | --- | --- |
+| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 插件订阅（`plugins/subscription.json`，15 项常规插件）+ 四类 `yc1` 订阅（`{ "name", "plugins", "cms" }`，含 `unknown.json` 内 61 项 `18+` 插件与标准 MacCMS 采集站）· [MIT License](LICENSE) |
+| **[`main`](https://github.com/yingchuan-media/yingchuan-sources/tree/main)** | 映川旧版 `0.1.x` 客户端 | 旧版 `cache_time` / `api_site` 采集订阅（含原生适配器来源）、内置站源配置（`builtins/native-v1.json`）与每日健康检测写回 |
+
 ## 快速导入（对应程序端 v2）
 
 1. **常规插件订阅（推荐首选）**：在客户端进入 **「我的 ／ 插件与订阅」**，点击右上角 **「添加插件 / 订阅」**（开启 MacCMS 采集站后显示 **「添加插件 / 订阅 / 采集站」**），粘贴下方常规插件订阅地址或单插件 `.ycplugin` 直链，预览并确认导入；桌面端也支持直接将本地 `.ycplugin` / `.json` 文件拖入窗口。
