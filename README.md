@@ -12,7 +12,7 @@
 
 | 分支 | 适用客户端 | 订阅与内容说明 |
 | --- | --- | --- |
-| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 插件订阅（`plugins/subscription.json`，15 项常规插件）+ 四类 `yc1` 订阅（`{ "name", "plugins", "cms" }`，含 `unknown.json` 内 61 项 `18+` 插件与标准 MacCMS 采集站）· [MIT License](LICENSE) |
+| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 插件订阅（`plugins/subscription.json`，16 项常规插件）+ 四类 `yc1` 订阅（`{ "name", "plugins", "cms" }`，含 `unknown.json` 内 61 项 `18+` 插件与标准 MacCMS 采集站）· [MIT License](LICENSE) |
 | **[`main`](https://github.com/yingchuan-media/yingchuan-sources/tree/main)** | 映川旧版 `0.1.x` 客户端 | 旧版 `cache_time` / `api_site` 采集订阅（含原生适配器来源）、内置站源配置（`builtins/native-v1.json`）与每日健康检测写回 |
 
 ## 快速导入（对应程序端 v2）
@@ -28,15 +28,17 @@
 
 ## 常规插件订阅（`yc1`）
 
-[plugins/subscription.json](plugins/subscription.json) 单独维护映川常规 `yc1` 插件订阅（共 **15** 个非 `18+` 插件，覆盖长视频、短剧、网盘、小说、音乐与漫画），独立于下方四类采集订阅及健康检测列表。表中 **「类型」** 列对应程序端 `v2` 工作台的几大内容分区（**长视频**、**短剧**、**网盘**、**小说**、**音乐**、**漫画**；协议另预留 **直播**）：
+[plugins/subscription.json](plugins/subscription.json) 单独维护映川常规 `yc1` 插件订阅（共 **16** 个非 `18+` 插件，覆盖长视频、短剧、网盘、小说、音乐与漫画），独立于下方四类采集订阅及健康检测列表。表中 **「类型」** 列对应程序端 `v2` 工作台的几大内容分区（**长视频**、**短剧**、**网盘**、**小说**、**音乐**、**漫画**；协议另预留 **直播**）：
 
 - **常规插件订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json`
 - **B站单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin`
+- **影视单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cinema.ycplugin`
 - **红果短剧单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-hongguo.ycplugin`
 
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
 | B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.4.1` | `plugins/video-bilibili.ycplugin` | B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转及弹幕；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。 |
+| 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.0.0` | `plugins/video-cinema.ycplugin` | 电影、剧集、综艺、动漫（含每日放送）高清海报发现与动态多维筛选；点击封面即可在详情页切换「自动优选 / 影视 / 影视2 / 奈飞」播放源，并在播放器内无缝切换多条直连线路。 |
 | 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.21` | `plugins/shortdrama-hongguo.ycplugin` | 红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步 |
 | 115网盘 | `com.yingchuan.cloud.115` | 网盘 | `1.0.1` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。 |
 | UC网盘 | `com.yingchuan.cloud.uc` | 网盘 | `1.0.1` | `plugins/cloud-uc.ycplugin` | UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。 |
@@ -137,7 +139,7 @@
 | 漫蛙漫画 | `com.yingchuan.comic.manwa` | 漫画 | `1.0.0` | `plugins/comic-manwa.ycplugin` | 漫蛙漫画（fuwbm.cc / manwaup.cc 镜像）：最近更新、分类筛选、榜单、搜索、章节阅读。章节图片由 App 原生 AES-128-CBC 解密。 |
 | 绅士漫画 | `com.yingchuan.hp.wnacg` | 漫画 | `1.0.0` | `plugins/hp-wnacg.ycplugin` | 汉化漫画与图集，支持多话合集和自动切换线路 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 
-> 含 `18+` 标记的插件与采集站导入后默认隐藏，需在客户端开启显示成人/隐藏内容后展示；部分海外或受 Cloudflare 保护的站点需配合代理环境、导入浏览器会话或配置自建网关使用。全部 **76** 个插件包（15 常规 + 61 未知混合）的 `manifest.integrity.files` SHA-256 哈希均由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
+> 含 `18+` 标记的插件与采集站导入后默认隐藏，需在客户端开启显示成人/隐藏内容后展示；部分海外或受 Cloudflare 保护的站点需配合代理环境、导入浏览器会话或配置自建网关使用。全部 **77** 个插件包（16 常规 + 61 未知混合）的 `manifest.integrity.files` SHA-256 哈希均由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
 
 ### 来源仓库与原作者致谢（Attribution）
 
@@ -148,7 +150,7 @@
 | **twobirdsfly / Hentai-Park** | https://github.com/twobirdsfly/Hentai-Park | `plugins/hp-*.ycplugin`（共 40 个 `com.yingchuan.hp.*` 插件）：基于 `Hentai-Park` 开源项目的站点解析规则适配封装为 `yc1` 格式，完整保留原作者及仓库链接。 |
 | **s949492225（syiyi）** | https://github.com/s949492225/91porn | `plugins/video-91porn.ycplugin`（`com.yingchuan.video.91porn`）：91Porn 视频源插件源码与维护版本，支持登录、最近加精与当前最热播放解析。 |
 | **s949492225（911爆料）** | https://github.com/s949492225/911bl | `plugins/video-911bl.ycplugin`（`com.yingchuan.video.911bl`）：911爆料独立插件，支持主分类、单一列表流、滚动分页、图文视频混排详情、二级列表、HLS 多线路播放与广告过滤。 |
-| **YingChuan 社区维护** | https://github.com/yingchuan-media/yingchuan-sources | 视频（B站、AV01、JAVGG、探花视频、634影视等）、短剧（红果短剧、黄果短剧）、网盘（夸克/UC/百度/阿里/115）、小说（番茄小说，内置 `openfanqie` MIT 搜索协议模块）、音乐（网易云、汽水、QQ、酷狗、全平台音乐目录）及漫画（包子漫画、MangaDex、漫蛙、18comic 等）。 |
+| **YingChuan 社区维护** | https://github.com/yingchuan-media/yingchuan-sources | 视频（B站、影视、AV01、JAVGG、探花视频、634影视等）、短剧（红果短剧、黄果短剧）、网盘（夸克/UC/百度/阿里/115）、小说（番茄小说，内置 `openfanqie` MIT 搜索协议模块）、音乐（网易云、汽水、QQ、酷狗、全平台音乐目录）及漫画（包子漫画、MangaDex、漫蛙、18comic 等）。 |
 
 ## 旧版内置站源兼容配置
 

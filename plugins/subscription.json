@@ -11,6 +11,15 @@
       "description": "B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转及弹幕；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。"
     },
     {
+      "id": "com.yingchuan.video.cinema",
+      "name": "影视",
+      "manifest": "video-cinema.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "电影、剧集、综艺、动漫（含每日放送）高清海报发现与动态多维筛选；点击封面即可在详情页切换「自动优选 / 影视 / 影视2 / 奈飞」播放源，并在播放器内无缝切换多条直连线路。"
+    },
+    {
       "id": "com.yingchuan.hongguo",
       "name": "红果短剧",
       "manifest": "shortdrama-hongguo.ycplugin",
