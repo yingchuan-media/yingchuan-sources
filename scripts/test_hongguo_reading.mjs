@@ -12,7 +12,7 @@ function encrypted(plain, key) {
   const cipher = crypto.createCipheriv('aes-128-cbc', Buffer.from(key, 'hex'), iv);
   return Buffer.concat([iv, cipher.update(plain), cipher.final()]).toString('base64');
 }
-function instance({denied = false, invalid = false, jsonPages = false, gzip = true, cryptStatus = 1} = {}) {
+function instance({denied = false, invalid = false, jsonPages = false, encryptedPages = false, invalidImageKey = false, gzip = true, cryptStatus = 1} = {}) {
   const requests = [];
   const store = {};
   const book = (id, genre) => ({book_id: id, book_name: 'Synthetic book', genre, thumb_url: '', serial_count: '2'});
@@ -34,7 +34,7 @@ function instance({denied = false, invalid = false, jsonPages = false, gzip = tr
     if (path.includes('reader/full')) {
       if (denied) return {code: 1001, message: 'login required'};
       const markup = p.get('book_id') === '101'
-        ? jsonPages ? JSON.stringify({picInfos:[{picUrl:'https://a.fqnovelpic.com/one.jpg?x=1&y=2'},{picUrl:'https://a.fqnovelpic.com/two.jpg'},{picUrl:'javascript:alert(1)'}]})
+        ? jsonPages ? JSON.stringify({encrypt:encryptedPages,encrypt_key:invalidImageKey?'bad':'ab'.repeat(32),picInfos:[{picUrl:'https://a.fqnovelpic.com/one.jpg?x=1&y=2'},{picUrl:'https://a.fqnovelpic.com/two.jpg'},{picUrl:'javascript:alert(1)'}]})
           : '<p><img src="https://a.fqnovelpic.com/one.jpg?x=1&amp;y=2"><img src="https://a.fqnovelpic.com/two.jpg"><img src="javascript:alert(1)"></p>'
         : '<p>First &amp; line</p><p>Second &#x4e2d; line</p>';
       return {code: 0, data: {content: invalid ? 'Invalid' : encrypted(gzip ? zlib.gzipSync(markup) : Buffer.from(markup), contentKey), crypt_status: cryptStatus, compress_status: 1, key_version: 1}};
@@ -99,6 +99,20 @@ test('real reader flags accept crypt_status zero and falsely marked gzip JSON pa
   assert.deepEqual(pages.images,['https://a.fqnovelpic.com/one.jpg?x=1&y=2','https://a.fqnovelpic.com/two.jpg']);
   const content = await p.content({kind:'novel',bookId:'novel:102',chapterId:'202'});
   assert.deepEqual(content.paragraphs,['First & line','Second 中 line']);
+});
+
+test('encrypted comic pages retain per-chapter AES-GCM metadata and nonce prefix', async () => {
+  const {p} = instance({jsonPages:true,encryptedPages:true});
+  const pages = await p.pages({mangaId:'comic:101',chapterId:'202'});
+  assert.deepEqual(pages.images, [
+    {url:'https://a.fqnovelpic.com/one.jpg?x=1&y=2',transform:{type:'aes',mode:'gcm',key:'ab'.repeat(32),keyEncoding:'hex',ivPrefixBytes:12}},
+    {url:'https://a.fqnovelpic.com/two.jpg',transform:{type:'aes',mode:'gcm',key:'ab'.repeat(32),keyEncoding:'hex',ivPrefixBytes:12}},
+  ]);
+});
+
+test('encrypted comic pages reject missing or malformed keys', async () => {
+  const {p} = instance({jsonPages:true,encryptedPages:true,invalidImageKey:true});
+  await assert.rejects(()=>p.pages({mangaId:'comic:101',chapterId:'202'}));
 });
 test('search filters real upstream book genres instead of returning videos', async () => {
   const {p} = instance();
