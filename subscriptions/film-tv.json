@@ -200,10 +200,6 @@
       "name": "66 360",
       "api": "https://360zy.tv/api.php/provide/vod"
     },
-    "tvbox-34d17442bc922533c0aebc04": {
-      "name": "无尽CC",
-      "api": "https://api.wujinapi.cc/api.php/provide/vod"
-    },
     "tvbox-90e7454f02d8b46f1b45635a": {
       "name": "优质资源歪歪兹",
       "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php"
@@ -413,11 +409,6 @@
         ]
       }
     },
-    "lovedan.net": {
-      "name": "艾旦影视",
-      "api": "https://lovedan.net/api.php/provide/vod",
-      "detail": "https://lovedan.net"
-    },
     "movy": {
       "name": "Movy",
       "api": "https://www.movy.sx",
@@ -505,7 +496,7 @@
       "detail": ""
     },
     "hanxiaoquan": {
-      "name": "【不可用】韩小圈",
+      "name": "韩小圈",
       "api": "https://www.jennyhow.com",
       "adapter": "hanxiaoquan",
       "native": {
@@ -540,6 +531,15 @@
           }
         ]
       }
+    },
+    "tvbox-34d17442bc922533c0aebc04": {
+      "name": "【不可用】无尽CC",
+      "api": "https://api.wujinapi.cc/api.php/provide/vod"
+    },
+    "lovedan.net": {
+      "name": "【不可用】艾旦影视",
+      "api": "https://lovedan.net/api.php/provide/vod",
+      "detail": "https://lovedan.net"
     },
     "tvbox-97e66eee0051b4370190faa1": {
       "name": "【不可用】都司资源",
