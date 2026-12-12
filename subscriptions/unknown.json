@@ -7,7 +7,7 @@
       "manifest": "../plugins/video-av01.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索与 HLS 签名播放。"
     },
     {

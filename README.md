@@ -81,7 +81,7 @@
 | 634影视 | `com.yingchuan.video.tx634` | 长视频 | `1.1.2` | `plugins/video-tx634.ycplugin` | 634.tv：12 分区、排序筛选、搜索联想、多线路按码率择优 ｜ 18+ |
 | 911爆料 | `com.yingchuan.video.911bl` | 长视频 | `1.0.11` | `plugins/video-911bl.ycplugin` | 911爆料：首页、今日大瓜、正文图文与多视频卡片、搜索和 HLS 播放。 |
 | 91Porn | `com.yingchuan.video.91porn` | 长视频 | `1.0.18` | `plugins/video-91porn.ycplugin` | 91Porn 视频列表、分类、搜索、账号状态与播放地址解析。 |
-| AV01 | `com.yingchuan.video.av01` | 长视频 | `1.0.1` | `plugins/video-av01.ycplugin` | AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索与 HLS 签名播放。 |
+| AV01 | `com.yingchuan.video.av01` | 长视频 | `1.0.2` | `plugins/video-av01.ycplugin` | AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索与 HLS 签名播放。 |
 | CAM4 | `com.yingchuan.hp.cam4` | 长视频 | `1.0.0` | `plugins/hp-cam4.ycplugin` | 公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | CamwhoresBay 亚洲录播 | `com.yingchuan.hp.camwhoresbay-recording` | 长视频 | `1.0.0` | `plugins/hp-camwhoresbay-recording.ycplugin` | 韩国、日本与中国主播录播，支持搜索和 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Eporner | `com.yingchuan.video.eporner` | 长视频 | `1.0.0` | `plugins/video-eporner.ycplugin` | Eporner · 官方公开 API · HLS + MP4 多画质 |
