@@ -39,7 +39,7 @@
 | --- | --- | --- | --- | --- | --- |
 | B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.4.1` | `plugins/video-bilibili.ycplugin` | B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转及弹幕；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。 |
 | 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.0.0` | `plugins/video-cinema.ycplugin` | 电影、剧集、综艺、动漫（含每日放送）高清海报发现与动态多维筛选；点击封面即可在详情页切换「自动优选 / 影视 / 影视2 / 奈飞」播放源，并在播放器内无缝切换多条直连线路。 |
-| 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.24` | `plugins/shortdrama-hongguo.ycplugin` | 真人剧、漫剧、AI剧、电影与大视听视频保留榜单、筛选、分集、演员与弹幕；支持跨内容目录的客户端可在漫画页浏览漫画、小说页阅读经典，共用一个插件与扫码登录。已抽查漫画目录、分页资源清单及经典正文、搜索；未下载漫画图片或验收客户端阅读显示，不绕过登录与内容权限。 |
+| 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.29` | `plugins/shortdrama-hongguo.ycplugin` | 真人剧、漫剧、AI剧、电影与大视听视频保留榜单、筛选、分集、演员与弹幕；漫画与小说页动态读取官方题材、榜单和栏目，小说包含普通小说与经典频道，共用一个插件与扫码登录。栏目独立分页并保留游标与去重状态；已抽查真实目录及后续页文本元数据，未下载漫画图片或验收全部官方资源，不绕过登录与内容权限。 |
 | 115网盘 | `com.yingchuan.cloud.115` | 网盘 | `1.0.1` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。 |
 | UC网盘 | `com.yingchuan.cloud.uc` | 网盘 | `1.0.1` | `plugins/cloud-uc.ycplugin` | UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。 |
 | 夸克网盘 | `com.yingchuan.cloud.quark` | 网盘 | `1.0.1` | `plugins/cloud-quark.ycplugin` | 夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。 |

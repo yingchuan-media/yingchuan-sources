@@ -121,7 +121,7 @@ test('movie channel selector exposes genre filters and paginates via cell/change
   assert.equal(lastParams.get('offset'),'2');
 });
 
-function createDeviceHarness({store=new Map(), httpHandler}) {
+function createDeviceHarness({store=new Map(), httpHandler, clock=Date}) {
   const logs=[];
   const httpCalls=[];
   const host={
@@ -146,7 +146,7 @@ function createDeviceHarness({store=new Map(), httpHandler}) {
     },
   };
   const code=bundle.files['main.js'].replace('export default {','const plugin = {');
-  const api=new Function('host',code+'\nreturn { plugin, ensureDevice };')(host);
+  const api=new Function('host','Date',code+'\nreturn { plugin, ensureDevice };')(host,clock);
   return {ensureDevice:api.ensureDevice, logs, httpCalls, store};
 }
 
@@ -178,6 +178,21 @@ test('ensureDevice registers via fqnovel applog host first and falls back from d
   assert.equal(new URL(h.httpCalls.at(-1).url).host,'log5-applog-lf.fqnovel.com');
   assert.equal(h.logs.length,0);
   assert.equal(store.get('hg.device.v1').device_id,'2917424248135947');
+});
+
+test('a slow direct failure still tries the configured proxy on that same registration host', async()=>{
+  let now=1700000000000;
+  class Clock extends Date { static now(){ return now; } }
+  const h=createDeviceHarness({clock:Clock,httpHandler:async opts=>{
+    if(opts.direct){now+=6000;throw new Error('direct connection timed out');}
+    return {status:200,body:JSON.stringify({device_id_str:'2917424248135947',install_id_str:'2917424248140043'})};
+  }});
+  const dev=await h.ensureDevice(false);
+  assert.equal(dev.device_id,'2917424248135947');
+  assert.equal(h.httpCalls.length,2);
+  assert.equal(new URL(h.httpCalls[0].url).host,new URL(h.httpCalls[1].url).host);
+  assert.equal(h.httpCalls[1].direct,false);
+  assert.equal(h.logs.length,0);
 });
 
 test('ensureDevice coalesces concurrent calls, cools down after failure across runtimes, and recovers on forceRefresh',async()=>{
