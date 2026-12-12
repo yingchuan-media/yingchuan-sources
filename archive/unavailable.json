@@ -1,30 +1,20 @@
 {
-  "last_checked_at": "2026-12-11T11:37:14+00:00",
+  "last_checked_at": "2026-12-12T11:54:01+00:00",
   "pending": {
-    "tvbox-34d17442bc922533c0aebc04": {
-      "fingerprint": "6300ecc670e7e65cc6a9eb3cfcecdeb66437ae41eaadb75749126adffec3a2b2",
-      "first_failed": "2026-12-11",
-      "last_failed": "2026-12-11"
+    "bdzy1.com": {
+      "fingerprint": "42e96703ac74ca63789ed3157de4cc3f570fa9cbd7a888f581e2d62d05aedbbd",
+      "first_failed": "2026-12-12",
+      "last_failed": "2026-12-12"
     },
-    "lovedan.net": {
-      "fingerprint": "264db36492b6c3e76d08e821414a74d49da92d30601c20efbf177c9c3bffe9a9",
-      "first_failed": "2026-12-11",
-      "last_failed": "2026-12-11"
-    },
-    "tvbox-97e66eee0051b4370190faa1": {
-      "fingerprint": "02f4990d3244b07cb5393d8d2917afbd23422c029bf41301f3d60918af248526",
-      "first_failed": "2026-12-06",
-      "last_failed": "2026-12-11"
-    },
-    "Naixxzy.com": {
-      "fingerprint": "3ef820a259d7433e8afb91a0ee522d4becb44e547e79eb9883ccffdbebdbd43c",
-      "first_failed": "2026-12-11",
-      "last_failed": "2026-12-11"
+    "hsckzy.xyz": {
+      "fingerprint": "daf08624237988c500ed6b296cf42051b500f98c9f09d686644d97a00331cd74",
+      "first_failed": "2026-12-12",
+      "last_failed": "2026-12-12"
     },
     "huangseziy": {
       "fingerprint": "b8b610fbfa26848dd95c94b2b6508a280d6341d47ee1963219dc8668e88e1cff",
       "first_failed": "2026-12-11",
-      "last_failed": "2026-12-11"
+      "last_failed": "2026-12-12"
     }
   },
   "archived": [
@@ -431,6 +421,16 @@
       },
       "first_failed": "2026-12-03",
       "last_failed": "2026-12-09"
+    },
+    {
+      "group": "film-tv",
+      "key": "tvbox-97e66eee0051b4370190faa1",
+      "site": {
+        "name": "都司资源",
+        "api": "http://y.ds05.cn/zyapi.php"
+      },
+      "first_failed": "2026-12-06",
+      "last_failed": "2026-12-12"
     }
   ]
 }

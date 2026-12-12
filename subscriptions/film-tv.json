@@ -129,11 +129,6 @@
       "api": "https://hhzyapi.com/api.php/provide/vod",
       "detail": "https://www.haohuazy.com"
     },
-    "bdzy1.com": {
-      "name": "百度云资源",
-      "api": "https://api.apibdzy.com/api.php/provide/vod",
-      "detail": "https://bdzy1.com"
-    },
     "api_4": {
       "name": "CK资源",
       "api": "https://ckzy.me/api.php/provide/vod",
@@ -533,17 +528,18 @@
       }
     },
     "tvbox-34d17442bc922533c0aebc04": {
-      "name": "【不可用】无尽CC",
+      "name": "无尽CC",
       "api": "https://api.wujinapi.cc/api.php/provide/vod"
     },
     "lovedan.net": {
-      "name": "【不可用】艾旦影视",
+      "name": "艾旦影视",
       "api": "https://lovedan.net/api.php/provide/vod",
       "detail": "https://lovedan.net"
     },
-    "tvbox-97e66eee0051b4370190faa1": {
-      "name": "【不可用】都司资源",
-      "api": "http://y.ds05.cn/zyapi.php"
+    "bdzy1.com": {
+      "name": "【不可用】百度云资源",
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
+      "detail": "https://bdzy1.com"
     },
     "p2100.net": {
       "name": "【不可用】飘零资源",
