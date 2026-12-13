@@ -12,7 +12,7 @@
 
 | 分支 | 适用客户端 | 订阅与内容说明 |
 | --- | --- | --- |
-| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 插件订阅（`plugins/subscription.json`，16 项常规插件）+ 四类 `yc1` 订阅（`{ "name", "plugins", "cms" }`，含 `unknown.json` 内 61 项 `18+` 插件与标准 MacCMS 采集站）· [MIT License](LICENSE) |
+| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 插件订阅（`plugins/subscription.json`，19 项常规插件）+ 四类 `yc1` 订阅（`{ "name", "plugins", "cms" }`，含 `unknown.json` 内 61 项 `18+` 插件与标准 MacCMS 采集站）· [MIT License](LICENSE) |
 | **[`main`](https://github.com/yingchuan-media/yingchuan-sources/tree/main)** | 映川旧版 `0.1.x` 客户端 | 旧版 `cache_time` / `api_site` 采集订阅（含原生适配器来源）、内置站源配置（`builtins/native-v1.json`）与每日健康检测写回 |
 
 ## 快速导入（对应程序端 v2）
@@ -28,7 +28,7 @@
 
 ## 常规插件订阅（`yc1`）
 
-[plugins/subscription.json](plugins/subscription.json) 单独维护映川常规 `yc1` 插件订阅（共 **16** 个非 `18+` 插件，覆盖长视频、短剧、网盘、小说、音乐与漫画），独立于下方四类采集订阅及健康检测列表。表中 **「类型」** 列对应程序端 `v2` 工作台的几大内容分区（**长视频**、**短剧**、**网盘**、**小说**、**音乐**、**漫画**；协议另预留 **直播**）：
+[plugins/subscription.json](plugins/subscription.json) 单独维护映川常规 `yc1` 插件订阅（共 **19** 个非 `18+` 插件，覆盖长视频、直播、短剧、网盘、小说、音乐与漫画），独立于下方四类采集订阅及健康检测列表。表中 **「类型」** 列对应程序端 `v2` 工作台的几大内容分区（**长视频**、**短剧**、**网盘**、**小说**、**音乐**、**漫画**；协议另预留 **直播**）：
 
 - **常规插件订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json`
 - **B站单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin`
@@ -39,6 +39,9 @@
 | --- | --- | --- | --- | --- | --- |
 | B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.4.1` | `plugins/video-bilibili.ycplugin` | B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转及弹幕；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。 |
 | 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.0.0` | `plugins/video-cinema.ycplugin` | 电影、剧集、综艺、动漫（含每日放送）高清海报发现与动态多维筛选；点击封面即可在详情页切换「自动优选 / 影视 / 影视2 / 奈飞」播放源，并在播放器内无缝切换多条直连线路。 |
+| 虎牙直播 | `com.yingchuan.video.huya` | 长视频 | `1.0.0` | `plugins/video-huya.ycplugin` | 虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名），直播间自动按直播模式播放。 |
+| 斗鱼直播 | `com.yingchuan.video.douyu` | 长视频 | `1.0.0` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名），直播间自动按直播模式播放。 |
+| 网易CC直播 | `com.yingchuan.video.cc` | 长视频 | `1.0.0` | `plugins/video-cc.ycplugin` | 网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流，直播间自动按直播模式播放。 |
 | 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.30` | `plugins/shortdrama-hongguo.ycplugin` | 真人剧、漫剧、AI剧、电影与大视听视频保留榜单、筛选、分集、演员与弹幕；漫画与小说页动态读取官方题材、榜单和栏目，小说包含普通小说与经典频道，共用一个插件与扫码登录。栏目独立分页并保留游标与去重状态；已抽查真实目录及后续页文本元数据，未下载漫画图片或验收全部官方资源，不绕过登录与内容权限。 |
 | 115网盘 | `com.yingchuan.cloud.115` | 网盘 | `1.0.1` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。 |
 | UC网盘 | `com.yingchuan.cloud.uc` | 网盘 | `1.0.1` | `plugins/cloud-uc.ycplugin` | UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。 |

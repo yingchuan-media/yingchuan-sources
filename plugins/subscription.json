@@ -20,6 +20,33 @@
       "description": "电影、剧集、综艺、动漫（含每日放送）高清海报发现与动态多维筛选；详情页展示演职员头像并按当前影片动态展开全部可用线路（统一按线路1/线路2/线路3…编号），自动记忆优质线路优先使用。"
     },
     {
+      "id": "com.yingchuan.video.huya",
+      "name": "虎牙直播",
+      "manifest": "video-huya.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。"
+    },
+    {
+      "id": "com.yingchuan.video.douyu",
+      "name": "斗鱼直播",
+      "manifest": "video-douyu.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。"
+    },
+    {
+      "id": "com.yingchuan.video.cc",
+      "name": "网易CC直播",
+      "manifest": "video-cc.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。"
+    },
+    {
       "id": "com.yingchuan.hongguo",
       "name": "红果短剧",
       "manifest": "shortdrama-hongguo.ycplugin",
