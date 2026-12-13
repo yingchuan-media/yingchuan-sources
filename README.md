@@ -50,7 +50,7 @@
 | 阿里网盘 | `com.yingchuan.cloud.aliyun` | 网盘 | `1.0.1` | `plugins/cloud-aliyun.ycplugin` | 阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录外挂字幕挂载。 |
 | 番茄小说 | `com.yingchuan.novel.fanqie` | 小说 | `1.0.1` | `plugins/novel-fanqie.ycplugin` | 番茄小说官网（fanqienovel.com）只读源：书城推荐、排行榜、详情、目录与正文；正文的字体混淆在插件内解码 |
 | QQ 音乐 | `com.yingchuan.music.qq` | 音乐 | `1.0.1` | `plugins/music-qq.ycplugin` | QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析 |
-| 全平台音乐目录（洛雪伴侣） | `com.yingchuan.music.catalog` | 音乐 | `1.0.1` | `plugins/music-catalog.ycplugin` | 免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单与歌词，专为搭配洛雪自定义音源（.js）播放无损直链而设计 |
+| 全平台音乐 | `com.yingchuan.music.catalog` | 音乐 | `1.0.2` | `plugins/music-catalog.ycplugin` | 免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单、歌词与直连音频播放，同时兼容洛雪自定义音源（.js）播放无损直链 |
 | 汽水音乐 | `com.yingchuan.music.qishui` | 音乐 | `1.0.2` | `plugins/music-qishui.ycplugin` | 汽水音乐外部插件：官方热榜与歌单、原生扫码/网页登录、云歌单同步、歌词与高清音频直连解析 |
 | 网易云音乐 | `com.yingchuan.music.netease` | 音乐 | `1.0.1` | `plugins/music-netease.ycplugin` | 网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步 |
 | 酷狗音乐 | `com.yingchuan.music.kugou` | 音乐 | `1.0.0` | `plugins/music-kugou.ycplugin` | 酷狗音乐外部插件：搜歌、官方榜单、精准歌词、网页登录与音频解析 |
@@ -153,7 +153,7 @@
 | **twobirdsfly / Hentai-Park** | https://github.com/twobirdsfly/Hentai-Park | `plugins/hp-*.ycplugin`（共 40 个 `com.yingchuan.hp.*` 插件）：基于 `Hentai-Park` 开源项目的站点解析规则适配封装为 `yc1` 格式，完整保留原作者及仓库链接。 |
 | **s949492225（syiyi）** | https://github.com/s949492225/91porn | `plugins/video-91porn.ycplugin`（`com.yingchuan.video.91porn`）：91Porn 视频源插件源码与维护版本，支持登录、最近加精与当前最热播放解析。 |
 | **s949492225（911爆料）** | https://github.com/s949492225/911bl | `plugins/video-911bl.ycplugin`（`com.yingchuan.video.911bl`）：911爆料独立插件，支持主分类、单一列表流、滚动分页、图文视频混排详情、二级列表、HLS 多线路播放与广告过滤。 |
-| **YingChuan 社区维护** | https://github.com/yingchuan-media/yingchuan-sources | 视频（B站、影视、AV01、JAVGG、探花视频、634影视等）、短剧（红果短剧、黄果短剧）、网盘（夸克/UC/百度/阿里/115）、小说（番茄小说，内置 `openfanqie` MIT 搜索协议模块）、音乐（网易云、汽水、QQ、酷狗、全平台音乐目录）及漫画（包子漫画、MangaDex、漫蛙、18comic 等）。 |
+| **YingChuan 社区维护** | https://github.com/yingchuan-media/yingchuan-sources | 视频（B站、影视、AV01、JAVGG、探花视频、634影视等）、短剧（红果短剧、黄果短剧）、网盘（夸克/UC/百度/阿里/115）、小说（番茄小说，内置 `openfanqie` MIT 搜索协议模块）、音乐（网易云、汽水、QQ、酷狗、全平台音乐）及漫画（包子漫画、MangaDex、漫蛙、18comic 等）。 |
 
 ## 旧版内置站源兼容配置
 

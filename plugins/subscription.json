@@ -102,12 +102,12 @@
     },
     {
       "id": "com.yingchuan.music.catalog",
-      "name": "全平台音乐目录（洛雪伴侣）",
+      "name": "全平台音乐",
       "manifest": "music-catalog.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单与歌词，专为搭配洛雪自定义音源（.js）播放无损直链而设计"
+      "version": "1.0.2",
+      "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链"
     },
     {
       "id": "com.yingchuan.comic.mangadex",
