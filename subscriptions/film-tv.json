@@ -531,15 +531,15 @@
       "name": "无尽CC",
       "api": "https://api.wujinapi.cc/api.php/provide/vod"
     },
-    "lovedan.net": {
-      "name": "艾旦影视",
-      "api": "https://lovedan.net/api.php/provide/vod",
-      "detail": "https://lovedan.net"
-    },
     "bdzy1.com": {
-      "name": "【不可用】百度云资源",
+      "name": "百度云资源",
       "api": "https://api.apibdzy.com/api.php/provide/vod",
       "detail": "https://bdzy1.com"
+    },
+    "lovedan.net": {
+      "name": "【不可用】艾旦影视",
+      "api": "https://lovedan.net/api.php/provide/vod",
+      "detail": "https://lovedan.net"
     },
     "p2100.net": {
       "name": "【不可用】飘零资源",

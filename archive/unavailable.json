@@ -1,20 +1,15 @@
 {
-  "last_checked_at": "2026-12-12T11:54:01+00:00",
+  "last_checked_at": "2026-12-13T09:43:00+00:00",
   "pending": {
-    "bdzy1.com": {
-      "fingerprint": "42e96703ac74ca63789ed3157de4cc3f570fa9cbd7a888f581e2d62d05aedbbd",
-      "first_failed": "2026-12-12",
-      "last_failed": "2026-12-12"
+    "lovedan.net": {
+      "fingerprint": "264db36492b6c3e76d08e821414a74d49da92d30601c20efbf177c9c3bffe9a9",
+      "first_failed": "2026-12-13",
+      "last_failed": "2026-12-13"
     },
-    "hsckzy.xyz": {
-      "fingerprint": "daf08624237988c500ed6b296cf42051b500f98c9f09d686644d97a00331cd74",
-      "first_failed": "2026-12-12",
-      "last_failed": "2026-12-12"
-    },
-    "huangseziy": {
-      "fingerprint": "b8b610fbfa26848dd95c94b2b6508a280d6341d47ee1963219dc8668e88e1cff",
-      "first_failed": "2026-12-11",
-      "last_failed": "2026-12-12"
+    "sorani": {
+      "fingerprint": "78c44390f37f353c6217ddda5fc0347c0460804aa12fbf85d83c90a633754b3a",
+      "first_failed": "2026-12-13",
+      "last_failed": "2026-12-13"
     }
   },
   "archived": [
