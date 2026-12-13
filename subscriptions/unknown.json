@@ -16,7 +16,7 @@
       "manifest": "../plugins/video-javgg.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情与 HLS 播放，支持导入浏览器 Cookie 或配置自建网关/镜像地址。"
     },
     {
@@ -106,7 +106,7 @@
       "manifest": "../plugins/shortdrama-huangguo.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.1.4",
+      "version": "1.1.7",
       "description": "黄果 AI 短剧：AI 站 + 视频站 + App 源三路子源，含成人内容，请确认已满 18 岁"
     },
     {

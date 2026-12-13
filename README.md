@@ -38,7 +38,7 @@
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
 | B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.4.4` | `plugins/video-bilibili.ycplugin` | B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、UP主头像与主页投稿、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转及弹幕；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。 |
-| 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.0.0` | `plugins/video-cinema.ycplugin` | 电影、剧集、综艺、动漫（含每日放送）高清海报发现与动态多维筛选；点击封面即可在详情页切换「自动优选 / 影视 / 影视2 / 奈飞」播放源，并在播放器内无缝切换多条直连线路。 |
+| 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.2.1` | `plugins/video-cinema.ycplugin` | 电影、剧集、综艺、动漫（含每日放送）高清海报发现、动态多维筛选、影视剧星榜与演员主页（介绍与参演作品）；并发探测全站可用播放线路并采集演职员头像、片长、评价人数与相关推荐，详情页支持直接选线播放与续作跳转。 |
 | 虎牙直播 | `com.yingchuan.video.huya` | 长视频 | `1.0.0` | `plugins/video-huya.ycplugin` | 虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名），直播间自动按直播模式播放。 |
 | 斗鱼直播 | `com.yingchuan.video.douyu` | 长视频 | `1.0.0` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名），直播间自动按直播模式播放。 |
 | 网易CC直播 | `com.yingchuan.video.cc` | 长视频 | `1.0.0` | `plugins/video-cc.ycplugin` | 网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流，直播间自动按直播模式播放。 |
