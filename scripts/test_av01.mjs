@@ -48,8 +48,10 @@ function loadPlugin(httpHandler) {
   return ctx.__plugin;
 }
 
-test('AV01 rewrites streaming.av01.media fMP4 init and m4s segments onto customers.iw01.xyz with access_token', async () => {
+test('AV01 signs variant requests with segment_path=hls, rewrites decoy/legacy hosts onto streamcdn, and refreshes access_token', async () => {
+  const seenUrls = [];
   const plugin = loadPlugin(async (_method, url) => {
+    seenUrls.push(url);
     if (url.includes('/edge/geo.js')) {
       return {
         status: 200,
@@ -79,17 +81,19 @@ test('AV01 rewrites streaming.av01.media fMP4 init and m4s segments onto custome
         ].join('\n'),
       };
     }
-    if (url.endsWith('/index90-sv3-v1-a1.m3u8')) {
+    if (url.includes('/index90-sv3-v1-a1.m3u8')) {
+      assert.ok(url.includes('access_token=jwt_real_token'), 'variant URL must carry access_token');
+      assert.ok(url.includes('segment_path=hls'), 'variant URL must request segment_path=hls');
       return {
         status: 200,
         body: [
           '#EXTM3U',
           '#EXT-X-VERSION:6',
-          '#EXT-X-MAP:URI="https://streaming.av01.media/hls/init-sv3-v1-a1.mp4"',
+          '#EXT-X-MAP:URI="https://rental168.streamcdn.net/hls/init-sv3-v1-a1.mp4?access_token=old_tok"',
           '#EXTINF:9.009,',
           'https://streaming.av01.media/hls/file90-1-sv3-v1-a1.m4s',
           '#EXTINF:9.009,',
-          'https://customers.iw01.xyz/hls/file90-2-sv3-v1-a1.m4s?ro=1&access_token=old',
+          'https://customers.iw01.xyz/fmp4/20261211a/vid/map/file90-2-sv3-v1-a1.m4s?ro=1&access_token=old',
           '#EXT-X-ENDLIST',
         ].join('\n'),
       };
@@ -99,22 +103,26 @@ test('AV01 rewrites streaming.av01.media fMP4 init and m4s segments onto custome
 
   const res = await plugin.play({ id: '229067' });
   assert.equal(res.streams.length, 1);
+  assert.ok(
+    seenUrls.some((u) => u.startsWith('https://www.av01.media/api/v1/videos/229067/cdn-access')),
+    'cdn-access must request www.av01.media first',
+  );
   const manifest = res.streams[0].hlsManifest;
   assert.ok(
-    manifest.includes('#EXT-X-MAP:URI="https://customers.iw01.xyz/hls/init-sv3-v1-a1.mp4?ro=0&access_token=jwt_real_token"'),
-    'init map must rewrite streaming.av01.media -> customers.iw01.xyz with access_token',
+    manifest.includes('#EXT-X-MAP:URI="https://rental168.streamcdn.net/hls/init-sv3-v1-a1.mp4?access_token=jwt_real_token"'),
+    'init map on streamcdn must refresh access_token',
   );
   assert.ok(
-    manifest.includes('https://customers.iw01.xyz/hls/file90-1-sv3-v1-a1.m4s?ro=0&access_token=jwt_real_token'),
-    'segment 1 must rewrite streaming.av01.media -> customers.iw01.xyz with access_token',
+    manifest.includes('https://rental168.streamcdn.net/hls/file90-1-sv3-v1-a1.m4s?access_token=jwt_real_token'),
+    'decoy streaming.av01.media segment must rewrite onto active streamcdn host with access_token',
   );
   assert.ok(
-    manifest.includes('https://customers.iw01.xyz/hls/file90-2-sv3-v1-a1.m4s?ro=1&access_token=jwt_real_token'),
-    'existing customers.iw01.xyz URL must preserve ro=1 and refresh access_token',
+    manifest.includes('https://rental168.streamcdn.net/hls/file90-2-sv3-v1-a1.m4s?ro=1&access_token=jwt_real_token'),
+    'legacy customers.iw01.xyz /fmp4/.../map/ segment must rewrite to /hls/ on streamcdn, preserve ro=1, and refresh access_token',
   );
   assert.ok(
-    !manifest.includes('streaming.av01.media'),
-    'decoy streaming.av01.media host must not remain in rewritten manifest',
+    !manifest.includes('streaming.av01.media') && !manifest.includes('customers.iw01.xyz'),
+    'decoy/retired hosts must not remain in rewritten manifest',
   );
 });
 
