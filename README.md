@@ -80,28 +80,28 @@
 
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
-| 123AV | `com.yingchuan.hp.av123` | 长视频 | `1.0.0` | `plugins/hp-av123.ycplugin` | JAV 视频，支持推荐、热门、搜索与 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 123AV | `com.yingchuan.hp.av123` | 长视频 | `1.0.2` | `plugins/hp-av123.ycplugin` | JAV 视频，支持推荐、热门、搜索与 HLS 播放，支持 SubtitleCat 中文字幕自动匹配 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 634影视 | `com.yingchuan.video.tx634` | 长视频 | `1.1.2` | `plugins/video-tx634.ycplugin` | 634.tv：12 分区、排序筛选、搜索联想、多线路按码率择优 ｜ 18+ |
 | 911爆料 | `com.yingchuan.video.911bl` | 长视频 | `1.0.11` | `plugins/video-911bl.ycplugin` | 911爆料：首页、今日大瓜、正文图文与多视频卡片、搜索和 HLS 播放。 |
 | 91Porn | `com.yingchuan.video.91porn` | 长视频 | `1.0.18` | `plugins/video-91porn.ycplugin` | 91Porn 视频列表、分类、搜索、账号状态与播放地址解析。 |
-| AV01 | `com.yingchuan.video.av01` | 长视频 | `1.0.4` | `plugins/video-av01.ycplugin` | AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索、HLS 签名播放与 SubtitleCat 中文字幕自动匹配。 |
+| AV01 | `com.yingchuan.video.av01` | 长视频 | `1.0.5` | `plugins/video-av01.ycplugin` | AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索、HLS 签名播放与 SubtitleCat 中文字幕自动匹配。 |
 | CAM4 | `com.yingchuan.hp.cam4` | 长视频 | `1.0.0` | `plugins/hp-cam4.ycplugin` | 公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | CamwhoresBay 亚洲录播 | `com.yingchuan.hp.camwhoresbay-recording` | 长视频 | `1.0.0` | `plugins/hp-camwhoresbay-recording.ycplugin` | 韩国、日本与中国主播录播，支持搜索和 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Eporner | `com.yingchuan.video.eporner` | 长视频 | `1.0.0` | `plugins/video-eporner.ycplugin` | Eporner · 官方公开 API · HLS + MP4 多画质 |
 | EroASMR | `com.yingchuan.hp.eroasmr` | 长视频 | `1.0.0` | `plugins/hp-eroasmr.ycplugin` | 真人 ASMR 视频，支持浏览和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| FCJav | `com.yingchuan.video.fcjav` | 长视频 | `1.0.0` | `plugins/video-fcjav.ycplugin` | FCJav 直连视频插件：支持最新/去码/无码流出/素人等分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。 |
+| FCJav | `com.yingchuan.video.fcjav` | 长视频 | `1.0.1` | `plugins/video-fcjav.ycplugin` | FCJav 直连视频插件：支持最新/去码/无码流出/素人等分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。 |
 | Hanime.tv | `com.yingchuan.hp.hanime` | 长视频 | `1.0.0` | `plugins/hp-hanime.ycplugin` | 里番目录、排行与搜索；支持应用内多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Hanime1 | `com.yingchuan.video.hanime1` | 长视频 | `1.0.0` | `plugins/video-hanime1.ycplugin` | Hanime1.me · 里番 / 泡面番 / 3DCG（MP4 直链，常需 Cloudflare 验证） |
 | HentaiHaven | `com.yingchuan.hp.hentaihaven` | 长视频 | `1.0.0` | `plugins/hp-hentaihaven.ycplugin` | 里番目录、搜索与 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | HQPorner | `com.yingchuan.video.hqporner` | 长视频 | `1.0.0` | `plugins/video-hqporner.ycplugin` | HQPorner · MP4 多画质（mydaddy.cc 嵌入页，需代理） |
 | Iwara | `com.yingchuan.hp.iwara` | 长视频 | `1.0.0` | `plugins/hp-iwara.ycplugin` | 动画与创作视频，支持搜索、分级与多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | iXXX | `com.yingchuan.hp.ixxx` | 长视频 | `1.0.0` | `plugins/hp-ixxx.ycplugin` | 综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| Jable | `com.yingchuan.video.jable` | 长视频 | `1.0.2` | `plugins/video-jable.ycplugin` | Jable.TV · HLS 直连（镜像 jable.tv / fs1.app，支持 SubtitleCat 中文字幕自动匹配） |
-| JavCT | `com.yingchuan.video.javct` | 长视频 | `1.0.0` | `plugins/video-javct.ycplugin` | JavCT 直连视频插件：支持有码/无码/中文字幕/素人分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。 |
-| JAVGG | `com.yingchuan.video.javgg` | 长视频 | `1.0.5` | `plugins/video-javgg.ycplugin` | JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情、HLS 播放与 SubtitleCat 中文字幕自动匹配，支持导入浏览器 Cookie 或配置自建网关/镜像地址。 |
+| Jable | `com.yingchuan.video.jable` | 长视频 | `1.0.3` | `plugins/video-jable.ycplugin` | Jable.TV · HLS 直连（镜像 jable.tv / fs1.app，支持 SubtitleCat 中文字幕自动匹配） |
+| JavCT | `com.yingchuan.video.javct` | 长视频 | `1.0.1` | `plugins/video-javct.ycplugin` | JavCT 直连视频插件：支持有码/无码/中文字幕/素人分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。 |
+| JAVGG | `com.yingchuan.video.javgg` | 长视频 | `1.0.6` | `plugins/video-javgg.ycplugin` | JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情、HLS 播放与 SubtitleCat 中文字幕自动匹配，支持导入浏览器 Cookie 或配置自建网关/镜像地址。 |
 | KoreanBJ.club 录播 | `com.yingchuan.hp.koreanbj-recording` | 长视频 | `1.0.0` | `plugins/hp-koreanbj-recording.ycplugin` | 韩国主播录播，支持热门、分页、搜索与原生播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| MissAV | `com.yingchuan.video.missav` | 长视频 | `1.0.4` | `plugins/video-missav.ycplugin` | MissAV · HLS 1080P/720P/480P（5 镜像自动探测，c.surrit.com 直连播放，支持 SubtitleCat 中文字幕自动匹配） |
-| PlayAV | `com.yingchuan.video.playav` | 长视频 | `1.0.0` | `plugins/video-playav.ycplugin` | PlayAV 直连视频插件：支持日本有码/无码/国产/欧美/动漫分类、搜索、HLS 播放与 SubtitleCat 中文字幕自动匹配。 |
+| MissAV | `com.yingchuan.video.missav` | 长视频 | `1.0.5` | `plugins/video-missav.ycplugin` | MissAV · HLS 1080P/720P/480P（5 镜像自动探测，c.surrit.com 直连播放，支持 SubtitleCat 中文字幕自动匹配） |
+| PlayAV | `com.yingchuan.video.playav` | 长视频 | `1.0.1` | `plugins/video-playav.ycplugin` | PlayAV 直连视频插件：支持日本有码/无码/国产/欧美/动漫分类、搜索、HLS 播放与 SubtitleCat 中文字幕自动匹配。 |
 | PopkonTV 录播 | `com.yingchuan.hp.popkontv-recording` | 长视频 | `1.0.0` | `plugins/hp-popkontv-recording.ycplugin` | 韩国主播录播，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Pornhub | `com.yingchuan.video.pornhub` | 长视频 | `1.0.0` | `plugins/video-pornhub.ycplugin` | Pornhub · HLS 1080P/720P/480P（需代理） |
 | RedTube | `com.yingchuan.video.redtube` | 长视频 | `1.0.0` | `plugins/video-redtube.ycplugin` | RedTube · HLS + MP4 多画质（需代理） |
@@ -109,7 +109,7 @@
 | SOOP | `com.yingchuan.hp.soop` | 长视频 | `1.0.0` | `plugins/hp-soop.ycplugin` | 韩国性感舞蹈与比基尼直播，按原站标签筛选 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | SOOP 录播 | `com.yingchuan.hp.soop-recording` | 长视频 | `1.0.0` | `plugins/hp-soop-recording.ycplugin` | SOOP 录播（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | SpankBang | `com.yingchuan.hp.spankbang` | 长视频 | `1.0.0` | `plugins/hp-spankbang.ycplugin` | 综合成人视频，支持推荐、搜索与多清晰度MP4；站点验证在后台处理 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| SupJav | `com.yingchuan.hp.supjav` | 长视频 | `1.0.0` | `plugins/hp-supjav.ycplugin` | JAV 视频，支持热门、搜索与多线路播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| SupJav | `com.yingchuan.hp.supjav` | 长视频 | `1.0.2` | `plugins/hp-supjav.ycplugin` | JAV 视频，支持热门、搜索与多线路播放，支持 SubtitleCat 中文字幕自动匹配 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Thumbzilla | `com.yingchuan.hp.thumbzilla` | 长视频 | `1.0.0` | `plugins/hp-thumbzilla.ycplugin` | 成人视频，支持热门、搜索和多清晰度 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | TubeSafari | `com.yingchuan.hp.tubesafari` | 长视频 | `1.0.0` | `plugins/hp-tubesafari.ycplugin` | 综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | xHamster | `com.yingchuan.hp.xhamster` | 长视频 | `1.0.0` | `plugins/hp-xhamster.ycplugin` | 综合成人视频，支持推荐、搜索和多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
