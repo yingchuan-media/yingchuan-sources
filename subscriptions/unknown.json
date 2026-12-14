@@ -142,7 +142,7 @@
       "manifest": "../plugins/video-911bl.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.11",
+      "version": "1.0.12",
       "description": "911爆料：首页、今日大瓜、正文图文与多视频卡片、搜索和 HLS 播放。"
     },
     {
@@ -549,6 +549,24 @@
       "adult": true,
       "version": "1.0.1",
       "description": "汉化漫画与图集，支持多话合集和自动切换线路 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.kanju.adult",
+      "name": "看剧AI · 午夜剧场",
+      "manifest": "../plugins/video-kanju-adult.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.3",
+      "description": "kanju.ai 午夜剧场（伦理区）：动态片单、伦理影片多维筛选（地区/年份/排序/动漫分类）、搜索与历史片单。"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.shanekids",
+      "name": "超短剧",
+      "manifest": "../plugins/shortdrama-shanekids.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "超短剧 · 短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。"
     }
   ],
   "cms": [
