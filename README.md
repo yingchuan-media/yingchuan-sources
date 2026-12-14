@@ -100,7 +100,7 @@
 | JavCT | `com.yingchuan.video.javct` | 长视频 | `1.0.0` | `plugins/video-javct.ycplugin` | JavCT 直连视频插件：支持有码/无码/中文字幕/素人分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。 |
 | JAVGG | `com.yingchuan.video.javgg` | 长视频 | `1.0.5` | `plugins/video-javgg.ycplugin` | JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情、HLS 播放与 SubtitleCat 中文字幕自动匹配，支持导入浏览器 Cookie 或配置自建网关/镜像地址。 |
 | KoreanBJ.club 录播 | `com.yingchuan.hp.koreanbj-recording` | 长视频 | `1.0.0` | `plugins/hp-koreanbj-recording.ycplugin` | 韩国主播录播，支持热门、分页、搜索与原生播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| MissAV | `com.yingchuan.video.missav` | 长视频 | `1.0.3` | `plugins/video-missav.ycplugin` | MissAV · HLS 1080P/720P/480P（5 镜像自动探测，c.surrit.com 直连播放，支持 SubtitleCat 中文字幕自动匹配） |
+| MissAV | `com.yingchuan.video.missav` | 长视频 | `1.0.4` | `plugins/video-missav.ycplugin` | MissAV · HLS 1080P/720P/480P（5 镜像自动探测，c.surrit.com 直连播放，支持 SubtitleCat 中文字幕自动匹配） |
 | PlayAV | `com.yingchuan.video.playav` | 长视频 | `1.0.0` | `plugins/video-playav.ycplugin` | PlayAV 直连视频插件：支持日本有码/无码/国产/欧美/动漫分类、搜索、HLS 播放与 SubtitleCat 中文字幕自动匹配。 |
 | PopkonTV 录播 | `com.yingchuan.hp.popkontv-recording` | 长视频 | `1.0.0` | `plugins/hp-popkontv-recording.ycplugin` | 韩国主播录播，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Pornhub | `com.yingchuan.video.pornhub` | 长视频 | `1.0.0` | `plugins/video-pornhub.ycplugin` | Pornhub · HLS 1080P/720P/480P（需代理） |
