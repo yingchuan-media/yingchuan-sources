@@ -1,15 +1,10 @@
 {
-  "last_checked_at": "2026-12-13T09:43:00+00:00",
+  "last_checked_at": "2026-12-14T10:02:04+00:00",
   "pending": {
-    "lovedan.net": {
-      "fingerprint": "264db36492b6c3e76d08e821414a74d49da92d30601c20efbf177c9c3bffe9a9",
-      "first_failed": "2026-12-13",
-      "last_failed": "2026-12-13"
-    },
-    "sorani": {
-      "fingerprint": "78c44390f37f353c6217ddda5fc0347c0460804aa12fbf85d83c90a633754b3a",
-      "first_failed": "2026-12-13",
-      "last_failed": "2026-12-13"
+    "yszzq-252": {
+      "fingerprint": "43fd03f9b23501447430293183b2707d3821d024e30c55791cbbb15fc2b2ff65",
+      "first_failed": "2026-12-14",
+      "last_failed": "2026-12-14"
     }
   },
   "archived": [
