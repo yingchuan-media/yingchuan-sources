@@ -7,8 +7,8 @@
       "manifest": "../plugins/video-av01.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
-      "description": "AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索与 HLS 签名播放。"
+      "version": "1.0.4",
+      "description": "AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索、HLS 签名播放与 SubtitleCat 中文字幕自动匹配。"
     },
     {
       "id": "com.yingchuan.video.javgg",
@@ -16,8 +16,8 @@
       "manifest": "../plugins/video-javgg.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.4",
-      "description": "JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情与 HLS 播放，支持导入浏览器 Cookie 或配置自建网关/镜像地址。"
+      "version": "1.0.5",
+      "description": "JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情、HLS 播放与 SubtitleCat 中文字幕自动匹配，支持导入浏览器 Cookie 或配置自建网关/镜像地址。"
     },
     {
       "id": "com.yingchuan.hp.drama91",
@@ -241,8 +241,8 @@
       "manifest": "../plugins/video-jable.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
-      "description": "Jable.TV · HLS 直连（镜像 jable.tv / fs1.app）"
+      "version": "1.0.2",
+      "description": "Jable.TV · HLS 直连（镜像 jable.tv / fs1.app，支持 SubtitleCat 中文字幕自动匹配）"
     },
     {
       "id": "com.yingchuan.hp.koreanbj-recording",
@@ -259,8 +259,8 @@
       "manifest": "../plugins/video-missav.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
-      "description": "MissAV · HLS 1080P/720P/480P（5 镜像自动探测，c.surrit.com 直连播放）"
+      "version": "1.0.3",
+      "description": "MissAV · HLS 1080P/720P/480P（5 镜像自动探测，c.surrit.com 直连播放，支持 SubtitleCat 中文字幕自动匹配）"
     },
     {
       "id": "com.yingchuan.hp.popkontv-recording",
@@ -567,6 +567,33 @@
       "adult": true,
       "version": "1.0.0",
       "description": "超短剧 · 短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。"
+    },
+    {
+      "id": "com.yingchuan.video.playav",
+      "name": "PlayAV",
+      "manifest": "../plugins/video-playav.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "PlayAV 直连视频插件：支持日本有码/无码/国产/欧美/动漫分类、搜索、HLS 播放与 SubtitleCat 中文字幕自动匹配。"
+    },
+    {
+      "id": "com.yingchuan.video.fcjav",
+      "name": "FCJav",
+      "manifest": "../plugins/video-fcjav.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "FCJav 直连视频插件：支持最新/去码/无码流出/素人等分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。"
+    },
+    {
+      "id": "com.yingchuan.video.javct",
+      "name": "JavCT",
+      "manifest": "../plugins/video-javct.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "JavCT 直连视频插件：支持有码/无码/中文字幕/素人分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。"
     }
   ],
   "cms": [

@@ -12,7 +12,7 @@
 
 | 分支 | 适用客户端 | 订阅与内容说明 |
 | --- | --- | --- |
-| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 插件订阅（`plugins/subscription.json`，19 项常规插件）+ 四类 `yc1` 订阅（`{ "name", "plugins", "cms" }`，含 `unknown.json` 内 61 项 `18+` 插件与标准 MacCMS 采集站）· [MIT License](LICENSE) |
+| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 插件订阅（`plugins/subscription.json`，23 项常规插件）+ 四类 `yc1` 订阅（`{ "name", "plugins", "cms" }`，含 `unknown.json` 内 66 项 `18+` 插件与标准 MacCMS 采集站）· [MIT License](LICENSE) |
 | **[`main`](https://github.com/yingchuan-media/yingchuan-sources/tree/main)** | 映川旧版 `0.1.x` 客户端 | 旧版 `cache_time` / `api_site` 采集订阅（含原生适配器来源）、内置站源配置（`builtins/native-v1.json`）与每日健康检测写回 |
 
 ## 快速导入（对应程序端 v2）
@@ -76,7 +76,7 @@
 
 - `subscriptions/film-tv.json`、`subscriptions/short-drama.json`、`subscriptions/animation.json` 仅包含标准公开 HTTP/HTTPS MacCMS 采集接口（`plugins` 为空数组，`cms` 每项固定 `adult: false`）。
 - 每项 `cms` 来源包含 `key`、`name`、`api`、`adult`（仅未知分类为 `true`）及可选公开 `detail` 地址，不再包含 `disabled`、`adapter` 或 `native` 字段。
-- **[subscriptions/unknown.json](subscriptions/unknown.json)** 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供 **61 个 `18+` 直连 `yc1` 插件**（长视频 36 项、短剧 11 项、漫画 14 项）与未知/成人 MacCMS 采集站，完整插件清单如下：
+- **[subscriptions/unknown.json](subscriptions/unknown.json)** 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供 **66 个 `18+` 直连 `yc1` 插件**（长视频 40 项、短剧 12 项、漫画 14 项）与未知/成人 MacCMS 采集站，完整插件清单如下：
 
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -84,21 +84,24 @@
 | 634影视 | `com.yingchuan.video.tx634` | 长视频 | `1.1.2` | `plugins/video-tx634.ycplugin` | 634.tv：12 分区、排序筛选、搜索联想、多线路按码率择优 ｜ 18+ |
 | 911爆料 | `com.yingchuan.video.911bl` | 长视频 | `1.0.11` | `plugins/video-911bl.ycplugin` | 911爆料：首页、今日大瓜、正文图文与多视频卡片、搜索和 HLS 播放。 |
 | 91Porn | `com.yingchuan.video.91porn` | 长视频 | `1.0.18` | `plugins/video-91porn.ycplugin` | 91Porn 视频列表、分类、搜索、账号状态与播放地址解析。 |
-| AV01 | `com.yingchuan.video.av01` | 长视频 | `1.0.2` | `plugins/video-av01.ycplugin` | AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索与 HLS 签名播放。 |
+| AV01 | `com.yingchuan.video.av01` | 长视频 | `1.0.4` | `plugins/video-av01.ycplugin` | AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索、HLS 签名播放与 SubtitleCat 中文字幕自动匹配。 |
 | CAM4 | `com.yingchuan.hp.cam4` | 长视频 | `1.0.0` | `plugins/hp-cam4.ycplugin` | 公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | CamwhoresBay 亚洲录播 | `com.yingchuan.hp.camwhoresbay-recording` | 长视频 | `1.0.0` | `plugins/hp-camwhoresbay-recording.ycplugin` | 韩国、日本与中国主播录播，支持搜索和 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Eporner | `com.yingchuan.video.eporner` | 长视频 | `1.0.0` | `plugins/video-eporner.ycplugin` | Eporner · 官方公开 API · HLS + MP4 多画质 |
 | EroASMR | `com.yingchuan.hp.eroasmr` | 长视频 | `1.0.0` | `plugins/hp-eroasmr.ycplugin` | 真人 ASMR 视频，支持浏览和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| FCJav | `com.yingchuan.video.fcjav` | 长视频 | `1.0.0` | `plugins/video-fcjav.ycplugin` | FCJav 直连视频插件：支持最新/去码/无码流出/素人等分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。 |
 | Hanime.tv | `com.yingchuan.hp.hanime` | 长视频 | `1.0.0` | `plugins/hp-hanime.ycplugin` | 里番目录、排行与搜索；支持应用内多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Hanime1 | `com.yingchuan.video.hanime1` | 长视频 | `1.0.0` | `plugins/video-hanime1.ycplugin` | Hanime1.me · 里番 / 泡面番 / 3DCG（MP4 直链，常需 Cloudflare 验证） |
 | HentaiHaven | `com.yingchuan.hp.hentaihaven` | 长视频 | `1.0.0` | `plugins/hp-hentaihaven.ycplugin` | 里番目录、搜索与 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | HQPorner | `com.yingchuan.video.hqporner` | 长视频 | `1.0.0` | `plugins/video-hqporner.ycplugin` | HQPorner · MP4 多画质（mydaddy.cc 嵌入页，需代理） |
 | Iwara | `com.yingchuan.hp.iwara` | 长视频 | `1.0.0` | `plugins/hp-iwara.ycplugin` | 动画与创作视频，支持搜索、分级与多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | iXXX | `com.yingchuan.hp.ixxx` | 长视频 | `1.0.0` | `plugins/hp-ixxx.ycplugin` | 综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| Jable | `com.yingchuan.video.jable` | 长视频 | `1.0.0` | `plugins/video-jable.ycplugin` | Jable.TV · HLS 直连（镜像 jable.tv / fs1.app） |
-| JAVGG | `com.yingchuan.video.javgg` | 长视频 | `1.0.3` | `plugins/video-javgg.ycplugin` | JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情与 HLS 播放，支持导入浏览器 Cookie 或配置自建网关/镜像地址。 |
+| Jable | `com.yingchuan.video.jable` | 长视频 | `1.0.2` | `plugins/video-jable.ycplugin` | Jable.TV · HLS 直连（镜像 jable.tv / fs1.app，支持 SubtitleCat 中文字幕自动匹配） |
+| JavCT | `com.yingchuan.video.javct` | 长视频 | `1.0.0` | `plugins/video-javct.ycplugin` | JavCT 直连视频插件：支持有码/无码/中文字幕/素人分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。 |
+| JAVGG | `com.yingchuan.video.javgg` | 长视频 | `1.0.5` | `plugins/video-javgg.ycplugin` | JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情、HLS 播放与 SubtitleCat 中文字幕自动匹配，支持导入浏览器 Cookie 或配置自建网关/镜像地址。 |
 | KoreanBJ.club 录播 | `com.yingchuan.hp.koreanbj-recording` | 长视频 | `1.0.0` | `plugins/hp-koreanbj-recording.ycplugin` | 韩国主播录播，支持热门、分页、搜索与原生播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| MissAV | `com.yingchuan.video.missav` | 长视频 | `1.0.1` | `plugins/video-missav.ycplugin` | MissAV · HLS 1080P/720P/480P（5 镜像自动探测，c.surrit.com 直连播放） |
+| MissAV | `com.yingchuan.video.missav` | 长视频 | `1.0.3` | `plugins/video-missav.ycplugin` | MissAV · HLS 1080P/720P/480P（5 镜像自动探测，c.surrit.com 直连播放，支持 SubtitleCat 中文字幕自动匹配） |
+| PlayAV | `com.yingchuan.video.playav` | 长视频 | `1.0.0` | `plugins/video-playav.ycplugin` | PlayAV 直连视频插件：支持日本有码/无码/国产/欧美/动漫分类、搜索、HLS 播放与 SubtitleCat 中文字幕自动匹配。 |
 | PopkonTV 录播 | `com.yingchuan.hp.popkontv-recording` | 长视频 | `1.0.0` | `plugins/hp-popkontv-recording.ycplugin` | 韩国主播录播，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Pornhub | `com.yingchuan.video.pornhub` | 长视频 | `1.0.0` | `plugins/video-pornhub.ycplugin` | Pornhub · HLS 1080P/720P/480P（需代理） |
 | RedTube | `com.yingchuan.video.redtube` | 长视频 | `1.0.0` | `plugins/video-redtube.ycplugin` | RedTube · HLS + MP4 多画质（需代理） |
@@ -142,7 +145,7 @@
 | 漫蛙漫画 | `com.yingchuan.comic.manwa` | 漫画 | `1.0.0` | `plugins/comic-manwa.ycplugin` | 漫蛙漫画（fuwbm.cc / manwaup.cc 镜像）：最近更新、分类筛选、榜单、搜索、章节阅读。章节图片由 App 原生 AES-128-CBC 解密。 |
 | 绅士漫画 | `com.yingchuan.hp.wnacg` | 漫画 | `1.0.0` | `plugins/hp-wnacg.ycplugin` | 汉化漫画与图集，支持多话合集和自动切换线路 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 
-> 含 `18+` 标记的插件与采集站导入后默认隐藏，需在客户端开启显示成人/隐藏内容后展示；部分海外或受 Cloudflare 保护的站点需配合代理环境、导入浏览器会话或配置自建网关使用。全部 **77** 个插件包（16 常规 + 61 未知混合）的 `manifest.integrity.files` SHA-256 哈希均由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
+> 含 `18+` 标记的插件与采集站导入后默认隐藏，需在客户端开启显示成人/隐藏内容后展示；部分海外或受 Cloudflare 保护的站点需配合代理环境、导入浏览器会话或配置自建网关使用。全部 **89** 个插件包（23 常规 + 66 未知混合）的 `manifest.integrity.files` SHA-256 哈希均由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
 
 ### 来源仓库与原作者致谢（Attribution）
 
