@@ -1,10 +1,10 @@
 {
-  "last_checked_at": "2026-12-14T10:02:04+00:00",
+  "last_checked_at": "2026-12-15T16:05:01+00:00",
   "pending": {
-    "yszzq-252": {
-      "fingerprint": "43fd03f9b23501447430293183b2707d3821d024e30c55791cbbb15fc2b2ff65",
-      "first_failed": "2026-12-14",
-      "last_failed": "2026-12-14"
+    "hsckzy.xyz": {
+      "fingerprint": "daf08624237988c500ed6b296cf42051b500f98c9f09d686644d97a00331cd74",
+      "first_failed": "2026-12-16",
+      "last_failed": "2026-12-16"
     }
   },
   "archived": [
