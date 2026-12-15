@@ -56,9 +56,9 @@
 | 人人视频 | `com.yingchuan.video.renren` | 长视频 | `1.0.1` | `plugins/video-renren.ycplugin` | 人人视频（美剧/韩剧/日剧/电影/动漫）：精选频道、多维筛选、排行榜、搜索联想、多季选集、实时弹幕与评论、阿里云 CDN 播放；支持 App 扫码与 Token 登录及云端收藏/历史进度同步。 |
 | 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.2.3` | `plugins/video-cinema.ycplugin` | 电影、剧集、综艺、动漫（含每日放送）高清海报发现、动态多维筛选、影视剧星榜与演员主页（介绍与参演作品）；详情页展示演职员头像并按当前影片动态展开全部可用线路，自动记忆优质线路优先使用。 |
 | 抖音 | `com.yingchuan.video.douyin` | 长视频 | `1.0.1` | `plugins/video-douyin.ycplugin` | 抖音短视频与直播插件：免登录刷推荐流、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与弹幕；支持网页/Cookie 登录同步账号资料、观看历史、我的关注、我的喜欢、我的收藏与稍后再看。 |
-| 斗鱼直播 | `com.yingchuan.video.douyu` | 长视频 | `1.0.2` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。 |
+| 斗鱼直播 | `com.yingchuan.video.douyu` | 长视频 | `1.0.3` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。 |
 | 看剧AI | `com.yingchuan.video.kanju` | 长视频 | `1.0.3` | `plugins/video-kanju.ycplugin` | kanju.ai 影视聚合源：推荐/分类/多维筛选/搜索/联想/详情/4K及官方多线路解析播放与分片弹幕。 |
-| 网易CC直播 | `com.yingchuan.video.cc` | 长视频 | `1.0.1` | `plugins/video-cc.ycplugin` | 网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。 |
+| 网易CC直播 | `com.yingchuan.video.cc` | 长视频 | `1.0.2` | `plugins/video-cc.ycplugin` | 网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。 |
 | 虎牙直播 | `com.yingchuan.video.huya` | 长视频 | `1.0.1` | `plugins/video-huya.ycplugin` | 虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。 |
 | SUB影视 | `com.yingchuan.shortdrama.subvod` | 短剧 | `1.1.4` | `plugins/shortdrama-subvod.ycplugin` | 短剧聚合站：首页、分类、搜索、详情、播放 |
 | 短剧TV | `com.yingchuan.shortdrama.duanjutv` | 短剧 | `1.0.0` | `plugins/shortdrama-duanjutv.ycplugin` | 短剧聚合站：分类/搜索/详情/播放 |

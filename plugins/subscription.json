@@ -34,7 +34,7 @@
       "manifest": "video-douyu.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。"
     },
     {
@@ -43,7 +43,7 @@
       "manifest": "video-cc.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。"
     },
     {
