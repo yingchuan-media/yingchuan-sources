@@ -152,7 +152,7 @@
 | Stripchat 亚洲直播 | `com.yingchuan.hp.stripchat-asia` | 长视频 | `1.0.2` | `plugins/hp-stripchat-asia.ycplugin` | 亚洲区公开直播列表，支持在线 HLS 直播流播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | SupJav | `com.yingchuan.hp.supjav` | 长视频 | `1.0.2` | `plugins/hp-supjav.ycplugin` | JAV 视频，支持热门、搜索与多线路播放，支持 SubtitleCat 中文字幕自动匹配 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Thumbzilla | `com.yingchuan.hp.thumbzilla` | 长视频 | `1.0.1` | `plugins/hp-thumbzilla.ycplugin` | 成人视频，支持热门、搜索和多清晰度 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| TubeSafari | `com.yingchuan.hp.tubesafari` | 长视频 | `1.0.2` | `plugins/hp-tubesafari.ycplugin` | 综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| TubeSafari | `com.yingchuan.hp.tubesafari` | 长视频 | `1.0.3` | `plugins/hp-tubesafari.ycplugin` | 综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | xHamster | `com.yingchuan.hp.xhamster` | 长视频 | `1.0.1` | `plugins/hp-xhamster.ycplugin` | 综合成人视频，支持推荐、搜索和多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | XloveCam | `com.yingchuan.hp.xlovecam` | 长视频 | `1.0.3` | `plugins/hp-xlovecam.ycplugin` | 公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | XNXX | `com.yingchuan.video.xnxx` | 长视频 | `1.0.0` | `plugins/video-xnxx.ycplugin` | XNXX · HLS 自适应 + MP4（需代理） |
