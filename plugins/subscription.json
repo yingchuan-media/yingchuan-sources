@@ -16,7 +16,7 @@
       "manifest": "video-cinema.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.2.2",
+      "version": "1.2.3",
       "description": "电影、剧集、综艺、动漫（含每日放送）高清海报发现、动态多维筛选、影视剧星榜与演员主页（介绍与参演作品）；详情页展示演职员头像并按当前影片动态展开全部可用线路，自动记忆优质线路优先使用。"
     },
     {
@@ -178,7 +178,7 @@
       "manifest": "video-kanju.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "kanju.ai 影视聚合源：推荐/分类/多维筛选/搜索/联想/详情/4K及官方多线路解析播放与分片弹幕。"
     },
     {
@@ -223,7 +223,7 @@
       "manifest": "video-youtube.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "YouTube 视频插件：推荐与多分类精选、关键词搜索与联想、视频详情与频道主页、多语言 WebVTT 字幕及高画质 DASH 双轨直连播放。"
     },
     {
@@ -277,7 +277,7 @@
       "manifest": "video-renren.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "人人视频（美剧/韩剧/日剧/电影/动漫）：精选频道、多维筛选、排行榜、搜索联想、多季选集、实时弹幕与评论、阿里云 CDN 播放；支持 App 扫码与 Token 登录及云端收藏/历史进度同步。"
     },
     {
@@ -286,7 +286,7 @@
       "manifest": "video-douyin.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "抖音短视频与直播插件：免登录刷推荐流、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与弹幕；支持网页/Cookie 登录同步账号资料、观看历史、我的关注、我的喜欢、我的收藏与稍后再看。"
     },
     {
