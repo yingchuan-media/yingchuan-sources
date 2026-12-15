@@ -241,7 +241,7 @@
       "manifest": "novel-qimao.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "七猫免费小说官网（qimao.com）正版小说源：男女频榜单、全部分类书库、搜索、详情、目录与正文阅读"
     },
     {
@@ -259,7 +259,7 @@
       "manifest": "novel-wikisource.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "维基文库（zh.wikisource.org）公共领域中文古籍与古典名著阅读源，官方 MediaWiki API，自动简体中文转换"
     },
     {

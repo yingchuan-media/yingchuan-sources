@@ -72,7 +72,7 @@ def _policy_allows_host(rules, host):
 def _validate_permissions(permissions, login_url):
     if not isinstance(permissions, dict):
         raise ValueError("Plugin permissions must be an object")
-    allowed_perm_keys = {"http", "media", "cloudflare", "storage", "login", "cookieShare"}
+    allowed_perm_keys = {"http", "media", "cloudflare", "storage", "login", "cookieShare", "proxy"}
     if set(permissions) - allowed_perm_keys:
         raise ValueError("Unexpected keys in plugin permissions")
 
@@ -91,6 +91,11 @@ def _validate_permissions(permissions, login_url):
     for flag in ("cloudflare", "storage", "login"):
         if flag in permissions and type(permissions[flag]) is not bool:
             raise ValueError(f"permissions.{flag} must be a boolean")
+
+    proxy_policy = permissions.get("proxy")
+    if proxy_policy is not None:
+        if not isinstance(proxy_policy, str) or proxy_policy.strip().lower() not in {"system", "direct"}:
+            raise ValueError(f"permissions.proxy must be 'system' or 'direct': {proxy_policy!r}")
 
     if login_url is not None:
         if not isinstance(login_url, str) or not login_url.strip():

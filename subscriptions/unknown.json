@@ -601,7 +601,7 @@
       "manifest": "../plugins/hp-cool18.ycplugin",
       "type": "novel",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "中文小说社区，支持推荐、热门、分类、搜索与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
