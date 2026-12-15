@@ -52,7 +52,7 @@
       "manifest": "../plugins/hp-shorties.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "竖屏短视频推荐，上下滑动连续播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -88,7 +88,7 @@
       "manifest": "../plugins/hp-tikporn.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "竖屏短视频推荐，支持连续播放和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -689,18 +689,18 @@
       "id": "com.yingchuan.hp.asmrmoon",
       "name": "ASMR Moon",
       "manifest": "../plugins/hp-asmrmoon.ycplugin",
-      "type": "video",
+      "type": "music",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "多语种同人音声归档站，支持中/日/英分区、搜索与多音轨播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
       "id": "com.yingchuan.hp.asmrgay",
       "name": "ASMR Gay",
       "manifest": "../plugins/hp-asmrgay.ycplugin",
-      "type": "video",
+      "type": "music",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "同人音声归档站，支持分类浏览、搜索与多音轨在线播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -763,7 +763,7 @@
       "manifest": "../plugins/hp-myfans.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "创作者内容社区，支持精选、排行榜、搜索、图文展示与公开/试看视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -781,7 +781,7 @@
       "manifest": "../plugins/hp-stripchat-asia.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "亚洲区公开直播列表，支持在线 HLS 直播流播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
