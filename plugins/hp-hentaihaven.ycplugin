@@ -3,10 +3,9 @@
     "schema": 1,
     "id": "com.yingchuan.hp.hentaihaven",
     "name": "HentaiHaven",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "author": {
-      "name": "twobirdsfly (Hentai-Park)",
-      "contact": "https://github.com/twobirdsfly/Hentai-Park"
+      "name": "YingChuan"
     },
     "description": "里番目录、搜索与 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
     "type": "video",
@@ -25,7 +24,9 @@
       ],
       "media": [
         "*.hentaihaven.xxx",
-        "hentaihaven.xxx"
+        "hentaihaven.xxx",
+        "octopusmanifest.org",
+        "*.octopusmanifest.org"
       ],
       "login": true
     },

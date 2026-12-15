@@ -160,7 +160,7 @@
       "manifest": "../plugins/hp-cam4.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -223,7 +223,7 @@
       "manifest": "../plugins/hp-hentaihaven.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "里番目录、搜索与 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -232,7 +232,7 @@
       "manifest": "../plugins/hp-iwara.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "动画与创作视频，支持搜索、分级与多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -304,7 +304,7 @@
       "manifest": "../plugins/hp-soop.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "韩国性感舞蹈与比基尼直播，按原站标签筛选 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -376,7 +376,7 @@
       "manifest": "../plugins/hp-xlovecam.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -781,7 +781,7 @@
       "manifest": "../plugins/hp-stripchat-asia.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "亚洲区公开直播列表，支持在线 HLS 直播流播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -790,7 +790,7 @@
       "manifest": "../plugins/hp-sinparty.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "公开直播列表，支持热门房间浏览与 HLS 直播流播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
