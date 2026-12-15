@@ -28,19 +28,19 @@
 
 ## 订阅链接分类与内容总览
 
-仓库 `v2` 分支提供以下 **5 条**官方订阅链接（按内容类型与分级划分，均可直接复制到客户端「添加插件 / 订阅」导入）：
+仓库 `v2` 分支提供以下 **5 条**官方订阅链接（按内容类型与分级严格隔离：**常规插件订阅与影视/短剧/动漫订阅不含 `18+` 插件及成人采集站，全部 `18+` 插件与成人采集站统一收归「未知 / 18+ 混合订阅」**）：
 
 | 订阅分类 | 订阅直链 | 分级 | `yc1` 插件数 | MacCMS 采集站 | 收录内容概览 |
 | --- | --- | --- | ---: | ---: | --- |
-| **常规插件订阅（推荐）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规 | 23 | 0 | 长视频 6 项、短剧 4 项、网盘 5 项、小说 1 项、音乐 5 项、漫画 2 项（含 B站、影视、看剧AI、虎牙/斗鱼/网易CC直播、红果/SUB/短剧TV/短剧剧、5 大网盘、番茄小说、5 大音乐与 2 项常规漫画） |
-| **影视采集订阅** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规 | 0 | 66 | 公开标准 MacCMS 影视采集接口（需先在客户端开启「启用 MacCMS 采集站」） |
-| **短剧采集订阅** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规 | 0 | 0 | 短剧 MacCMS 采集接口预留分组（常规短剧直连插件见上方 `plugins/subscription.json`） |
-| **动漫采集订阅** | [subscriptions/animation.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/animation.json) | 常规 | 0 | 2 | 公开标准 MacCMS 动漫采集接口 |
-| **未知 / 18+ 混合订阅** | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | `18+`（默认隐藏） | 90 | 35 | 长视频 52 项、短剧 13 项、漫画 18 项、小说 7 项（涵盖 JAV/综合视频、直播/录播、音声/ASMR、吃瓜图文视频流、短剧/短视频、漫画/写真/创作者与中英文小说）+ 成人 MacCMS 采集站 |
+| **常规插件订阅（推荐）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 24 | 0 | 长视频 6 项、短剧 4 项、网盘 5 项、小说 1 项、音乐 5 项、漫画 3 项（含 B站、影视、看剧AI、虎牙/斗鱼/网易CC直播、红果/SUB/短剧TV/短剧剧、5 大网盘、番茄小说、5 大音乐、MangaDex/包子漫画/Pixiv） |
+| **影视采集订阅** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 0 | 63 | 公开标准 MacCMS 综合影视采集接口（需先在客户端开启「启用 MacCMS 采集站」） |
+| **短剧采集订阅** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 0 | 0 | 短剧 MacCMS 采集接口预留分组（常规短剧直连插件见上方 `plugins/subscription.json`） |
+| **动漫采集订阅** | [subscriptions/animation.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/animation.json) | 常规（非 18+） | 0 | 2 | 公开标准 MacCMS 动漫采集接口 |
+| **未知 / 18+ 混合订阅** | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | `18+`（默认隐藏） | 89 | 38 | 长视频 52 项、短剧 13 项、漫画 17 项、小说 7 项（统一收纳全部 18+ 插件：JAV/综合视频、直播/录播、音声/ASMR、吃瓜图文视频流、短剧/短视频、漫画/写真/创作者与中英文小说）+ 成人/伦理 MacCMS 采集站 |
 
 ## 常规插件订阅（`yc1`）
 
-[plugins/subscription.json](plugins/subscription.json) 单独维护映川常规 `yc1` 插件订阅（共 **23** 个非 `18+` 插件：长视频 6 项、短剧 4 项、网盘 5 项、小说 1 项、音乐 5 项、漫画 2 项），独立于下方四类采集订阅及健康检测列表。表中 **「类型」** 列对应程序端 `v2` 工作台的几大内容分区（**长视频**、**短剧**、**网盘**、**小说**、**音乐**、**漫画**；协议另预留 **直播**）：
+[plugins/subscription.json](plugins/subscription.json) 单独维护映川常规 `yc1` 插件订阅（共 **24** 个非 `18+` 插件：长视频 6 项、短剧 4 项、网盘 5 项、小说 1 项、音乐 5 项、漫画 3 项），独立于下方四类采集订阅及健康检测列表。表中 **「类型」** 列对应程序端 `v2` 工作台的几大内容分区（**长视频**、**短剧**、**网盘**、**小说**、**音乐**、**漫画**；协议另预留 **直播**）：
 
 - **常规插件订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json`
 - **B站单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin`
@@ -71,6 +71,7 @@
 | 网易云音乐 | `com.yingchuan.music.netease` | 音乐 | `1.0.1` | `plugins/music-netease.ycplugin` | 网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步 |
 | 酷狗音乐 | `com.yingchuan.music.kugou` | 音乐 | `1.0.1` | `plugins/music-kugou.ycplugin` | 酷狗音乐外部插件：搜歌、官方榜单、精准歌词、网页登录与音频解析 |
 | MangaDex | `com.yingchuan.comic.mangadex` | 漫画 | `1.0.1` | `plugins/comic-mangadex.ycplugin` | MangaDex 官方公开 API · 仅全年龄/轻度分级 · 中文与英文章节 |
+| Pixiv | `com.yingchuan.hp.pixiv` | 漫画 | `1.0.0` | `plugins/hp-pixiv.ycplugin` | 插画与漫画社区，默认全年龄安全内容，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可解锁个人订阅内容 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 包子漫画 | `com.yingchuan.comic.baozimh` | 漫画 | `1.0.1` | `plugins/comic-baozimh.ycplugin` | 国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退） |
 
 ## 采集站与混合订阅（`subscriptions/*.json`）
@@ -79,10 +80,10 @@
 
 | 分类 | 订阅地址 | 来源数 |
 | --- | --- | ---: |
-| 影视 | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 66 |
+| 影视 | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 63 |
 | 短剧 | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 0 |
 | 动漫 | [subscriptions/animation.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/animation.json) | 2 |
-| 未知 | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | 35 |
+| 未知 | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | 38 |
 
 当前共 **103 项订阅来源，全部默认启用**。数量和检测清单从四份 JSON 逐次生成，随来源新增、移除及名称变更更新。
 
@@ -92,7 +93,7 @@
 
 - `subscriptions/film-tv.json`、`subscriptions/short-drama.json`、`subscriptions/animation.json` 仅包含标准公开 HTTP/HTTPS MacCMS 采集接口（`plugins` 为空数组，`cms` 每项固定 `adult: false`）。
 - 每项 `cms` 来源包含 `key`、`name`、`api`、`adult`（仅未知分类为 `true`）及可选公开 `detail` 地址，不再包含 `disabled`、`adapter` 或 `native` 字段。
-- **[subscriptions/unknown.json](subscriptions/unknown.json)** 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供 **90 个 `18+` 直连 `yc1` 插件**（长视频 52 项、短剧 13 项、漫画 18 项、小说 7 项）与未知/成人 MacCMS 采集站，完整插件清单如下：
+- **[subscriptions/unknown.json](subscriptions/unknown.json)** 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供 **89 个 `18+` 直连 `yc1` 插件**（长视频 52 项、短剧 13 项、漫画 17 项、小说 7 项）与未知/成人 MacCMS 采集站，完整插件清单如下：
 
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -158,7 +159,7 @@
 | SWAG 短视频 | `com.yingchuan.hp.swag-shortvideo` | 短剧 | `1.0.1` | `plugins/hp-swag-shortvideo.ycplugin` | 台湾与日本成人短视频，支持原生播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Tik.porn | `com.yingchuan.hp.tikporn` | 短剧 | `1.0.1` | `plugins/hp-tikporn.ycplugin` | 竖屏短视频推荐，支持连续播放和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 肉视频短剧 | `com.yingchuan.hp.rouvideo-drama` | 短剧 | `1.0.1` | `plugins/hp-rouvideo-drama.ycplugin` | AI短剧，支持推荐、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| 超短剧 | `com.yingchuan.shortdrama.shanekids` | 短剧 | `1.0.0` | `plugins/shortdrama-shanekids.ycplugin` | 超短剧 · 短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。 |
+| 超短剧 | `com.yingchuan.shortdrama.shanekids` | 短剧 | `1.0.0` | `plugins/shortdrama-shanekids.ycplugin` | 超短剧 · 18+ AI色情与擦边短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。 |
 | 黄果短剧 | `com.yingchuan.huangguo` | 短剧 | `1.1.7` | `plugins/shortdrama-huangguo.ycplugin` | 黄果 AI 短剧：AI 站 + 视频站 + App 源三路子源，含成人内容，请确认已满 18 岁 |
 | 黄豆短剧 | `com.yingchuan.hp.huangdou` | 短剧 | `1.0.1` | `plugins/hp-huangdou.ycplugin` | AI短剧与漫剧，支持分类、排行、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 18comic 禁漫 | `com.yingchuan.comic.jm18comic` | 漫画 | `1.0.2` | `plugins/comic-jm18comic.ycplugin` | 18comic（禁漫天堂）中文成人漫画。自动轮换镜像（发布页 jmcomicgo.org），Cloudflare 在本插件独立的隐藏网页里验证，图片分段由 App 原生还原。 |
@@ -171,7 +172,6 @@
 | nhentai | `com.yingchuan.hp.nhentai` | 漫画 | `1.0.1` | `plugins/hp-nhentai.ycplugin` | 海量同人志，官方 API，支持标签语法与语言过滤 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | NudeCosplay | `com.yingchuan.hp.nudecosplay` | 漫画 | `1.0.2` | `plugins/hp-nudecosplay.ycplugin` | NudeCosplay（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | PixiBB | `com.yingchuan.hp.pixibb` | 漫画 | `1.0.2` | `plugins/hp-pixibb.ycplugin` | PixiBB（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| Pixiv | `com.yingchuan.hp.pixiv` | 漫画 | `1.0.0` | `plugins/hp-pixiv.ycplugin` | 插画与漫画社区，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可查看 R-18 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | pixivFANBOX | `com.yingchuan.hp.fanbox` | 漫画 | `1.0.0` | `plugins/hp-fanbox.ycplugin` | 创作者目录浏览，支持在搜索框输入创作者 ID 查看公开投稿图片与封面预览 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | PornPics | `com.yingchuan.hp.pornpics` | 漫画 | `1.0.1` | `plugins/hp-pornpics.ycplugin` | 国际写真图集，支持评分榜、热门、搜索与整套原图阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | yande.re | `com.yingchuan.hp.yandere` | 漫画 | `1.0.1` | `plugins/hp-yandere.ycplugin` | 成人插画图库，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
@@ -187,7 +187,7 @@
 | 禁忌书屋 | `com.yingchuan.hp.cool18` | 小说 | `1.0.0` | `plugins/hp-cool18.ycplugin` | 中文小说社区，支持推荐、热门、分类、搜索与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 色文网 | `com.yingchuan.hp.book18` | 小说 | `1.0.0` | `plugins/hp-book18.ycplugin` | 中文长篇与短篇小说，支持推荐、搜索、目录和正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 
-> 含 `18+` 标记的插件与采集站导入后默认隐藏，需在客户端开启显示成人/隐藏内容后展示；部分海外或受 Cloudflare 保护的站点需配合代理环境、导入浏览器会话或配置自建网关使用。全部 **113** 个插件包（23 常规 + 90 未知混合）的 `manifest.integrity.files` SHA-256 哈希均由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
+> 含 `18+` 标记的插件与采集站导入后默认隐藏，需在客户端开启显示成人/隐藏内容后展示；部分海外或受 Cloudflare 保护的站点需配合代理环境、导入浏览器会话或配置自建网关使用。全部 **113** 个插件包（24 常规 + 89 未知混合）的 `manifest.integrity.files` SHA-256 哈希均由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
 
 ### 来源仓库与原作者致谢（Attribution）
 
@@ -258,7 +258,7 @@ FFmpeg 下载与二进制身份均固定校验。检测 job 生成候选文件�
 
 ✅ 通过 · ❌ 失败 · ⚪ 未验证。封面和播放各抽查最多三个不同媒体；至少一个通过即通过，并保留各结果数量。封面仅检查 HEAD。每个播放样本只查一条线路的一集及一个有界片段；首帧通过不保证整片、其他线路、音轨或设备可播。
 
-### 影视（66 项）
+### 影视（63 项）
 
 | 站点 / 稳定键 | 目录 | 封面 | 搜索 | 能否播放 | 目录延迟 |
 | --- | --- | --- | --- | --- | ---: |
@@ -289,7 +289,6 @@ FFmpeg 下载与二进制身份均固定校验。检测 job 生成候选文件�
 | 红牛资源 · www.hongniuzy.com | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 豪华资源 · www.haohuazy.com | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 百度云资源 · bdzy1.com | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
-| CK资源 · api&#95;4 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 丫丫点播 · api&#95;9 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 最大点播 · api&#95;24 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 牛牛点播 · api&#95;28 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
@@ -312,7 +311,6 @@ FFmpeg 下载与二进制身份均固定校验。检测 job 生成候选文件�
 | 36 牛牛 · tvbox-ebc3f498b660108843cf05ef | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 360 采集 · tvbox-e86eec9ebd2867ab9a4c12be | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | OK资源 · tvbox-bcd6f62ea15b88740bf1128e | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
-| 火速资源 · tvbox-dfff5f69688040087c4fa032 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 柚子资源 · tvbox-99e23eb5ef9bf1b2ee32b40f | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 速播资源速博CJ · yszzq-156 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 厂长资源 · yszzq-252 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
@@ -323,7 +321,6 @@ FFmpeg 下载与二进制身份均固定校验。检测 job 生成候选文件�
 | 最大资源 · zuida.xyz | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 新芒果资源站 · yszzq-251 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 无水印资源网 · yszzq-243 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
-| 艾旦影视 · lovedan.net | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 吉吉资源 · caiji.jjzyapi.com | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 【不可用】都司资源 · tvbox-97e66eee0051b4370190faa1 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 【不可用】飘零资源 · p2100.net | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
@@ -331,8 +328,7 @@ FFmpeg 下载与二进制身份均固定校验。检测 job 生成候选文件�
 
 ### 短剧（0 项）
 
-| 站点 / 稳定键 | 目录 | 封面 | 搜索 | 能否播放 | 目录延迟 |
-| --- | --- | --- | --- | --- | ---: |
+当前无订阅来源。
 
 ### 动漫（2 项）
 
@@ -341,7 +337,7 @@ FFmpeg 下载与二进制身份均固定校验。检测 job 生成候选文件�
 | 魔都动漫 · caiji.moduapi.cc | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 魔都动漫资源采集网 · yszzq-181 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 
-### 未知（35 项）
+### 未知（38 项）
 
 | 站点 / 稳定键 | 目录 | 封面 | 搜索 | 能否播放 | 目录延迟 |
 | --- | --- | --- | --- | --- | ---: |
@@ -377,6 +373,9 @@ FFmpeg 下载与二进制身份均固定校验。检测 job 生成候选文件�
 | ckbh · tvbox-0cbc53f07e718c146dfc69fe | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 湿妹 · tvbox-14e6ae45581b8910065f099d | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 嘿嘿 · tvbox-753466b99afe3f1652e7a18c | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
+| CK资源 · api&#95;4 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
+| 火速资源 · tvbox-dfff5f69688040087c4fa032 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
+| 艾旦影视 · lovedan.net | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 【不可用】黄色资源 · huangseziy | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 【不可用】看看资源 · f-1.cc | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |
 | 【不可用】SouavZY · souavzyw.com | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | ⚪ 待检测 | — |

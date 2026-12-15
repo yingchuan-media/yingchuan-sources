@@ -7,7 +7,7 @@
     "author": {
       "name": "YingChuan"
     },
-    "description": "超短剧 · 短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。",
+    "description": "超短剧 · 18+ AI色情与擦边短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。",
     "type": "shortdrama",
     "adult": true,
     "language": [

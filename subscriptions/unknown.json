@@ -566,7 +566,7 @@
       "type": "shortdrama",
       "adult": true,
       "version": "1.0.0",
-      "description": "超短剧 · 短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。"
+      "description": "超短剧 · 18+ AI色情与擦边短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。"
     },
     {
       "id": "com.yingchuan.video.playav",
@@ -756,15 +756,6 @@
       "adult": true,
       "version": "1.0.0",
       "description": "哔咔同人漫画站，支持多线路分流、画质切换、排行榜、搜索与设置内账号管理 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
-    },
-    {
-      "id": "com.yingchuan.hp.pixiv",
-      "name": "Pixiv",
-      "manifest": "../plugins/hp-pixiv.ycplugin",
-      "type": "comic",
-      "adult": true,
-      "version": "1.0.0",
-      "description": "插画与漫画社区，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可查看 R-18 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
       "id": "com.yingchuan.hp.myfans",
@@ -1028,6 +1019,26 @@
       "key": "tvbox-753466b99afe3f1652e7a18c",
       "name": "嘿嘿",
       "api": "https://api.heiapi.cc/api.php/provide/vod/",
+      "adult": true
+    },
+    {
+      "key": "api_4",
+      "name": "CK资源",
+      "api": "https://ckzy.me/api.php/provide/vod",
+      "detail": "https://ckzy.me",
+      "adult": true
+    },
+    {
+      "key": "tvbox-dfff5f69688040087c4fa032",
+      "name": "火速资源",
+      "api": "https://api.huosuapi.cc/api.php/provide/vod",
+      "adult": true
+    },
+    {
+      "key": "lovedan.net",
+      "name": "艾旦影视",
+      "api": "https://lovedan.net/api.php/provide/vod",
+      "detail": "https://lovedan.net",
       "adult": true
     },
     {
