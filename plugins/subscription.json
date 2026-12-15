@@ -205,7 +205,7 @@
       "manifest": "shortdrama-duanjujui.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "短剧聚合站：首页/分类/搜索/详情/播放"
     },
     {

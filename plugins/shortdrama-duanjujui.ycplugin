@@ -3,9 +3,9 @@
     "schema": 1,
     "id": "com.yingchuan.shortdrama.duanjujui",
     "name": "短剧剧",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": {
-      "name": "linlemon519",
+      "name": "YingChuan",
       "contact": "https://github.com/linlemon519/idj-plugins"
     },
     "type": "shortdrama",
@@ -19,7 +19,10 @@
       "media": [
         "p.lztutu.com",
         "img.lzipic.com",
-        "lzv34.com"
+        "lzv34.com",
+        "*.lzv34.com",
+        "v.lzcdn34.com",
+        "*.lzcdn34.com"
       ]
     },
     "capabilities": [
