@@ -16,7 +16,7 @@
       "manifest": "../plugins/video-javgg.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.6",
+      "version": "1.0.7",
       "description": "JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情、HLS 播放与 SubtitleCat 中文字幕自动匹配，支持导入浏览器 Cookie 或配置自建网关/镜像地址。"
     },
     {
