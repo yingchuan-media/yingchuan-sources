@@ -331,8 +331,9 @@ def check(root):
     root = Path(root).resolve()
     plugins_dir = root / PLUGINS_DIR
     extra_referenced = set()
-    seen_ids = set()
-    extra_manifests = []
+    group_seen_ids = set()
+    adult_group_ids = set()
+    group_manifests = []
     subs_dir = root / "subscriptions"
     if subs_dir.is_dir():
         for sub_path in sorted(subs_dir.glob("*.json")):
@@ -349,22 +350,34 @@ def check(root):
                     expected_adult=expected_adult,
                 )
                 pid = manifest["id"]
-                if pid in seen_ids:
+                if pid in group_seen_ids:
                     raise ValueError(f"Duplicate plugin id across subscriptions: {pid}")
-                seen_ids.add(pid)
+                group_seen_ids.add(pid)
+                if expected_adult:
+                    adult_group_ids.add(pid)
                 extra_referenced.add(manifest_rel)
-                extra_manifests.append(manifest)
+                group_manifests.append(manifest)
 
     sub_path = root / SUBSCRIPTION_PATH
     if not sub_path.is_file() or sub_path.is_symlink():
         raise ValueError("Plugin subscription must be a regular repository file")
     document = read_json(sub_path, limit=SUBSCRIPTION_MAX_BYTES)
     manifests = validate_subscription(document, root, extra_referenced=extra_referenced)
+    unique_manifests = []
+    seen_unique = set()
     for manifest in manifests:
-        if manifest["id"] in seen_ids:
-            raise ValueError(f"Duplicate plugin id across subscriptions: {manifest['id']}")
-        seen_ids.add(manifest["id"])
-    return manifests + extra_manifests
+        pid = manifest["id"]
+        if pid in adult_group_ids:
+            raise ValueError(f"Duplicate plugin id across subscriptions: {pid}")
+        if pid not in seen_unique:
+            seen_unique.add(pid)
+            unique_manifests.append(manifest)
+    for manifest in group_manifests:
+        pid = manifest["id"]
+        if pid not in seen_unique:
+            seen_unique.add(pid)
+            unique_manifests.append(manifest)
+    return unique_manifests
 
 
 if __name__ == "__main__":

@@ -1,0 +1,33 @@
+{
+  "name": "映川 · 漫画",
+  "plugins": [
+    {
+      "id": "com.yingchuan.comic.mangadex",
+      "name": "MangaDex",
+      "manifest": "../plugins/comic-mangadex.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "MangaDex 官方公开 API · 仅全年龄/轻度分级 · 中文与英文章节"
+    },
+    {
+      "id": "com.yingchuan.comic.baozimh",
+      "name": "包子漫画",
+      "manifest": "../plugins/comic-baozimh.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退）"
+    },
+    {
+      "id": "com.yingchuan.hp.pixiv",
+      "name": "Pixiv",
+      "manifest": "../plugins/hp-pixiv.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "插画与漫画社区，默认全年龄安全内容，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可解锁个人订阅内容 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    }
+  ],
+  "cms": []
+}

@@ -100,6 +100,19 @@ class PluginTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     plugins.validate_bundle(bad_login)
 
+    def test_shared_regular_plugin_and_duplicate_group_plugin_rules(self):
+        manifests = plugins.check(self.root)
+        self.assertEqual(len(manifests), len({m["id"] for m in manifests}))
+
+        novel_path = self.root / "subscriptions" / "novel.json"
+        comic_path = self.root / "subscriptions" / "comic.json"
+        novel_doc = plugins.read_json(novel_path)
+        comic_doc = plugins.read_json(comic_path)
+        comic_doc["plugins"].append(copy.deepcopy(novel_doc["plugins"][0]))
+        comic_path.write_text(json.dumps(comic_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Duplicate plugin id across subscriptions"):
+            plugins.check(self.root)
+
 
 if __name__ == "__main__":
     unittest.main()

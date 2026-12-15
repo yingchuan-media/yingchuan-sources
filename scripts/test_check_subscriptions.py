@@ -53,8 +53,8 @@ class SubscriptionTests(unittest.TestCase):
     def sample(self):
         return self.documents["film-tv"]["cms"][0]
 
-    def test_four_current_subscriptions_pass(self):
-        self.assertEqual(self.validate()["sources"], 4)
+    def test_current_group_subscriptions_pass(self):
+        self.assertEqual(self.validate()["sources"], len(self.groups))
 
     def test_missing_group_is_rejected(self):
         self.validate()
@@ -83,9 +83,9 @@ class SubscriptionTests(unittest.TestCase):
 
     def test_inventory_additions_and_removals_update_counts(self):
         self.documents["film-tv"]["cms"].append({"key": "additional", "name": "Extra", "api": "https://other.example.test/vod", "adult": False})
-        self.assertEqual(self.validate()["sources"], 5)
-        self.documents["animation"]["cms"].clear()
-        self.assertEqual(self.validate()["groups"]["动漫"]["sources"], 0)
+        self.assertEqual(self.validate()["sources"], len(self.groups) + 1)
+        self.documents["comic"]["cms"].clear()
+        self.assertEqual(self.validate()["groups"]["漫画"]["sources"], 0)
 
     def test_duplicate_stable_key_is_rejected(self):
         self.documents["unknown"]["cms"] = [{"key": "film-tv", "name": "Other", "api": "https://different.example.test/vod", "adult": True}]
@@ -224,8 +224,8 @@ class SubscriptionTests(unittest.TestCase):
         for document in self.documents.values():
             document["cms"][0]["name"] = "Same source"
         result = self.validate()
-        self.assertEqual(result["sources"], 4)
-        self.assertEqual(len(result["duplicate_names"]["Same source"]), 4)
+        self.assertEqual(result["sources"], len(self.groups))
+        self.assertEqual(len(result["duplicate_names"]["Same source"]), len(self.groups))
 
     def test_subscription_plugins_validate_schema_and_adult_flag(self):
         bundle_name = "video-av01.ycplugin"

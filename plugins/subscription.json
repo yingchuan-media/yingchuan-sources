@@ -216,6 +216,87 @@
       "adult": false,
       "version": "1.0.0",
       "description": "插画与漫画社区，默认全年龄安全内容，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可解锁个人订阅内容 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.video.youtube",
+      "name": "YouTube",
+      "manifest": "video-youtube.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "YouTube 视频插件：推荐与多分类精选、关键词搜索与联想、视频详情与频道主页、多语言 WebVTT 字幕及高画质 DASH 双轨直连播放。"
+    },
+    {
+      "id": "com.yingchuan.music.ytmusic",
+      "name": "YouTube Music",
+      "manifest": "music-ytmusic.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "YouTube Music 音乐插件：搜歌、官方排行榜、推荐歌单、歌单详情、歌词获取与高码率音频直连播放。"
+    },
+    {
+      "id": "com.yingchuan.novel.qimao",
+      "name": "七猫免费小说",
+      "manifest": "novel-qimao.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "七猫免费小说官网（qimao.com）正版小说源：男女频榜单、全部分类书库、搜索、详情、目录与正文阅读"
+    },
+    {
+      "id": "com.yingchuan.novel.bilinovel",
+      "name": "哔哩轻小说",
+      "manifest": "novel-bilinovel.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "哔哩轻小说（bilinovel.com）中文轻小说源：排行榜、分类文库、搜索、分卷目录、自动拼接分页章节与插图"
+    },
+    {
+      "id": "com.yingchuan.novel.wikisource",
+      "name": "维基文库",
+      "manifest": "novel-wikisource.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "维基文库（zh.wikisource.org）公共领域中文古籍与古典名著阅读源，官方 MediaWiki API，自动简体中文转换"
+    },
+    {
+      "id": "com.yingchuan.novel.gutenberg",
+      "name": "古腾堡书库",
+      "manifest": "novel-gutenberg.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "古腾堡计划（Project Gutenberg）公共领域世界名著与中文经典阅读源，支持官方目录检索、自动分章与干净正文排版"
+    },
+    {
+      "id": "com.yingchuan.video.renren",
+      "name": "人人视频",
+      "manifest": "video-renren.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "人人视频（美剧/韩剧/日剧/电影/动漫）：精选频道、多维筛选、排行榜、搜索联想、多季选集、实时弹幕与评论、阿里云 CDN 播放；支持 App 扫码与 Token 登录及云端收藏/历史进度同步。"
+    },
+    {
+      "id": "com.yingchuan.video.douyin",
+      "name": "抖音",
+      "manifest": "video-douyin.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "抖音短视频与直播插件：免登录刷推荐流、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与弹幕；支持网页/Cookie 登录同步账号资料、观看历史、我的关注、我的喜欢、我的收藏与稍后再看。"
+    },
+    {
+      "id": "com.yingchuan.music.ximalaya",
+      "name": "喜马拉雅",
+      "manifest": "music-ximalaya.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "喜马拉雅有声书与播客插件：热门分类专辑、官方有声榜单、声音检索、专辑选集、单集文稿查看与公开音频直连；支持喜马拉雅 App 扫码/Cookie 登录及云端订阅专辑同步。"
     }
   ]
 }

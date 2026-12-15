@@ -285,10 +285,10 @@ class HealthTests(unittest.TestCase):
                     contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(health.main(), 0)
             report = (root / "README.md").read_text(encoding="utf-8")
-            self.assertIn("共 4 项", report)
+            self.assertIn(f"共 {len(groups)} 项", report)
             self.assertIn("Keep manual instructions", report)
-            self.assertEqual(report.count("✅ 有效目录"), 4)
-            self.assertEqual(report.count("未安装 FFmpeg，未验证首帧"), 4)
+            self.assertEqual(report.count("✅ 有效目录"), len(groups))
+            self.assertEqual(report.count("未安装 FFmpeg，未验证首帧"), len(groups))
             self.assertEqual({path: path.read_bytes() for path in before}, before)
             self.assertNotIn("Keep manual instructions", (root / "summary.md").read_text(encoding="utf-8"))
 
@@ -298,15 +298,15 @@ class HealthTests(unittest.TestCase):
             path.write_text(health.INVENTORY_START + "\nold inventory\n" + health.INVENTORY_END + "\n", encoding="utf-8")
             first = [("film-tv", "old", {"name": "Removed"}), ("film-tv", "keep", {"name": "Kept"})]
             health.write_report(path, [health.initial_result(*row) for row in first], "first", "none", None, first)
-            current = [("animation", "new", {"name": "Added"})]
+            current = [("comic", "new", {"name": "Added"})]
             health.write_report(path, [health.initial_result(*row) for row in current], "second", "none", None, current)
             text = path.read_text(encoding="utf-8")
         self.assertNotIn("Removed", text)
         self.assertNotIn("Kept", text)
         self.assertIn("Added", text)
-        self.assertIn("动漫（1 项）", text)
+        self.assertIn("漫画（1 项）", text)
         self.assertIn("影视（0 项）", text)
-        self.assertIn("1 项订阅来源", text)
+        self.assertIn("1 项采集站来源", text)
 
     def test_native_results_are_validated_and_not_inferred_from_http(self):
         payload = {field: {"status": "ok", "message": "Native", "ms": 12} for field in health.FIELDS}

@@ -393,6 +393,19 @@
       "adult": false
     },
     {
+      "key": "caiji.moduapi.cc",
+      "name": "魔都动漫",
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "detail": "https://caiji.moduapi.cc",
+      "adult": false
+    },
+    {
+      "key": "yszzq-181",
+      "name": "魔都动漫资源采集网",
+      "api": "https://www.mdzyapi.com/api.php/provide/vod/at/xml/",
+      "adult": false
+    },
+    {
       "key": "tvbox-97e66eee0051b4370190faa1",
       "name": "【不可用】都司资源",
       "api": "http://y.ds05.cn/zyapi.php",

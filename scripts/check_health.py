@@ -483,7 +483,7 @@ def inventory_report(sites):
         count = sum(candidate == group for candidate, _, _ in sites)
         address = f"https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/{group}.json"
         lines.append(f"| {name} | [subscriptions/{group}.json]({address}) | {count} |")
-    lines += ["", f"当前共 **{len(sites)} 项订阅来源，全部默认启用**。数量和检测清单从四份 JSON 逐次生成，随来源新增、移除及名称变更更新。", "", INVENTORY_END]
+    lines += ["", f"当前共 **{len(sites)} 项采集站来源，全部默认启用**。数量和检测清单从 {len(GROUPS)} 份订阅 JSON 逐次生成，随来源新增、移除及名称变更更新。", "", INVENTORY_END]
     return "\n".join(lines)
 
 
@@ -548,7 +548,7 @@ def prepare_publication(root, destination, rows, checked_at, decoder_version, su
 
 
 def main():
-    parser = argparse.ArgumentParser(description="检测四份站源订阅，更新 README 或生成发布候选。")
+    parser = argparse.ArgumentParser(description="检测站源订阅，更新 README 或生成发布候选。")
     parser.add_argument("--initialize", action="store_true", help="仅生成未检测表格，不访问网络")
     parser.add_argument("--workers", type=int, choices=range(1, 9), default=6)
     parser.add_argument("--timeout", type=int, choices=range(2, 16), default=8)

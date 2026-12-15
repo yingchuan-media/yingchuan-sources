@@ -18,8 +18,15 @@ SCHEDULE_TZ = datetime.timezone(datetime.timedelta(hours=8))
 GROUPS = {
     "film-tv": "影视",
     "short-drama": "短剧",
-    "animation": "动漫",
+    "novel": "小说",
+    "music": "音乐",
+    "comic": "漫画",
     "unknown": "未知",
+}
+TYPED_PLUGIN_GROUPS = {
+    "novel": "novel",
+    "music": "music",
+    "comic": "comic",
 }
 NAME_BLOCKS = re.compile(r"\[[^\[\]]*\]|［[^［］]*］|【[^【】]*】|\([^()]*\)|（[^（）]*）")
 NAME_LATENCY = re.compile(
@@ -195,7 +202,7 @@ def check(root=ROOT):
     )
     allowed = expected | {HEALTH_ARCHIVE, CATALOG_PATH, PLUGIN_SUBSCRIPTION_PATH}
     if actual != allowed:
-        raise ValueError(f"Expected four subscriptions, builtin configuration, plugin subscription and {HEALTH_ARCHIVE}; missing={sorted(allowed - actual)}, extra={sorted(actual - allowed)}")
+        raise ValueError(f"Expected configured subscriptions, builtin configuration, plugin subscription and {HEALTH_ARCHIVE}; missing={sorted(allowed - actual)}, extra={sorted(actual - allowed)}")
     check_builtins(root)
     check_plugins(root)
     read_archive(root)
@@ -214,6 +221,7 @@ def check(root=ROOT):
                 or not isinstance(document["cms"], list)):
             raise ValueError("Invalid subscription envelope")
         group_plugins = document["plugins"]
+        expected_plugin_type = TYPED_PLUGIN_GROUPS.get(group)
         for entry in group_plugins:
             _, manifest = validate_plugin_entry(
                 entry,
@@ -221,6 +229,8 @@ def check(root=ROOT):
                 allow_parent_prefix=True,
                 expected_adult=(group == "unknown"),
             )
+            if expected_plugin_type and manifest["type"] != expected_plugin_type:
+                raise ValueError(f"Plugin type must match subscription group {group}: {manifest['id']}")
             pid = manifest["id"]
             if pid in plugin_ids:
                 raise ValueError(f"Duplicate plugin across subscriptions: {pid}")
