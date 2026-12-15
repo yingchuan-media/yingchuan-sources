@@ -277,7 +277,7 @@
       "manifest": "../plugins/video-pornhub.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Pornhub · HLS 1080P/720P/480P（需代理）"
     },
     {
@@ -304,7 +304,7 @@
       "manifest": "../plugins/hp-soop.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "韩国性感舞蹈与比基尼直播，按原站标签筛选 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -349,7 +349,7 @@
       "manifest": "../plugins/hp-tubesafari.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -376,7 +376,7 @@
       "manifest": "../plugins/hp-xlovecam.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -394,7 +394,7 @@
       "manifest": "../plugins/hp-ixxx.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -556,7 +556,7 @@
       "manifest": "../plugins/video-kanju-adult.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "kanju.ai 午夜剧场（伦理区）：动态片单、伦理影片多维筛选（地区/年份/排序/动漫分类）、搜索与历史片单。"
     },
     {
@@ -583,7 +583,7 @@
       "manifest": "../plugins/video-fcjav.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "FCJav 直连视频插件：支持最新/去码/无码流出/素人等分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。"
     },
     {
