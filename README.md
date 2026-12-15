@@ -58,7 +58,7 @@
 | SUB影视 | `com.yingchuan.shortdrama.subvod` | 短剧 | `1.1.3` | `plugins/shortdrama-subvod.ycplugin` | 短剧聚合站：首页、分类、搜索、详情、播放 |
 | 短剧TV | `com.yingchuan.shortdrama.duanjutv` | 短剧 | `1.0.0` | `plugins/shortdrama-duanjutv.ycplugin` | 短剧聚合站：分类/搜索/详情/播放 |
 | 短剧剧 | `com.yingchuan.shortdrama.duanjujui` | 短剧 | `1.0.0` | `plugins/shortdrama-duanjujui.ycplugin` | 短剧聚合站：首页/分类/搜索/详情/播放 |
-| 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.30` | `plugins/shortdrama-hongguo.ycplugin` | 红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步；漫画、普通小说与经典动态分类、榜单和栏目分页阅读，共用一个登录入口 |
+| 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.31` | `plugins/shortdrama-hongguo.ycplugin` | 红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步；漫画、普通小说与经典动态分类、榜单和栏目分页阅读，共用一个登录入口 |
 | 115网盘 | `com.yingchuan.cloud.115` | 网盘 | `1.0.1` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。 |
 | UC网盘 | `com.yingchuan.cloud.uc` | 网盘 | `1.0.1` | `plugins/cloud-uc.ycplugin` | UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。 |
 | 夸克网盘 | `com.yingchuan.cloud.quark` | 网盘 | `1.0.1` | `plugins/cloud-quark.ycplugin` | 夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。 |
