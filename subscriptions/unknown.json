@@ -583,7 +583,7 @@
       "manifest": "../plugins/video-fcjav.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "FCJav 直连视频插件：支持最新/去码/无码流出/素人等分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。"
     },
     {

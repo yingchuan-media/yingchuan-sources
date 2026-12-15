@@ -124,7 +124,7 @@
 | CamwhoresBay 亚洲录播 | `com.yingchuan.hp.camwhoresbay-recording` | 长视频 | `1.0.1` | `plugins/hp-camwhoresbay-recording.ycplugin` | 韩国、日本与中国主播录播，支持搜索和 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Eporner | `com.yingchuan.video.eporner` | 长视频 | `1.0.0` | `plugins/video-eporner.ycplugin` | Eporner · 官方公开 API · HLS + MP4 多画质 |
 | EroASMR | `com.yingchuan.hp.eroasmr` | 长视频 | `1.0.1` | `plugins/hp-eroasmr.ycplugin` | 真人 ASMR 视频，支持浏览和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| FCJav | `com.yingchuan.video.fcjav` | 长视频 | `1.0.2` | `plugins/video-fcjav.ycplugin` | FCJav 直连视频插件：支持最新/去码/无码流出/素人等分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。 |
+| FCJav | `com.yingchuan.video.fcjav` | 长视频 | `1.0.3` | `plugins/video-fcjav.ycplugin` | FCJav 直连视频插件：支持最新/去码/无码流出/素人等分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。 |
 | Hanime.tv | `com.yingchuan.hp.hanime` | 长视频 | `1.0.1` | `plugins/hp-hanime.ycplugin` | 里番目录、排行与搜索；支持应用内多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Hanime1 | `com.yingchuan.video.hanime1` | 长视频 | `1.0.1` | `plugins/video-hanime1.ycplugin` | Hanime1.me · 里番 / 泡面番 / 3DCG（MP4 直链，常需 Cloudflare 验证） |
 | Hentai ASMR | `com.yingchuan.hp.hentaiasmr` | 长视频 | `1.0.0` | `plugins/hp-hentaiasmr.ycplugin` | 音声 / ASMR 站点，支持浏览、搜索、多音轨目录与字幕播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
