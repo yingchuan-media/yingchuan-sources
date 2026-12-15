@@ -191,14 +191,16 @@
 
 ### 来源仓库与原作者致谢（Attribution）
 
-本仓库尊重每一位开源社区与插件作者的劳动成果，所有改编或收录的插件均在各自 `manifest.author` 与描述中明确保留原作者及来源仓库信息：
+本仓库尊重每一位开源社区与插件作者的劳动成果。直接收录自上游仓库、未做代码改动的插件完整保留原作者署名（`manifest.author`）；仅由映川团队原创开发或做过代码修改/增强的插件标注为 `YingChuan`：
 
 | 来源 / 作者 | 仓库链接 | 收录范围与说明 |
 | --- | --- | --- |
 | **twobirdsfly / Hentai-Park** | https://github.com/twobirdsfly/Hentai-Park | `plugins/hp-*.ycplugin`（共 64 个 `com.yingchuan.hp.*` 插件）：基于 `Hentai-Park` 开源项目的站点解析规则适配封装为 `yc1` 格式（覆盖长视频、直播/录播、音声/ASMR、吃瓜图文视频流、短剧、漫画/写真/创作者与中英文小说），完整保留原作者及仓库链接。 |
-| **s949492225（syiyi）** | https://github.com/s949492225/91porn | `plugins/video-91porn.ycplugin`（`com.yingchuan.video.91porn`）：91Porn 视频源插件源码与维护版本，支持登录、最近加精与当前最热播放解析。 |
-| **s949492225（911爆料）** | https://github.com/s949492225/911bl | `plugins/video-911bl.ycplugin`（`com.yingchuan.video.911bl`）：911爆料独立插件，支持主分类、单一列表流、滚动分页、图文视频混排详情、二级列表、HLS 多线路播放与广告过滤。 |
-| **YingChuan 社区维护** | https://github.com/yingchuan-media/yingchuan-sources | 视频与直播（B站、影视、看剧AI、虎牙/斗鱼/网易CC直播、AV01、JAVGG、PlayAV、FCJav、JavCT、探花视频、634影视等）、短剧（红果短剧、黄果短剧、SUB影视、短剧TV、短剧剧、超短剧）、网盘（夸克/UC/百度/阿里/115）、小说（番茄小说，内置 `openfanqie` MIT 搜索协议模块）、音乐（网易云、汽水、QQ、酷狗、全平台音乐）及漫画（包子漫画、MangaDex、漫蛙、18comic 等）。 |
+| **my-name-is-alan / idj-plugins（iDuanJu / i短剧 / YG）** | https://github.com/my-name-is-alan/idj-plugins | 直接收录且未改动源码的插件保留原作者署名：`iDuanJu`（黄果短剧、超短剧、看剧AI、看剧AI·午夜剧场、探花视频、番茄小说、网易云/汽水/QQ音乐、MangaDex、包子漫画）、`i短剧`（Eporner、Pornhub、RedTube、XNXX、XVideos、YouPorn、Manga18fx）、`YG`（634影视）。 |
+| **linlemon519** | https://github.com/linlemon519/idj-plugins | `shortdrama-subvod.ycplugin`（SUB影视）、`shortdrama-duanjutv.ycplugin`（短剧TV）、`shortdrama-duanjujui.ycplugin`（短剧剧），完整保留原作者署名。 |
+| **s949492225（syiyi）** | https://github.com/s949492225/91porn | `plugins/video-91porn.ycplugin`（`com.yingchuan.video.91porn`）：91Porn 视频源插件源码与维护版本，完整保留原作者署名。 |
+| **s949492225（911爆料）** | https://github.com/s949492225/911bl | `plugins/video-911bl.ycplugin`（`com.yingchuan.video.911bl`）：911爆料独立插件，完整保留原作者署名。 |
+| **YingChuan 社区维护（原创 / 深度修改）** | https://github.com/yingchuan-media/yingchuan-sources | 映川原创插件（B站、影视、虎牙/斗鱼/网易CC直播、AV01、JAVGG、PlayAV、FCJav、JavCT、夸克/UC/百度/阿里/115网盘）及经过代码增强修改的插件（红果短剧、全平台音乐、酷狗音乐、MissAV、Jable、Hanime1、HQPorner、18comic 禁漫、Komikindo、漫蛙漫画）。 |
 
 ## 旧版内置站源兼容配置
 

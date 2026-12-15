@@ -5,7 +5,8 @@
     "name": "超短剧",
     "version": "1.0.0",
     "author": {
-      "name": "YingChuan"
+      "name": "iDuanJu",
+      "contact": "https://tvriyv.shanekids.com"
     },
     "description": "超短剧 · 18+ AI色情与擦边短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。",
     "type": "shortdrama",

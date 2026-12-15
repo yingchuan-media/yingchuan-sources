@@ -5,7 +5,8 @@
     "name": "SUB影视",
     "version": "1.1.3",
     "author": {
-      "name": "YingChuan"
+      "name": "linlemon519",
+      "contact": "https://github.com/linlemon519/idj-plugins"
     },
     "type": "shortdrama",
     "adult": false,

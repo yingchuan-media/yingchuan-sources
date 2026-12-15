@@ -5,7 +5,8 @@
     "name": "短剧剧",
     "version": "1.0.0",
     "author": {
-      "name": "YingChuan"
+      "name": "linlemon519",
+      "contact": "https://github.com/linlemon519/idj-plugins"
     },
     "type": "shortdrama",
     "adult": false,

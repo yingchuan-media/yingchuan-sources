@@ -5,7 +5,8 @@
     "name": "看剧AI",
     "version": "1.0.2",
     "author": {
-      "name": "YingChuan"
+      "name": "iDuanJu",
+      "contact": "https://kanju.ai/"
     },
     "description": "kanju.ai 影视聚合源：推荐/分类/多维筛选/搜索/联想/详情/4K及官方多线路解析播放与分片弹幕。",
     "type": "video",

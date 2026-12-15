@@ -5,7 +5,8 @@
     "name": "看剧AI · 午夜剧场",
     "version": "1.0.3",
     "author": {
-      "name": "YingChuan"
+      "name": "iDuanJu",
+      "contact": "https://kanju.ai/"
     },
     "description": "kanju.ai 午夜剧场（伦理区）：动态片单、伦理影片多维筛选（地区/年份/排序/动漫分类）、搜索与历史片单。",
     "type": "video",
