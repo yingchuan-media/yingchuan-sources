@@ -594,6 +594,222 @@
       "adult": true,
       "version": "1.0.1",
       "description": "JavCT 直连视频插件：支持有码/无码/中文字幕/素人分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。"
+    },
+    {
+      "id": "com.yingchuan.hp.cool18",
+      "name": "禁忌书屋",
+      "manifest": "../plugins/hp-cool18.ycplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "中文小说社区，支持推荐、热门、分类、搜索与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.book18",
+      "name": "色文网",
+      "manifest": "../plugins/hp-book18.ycplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "中文长篇与短篇小说，支持推荐、搜索、目录和正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.canovel",
+      "name": "CA情色小说",
+      "manifest": "../plugins/hp-canovel.ycplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "中文长篇与短篇小说，支持分类、搜索、分页合并与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.story69",
+      "name": "69成人小说网",
+      "manifest": "../plugins/hp-story69.ycplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "繁体中文小说站，支持最新列表、分类筛选与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.literotica",
+      "name": "Literotica",
+      "manifest": "../plugins/hp-literotica.ycplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "英文情色小说社区，支持排行、分类、搜索与多页正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.lushstories",
+      "name": "Lush Stories",
+      "manifest": "../plugins/hp-lushstories.ycplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "英文原创短篇小说站，支持推荐、最新、分类、搜索与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.storiesonline",
+      "name": "StoriesOnline",
+      "manifest": "../plugins/hp-storiesonline.ycplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "英文长篇连载小说社区，支持推荐、排行、分类、搜索与多章节阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.hentaiasmr",
+      "name": "Hentai ASMR",
+      "manifest": "../plugins/hp-hentaiasmr.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "音声 / ASMR 站点，支持浏览、搜索、多音轨目录与字幕播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.asmrhoney",
+      "name": "ASMRHoney",
+      "manifest": "../plugins/hp-asmrhoney.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "ASMR 视频与音声合集站，支持分区筛选、搜索、多音轨与字幕播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.jasmr",
+      "name": "JASMR",
+      "manifest": "../plugins/hp-jasmr.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "日语同人音声与 ASMR 站点，支持筛选、搜索与在线播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.asmrmoon",
+      "name": "ASMR Moon",
+      "manifest": "../plugins/hp-asmrmoon.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "多语种同人音声归档站，支持中/日/英分区、搜索与多音轨播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.asmrgay",
+      "name": "ASMR Gay",
+      "manifest": "../plugins/hp-asmrgay.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "同人音声归档站，支持分类浏览、搜索与多音轨在线播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.literotica-audio",
+      "name": "Literotica Audio",
+      "manifest": "../plugins/hp-literotica-audio.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Literotica 英文有声故事站，支持分类、搜索与音频在线播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.feedheiliao",
+      "name": "黑料网",
+      "manifest": "../plugins/hp-feedheiliao.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "吃瓜爆料资讯流，支持自动域名解析、正文图文 AES 解密与内嵌多视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.feedmrds",
+      "name": "每日大赛",
+      "manifest": "../plugins/hp-feedmrds.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "吃瓜爆料资讯流，支持自动域名解析、正文图文 AES 解密与内嵌多视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.feed51cg",
+      "name": "51吃瓜网",
+      "manifest": "../plugins/hp-feed51cg.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "51吃瓜图文视频资讯流，支持分类搜索、正文图文 AES 解密与内嵌多视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.xiuren",
+      "name": "秀人网",
+      "manifest": "../plugins/hp-xiuren.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "高清写真图集站，支持热门排行、分类筛选、搜索与多页原图浏览 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.pica",
+      "name": "哔咔漫画",
+      "manifest": "../plugins/hp-pica.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "哔咔同人漫画站，支持多线路分流、画质切换、排行榜、搜索与设置内账号管理 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.pixiv",
+      "name": "Pixiv",
+      "manifest": "../plugins/hp-pixiv.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "插画与漫画社区，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可查看 R-18 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.myfans",
+      "name": "myfans.jp",
+      "manifest": "../plugins/hp-myfans.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "创作者内容社区，支持精选、排行榜、搜索、图文展示与公开/试看视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.fanbox",
+      "name": "pixivFANBOX",
+      "manifest": "../plugins/hp-fanbox.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "创作者目录浏览，支持在搜索框输入创作者 ID 查看公开投稿图片与封面预览 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.stripchat-asia",
+      "name": "Stripchat 亚洲直播",
+      "manifest": "../plugins/hp-stripchat-asia.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "亚洲区公开直播列表，支持在线 HLS 直播流播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.sinparty",
+      "name": "SinParty",
+      "manifest": "../plugins/hp-sinparty.ycplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "公开直播列表，支持热门房间浏览与 HLS 直播流播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.hp.fansly",
+      "name": "Fansly",
+      "manifest": "../plugins/hp-fansly.ycplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "创作者竖屏短视频推荐与搜索，支持公开视频播放与账号登录 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     }
   ],
   "cms": [
