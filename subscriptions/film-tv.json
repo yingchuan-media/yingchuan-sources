@@ -45,10 +45,6 @@
       "name": "11 暴风",
       "api": "http://by.bfzyapi.com/api.php/provide/vod"
     },
-    "tvbox-dfaa8e71bccb3d910803980d": {
-      "name": "43 HG",
-      "api": "https://hong.hgyx.vip/api.php/provide/vod"
-    },
     "tyyszy.com": {
       "name": "天涯影视",
       "api": "https://tyyszy.com/api.php/provide/vod",
@@ -486,8 +482,25 @@
       "api": "https://caiji.jjzyapi.com/api.php/provide/vod/",
       "detail": ""
     },
+    "tvbox-34d17442bc922533c0aebc04": {
+      "name": "无尽CC",
+      "api": "https://api.wujinapi.cc/api.php/provide/vod"
+    },
+    "bdzy1.com": {
+      "name": "百度云资源",
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
+      "detail": "https://bdzy1.com"
+    },
+    "yszzq-252": {
+      "name": "厂长资源",
+      "api": "https://api.changzhang.tv/api.php/provide/vod/"
+    },
+    "tvbox-dfaa8e71bccb3d910803980d": {
+      "name": "【不可用】43 HG",
+      "api": "https://hong.hgyx.vip/api.php/provide/vod"
+    },
     "hanxiaoquan": {
-      "name": "韩小圈",
+      "name": "【不可用】韩小圈",
       "api": "https://www.jennyhow.com",
       "adapter": "hanxiaoquan",
       "native": {
@@ -523,23 +536,10 @@
         ]
       }
     },
-    "tvbox-34d17442bc922533c0aebc04": {
-      "name": "无尽CC",
-      "api": "https://api.wujinapi.cc/api.php/provide/vod"
-    },
-    "bdzy1.com": {
-      "name": "百度云资源",
-      "api": "https://api.apibdzy.com/api.php/provide/vod",
-      "detail": "https://bdzy1.com"
-    },
     "lovedan.net": {
-      "name": "艾旦影视",
+      "name": "【不可用】艾旦影视",
       "api": "https://lovedan.net/api.php/provide/vod",
       "detail": "https://lovedan.net"
-    },
-    "yszzq-252": {
-      "name": "厂长资源",
-      "api": "https://api.changzhang.tv/api.php/provide/vod/"
     },
     "p2100.net": {
       "name": "【不可用】飘零资源",
