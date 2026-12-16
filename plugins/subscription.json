@@ -7,7 +7,7 @@
       "manifest": "video-bilibili.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.4.4",
+      "version": "1.4.5",
       "description": "B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、UP主头像与主页投稿、实时弹幕与评论查看、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。"
     },
     {
@@ -16,7 +16,7 @@
       "manifest": "video-youtube.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "YouTube 视频插件：推荐与多分类精选、关键词搜索与联想、视频详情与频道主页、多语言 WebVTT 字幕及高画质 DASH 双轨直连播放。"
     },
     {
@@ -25,7 +25,7 @@
       "manifest": "video-douyin.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "抖音短视频与直播插件：免登录刷推荐流、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与弹幕；支持网页/Cookie 登录同步账号资料、观看历史、我的关注、我的喜欢、我的收藏与稍后再看。"
     },
     {
@@ -79,7 +79,7 @@
       "manifest": "shortdrama-hongguo.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "2.0.31",
+      "version": "2.0.32",
       "description": "红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步；漫画、普通小说与经典动态分类、榜单和栏目分页阅读，共用一个登录入口"
     },
     {
