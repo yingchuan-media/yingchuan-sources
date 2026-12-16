@@ -1,5 +1,33 @@
 {
   "name": "映川 · 短剧",
-  "plugins": [],
+  "plugins": [
+    {
+      "id": "com.yingchuan.shortdrama.subvod",
+      "name": "SUB影视",
+      "manifest": "../plugins/shortdrama-subvod.ycplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.1.4",
+      "description": "短剧聚合站：首页、分类、搜索、详情、播放"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.duanjutv",
+      "name": "短剧TV",
+      "manifest": "../plugins/shortdrama-duanjutv.ycplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "短剧聚合站：分类/搜索/详情/播放"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.duanjujui",
+      "name": "短剧剧",
+      "manifest": "../plugins/shortdrama-duanjujui.ycplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "短剧聚合站：首页/分类/搜索/详情/播放"
+    }
+  ],
   "cms": []
 }
