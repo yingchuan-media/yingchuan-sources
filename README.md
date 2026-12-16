@@ -69,7 +69,7 @@
 | 喜马拉雅 | `com.yingchuan.music.ximalaya` | 音乐 | `1.0.0` | `plugins/music-ximalaya.ycplugin` | 喜马拉雅有声书与播客插件：热门分类专辑、官方有声榜单、声音检索、专辑选集、单集文稿查看与公开音频直连；支持喜马拉雅 App 扫码/Cookie 登录及云端订阅专辑同步。 |
 | 包子漫画 | `com.yingchuan.comic.baozimh` | 漫画 | `1.0.1` | `plugins/comic-baozimh.ycplugin` | 国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退） |
 | MangaDex | `com.yingchuan.comic.mangadex` | 漫画 | `1.0.1` | `plugins/comic-mangadex.ycplugin` | MangaDex 官方公开 API · 仅全年龄/轻度分级 · 中文与英文章节 |
-| Pixiv | `com.yingchuan.hp.pixiv` | 漫画 | `1.0.0` | `plugins/hp-pixiv.ycplugin` | 插画与漫画社区，默认全年龄安全内容，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可解锁个人订阅内容 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| Pixiv | `com.yingchuan.hp.pixiv` | 漫画 | `1.0.1` | `plugins/hp-pixiv.ycplugin` | 插画与漫画社区，默认全年龄安全内容，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可解锁个人订阅内容 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 番茄小说 | `com.yingchuan.novel.fanqie` | 小说 | `1.0.1` | `plugins/novel-fanqie.ycplugin` | 番茄小说官网（fanqienovel.com）只读源：书城推荐、排行榜、详情、目录与正文；正文的字体混淆在插件内解码 |
 | 七猫免费小说 | `com.yingchuan.novel.qimao` | 小说 | `1.0.1` | `plugins/novel-qimao.ycplugin` | 七猫免费小说官网（qimao.com）正版小说源：男女频榜单、全部分类书库、搜索、详情、目录与正文阅读 |
 | 哔哩轻小说 | `com.yingchuan.novel.bilinovel` | 小说 | `1.0.0` | `plugins/novel-bilinovel.ycplugin` | 哔哩轻小说（bilinovel.com）中文轻小说源：排行榜、分类文库、搜索、分卷目录、自动拼接分页章节与插图 |

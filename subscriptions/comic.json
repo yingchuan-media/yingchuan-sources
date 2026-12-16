@@ -25,7 +25,7 @@
       "manifest": "../plugins/hp-pixiv.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "插画与漫画社区，默认全年龄安全内容，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可解锁个人订阅内容 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     }
   ],
