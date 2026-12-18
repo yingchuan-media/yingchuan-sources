@@ -16,7 +16,7 @@
       "manifest": "video-youtube.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.7",
       "description": "YouTube 视频插件：推荐与多分类精选、关键词搜索与联想、视频详情与频道主页、多语言 WebVTT 字幕及高画质 DASH 双轨直连播放。"
     },
     {
