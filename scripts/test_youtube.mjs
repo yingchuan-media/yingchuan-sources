@@ -10,7 +10,7 @@ const stream = {
   videoDetails: {title: '测试视频'},
   streamingData: {formats: [{url: 'https://test.googlevideo.com/demo', height: 720}]},
 };
-function fixture({watch = denied, player = denied, menu = {}, manifest = "", manifestStatus = 200, loggedIn = true, config = {}} = {}) {
+function fixture({watch = denied, player = denied, menu = {}, initial = null, manifest = "", manifestStatus = 200, loggedIn = true, config = {}} = {}) {
   const requests = [];
   const logs = [];
   let cookie = 'SID=fixture; SAPISID=fixture';
@@ -20,10 +20,14 @@ function fixture({watch = denied, player = denied, menu = {}, manifest = "", man
     error: (code, message) => Object.assign(new Error(message), {code}),
     http: {request: async req => {
       requests.push(req);
-      if (req.url.startsWith('https://manifest.googlevideo.com/')) return {status: manifestStatus, body:manifest};
+      if (req.url.startsWith('https://manifest.googlevideo.com/')) {
+        if (typeof manifest === 'function') return manifest(req);
+        return {status: manifestStatus, body:manifest};
+      }
       if (req.url.includes('/watch?')) {
         const cfg = {LOGGED_IN: loggedIn, SESSION_INDEX: 2, ...config};
-        return {status: 200, body: 'ytcfg.set(' + JSON.stringify(cfg) + ');var ytInitialPlayerResponse = ' + JSON.stringify(watch) + ';'};
+        return {status: 200, body: 'ytcfg.set(' + JSON.stringify(cfg) + ');var ytInitialPlayerResponse = ' + JSON.stringify(watch) + ';' +
+          (initial ? 'var ytInitialData = ' + JSON.stringify(initial) + ';' : '')};
       }
       if (req.url.includes('/next?')) {
         return {status: 200, body: {videoPrimaryInfoRenderer: {title: {simpleText: '测试视频'}}}};
@@ -310,4 +314,136 @@ test('unknown script revisions are omitted and no remote script is run by the pl
   const f = fixture({watch:stream, config: {PLAYER_JS_URL:'/s/player/../bad/base.js'}});
   assert.equal((await f.plugin.play({id})).youtubePlayerId, undefined);
   assert.equal(f.requests.length, 1);
+});
+
+const sabrOnly = {...watchOnly, streamingData: {
+  serverAbrStreamingUrl: 'https://test.googlevideo.com/private',
+  adaptiveFormats: Array.from({length:34}, (_, itag) => ({itag})),
+  formats: [{height:360, url:'https://test.googlevideo.com/360.mp4?n=fixture'}],
+}};
+
+test('fresh desktop runtimes share one authenticated watch request and request HLS for SABR', async () => {
+  const d = fixture({watch:sabrOnly, initial:{contents:{}}, config:webCfg});
+  const detail = await d.plugin.detail({id, _ycWatch:true});
+  assert.equal(d.requests.length, 1);
+  assert.equal(detail._ycWatch.video,id);
+  const p = fixture({player:sparse, manifest:hls});
+  const {streams} = await p.plugin.play({id, _ycWatch:detail._ycWatch});
+  assert.equal(p.requests.length,2);
+  const [player, playlist] = p.requests;
+  assert.ok(player.url.includes('/player?'));
+  assert.equal(player.headers['X-YouTube-Client-Version'],webCfg.INNERTUBE_CONTEXT.client.clientVersion);
+  assert.equal(playlist.omitCookies,true);
+  assert.ok(streams.some(s => s.name==='1080P60 · HLS'));
+  assert.ok(streams.some(s => s.name==='360P · MP4 兼容' && s.headers['User-Agent']===ua));
+  assert.doesNotMatch(p.logs.join(' '), /SID=|fixture|visitor|private|https:/);
+});
+
+test('desktop handoff is opt-in and discarded after a change of video or account', async () => {
+  const normal = await fixture({watch:sabrOnly}).plugin.detail({id});
+  assert.equal(normal._ycWatch, undefined);
+  const detail = await fixture({watch:sabrOnly}).plugin.detail({id, _ycWatch:true});
+  for (const change of ['video', 'account']) {
+    const p = fixture({watch:denied});
+    if (change==='account') p.setSession('SID=other; SAPISID=other');
+    await assert.rejects(p.plugin.play({id:change==='video'?'kFoGeFoXcEU':id,_ycWatch:detail._ycWatch}),
+      e => e.code === 'E_LOGIN_REQUIRED');
+    assert.ok(p.requests[0].url.includes('/watch?'));
+  }
+});
+
+test('a denied SABR supplement is never replaced with stale URLs', async () => {
+  const p = fixture({watch:sabrOnly,player:denied});
+  await assert.rejects(p.plugin.play({id}),e=>e.code==='E_LOGIN_REQUIRED');
+  assert.equal(p.requests.length,2);
+});
+
+test('a transient HLS timeout gets a single short retry and refusals stay terminal', async () => {
+  const timeouts = [];
+  const f = fixture({watch:sabrOnly, player:sparse, manifest:req=>{
+    timeouts.push(req.timeout);
+    if (timeouts.length === 1) throw Object.assign(new Error('timeout'),{code:'E_TIMEOUT'});
+    return {status:200,body:hls};
+  }});
+  assert.ok((await f.plugin.play({id})).streams.some(s=>s.name==='1080P60 · HLS'));
+  assert.deepEqual(timeouts,[4500,2500]);
+  const refused = fixture({watch:sabrOnly, player:sparse, manifestStatus:403});
+  await refused.plugin.play({id});
+  assert.equal(refused.requests.filter(r=>r.url===master).length,1);
+});
+
+test('HLS supplement replaces empty WATCH captions with matching timed text and headers', async () => {
+  const captions = source => ({playerCaptionsTracklistRenderer: {captionTracks: [
+    {baseUrl:'https://www.youtube.com/api/timedtext?source='+source+'&fmt=srv3', languageCode:'zh'},
+    {baseUrl:'https://invalid.example/api/timedtext?lang=en', languageCode:'en'},
+  ]}});
+  const watch = {...sabrOnly, videoDetails:{title:'测试视频',channelId:'UCabcdefghijklmnopqrstuv'},
+    captions:captions('watch')};
+  const f = fixture({watch, player:{...sparse, captions:captions('player')}, manifest:hls, config:webCfg});
+  const detail = await f.plugin.detail({id, _ycWatch:true});
+  const result = await f.plugin.play({id, _ycWatch:detail._ycWatch});
+  assert.equal(result.subtitles.length,1);
+  const [cc] = result.subtitles;
+  assert.equal(cc.url,'https://www.youtube.com/api/timedtext?source=player&fmt=vtt');
+  assert.equal(cc.headers['User-Agent'],result.streams.find(x=>x.format==='hls').headers['User-Agent']);
+  assert.ok(cc.headers['User-Agent']);
+  assert.doesNotMatch(JSON.stringify(cc),/cookie|fixture|authorization/i);
+  assert.equal(f.requests.length,3);
+  const fallback = await fixture({watch,player:sparse,manifest:hls}).plugin.play({id});
+  assert.match(fallback.subtitles[0].url,/source=watch/);
+});
+
+const continuation = token => ({continuationItemRenderer:{continuationEndpoint:{continuationCommand:{token}}}});
+function listFixture(resolve) {
+  const store = new Map();
+  const host = {
+    cookie:{get:()=>''}, storage:store,
+    error:(code,message)=>Object.assign(new Error(message),{code}),
+    http:{request:async req=>({status:200,body:resolve(JSON.parse(req.body))})},
+  };
+  return () => new Function('host',bundle.files['main.js'].replace('export default {','return {'))(host);
+}
+
+test('channel sorting and top-level pagination work across separate calls',async()=>{
+  const channel='UCabcdefghijklmnopqrstuv';
+  const video=videoId=>({videoRenderer:{videoId,title:{simpleText:'测试作品'}}});
+  const make=listFixture(({continuation:token})=>{
+    if (!token) return {richGridRenderer:{
+      header:{chipViewModel:{text:'最早',continuationCommand:{token:'sort-oldest'}}},
+      contents:[video('aaaaaaaaaaa'),continuation('next-latest')],
+    }};
+    const rows = {'sort-oldest':[video('bbbbbbbbbbb'),continuation('next-oldest')],
+      'next-latest':[video('ccccccccccc')], 'next-oldest':[video('ddddddddddd')]}[token];
+    assert.ok(rows);
+    return {appendContinuationItemsAction:{continuationItems:rows}};
+  });
+  for(const [sort,page,letter] of [['pubdate',1,'a'],['oldest',1,'b'],['pubdate',2,'c'],['oldest',2,'d']]){
+    const result=await make().person({id:channel,sort,page});
+    assert.equal(result.works[0].id,letter.repeat(11));
+    assert.equal(result.hasMore,page===1);
+  }
+});
+
+test('comment sorting uses the server and ignores nested reply continuations',async()=>{
+  assert.ok(bundle.manifest.capabilities.includes('comments'));
+  const make=listFixture(({continuation:token})=>{
+    if (!token) return {itemSectionRenderer:{targetId:'comments-section',contents:[continuation('hot')]}};
+    assert.ok(['hot','new','page2'].includes(token));
+    const header={commentsHeaderRenderer:{countText:'24 条评论',subMenuItems:[{},
+      {title:'最新',serviceEndpoint:{continuationCommand:{token:'new'}}}]}};
+    const thread={commentThreadRenderer:{commentViewModel:{commentViewModel:{commentKey:'key'}},replies:[continuation('reply-only')]}};
+    const rows=[header,thread];
+    if(token==='hot') rows.push(continuation('page2'));
+    return {reloadContinuationItemsCommand:{targetId:'comments-section',continuationItems:rows},
+      commentEntityPayload:{key:'key',properties:{commentId:token,content:{content:'测试'}},
+        author:{displayName:'作者'},toolbar:{likeCountNotliked:'1.2万'}}};
+  });
+  for (const [sort,page,expected] of [['hot',1,'hot'],['time',1,'new'],['hot',2,'page2']]){
+    const r=await make().comments({seriesId:id,sort,page});
+    assert.equal(r.items[0].id,expected);
+    assert.equal(r.items[0].likes,12000);
+    assert.equal(r.total,24);
+    assert.equal(r.hasMore,expected==='hot');
+  }
+  assert.equal((await make().comments({id,page:3})).items.length,0);
 });

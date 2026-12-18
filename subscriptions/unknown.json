@@ -502,7 +502,7 @@
       "manifest": "../plugins/hp-pixibb.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "PixiBB（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {

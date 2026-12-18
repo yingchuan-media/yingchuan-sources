@@ -52,7 +52,7 @@
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
 | B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.4.4` | `plugins/video-bilibili.ycplugin` | B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、UP主头像与主页投稿、实时弹幕与评论查看、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。 |
-| YouTube | `com.yingchuan.video.youtube` | 长视频 | `1.0.7` | `plugins/video-youtube.ycplugin` | YouTube 视频插件：推荐与多分类精选、关键词搜索与联想、视频详情与频道主页、多语言 WebVTT 字幕及高画质 DASH 双轨直连播放。 |
+| YouTube | `com.yingchuan.video.youtube` | 长视频 | `1.0.9` | `plugins/video-youtube.ycplugin` | YouTube 视频插件：推荐与多分类精选、关键词搜索与联想、视频详情与频道主页、多语言 WebVTT 字幕及高画质 DASH 双轨直连播放。 |
 | 抖音 | `com.yingchuan.video.douyin` | 长视频 | `1.0.2` | `plugins/video-douyin.ycplugin` | 抖音短视频与直播插件：免登录刷推荐流、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与弹幕；支持网页/Cookie 登录同步账号资料、观看历史、我的关注、我的喜欢、我的收藏与稍后再看。 |
 | 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.2.3` | `plugins/video-cinema.ycplugin` | 电影、剧集、综艺、动漫（含每日放送）高清海报发现、动态多维筛选、影视剧星榜与演员主页（介绍与参演作品）；详情页展示演职员头像并按当前影片动态展开全部可用线路，自动记忆优质线路优先使用。 |
 | 人人视频 | `com.yingchuan.video.renren` | 长视频 | `1.0.1` | `plugins/video-renren.ycplugin` | 人人视频（美剧/韩剧/日剧/电影/动漫）：精选频道、多维筛选、排行榜、搜索联想、多季选集、实时弹幕与评论、阿里云 CDN 播放；支持 App 扫码与 Token 登录及云端收藏/历史进度同步。 |
@@ -190,7 +190,7 @@
 | Manga18fx | `com.yingchuan.comic.manga18fx` | 漫画 | `1.0.0` | `plugins/comic-manga18fx.ycplugin` | Manga18fx 英文成人韩漫（Manhwa）。不需要登录。 |
 | nhentai | `com.yingchuan.hp.nhentai` | 漫画 | `1.0.1` | `plugins/hp-nhentai.ycplugin` | 海量同人志，官方 API，支持标签语法与语言过滤 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | NudeCosplay | `com.yingchuan.hp.nudecosplay` | 漫画 | `1.0.2` | `plugins/hp-nudecosplay.ycplugin` | NudeCosplay（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
-| PixiBB | `com.yingchuan.hp.pixibb` | 漫画 | `1.0.2` | `plugins/hp-pixibb.ycplugin` | PixiBB（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| PixiBB | `com.yingchuan.hp.pixibb` | 漫画 | `1.0.3` | `plugins/hp-pixibb.ycplugin` | PixiBB（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | pixivFANBOX | `com.yingchuan.hp.fanbox` | 漫画 | `1.0.0` | `plugins/hp-fanbox.ycplugin` | 创作者目录浏览，支持在搜索框输入创作者 ID 查看公开投稿图片与封面预览 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | PornPics | `com.yingchuan.hp.pornpics` | 漫画 | `1.0.1` | `plugins/hp-pornpics.ycplugin` | 国际写真图集，支持评分榜、热门、搜索与整套原图阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | yande.re | `com.yingchuan.hp.yandere` | 漫画 | `1.0.1` | `plugins/hp-yandere.ycplugin` | 成人插画图库，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
