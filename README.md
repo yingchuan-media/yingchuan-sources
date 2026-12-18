@@ -59,7 +59,7 @@
 | 虎牙直播 | `com.yingchuan.video.huya` | 长视频 | `1.0.1` | `plugins/video-huya.ycplugin` | 虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。 |
 | 斗鱼直播 | `com.yingchuan.video.douyu` | 长视频 | `1.0.3` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。 |
 | 网易CC直播 | `com.yingchuan.video.cc` | 长视频 | `1.0.2` | `plugins/video-cc.ycplugin` | 网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。 |
-| 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.31` | `plugins/shortdrama-hongguo.ycplugin` | 红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步；漫画、普通小说与经典动态分类、榜单和栏目分页阅读，共用一个登录入口 |
+| 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.33` | `plugins/shortdrama-hongguo.ycplugin` | 红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步；漫画、普通小说与经典动态分类、榜单和栏目分页阅读，共用一个登录入口 |
 | 网易云音乐 | `com.yingchuan.music.netease` | 音乐 | `1.0.1` | `plugins/music-netease.ycplugin` | 网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步 |
 | QQ 音乐 | `com.yingchuan.music.qq` | 音乐 | `1.0.1` | `plugins/music-qq.ycplugin` | QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析 |
 | 酷狗音乐 | `com.yingchuan.music.kugou` | 音乐 | `1.0.1` | `plugins/music-kugou.ycplugin` | 酷狗音乐外部插件：搜歌、官方榜单、精准歌词、网页登录与音频解析 |
