@@ -447,3 +447,117 @@ test('comment sorting uses the server and ignores nested reply continuations',as
   }
   assert.equal((await make().comments({id,page:3})).items.length,0);
 });
+
+test('home recommendation paginates across fresh runtimes for both browse and search fallback', async () => {
+  const video = videoId => ({videoRenderer: {videoId, title: {simpleText: '推荐视频'}}});
+  // Case 1: FEwhat_to_watch browse succeeds and paginates via browse continuation
+  const calls1 = [];
+  const store1 = new Map();
+  const host1 = {
+    cookie: {get: () => ''}, storage: store1,
+    error: (code, message) => Object.assign(new Error(message), {code}),
+    http: {request: async req => {
+      const body = JSON.parse(req.body);
+      calls1.push({url: req.url, body});
+      if (body.browseId === 'FEwhat_to_watch') {
+        return {status: 200, body: {richGridRenderer: {contents: [video('aaaaaaaaaaa'), continuation('tok-browse-2')]}}};
+      }
+      if (body.continuation === 'tok-browse-2') {
+        assert.ok(req.url.includes('/browse?'));
+        return {status: 200, body: {appendContinuationItemsAction: {continuationItems: [video('bbbbbbbbbbb'), continuation('tok-browse-3')]}}};
+      }
+      if (body.continuation === 'tok-browse-3') {
+        assert.ok(req.url.includes('/browse?'));
+        return {status: 200, body: {appendContinuationItemsAction: {continuationItems: [video('ccccccccccc')]}}};
+      }
+      throw new Error('unexpected request ' + req.url);
+    }},
+  };
+  const make1 = () => new Function('host', bundle.files['main.js'].replace('export default {', 'return {'))(host1);
+  const p1 = await make1().home();
+  assert.equal(p1.items[0].id, 'aaaaaaaaaaa');
+  assert.equal(p1.hasMore, true);
+  assert.equal(p1.nextCursor, 'browse:tok-browse-2');
+  const p2 = await make1().category({id: 'hot', page: 2, cursor: p1.nextCursor});
+  assert.equal(p2.items[0].id, 'bbbbbbbbbbb');
+  assert.equal(p2.hasMore, true);
+  assert.equal(p2.nextCursor, 'browse:tok-browse-3');
+  // Even without explicit cursor, storage backup serves page 3
+  const p3 = await make1().category({id: 'hot', page: 3});
+  assert.equal(p3.items[0].id, 'ccccccccccc');
+  assert.equal(p3.hasMore, false);
+
+  // Case 2: FEwhat_to_watch empty -> falls back to search and paginates via search continuation
+  const store2 = new Map();
+  const host2 = {
+    cookie: {get: () => ''}, storage: store2,
+    error: (code, message) => Object.assign(new Error(message), {code}),
+    http: {request: async req => {
+      const body = JSON.parse(req.body);
+      if (req.url.includes('/browse?')) return {status: 200, body: {}};
+      assert.ok(req.url.includes('/search?'));
+      if (!body.continuation) {
+        return {status: 200, body: {contents: [video('ddddddddddd'), continuation('tok-search-2')]}};
+      }
+      assert.equal(body.continuation, 'tok-search-2');
+      return {status: 200, body: {contents: [video('eeeeeeeeeee')]}};
+    }},
+  };
+  const make2 = () => new Function('host', bundle.files['main.js'].replace('export default {', 'return {'))(host2);
+  const s1 = await make2().home();
+  assert.equal(s1.items[0].id, 'ddddddddddd');
+  assert.equal(s1.nextCursor, 'search:tok-search-2');
+  const s2 = await make2().category({id: 'hot', page: 2, cursor: s1.nextCursor});
+  assert.equal(s2.items[0].id, 'eeeeeeeeeee');
+  assert.equal(s2.hasMore, false);
+});
+
+test('multi-audio 404 HLS variants fall back to DASH with original audio and keep captions', async () => {
+  const multiMaster = '#EXTM3U\n' +
+    '#EXT-X-STREAM-INF:BANDWIDTH=5741428,CODECS="mp4a.40.2,avc1.64002A",RESOLUTION=1920x1080,FRAME-RATE=60\n' +
+    'https://manifest.googlevideo.com/api/manifest/hls_playlist/itag/301/default/index.m3u8\n' +
+    '#EXT-X-STREAM-INF:BANDWIDTH=5741125,CODECS="mp4a.40.2,avc1.64002A",RESOLUTION=1920x1080,FRAME-RATE=60,YT-EXT-XTAGS="ChQKBWFjb250EgtkdWJiZWQtYXV0bw",YT-EXT-AUDIO-CONTENT-ID="en-US.10"\n' +
+    'https://manifest.googlevideo.com/api/manifest/hls_playlist/itag/301/dub/index.m3u8\n';
+  const dubAudio = {mimeType: 'audio/mp4; codecs="mp4a.40.2"', bitrate: 192000, url: 'https://test.googlevideo.com/audio-dub',
+    audioTrack: {id: 'en-US.10', audioIsDefault: false, displayName: '英语 (US)'}};
+  const origAudio = {mimeType: 'audio/mp4; codecs="mp4a.40.2"', bitrate: 128000, url: 'https://test.googlevideo.com/audio-orig',
+    audioTrack: {id: 'zh-Hant.4', audioIsDefault: true, displayName: '中文（繁体）原始'}};
+  const tvDash = {...watchOnly, streamingData: {adaptiveFormats: [dubAudio, origAudio, video(1080, 'avc1', 60, 5000)]}};
+  const captions = {playerCaptionsTracklistRenderer: {captionTracks: [
+    {baseUrl: 'https://www.youtube.com/api/timedtext?lang=zh&fmt=srv3', languageCode: 'zh'},
+  ]}};
+  let playerCalls = 0;
+  const requests = [];
+  const host = {
+    log: () => {},
+    cookie: {get: () => 'SID=fixture; SAPISID=fixture', clear: () => {}},
+    error: (code, message) => Object.assign(new Error(message), {code}),
+    http: {request: async req => {
+      requests.push(req);
+      if (req.url.includes('/watch?')) {
+        return {status: 200, body: 'ytcfg.set(' + JSON.stringify({LOGGED_IN: true, STS: 20500, PLAYER_JS_URL: '/s/player/e03ac44d/player_ias.vflset/zh_CN/base.js'}) +
+          ');var ytInitialPlayerResponse = ' + JSON.stringify(sabrOnly) + ';'};
+      }
+      if (req.url.includes('/player?')) {
+        playerCalls++;
+        if (playerCalls === 1) return {status: 200, body: {...sparse, captions}};
+        const body = JSON.parse(req.body);
+        assert.equal(body.context.client.clientName, 'TVHTML5');
+        assert.equal(body.context.client.deviceMake, 'Samsung');
+        return {status: 200, body: tvDash};
+      }
+      if (req.url === master) return {status: 200, body: multiMaster};
+      if (req.method === 'HEAD' && req.url.includes('/default/index.m3u8')) return {status: 404, body: ''};
+      throw new Error('unexpected ' + req.method + ' ' + req.url);
+    }},
+  };
+  const plugin = new Function('host', bundle.files['main.js'].replace('export default {', 'return {'))(host);
+  const res = await plugin.play({id: '7rICZKneSRw'});
+  assert.equal(res.youtubePlayerId, 'e03ac44d');
+  assert.ok(!res.streams.some(s => s.format === 'hls'));
+  assert.equal(res.streams[0].name, '1080P60 · AVC');
+  assert.equal(res.streams[0].audioUrl, origAudio.url);
+  assert.ok(res.streams.some(s => s.name === '360P · MP4 兼容'));
+  assert.equal(res.subtitles.length, 1);
+  assert.match(res.subtitles[0].url, /fmt=vtt/);
+});
