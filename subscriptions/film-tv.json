@@ -199,10 +199,6 @@
       "name": "接口 猫眼影视",
       "api": "https://maoyanzy.com/api.php/provide/vod"
     },
-    "tvbox-1762139b6c36f5f15f3a311c": {
-      "name": "天涯",
-      "api": "https://ty.tyyszy5.com/api.php/provide/vod?ac=list"
-    },
     "tvbox-fd46d56492b1499d2343f829": {
       "name": "62 秒播",
       "api": "https://api.zeqaht.com/api.php/provide/vod"
@@ -398,8 +394,12 @@
       "name": "厂长资源",
       "api": "https://api.changzhang.tv/api.php/provide/vod/"
     },
+    "tvbox-1762139b6c36f5f15f3a311c": {
+      "name": "【不可用】天涯",
+      "api": "https://ty.tyyszy5.com/api.php/provide/vod?ac=list"
+    },
     "hanxiaoquan": {
-      "name": "韩小圈",
+      "name": "【不可用】韩小圈",
       "api": "https://www.jennyhow.com",
       "adapter": "hanxiaoquan",
       "native": {
@@ -436,7 +436,7 @@
       }
     },
     "lovedan.net": {
-      "name": "艾旦影视",
+      "name": "【不可用】艾旦影视",
       "api": "https://lovedan.net/api.php/provide/vod",
       "detail": "https://lovedan.net"
     },
