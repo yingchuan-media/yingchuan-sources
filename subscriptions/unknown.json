@@ -183,11 +183,6 @@
       "api": "https://www.jingpinx.com/api.php/provide/vod",
       "detail": "https://www.jingpinx.com"
     },
-    "api_57": {
-      "name": "奥斯卡资源",
-      "api": "https://aosikazy.com/api.php/provide/vod",
-      "detail": "https://aosikazy.com"
-    },
     "heitao": {
       "name": "黑桃",
       "api": "https://heitaodj.com",
@@ -266,6 +261,11 @@
       "name": "黄色仓库",
       "api": "https://hsckzy.xyz/api.php/provide/vod",
       "detail": "https://hsckzy.xyz"
+    },
+    "api_57": {
+      "name": "【不可用】奥斯卡资源",
+      "api": "https://aosikazy.com/api.php/provide/vod",
+      "detail": "https://aosikazy.com"
     }
   }
 }
