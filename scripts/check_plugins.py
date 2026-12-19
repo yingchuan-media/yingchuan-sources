@@ -30,7 +30,18 @@ REQUIRED_CAPABILITIES = {
     "novel": ("detail", "chapters", "content"),
 }
 
+# yc1 v1. Each entry lists the host feature version and its prerequisite exports.
+VIDEO_FEATURES = {
+    "playback.externalAudio": (1, {"play"}),
+    "playback.externalSubtitles": (1, {"play"}),
+    "video.homeContinuation": (1, {"home", "category"}),
+    "video.comments": (1, {"comments"}),
+    "video.commentReplies": (1, {"comments", "commentReplies"}),
+    "person.sort": (1, {"person"}),
+}
+
 ALLOWED_MANIFEST_KEYS = {
+    "requiredCapabilities",
     "schema", "id", "name", "version", "author", "description", "type",
     "adult", "language", "minAppVersion", "entry", "icon", "loginUrl",
     "permissions", "capabilities", "settings", "update", "integrity",
@@ -190,6 +201,18 @@ def _validate_manifest_fields(manifest):
     for req_cap in REQUIRED_CAPABILITIES[kind]:
         if req_cap not in capabilities:
             raise ValueError(f"Plugin type={kind} requires capability: {req_cap}")
+
+    required = manifest.get("requiredCapabilities", {})
+    if not isinstance(required, dict):
+        raise ValueError("requiredCapabilities must be an object")
+    for feature, version in required.items():
+        if feature not in VIDEO_FEATURES:
+            raise ValueError(f"Unknown requiredCapabilities feature: {feature}")
+        maximum, prerequisites = VIDEO_FEATURES[feature]
+        if type(version) is not int or not 1 <= version <= maximum:
+            raise ValueError(f"Unsupported requiredCapabilities version for {feature}")
+        if missing := prerequisites.difference(capabilities):
+            raise ValueError(f"requiredCapabilities {feature} missing exports: {sorted(missing)}")
 
     settings = manifest.get("settings")
     if settings is not None:

@@ -49,13 +49,17 @@
 - **影视单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cinema.ycplugin`
 - **红果短剧单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-hongguo.ycplugin`
 
+新版视频插件通过 `requiredCapabilities` 声明所需的 yc1 功能版本。YouTube、B站和抖音支持独立回复分页，人人视频显示最多 5 条回复预览。YouTube 的回复入口依赖当前视频和会话的短期分页信息，失效后请刷新评论。B站在能获取投稿总数时从投稿列表末尾读取最早作品。抖音未声明全量作品排序。
+
+离线运行 `python -B scripts/check_plugins.py` 校验清单、订阅和脚本摘要，运行 `node --test scripts/test_video_contract.mjs scripts/test_youtube.mjs` 检查模拟响应下的分页、排序和播放字段。真实站点的可用性需另行验证。
+
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
-| B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.4.4` | `plugins/video-bilibili.ycplugin` | B站视频、番剧与直播：推荐/热门/排行、搜索、分P详情、UP主头像与主页投稿、实时弹幕与评论查看、番剧/影视多维筛选、DASH 双轨高画质与长视频快速跳转；支持扫码与 Cookie 登录、观看历史与收藏追番同步、播放进度上报。 |
-| YouTube | `com.yingchuan.video.youtube` | 长视频 | `1.0.10` | `plugins/video-youtube.ycplugin` | YouTube 视频插件：推荐与多分类精选、关键词搜索与联想、视频详情与频道主页、多语言 WebVTT 字幕及高画质 DASH 双轨直连播放。 |
-| 抖音 | `com.yingchuan.video.douyin` | 长视频 | `1.0.2` | `plugins/video-douyin.ycplugin` | 抖音短视频与直播插件：免登录刷推荐流、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与弹幕；支持网页/Cookie 登录同步账号资料、观看历史、我的关注、我的喜欢、我的收藏与稍后再看。 |
+| B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.4.6` | `plugins/video-bilibili.ycplugin` | B站视频、番剧与直播：推荐翻页、热门、排行、搜索、分P详情、UP主最新和最早投稿、弹幕、评论与楼中楼分页、番剧和影视筛选、DASH 双轨播放与长视频快速跳转。支持扫码与 Cookie 登录、历史与收藏追番同步、播放进度上报。 |
+| YouTube | `com.yingchuan.video.youtube` | 长视频 | `1.0.11` | `plugins/video-youtube.ycplugin` | YouTube 视频插件：推荐翻页、分类精选、搜索与联想、频道最新和最早作品、评论与楼中楼分页、多语言 WebVTT 字幕及高画质 DASH 双轨直连播放。 |
+| 抖音 | `com.yingchuan.video.douyin` | 长视频 | `1.0.4` | `plugins/video-douyin.ycplugin` | 抖音短视频与直播插件：推荐翻页、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与楼中楼分页、弹幕。支持网页和 Cookie 登录同步账号资料、观看历史、关注、喜欢、收藏与稍后再看。 |
 | 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.2.3` | `plugins/video-cinema.ycplugin` | 电影、剧集、综艺、动漫（含每日放送）高清海报发现、动态多维筛选、影视剧星榜与演员主页（介绍与参演作品）；详情页展示演职员头像并按当前影片动态展开全部可用线路，自动记忆优质线路优先使用。 |
-| 人人视频 | `com.yingchuan.video.renren` | 长视频 | `1.0.1` | `plugins/video-renren.ycplugin` | 人人视频（美剧/韩剧/日剧/电影/动漫）：精选频道、多维筛选、排行榜、搜索联想、多季选集、实时弹幕与评论、阿里云 CDN 播放；支持 App 扫码与 Token 登录及云端收藏/历史进度同步。 |
+| 人人视频 | `com.yingchuan.video.renren` | 长视频 | `1.0.2` | `plugins/video-renren.ycplugin` | 人人视频（美剧/韩剧/日剧/电影/动漫）：精选频道、多维筛选、排行榜、搜索联想、多季选集、实时弹幕、评论分页与回复预览、阿里云 CDN 播放。支持 App 扫码与 Token 登录及云端收藏/历史进度同步。 |
 | 虎牙直播 | `com.yingchuan.video.huya` | 长视频 | `1.0.1` | `plugins/video-huya.ycplugin` | 虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。 |
 | 斗鱼直播 | `com.yingchuan.video.douyu` | 长视频 | `1.0.3` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。 |
 | 网易CC直播 | `com.yingchuan.video.cc` | 长视频 | `1.0.2` | `plugins/video-cc.ycplugin` | 网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。 |

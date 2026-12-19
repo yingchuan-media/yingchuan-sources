@@ -49,6 +49,25 @@ class PluginTests(unittest.TestCase):
         ):
             self.assertIn(expected, ids)
 
+    def test_versioned_capabilities_and_legacy_manifest(self):
+        manifest = self.bundle["manifest"]
+        manifest.pop("requiredCapabilities", None)
+        plugins.validate_bundle(self.bundle)
+        for feature, (version, exports) in plugins.VIDEO_FEATURES.items():
+            with self.subTest(feature=feature):
+                manifest["requiredCapabilities"] = {feature: version}
+                manifest["capabilities"] = sorted({"detail", "play"} | exports)
+                plugins.validate_bundle(self.bundle)
+                for missing in exports - {"play"}:
+                    manifest["capabilities"] = sorted(({"detail", "play"} | exports) - {missing})
+                    with self.assertRaisesRegex(ValueError, "missing exports"):
+                        plugins.validate_bundle(self.bundle)
+        for value in [None, [], {"unknown": 1}, *({"video.comments": v} for v in (True, 0, -1, 2, 1.0, "1"))]:
+            with self.subTest(value=value):
+                manifest["requiredCapabilities"] = value
+                with self.assertRaisesRegex(ValueError, "requiredCapabilities"):
+                    plugins.validate_bundle(self.bundle)
+
     def test_tampered_script_fails_integrity_check(self):
         self.bundle["files"]["main.js"] += "\n// tampered"
         self._write_state()
