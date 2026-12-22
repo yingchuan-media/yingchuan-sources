@@ -1,20 +1,25 @@
 {
-  "last_checked_at": "2026-12-21T01:18:51+00:00",
+  "last_checked_at": "2026-12-22T03:22:42+00:00",
   "pending": {
+    "hanxiaoquan": {
+      "fingerprint": "59f713cf9ebef3d61dc0b9a31d3abffaf3757cbe581254c528a1104923411f19",
+      "first_failed": "2026-12-22",
+      "last_failed": "2026-12-22"
+    },
     "www.maoyanzy.com": {
       "fingerprint": "4d6e6629366888cd17c8c2f9fa8ad7bd4ca6c1d3216e27259a0f23ee7c5e16a7",
       "first_failed": "2026-12-19",
-      "last_failed": "2026-12-21"
+      "last_failed": "2026-12-22"
     },
     "tvbox-a44e553153466fe88df19f38": {
       "fingerprint": "f43969fa0a8ea0beb76d3f12af0a45fcf8c4215428f13d138bb154593b348d51",
       "first_failed": "2026-12-19",
-      "last_failed": "2026-12-21"
+      "last_failed": "2026-12-22"
     },
     "guipian": {
       "fingerprint": "f33b259877c475b43f66b7db8aec48f58205e1822738d9275a3a2d4815faa304",
       "first_failed": "2026-12-17",
-      "last_failed": "2026-12-21"
+      "last_failed": "2026-12-22"
     }
   },
   "archived": [
