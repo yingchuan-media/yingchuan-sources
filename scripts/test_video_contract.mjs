@@ -158,7 +158,7 @@ test('Douyin sends opaque decimal cursors and a separate parent ID, never fakes 
   assert.equal(top.nextCursor,'100000000000000001');
   const arg = {id:'123', parentId:'23'};
   const reply = await make().commentReplies(arg);
-  assert.ok(calls[1][0].endsWith('/list/reply/'));
+  assert.equal(calls[1][0], '/aweme/v2/web/comment/list/reply/');
   assert.equal(calls[1][1].get('comment_id'),'23');
   assert.equal(calls[1][1].get('item_id'),'123');
   const last = await make().commentReplies({...arg,page:2,cursor:reply.nextCursor});

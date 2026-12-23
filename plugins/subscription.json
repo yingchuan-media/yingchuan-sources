@@ -25,7 +25,7 @@
       "manifest": "video-douyin.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "抖音短视频与直播插件：推荐翻页、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与楼中楼分页、弹幕。支持网页和 Cookie 登录同步账号资料、观看历史、关注、喜欢、收藏与稍后再看。"
     },
     {
