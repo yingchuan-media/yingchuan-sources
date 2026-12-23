@@ -7,7 +7,7 @@
       "manifest": "video-bilibili.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.4.6",
+      "version": "1.4.7",
       "description": "B站视频、番剧与直播：推荐翻页、热门、排行、搜索、分P详情、UP主最新和最早投稿、弹幕、评论与楼中楼分页、番剧和影视筛选、DASH 双轨播放与长视频快速跳转。支持扫码与 Cookie 登录、历史与收藏追番同步、播放进度上报。"
     },
     {
@@ -16,8 +16,8 @@
       "manifest": "video-youtube.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.11",
-      "description": "YouTube 视频插件：推荐翻页、分类精选、搜索与联想、频道最新和最早作品、评论与楼中楼分页、多语言 WebVTT 字幕及高画质 DASH 双轨直连播放。"
+      "version": "1.0.12",
+      "description": "YouTube 视频插件：推荐翻页、直播识别与分类精选、搜索与联想、频道最新和最早作品、评论与楼中楼分页、多语言 WebVTT 字幕及高画质 DASH/HLS 直连播放。"
     },
     {
       "id": "com.yingchuan.video.douyin",
@@ -25,7 +25,7 @@
       "manifest": "video-douyin.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "抖音短视频与直播插件：推荐翻页、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与楼中楼分页、弹幕。支持网页和 Cookie 登录同步账号资料、观看历史、关注、喜欢、收藏与稍后再看。"
     },
     {
@@ -43,7 +43,7 @@
       "manifest": "video-renren.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "人人视频（美剧/韩剧/日剧/电影/动漫）：精选频道、多维筛选、排行榜、搜索联想、多季选集、实时弹幕、评论分页与回复预览、阿里云 CDN 播放。支持 App 扫码与 Token 登录及云端收藏/历史进度同步。"
     },
     {
@@ -79,7 +79,7 @@
       "manifest": "shortdrama-hongguo.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "2.0.33",
+      "version": "2.0.34",
       "description": "红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步；漫画、普通小说与经典动态分类、榜单和栏目分页阅读，共用一个登录入口"
     },
     {

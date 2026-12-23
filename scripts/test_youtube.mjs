@@ -561,3 +561,248 @@ test('multi-audio 404 HLS variants fall back to DASH with original audio and kee
   assert.equal(res.subtitles.length, 1);
   assert.match(res.subtitles[0].url, /fmt=vtt/);
 });
+
+test('live broadcasts are detected across videoRenderer, lockupViewModel, live category, detail, and play', async () => {
+  const liveBrowseItem = {
+    videoRenderer: {
+      videoId: 'Live1111111',
+      title: {runs: [{text: '24/7 新闻直播'}]},
+      ownerText: {runs: [{text: 'News Channel'}]},
+      shortViewCountText: {runs: [{text: '3197'}, {text: '人正在观看'}]},
+      thumbnailOverlays: [{thumbnailOverlayTimeStatusRenderer: {style: 'LIVE', icon: {iconType: 'LIVE'}, text: {runs: [{text: '直播'}]}}}],
+    },
+  };
+  const liveSearchItem = {
+    videoRenderer: {
+      videoId: 'Live2222222',
+      title: {simpleText: 'Lofi Radio'},
+      ownerText: {simpleText: 'Lofi Girl'},
+      badges: [{metadataBadgeRenderer: {style: 'BADGE_STYLE_TYPE_LIVE_NOW', icon: {iconType: 'LIVE'}, label: '直播'}}],
+      shortViewCountText: {runs: [{text: '1.2万'}, {text: '人正在观看'}]},
+    },
+  };
+  const liveLockupItem = {
+    lockupViewModel: {
+      contentType: 'LOCKUP_CONTENT_TYPE_VIDEO',
+      contentId: 'Live3333333',
+      contentImage: {thumbnailViewModel: {overlays: [
+        {thumbnailBottomOverlayViewModel: {badges: [{thumbnailBadgeViewModel: {badgeStyle: 'THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE', text: '直播'}}]}},
+      ]}},
+      metadata: {lockupMetadataViewModel: {
+        title: {content: '首页推荐直播'},
+        metadata: {contentMetadataViewModel: {metadataRows: [{metadataParts: [{text: {content: '主播A'}}, {text: {content: '888人正在观看'}}]}]}},
+      }},
+    },
+  };
+  const upcomingItem = {
+    videoRenderer: {
+      videoId: 'Upcm4444444',
+      title: {simpleText: '明天发布会预告'},
+      upcomingEventData: {startTime: '1900000000'},
+      thumbnailOverlays: [{thumbnailOverlayTimeStatusRenderer: {style: 'UPCOMING', text: {runs: [{text: '即将开始'}]}}}],
+    },
+  };
+  const vodItem = {
+    videoRenderer: {
+      videoId: 'Vod55555555',
+      title: {simpleText: '普通视频'},
+      lengthText: {simpleText: '12:34'},
+      shortViewCountText: {simpleText: '5万次观看'},
+    },
+  };
+
+  // 1) Home categories include 直播, and browse/search/lockup/upcoming classification is accurate
+  const reqLog = [];
+  const host = {
+    cookie: {get: () => ''},
+    storage: new Map(),
+    error: (code, message) => Object.assign(new Error(message), {code}),
+    http: {request: async req => {
+      const body = JSON.parse(req.body);
+      reqLog.push({url: req.url, body});
+      if (body.browseId === 'FEwhat_to_watch') {
+        return {status: 200, body: {richGridRenderer: {contents: [liveLockupItem, upcomingItem, vodItem]}}};
+      }
+      if (body.browseId === 'UC4R8DWoMoI7CAwX8_LjQHig') {
+        return {status: 200, body: {contents: [liveBrowseItem]}};
+      }
+      if (req.url.includes('/search?')) {
+        return {status: 200, body: {contents: [liveSearchItem]}};
+      }
+      throw new Error('unexpected ' + req.url);
+    }},
+  };
+  const make = () => new Function('host', bundle.files['main.js'].replace('export default {', 'return {'))(host);
+
+  const home = await make().home();
+  assert.ok(home.categories.some(c => c.id === 'live' && c.name === '直播'));
+  const homeLive = home.items.find(x => x.id === 'Live3333333');
+  const homeUpcoming = home.items.find(x => x.id === 'Upcm4444444');
+  const homeVod = home.items.find(x => x.id === 'Vod55555555');
+  assert.deepEqual(homeLive.badges, ['直播']);
+  assert.equal(homeLive.duration, undefined);
+  assert.match(homeLive.remarks, /^直播 · 主播A/);
+  assert.equal(homeUpcoming.badges, undefined);
+  assert.equal(homeVod.badges, undefined);
+  assert.equal(homeVod.duration, '12:34');
+
+  const liveCat = await make().category({id: 'live', page: 1});
+  assert.equal(liveCat.items.length, 1);
+  assert.equal(liveCat.items[0].id, 'Live1111111');
+  assert.deepEqual(liveCat.items[0].badges, ['直播']);
+  assert.equal(liveCat.items[0].duration, undefined);
+
+  const searchRes = await make().search({keyword: 'lofi', page: 1});
+  assert.equal(searchRes.items[0].id, 'Live2222222');
+  assert.deepEqual(searchRes.items[0].badges, ['直播']);
+
+  // 2) Live category fallback uses LIVE_ONLY_SP (EgJAAQ%3D%3D)
+  const fallbackReqs = [];
+  const fallbackHost = {
+    cookie: {get: () => ''},
+    storage: new Map(),
+    error: (code, message) => Object.assign(new Error(message), {code}),
+    http: {request: async req => {
+      const body = JSON.parse(req.body);
+      fallbackReqs.push({url: req.url, body});
+      if (req.url.includes('/browse?')) return {status: 200, body: {}};
+      return {status: 200, body: {contents: [liveSearchItem]}};
+    }},
+  };
+  const fbRes = await new Function('host', bundle.files['main.js'].replace('export default {', 'return {'))(fallbackHost).category({id: 'live', page: 1});
+  assert.equal(fbRes.items[0].id, 'Live2222222');
+  assert.equal(fallbackReqs.find(r => r.url.includes('/search?')).body.params, 'EgJAAQ%3D%3D');
+
+  // 3) Detail recognizes live via videoDetails.isLive AND via /next videoViewCountRenderer.isLive
+  const liveHlsMaster = 'https://manifest.googlevideo.com/api/manifest/hls_variant/source/yt_live_broadcast/file/index.m3u8';
+  const liveHlsBody = '#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=4500000,CODECS="avc1.64002A,mp4a.40.2",RESOLUTION=1920x1080,FRAME-RATE=60\n' +
+    'https://manifest.googlevideo.com/api/manifest/hls_playlist/itag/301/index.m3u8\n' +
+    '#EXT-X-STREAM-INF:BANDWIDTH=2200000,CODECS="avc1.4d401f,mp4a.40.2",RESOLUTION=1280x720,FRAME-RATE=30\n' +
+    'https://manifest.googlevideo.com/api/manifest/hls_playlist/itag/95/index.m3u8\n';
+  const liveWatch = {
+    playabilityStatus: {status: 'OK'},
+    videoDetails: {videoId: 'Live1111111', title: '24/7 新闻直播', author: 'News Channel', channelId: 'UC123456789012345678', isLive: true, isLiveContent: true, lengthSeconds: '0'},
+    streamingData: {hlsManifestUrl: liveHlsMaster},
+  };
+  const liveFx = fixture({watch: liveWatch, manifest: liveHlsBody, config: webCfg});
+  const det = await liveFx.plugin.detail({id: 'live:Live1111111', _ycWatch: true});
+  assert.equal(det.mode, 'live');
+  assert.equal(det.episodeLabel, '直播');
+  assert.equal(det.tags[0], '直播');
+  assert.equal(det.lines[0].name, 'YouTube 直播');
+  assert.deepEqual(det.lines[0].episodes[0], {id: 'Live1111111', name: '直播'});
+  assert.equal(det._ycWatch.data.videoDetails.isLive, true);
+
+  // Live watch response with hlsManifestUrl must NOT trigger redundant VOD /player supplement
+  const playRes = await liveFx.plugin.play({id: 'live:Live1111111', episodeId: 'Live1111111', _ycWatch: det._ycWatch});
+  assert.equal(playRes.isLive, true);
+  assert.equal(liveFx.requests.filter(r => r.url.includes('/player?')).length, 0);
+  assert.equal(playRes.streams[0].name, '1080P60 · HLS');
+  assert.ok(playRes.streams.some(s => s.name === '720P · HLS'));
+  assert.ok(playRes.streams.some(s => s.name === 'HLS 自适应'));
+
+  // 4) Even if watch lacks videoDetails, /next videoViewCountRenderer.isLive marks detail as live
+  const nextLiveHost = {
+    log: () => {},
+    cookie: {get: () => ''},
+    error: (code, message) => Object.assign(new Error(message), {code}),
+    http: {request: async req => {
+      if (req.url.includes('/watch?')) return {status: 200, body: 'var ytInitialPlayerResponse = ' + JSON.stringify(denied) + ';'};
+      if (req.url.includes('/next?')) {
+        return {status: 200, body: {videoPrimaryInfoRenderer: {
+          title: {simpleText: '匿名可见直播标题'},
+          viewCount: {videoViewCountRenderer: {isLive: true, viewCount: {runs: [{text: '5,000'}, {text: ' 人正在观看'}]}}},
+        }}};
+      }
+      throw new Error('unexpected ' + req.url);
+    }},
+  };
+  const nextDet = await new Function('host', bundle.files['main.js'].replace('export default {', 'return {'))(nextLiveHost).detail({id: 'Live1111111'});
+  assert.equal(nextDet.mode, 'live');
+  assert.equal(nextDet.episodeLabel, '直播');
+  assert.equal(nextDet.tags[0], '直播');
+  assert.equal(nextDet.tags[1], '5,000 人正在观看');
+
+  // 5) Offline/upcoming live stream gives a clear E_NOT_FOUND error and is not marked mode=live
+  const offlineWatch = {
+    playabilityStatus: {status: 'LIVE_STREAM_OFFLINE', reason: '直播将于明天开始'},
+    videoDetails: {videoId: 'Upcm4444444', title: '明天发布会预告', isUpcoming: true},
+  };
+  const offFx = fixture({watch: offlineWatch});
+  const offDet = await offFx.plugin.detail({id: 'Upcm4444444'});
+  assert.equal(offDet.mode, undefined);
+  assert.equal(offDet.tags[0], '未开播');
+  await assert.rejects(offFx.plugin.play({id: 'Upcm4444444'}), e => e.code === 'E_NOT_FOUND' && e.message.includes('直播将于明天开始'));
+
+  // 6) Live watch without hlsManifestUrl falls back to WEB_SAFARI first in Stage 3
+  const dashOnlyLive = {
+    playabilityStatus: {status: 'OK'},
+    videoDetails: {videoId: 'Live9999999', title: '无HLS直播', isLive: true},
+    streamingData: {dashManifestUrl: 'https://manifest.googlevideo.com/api/manifest/dash/dummy'},
+  };
+  const safariLiveReqs = [];
+  const safariHost = {
+    log: () => {},
+    cookie: {get: () => 'SID=fixture; SAPISID=fixture', clear: () => {}},
+    error: (code, message) => Object.assign(new Error(message), {code}),
+    http: {request: async req => {
+      safariLiveReqs.push(req);
+      if (req.url.includes('/watch?')) {
+        return {status: 200, body: 'ytcfg.set(' + JSON.stringify({LOGGED_IN: true, STS: 20500}) + ');var ytInitialPlayerResponse = ' + JSON.stringify(dashOnlyLive) + ';'};
+      }
+      if (req.url.includes('/player?')) {
+        return {status: 200, body: liveWatch};
+      }
+      if (req.url === liveHlsMaster) return {status: 200, body: liveHlsBody};
+      throw new Error('unexpected ' + req.url);
+    }},
+  };
+  const safariPlay = await new Function('host', bundle.files['main.js'].replace('export default {', 'return {'))(safariHost).play({id: 'Live9999999'});
+  assert.equal(safariPlay.isLive, true);
+  const firstPlayerReq = safariLiveReqs.find(r => r.url.includes('/player?'));
+  assert.match(firstPlayerReq.headers['User-Agent'] || '', /Safari/);
+});
+
+test('SABR-only watch=OK video bypasses WEB_EMBEDDED ERROR and resolves via WEB_SAFARI or TV_SAMSUNG', async () => {
+  const sabrIndirect = {
+    playabilityStatus: {status: 'OK'},
+    videoDetails: {videoId: 'asaKny_X3vs', title: 'Part of Your World'},
+    streamingData: {
+      serverAbrStreamingUrl: 'https://rr1.googlevideo.com/videoplayback?sabr=1',
+      adaptiveFormats: [{itag: 137, mimeType: 'video/mp4; codecs="avc1.640028"', signatureCipher: 's=cipher'}],
+    },
+  };
+  const embedDenied = {playabilityStatus: {status: 'ERROR', reason: '此视频不能观看'}};
+  const tvDash = {
+    playabilityStatus: {status: 'OK'},
+    videoDetails: {videoId: 'asaKny_X3vs', title: 'Part of Your World'},
+    streamingData: {adaptiveFormats: [audio, video(1080, 'avc1', 30, 3000)]},
+  };
+  const seenClients = [];
+  const host = {
+    log: () => {},
+    cookie: {get: () => 'SID=fixture; SAPISID=fixture', clear: () => {}},
+    error: (code, message) => Object.assign(new Error(message), {code}),
+    http: {request: async req => {
+      if (req.url.includes('/watch?')) {
+        return {status: 200, body: 'ytcfg.set(' + JSON.stringify({LOGGED_IN: true, STS: 20500}) + ');var ytInitialPlayerResponse = ' + JSON.stringify(sabrIndirect) + ';'};
+      }
+      if (req.url.includes('/player?')) {
+        const body = JSON.parse(req.body);
+        const cname = body.context.client.clientName + (body.context.client.deviceMake ? '_' + body.context.client.deviceMake : '');
+        seenClients.push(cname);
+        if (cname === 'WEB_EMBEDDED_PLAYER') return {status: 200, body: embedDenied};
+        if (cname === 'WEB') return {status: 200, body: sabrIndirect}; // WEB_SAFARI returns indirect in this case
+        if (cname === 'MWEB') return {status: 200, body: embedDenied};
+        if (cname === 'TVHTML5_Samsung') return {status: 200, body: tvDash};
+        return {status: 200, body: embedDenied};
+      }
+      throw new Error('unexpected ' + req.url);
+    }},
+  };
+  const res = await new Function('host', bundle.files['main.js'].replace('export default {', 'return {'))(host).play({id: 'asaKny_X3vs'});
+  assert.equal(seenClients[0], 'WEB'); // WEB_SAFARI first for SABR-only watch
+  assert.ok(seenClients.includes('TVHTML5_Samsung'));
+  assert.equal(res.streams[0].name, '1080P · AVC');
+  assert.equal(res.streams[0].audioUrl, audio.url);
+});
