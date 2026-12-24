@@ -63,6 +63,15 @@
       "adult": false,
       "version": "1.0.0",
       "description": "按日期翻页及标题检索，每期一话，含作者注释。"
+    },
+    {
+      "id": "com.yingchuan.comic.peppercarrot",
+      "name": "小辣椒与萝卜头",
+      "manifest": "../plugins/comic-peppercarrot.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "David Revoy 和社区创作的简中漫画，按集浏览官方分页。"
     }
   ],
   "cms": []

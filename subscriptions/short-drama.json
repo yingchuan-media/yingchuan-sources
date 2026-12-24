@@ -45,6 +45,15 @@
       "adult": false,
       "version": "1.0.0",
       "description": "简中首页搜索与免费分集，仅解析当前未锁定的公开集。"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.flextv",
+      "name": "FlexTV",
+      "manifest": "../plugins/shortdrama-flextv.ycplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "繁中首页作品与目录内搜索。仅列出站方标为免费且价格为零的分集，播放时重新核对。"
     }
   ],
   "cms": []

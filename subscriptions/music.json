@@ -72,6 +72,33 @@
       "adult": false,
       "version": "1.0.0",
       "description": "公开播客的最新节目、分页合辑、标题搜索和单集解析，排除标注为显式内容的节目。"
+    },
+    {
+      "id": "com.yingchuan.music.sv101",
+      "name": "硅谷101",
+      "manifest": "../plugins/music-sv101.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。"
+    },
+    {
+      "id": "com.yingchuan.music.shengdongjixi",
+      "name": "声东击西",
+      "manifest": "../plugins/music-shengdongjixi.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。"
+    },
+    {
+      "id": "com.yingchuan.music.jjld",
+      "name": "津津乐道",
+      "manifest": "../plugins/music-jjld.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。"
     }
   ],
   "cms": []

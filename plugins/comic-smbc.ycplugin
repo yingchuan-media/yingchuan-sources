@@ -1,0 +1,42 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.comic.smbc",
+    "name": "SMBC",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "按官方 RSS 浏览近期英文单页漫画，内容分级未确认，归入混合订阅。",
+    "type": "comic",
+    "adult": true,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.smbc-comics.com"
+      ],
+      "media": [
+        "www.smbc-comics.com"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "pages"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-TDx3OGCVWxVPmKU/ArcRo5FUe34ZBQhhzDsBAcqCzLw="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-smbc.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  const response = await host.http.get(url, {headers});\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\nfunction catalog(name, list, options) {\n  async function category({page = 1}) {\n    const items = unique(await list());\n    requireValue(items.length, '没有找到公开目录');\n    return pageOf(items, page);\n  }\n  return {\n    async home() { return {categories:[{id:'all',name}], ...await category({})}; },\n    category,\n    async search({keyword = '', page}) {\n      const items = unique(await list());\n      requireValue(items.length, '没有找到公开目录');\n      const key = keyword.trim().toLowerCase();\n      return pageOf(items.filter(i => i.title.toLowerCase().includes(key)),page);\n    },\n    ...options\n  };\n}\n\nfunction attr(tag,name) {\n  return (tag.match(new RegExp('\\\\s'+name+'=([\"\\\\x27])([\\\\s\\\\S]*?)\\\\1','i'))?.[2] || '').replace(/&amp;/g,'&');\n}\n\nasync function issue(id){\n  requireValue(typeof id==='string' && /^[A-Za-z0-9_-]+$/.test(id),'无效期号');\n  return requireValue((await list()).find(r=>r.id===id),'期号不在当前目录中','E_NOT_FOUND');\n}\nconst base='https://www.smbc-comics.com';\nconst credit='Saturday Morning Breakfast Cereal · Zach Weinersmith · www.smbc-comics.com';\nasync function list(){\n  const xml=await get(base+'/comic/rss');\n  requireValue(/<rss\\b/i.test(xml) && !/<!DOCTYPE|<!ENTITY/i.test(xml));\n  const rows=[];\n  for(const [item] of xml.matchAll(/<item\\b[^>]*>[\\s\\S]*?<\\/item>/gi)){\n    const id=plain(item.match(/<link>([\\s\\S]*?)<\\/link>/i)?.[1]).match(/^https:\\/\\/www\\.smbc-comics\\.com\\/comic\\/([\\w-]+)$/)?.[1];\n    const title=plain(item.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]).replace(/^Saturday Morning Breakfast Cereal\\s*-\\s*/,'');\n    if(id&&title) rows.push({id,title});\n  }\n  return unique(rows);\n}\nasync function read(id){\n  const h=await get(base+'/comic/'+id);\n  const canonical=attr(h.match(/<input\\b[^>]*\\bid=\"permalinktext\"[^>]*>/i)?.[0] || '','value');\n  requireValue(canonical.replace(/^http:/,'https:')===base+'/comic/'+id,'期号不匹配');\n  const src=attr(h.match(/<img\\b[^>]*\\bid=\"cc-comic\"[^>]*>/i)?.[0] || '','src');\n  return /^https:\\/\\/www\\.smbc-comics\\.com\\/comics\\/[\\w.-]+\\.(?:webp|png|jpg|gif)$/i.test(src)?[src]:[];\n}\nexport default catalog('近期更新',list,{\n  async detail({id}){\n    const row=await issue(id);\n    return {title:row.title,desc:credit,chapters:[{id:row.id,name:row.title}]};\n  },\n  async pages({mangaId,chapterId}){\n    requireValue(!mangaId || mangaId===chapterId,'期号不匹配');\n    const row=await issue(chapterId);\n    const urls=await read(row.id);\n    requireValue(urls.length,'没有解析到本期公开页','E_NOT_FOUND');\n    return {images:urls.map(url=>({url})),headers:{Referer:base+'/'}};\n  }\n});\n"
+  }
+}

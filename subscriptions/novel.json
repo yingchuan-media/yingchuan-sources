@@ -81,6 +81,33 @@
       "adult": false,
       "version": "1.0.0",
       "description": "最新英文书目、书名检索，按单页版章节结构分章阅读。"
+    },
+    {
+      "id": "com.yingchuan.novel.linovel",
+      "name": "轻之文库",
+      "manifest": "../plugins/novel-linovel.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按热度浏览书库，支持前两页书名搜索，按卷读取公开章节。"
+    },
+    {
+      "id": "com.yingchuan.novel.guwendao",
+      "name": "古文岛",
+      "manifest": "../plugins/novel-guwendao.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "古籍书目、篇章目录与原文阅读。"
+    },
+    {
+      "id": "com.yingchuan.novel.jjwxc",
+      "name": "晋江免费文库",
+      "manifest": "../plugins/novel-jjwxc.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "免费文库当前推荐、书名过滤、完整目录和公开章节。"
     }
   ],
   "cms": []

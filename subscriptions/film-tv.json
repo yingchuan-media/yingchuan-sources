@@ -54,6 +54,33 @@
       "adult": false,
       "version": "1.0.0",
       "description": "首页公开推荐直播及当前房间内搜索，播放时重新获取线路。"
+    },
+    {
+      "id": "com.yingchuan.video.chinanews",
+      "name": "中国新闻网",
+      "manifest": "../plugins/video-chinanews.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "中新视频首页精选，支持当前轮播节目查询与播放。"
+    },
+    {
+      "id": "com.yingchuan.video.cgtn",
+      "name": "CGTN 视频",
+      "manifest": "../plugins/video-cgtn.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "CGTN 英文视频页精选，支持当前轮播节目查询与播放。"
+    },
+    {
+      "id": "com.yingchuan.video.nasa",
+      "name": "NASA 视频库",
+      "manifest": "../plugins/video-nasa.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "月球探测、火星和韦布望远镜专题，支持视频检索与多档 MP4。"
     }
   ],
   "cms": [

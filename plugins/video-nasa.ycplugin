@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.video.nasa",
+    "name": "NASA 视频库",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "月球探测、火星和韦布望远镜专题，支持视频检索与多档 MP4。",
+    "type": "video",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "images-api.nasa.gov",
+        "images-assets.nasa.gov"
+      ],
+      "media": [
+        "images-assets.nasa.gov"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-5eRngk1Obh/lZTSVOh0nEVPTThQJ4ETuwLf0aESkDj4="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-nasa.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  const response = await host.http.get(url, {headers});\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\n\nconst api='https://images-api.nasa.gov/search?media_type=video&page_size=24&';\nconst cdn='https://images-assets.nasa.gov/video/';\nconst categories=[{id:'Artemis',name:'月球探测'},{id:'Mars',name:'火星'},{id:'Webb',name:'韦布望远镜'}];\nfunction valid(id) {\n  return typeof id==='string' && /^[a-zA-Z0-9_() .,'!+-]{1,180}$/.test(id) &&\n    id.trim()===id && !/^\\.+$/.test(id);\n}\nasync function query(params,page=1) {\n  requireValue(Number.isSafeInteger(page) && page>0);\n  const data=JSON.parse(await get(api+params+'&page='+page)).collection;\n  requireValue(Array.isArray(data?.items));\n  const items=unique(data.items.map(r=>{\n    const v=r.data?.[0],id=v?.nasa_id;\n    if(v?.media_type!=='video' || !valid(id)) return;\n    const cover=r.links?.find(l=>l.rel==='preview' && l.render==='image')?.href;\n    return {id,title:plain(v.title),desc:plain(v.description).slice(0,1800),\n      cover:cover?.startsWith(cdn)?cover.replace(/ /g,'%20'):undefined};\n  }));\n  return {items,page,hasMore:data.items.length>0 && page*24<Number(data.metadata?.total_hits)};\n}\nasync function category({id,page}) {\n  requireValue(categories.some(c=>c.id===id),'未知栏目');\n  return query('q='+id,page);\n}\nexport default {\n  async home(){return {categories,...await category({id:'Artemis'})};},\n  category,\n  async search({keyword,page}){return query('q='+encodeURIComponent(keyword.trim()),page);},\n  async detail({id}){\n    requireValue(valid(id),'无效素材编号');\n    const result=await query('nasa_id='+encodeURIComponent(id));\n    const v=requireValue(result.items.find(r=>r.id===id),'找不到该视频','E_NOT_FOUND');\n    return {...v,lines:[{name:'NASA',episodes:[{id,name:'正片'}]}]};\n  },\n  async play({id,episodeId}){\n    requireValue(valid(id) && id===episodeId,'无效素材编号');\n    const key=encodeURIComponent(id);\n    const files=JSON.parse(await get(cdn+key+'/collection.json'));\n    requireValue(Array.isArray(files));\n    // The API still lists some assets as HTTP. Only emit the HTTPS equivalent on the same host.\n    const streams=[];\n    for(const quality of ['large','medium','small','mobile']){\n      const path=id+'/'+id+'~'+quality+'.mp4';\n      const found=files.some(url=>{\n        if(typeof url!=='string')return false;\n        const normalized=url.replace(/^http:/,'https:');\n        if(!normalized.startsWith(cdn))return false;\n        try{return decodeURIComponent(normalized.slice(cdn.length))===path;}catch(_){return false;}\n      });\n      if(found) streams.push({name:quality,url:cdn+key+'/'+key+'~'+quality+'.mp4',format:'mp4'});\n    }\n    requireValue(streams.length,'此素材没有公开 MP4','E_NOT_FOUND');\n    return {streams};\n  }\n};\n"
+  }
+}

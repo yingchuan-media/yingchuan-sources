@@ -1,0 +1,39 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.itunes",
+    "name": "iTunes 音乐资料",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "香港区专辑搜索、曲目查询与原站链接。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "itunes.apple.com"
+      ],
+      "media": [
+        "music.apple.com"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-r6EOf4/zq2W6OtGBp6EYkFfY2AitwQc+3BklFOl77ZA="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-itunes.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function recipe(id, name, description, url, fields, cards) {\n  return {\n    id, name, description, category:'query', mode:'recipe', featured:true,\n    recipe:{\n      inputs:fields.map(([id,label,placeholder]) => ({id,label,placeholder,type:'textField',required:true,action:'execute'})),\n      request:{method:'GET',url,headers:{Accept:'application/json'},responseType:'json',timeoutMs:15000,retries:0,followRedirects:true},\n      extract:{type:'jsonpath',rule:'$'},\n      output:{type:'components',components:cards.map(([path,title,extra],i) => ({id:'field'+i,component:'card',path,title,data:true,...extra})),\n        empty:{component:'empty',title:'未找到结果',text:'请检查输入或稍后重试'}}\n    }\n  };\n}\nexport default {\n  catalog(){\n    return {categories:[{id:'query',name:'音乐资料查询'}],tools:[\n      recipe('albums','iTunes 专辑搜索','按歌手或专辑名检索香港区的专辑，复制专辑编号可查曲目。',\n        'https://itunes.apple.com/search?media=music&entity=album&country=hk&limit=10&term={term}',\n        [['term','歌手或专辑','周杰伦']],[['$.results','专辑',{bind:{title:'$.collectionName',text:'$.artistName'},components:[\n          {component:'text',title:'专辑编号',bind:{text:'$.collectionId'}},\n          {component:'text',title:'曲目数',bind:{text:'$.trackCount'}},\n          {component:'link',title:'查看专辑',bind:{url:'$.collectionViewUrl'}}\n        ]}]]),\n      recipe('tracks','iTunes 专辑曲目','输入香港区专辑编号，列出曲目和原站入口。',\n        'https://itunes.apple.com/lookup?country=hk&entity=song&id={album}',\n        [['album','专辑编号','1440783627']],[['$.results','专辑',{bind:{title:'$.trackName',text:'$.collectionName'},components:[\n          {component:'text',title:'曲号',path:'$.trackNumber'},\n          {component:'link',title:'查看原页',path:'$.trackViewUrl',bind:{url:'$'}}\n        ]}]])\n    ]};\n  }\n};\n"
+  }
+}

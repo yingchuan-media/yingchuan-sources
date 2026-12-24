@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.shortdrama.flextv",
+    "name": "FlexTV",
+    "version": "1.0.1",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "繁中首页作品与目录内搜索。仅列出站方标为免费且价格为零的分集，播放时重新核对。",
+    "type": "shortdrama",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.flextv.cc"
+      ],
+      "media": [
+        "resources-sgp-auth.flextv.cc",
+        "file-cdn.flextv.cc"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-6oBnkRaFbDwEF/ZonB8MhwReOA5eWMatXE2WOsun5DI="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-flextv.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  const response = await host.http.get(url, {headers});\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\n\nfunction catalog(name, list, options) {\n  async function category({page = 1}) {\n    const items = unique(await list());\n    requireValue(items.length, '没有找到公开目录');\n    return pageOf(items, page);\n  }\n  return {\n    async home() { return {categories:[{id:'all',name}], ...await category({})}; },\n    category,\n    async search({keyword = '', page}) {\n      const items = unique(await list());\n      requireValue(items.length, '没有找到公开目录');\n      const key = keyword.trim().toLowerCase();\n      return pageOf(items.filter(i => i.title.toLowerCase().includes(key)),page);\n    },\n    ...options\n  };\n}\n\nconst root='https://www.flextv.cc/tc';\nconst idPattern=/^[\\u3000-\\u9fffA-Za-z0-9_-]{1,200}-([a-zA-Z0-9]{3,32})$/;\nfunction table(html){\n  const raw=requireValue(html.match(/<script\\b[^>]*\\bid=\"__NUXT_DATA__\"[^>]*>([\\s\\S]*?)<\\/script>/)?.[1]);\n  let data;\n  try {data=JSON.parse(raw)}catch(_){}\n  requireValue(Array.isArray(data),'未识别的剧集数据');\n  return data;\n}\nfunction field(t,index){\n  return Number.isInteger(index) && index>=0 ? t[index] : undefined;\n}\nfunction cover(url) {\n  if (typeof url==='string' && /^https:\\/\\/file-cdn\\.flextv\\.cc\\/[^#\\\\\\s]+$/.test(url)) return url;\n}\nasync function list(){\n  const html=await get(root), t=table(html);\n  const shows=new Map();\n  for(const v of t){\n    if (!v || typeof v!=='object') continue;\n    const key=field(t,v.series_id), title=field(t,v.series_name);\n    if(typeof key==='string' && typeof title==='string' && title) shows.set(key,{title,cover:cover(field(t,v.cover))});\n  }\n  const rows=[];\n  for(const m of html.matchAll(/<a\\b[^>]*\\bhref=\"\\/tc\\/episodes\\/episode-1-([^\"?#/]+)\"/g)){\n    let id;\n    try{id=decodeURIComponent(m[1]);}catch(_){continue;}\n    const key=id.match(idPattern)?.[1];\n    if(key && shows.has(key)) rows.push({id,...shows.get(key)});\n  }\n  return rows;\n}\nasync function loadEpisode(id,no){\n  const key=typeof id==='string' && id.match(idPattern)?.[1];\n  requireValue(key && /^[1-9]\\d{0,3}$/.test(String(no)),'剧集编号无效');\n  const page=root+'/episodes/episode-'+no+'-'+encodeURIComponent(id);\n  const h=await get(page);\n  const canonical=h.match(/<link\\b[^>]*rel=\"canonical\"[^>]*href=\"([^\"]+)\"/)?.[1];\n  requireValue(canonical===page,'站点返回的分集不符');\n  const t=table(h);\n  const group=requireValue(t.find(v=>v && typeof v==='object' && Array.isArray(field(t,v.list)) &&\n    field(t,field(t,v.detail)?.series_id)===key && field(t,v.play_info)),'找不到这部剧的公开目录');\n  const d=t[group.detail],p=t[group.play_info],episodes=[],seen=new Set();\n  for(const pos of t[group.list]){\n    const e=field(t,pos), n=field(t,e?.series_no);\n    if(!Number.isInteger(n) || n<=0 || n>9999 || seen.has(n) || field(t,e.series_id)!==key ||\n      field(t,e.is_charge)!==0 || field(t,e.unit_price)!==0) continue;\n    seen.add(n);\n    episodes.push({id:String(n),name:'第 '+n+' 集',duration:field(t,e.duration)});\n  }\n  episodes.sort((a,b)=>Number(a.id)-Number(b.id));\n  return {episodes,title:requireValue(field(t,d.series_name)),desc:field(t,d.description)||'',\n    cover:cover(field(t,d.cover)),media:field(t,p.video_url),duration:field(t,p.duration),trial:field(t,p.is_trial)};\n}\nexport default catalog('繁中首页 · 公开分集',list,{\n  async detail({id}){\n    const {title,desc,cover,episodes}=await loadEpisode(id,1);\n    requireValue(episodes.length,'当前没有公开分集','E_NOT_FOUND');\n    return {title,desc,cover,lines:[{name:'FlexTV',episodes:episodes.map(({id,name})=>({id,name}))}]};\n  },\n  async play({id,episodeId}){\n    const v=await loadEpisode(id,episodeId);\n    const e=v.episodes.find(ep=>ep.id===String(episodeId));\n    requireValue(e && v.trial===0,'该集未提供免费完整播放','E_PERMISSION');\n    requireValue(v.duration>0 && e.duration===v.duration,'分集时长不匹配');\n    requireValue(typeof v.media==='string' && /^https:\\/\\/resources-sgp-auth\\.flextv\\.cc\\/[^?\\\\#\\s]+\\.m3u8(?:\\?[^\\\\#\\s]+)?$/.test(v.media),'没有匹配的官方播放线路','E_UNSUPPORTED');\n    return {streams:[{name:'官方',format:'hls',url:v.media}]};\n  }\n});\n"
+  }
+}

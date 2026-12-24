@@ -33,12 +33,12 @@
 | 订阅分类 | 订阅直链 | 分级 | `yc1` 插件数 | MacCMS 采集站 | 收录内容概览 |
 | --- | --- | --- | ---: | ---: | --- |
 | **映川 · 推荐（推荐首选）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 28 | 0 | 按「长视频 → 短剧 → 音乐 → 漫画 → 小说 → 网盘」排序：长视频 8 项（B站、YouTube、抖音、影视、人人视频、虎牙/斗鱼/网易CC直播）、短剧 1 项（红果短剧）、音乐 7 项（网易云/QQ/酷狗/汽水/YouTube Music/全平台音乐/喜马拉雅）、漫画 3 项（包子漫画/MangaDex/Pixiv）、小说 4 项（番茄/七猫/哔哩轻小说/维基文库）、网盘 5 项（夸克/UC/百度/阿里/115网盘） |
-| **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 6 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播，含影视和动漫采集站 |
-| **映川 · 短剧** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 5 | 0 | SUB影视、短剧TV、短剧剧、ReelShort、NetShort |
-| **映川 · 小说** | [subscriptions/novel.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json) | 常规（非 18+） | 9 | 0 | 番茄小说、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库、17K小说、纵横中文网、读书网国学、Standard Ebooks |
-| **映川 · 音乐** | [subscriptions/music.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json) | 常规（非 18+） | 8 | 0 | 网易云音乐、汽水音乐、QQ 音乐、酷狗音乐、全平台音乐、YouTube Music、喜马拉雅、故事FM |
-| **映川 · 漫画** | [subscriptions/comic.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json) | 常规（非 18+） | 7 | 0 | MangaDex、包子漫画、Pixiv、咚漫、LINE WEBTOON、快看漫画、xkcd |
-| **映川 · 未知（18+ 混合订阅）** | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | `18+`（默认隐藏） | 89 | 38 | 长视频 50 项、音乐 2 项、短剧 13 项、漫画 17 项、小说 7 项（统一收纳全部 18+ 插件：JAV/综合视频、直播/录播、音声/ASMR、吃瓜图文视频流、短剧/短视频、漫画/写真/创作者与中英文小说）+ 成人/伦理 MacCMS 采集站 |
+| **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 9 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播、中国新闻网、CGTN 视频、NASA 视频库，含影视和动漫采集站 |
+| **映川 · 短剧** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 6 | 0 | SUB影视、短剧TV、短剧剧、ReelShort、NetShort、FlexTV |
+| **映川 · 小说** | [subscriptions/novel.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json) | 常规（非 18+） | 12 | 0 | 番茄小说、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库、17K小说、纵横中文网、读书网国学、Standard Ebooks、轻之文库、古文岛、晋江免费文库 |
+| **映川 · 音乐** | [subscriptions/music.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json) | 常规（非 18+） | 11 | 0 | 网易云音乐、汽水音乐、QQ 音乐、酷狗音乐、全平台音乐、YouTube Music、喜马拉雅、故事FM、硅谷101、声东击西、津津乐道 |
+| **映川 · 漫画** | [subscriptions/comic.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json) | 常规（非 18+） | 8 | 0 | MangaDex、包子漫画、Pixiv、咚漫、LINE WEBTOON、快看漫画、xkcd、小辣椒与萝卜头 |
+| **映川 · 未知（18+ 混合订阅）** | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | `18+`（默认隐藏） | 90 | 38 | 长视频 50 项、音乐 2 项、短剧 13 项、漫画 18 项、小说 7 项（统一收纳全部 18+ 插件：JAV/综合视频、直播/录播、音声/ASMR、吃瓜图文视频流、短剧/短视频、漫画/写真/创作者与中英文小说）+ 成人/伦理 MacCMS 采集站 |
 
 ## 推荐插件订阅（`映川 · 推荐` / `yc1`）
 
@@ -116,15 +116,27 @@
 | LINE WEBTOON | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-webtoon.ycplugin) | 繁中每日更新、目录检索与官方公开章节。 |
 | 快看漫画 | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-kuaikan.ycplugin) | 官网书目与公开免费话，仅显示免登录且未锁定的章节。 |
 | xkcd | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-xkcd.ycplugin) | 按日期翻页及标题检索，每期一话，含作者注释。 |
+| 中国新闻网 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-chinanews.ycplugin) | 中新视频首页精选，支持当前轮播节目查询与播放。 |
+| CGTN 视频 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cgtn.ycplugin) | CGTN 英文视频页精选，支持当前轮播节目查询与播放。 |
+| NASA 视频库 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-nasa.ycplugin) | 月球探测、火星和韦布望远镜专题，支持视频检索与多档 MP4。 |
+| FlexTV | 短剧 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-flextv.ycplugin) | 繁中首页作品与目录内搜索。仅列出站方标为免费且价格为零的分集，播放时重新核对。 |
+| 轻之文库 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-linovel.ycplugin) | 按热度浏览书库，支持前两页书名搜索，按卷读取公开章节。 |
+| 古文岛 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-guwendao.ycplugin) | 古籍书目、篇章目录与原文阅读。 |
+| 晋江免费文库 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-jjwxc.ycplugin) | 免费文库当前推荐、书名过滤、完整目录和公开章节。 |
+| 硅谷101 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-sv101.ycplugin) | 公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。 |
+| 声东击西 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-shengdongjixi.ycplugin) | 公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。 |
+| 津津乐道 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-jjld.ycplugin) | 公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。 |
+| 小辣椒与萝卜头 | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-peppercarrot.ycplugin) | David Revoy 和社区创作的简中漫画，按集浏览官方分页。 |
 
 ### 阅读、工具与直播清单
 
 桌面端和 Android 可单独导入下列阅读和工具插件。为保持 iOS 对分类订阅的兼容性，这些插件不写入通用订阅。
 
-- [中文阅读插件](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-reading.ycplugin) 提供十份 RSS 和 Atom。进入阅读模块添加插件订阅并刷新。Android 也可下载 [阅读 OPML](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/feeds/reading.opml) 批量导入其中九份。V2EX 仅在阅读插件中提供。两种方式任选其一可避免重复。
+- [中文阅读插件](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-reading.ycplugin) 提供 17 份 RSS 和 Atom。进入阅读模块添加插件订阅并刷新。Android 也可下载 [阅读 OPML](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/feeds/reading.opml) 批量导入其中 16 份。V2EX 仅在阅读插件中提供。两种方式任选其一可避免重复。
 - [音乐、短剧与频道发现](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-discovery.ycplugin) 在阅读模块显示 Audius、酷我音乐、街声、Radio Browser 的目录、ShortMax 繁中剧目以及 Telegram News 和 Solidot 的公开消息。点原文前往官方页面。该插件不提供音乐流、ShortMax 站内播放和私有频道同步。
+- [iTunes 音乐资料](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-itunes.ycplugin) 可按歌手或专辑名检索香港区专辑，复制专辑编号后查询曲目。查询词发给 Apple，结果提供原站链接，不提供歌曲播放。
 - [实用查询](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-query.ycplugin) 提供地名坐标、实况天气、汇率和 ISBN 图书查询。数据来自 [Open-Meteo](https://open-meteo.com/)、[Frankfurter](https://frankfurter.dev/) 和 [Open Library](https://openlibrary.org/)。执行查询时会把输入发送到对应服务。
-- [直播 M3U](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/feeds/live.m3u) 可在桌面端「TVBox / 直播」导入。含宜昌三峡两台、上虞、萧山、DW 英语、西班牙语、阿拉伯语频道和香港电台第二台。地方台来自 [IPTV-org](https://github.com/iptv-org/iptv/blob/master/streams/cn.m3u)，DW 使用官方 720p 子清单，香港电台使用官方播出地址。部分频道非全天播出，香港电台为纯音频。
+- [直播 M3U](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/feeds/live.m3u) 可在桌面端「TVBox / 直播」导入。含 17 路节目，覆盖宜昌、上虞、萧山、东莞、广州、江苏及兰州地方台，CGTN 英语和纪录频道、NHK WORLD-JAPAN、France 24 西班牙语、DW 三个语种及香港电台第二台。频道清单参考 IPTV-org 的[中国](https://github.com/iptv-org/iptv/blob/master/streams/cn.m3u)、[日本](https://github.com/iptv-org/iptv/blob/master/streams/jp.m3u)及[法国](https://github.com/iptv-org/iptv/blob/master/streams/fr.m3u)列表。DW 使用官方 720p 子清单，香港电台使用官方播出地址。部分频道非全天播出，香港电台为纯音频。
 
 ## 采集站与混合订阅（`subscriptions/*.json`）
 
@@ -148,7 +160,7 @@
 - 影视分类同时收录长视频、直播和公开 MacCMS 采集接口。短剧分类提供扩展剧源，红果短剧保留在推荐订阅。
 - `subscriptions/novel.json`、`subscriptions/music.json`、`subscriptions/comic.json` 分别收纳常规非 `18+` 小说、音乐、漫画 `yc1` 插件（与 `plugins/subscription.json` 共享引用，便于按需单独订阅）。
 - 每项 `cms` 来源包含 `key`、`name`、`api`、`adult`（仅未知分类为 `true`）及可选公开 `detail` 地址，不再包含 `disabled`、`adapter` 或 `native` 字段。
-- **[subscriptions/unknown.json](subscriptions/unknown.json)** 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供 **89 个 `18+` 直连 `yc1` 插件**（长视频 50 项、音乐 2 项、短剧 13 项、漫画 17 项、小说 7 项）与未知/成人 MacCMS 采集站，完整插件清单如下：
+- **[subscriptions/unknown.json](subscriptions/unknown.json)** 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供 **90 个 `18+` 直连 `yc1` 插件**（长视频 50 项、音乐 2 项、短剧 13 项、漫画 18 项、小说 7 项）与未知/成人 MacCMS 采集站，完整插件清单如下：
 
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -232,6 +244,7 @@
 | yande.re | `com.yingchuan.hp.yandere` | 漫画 | `1.0.1` | `plugins/hp-yandere.ycplugin` | 成人插画图库，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 哔咔漫画 | `com.yingchuan.hp.pica` | 漫画 | `1.0.0` | `plugins/hp-pica.ycplugin` | 哔咔同人漫画站，支持多线路分流、画质切换、排行榜、搜索与设置内账号管理 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 漫蛙漫画 | `com.yingchuan.comic.manwa` | 漫画 | `1.0.1` | `plugins/comic-manwa.ycplugin` | 漫蛙漫画（fuwbm.cc / manwaup.cc 镜像）：最近更新、分类筛选、榜单、搜索、章节阅读。章节图片由 App 原生 AES-128-CBC 解密。 |
+| SMBC | `com.yingchuan.comic.smbc` | 漫画 | `1.0.0` | `plugins/comic-smbc.ycplugin` | 按官方 RSS 浏览近期英文单页漫画，内容分级未确认，归入混合订阅。 |
 | 秀人网 | `com.yingchuan.hp.xiuren` | 漫画 | `1.0.0` | `plugins/hp-xiuren.ycplugin` | 高清写真图集站，支持热门排行、分类筛选、搜索与多页原图浏览 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 绅士漫画 | `com.yingchuan.hp.wnacg` | 漫画 | `1.0.1` | `plugins/hp-wnacg.ycplugin` | 汉化漫画与图集，支持多话合集和自动切换线路 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 69成人小说网 | `com.yingchuan.hp.story69` | 小说 | `1.0.0` | `plugins/hp-story69.ycplugin` | 繁体中文小说站，支持最新列表、分类筛选与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
@@ -242,7 +255,7 @@
 | 禁忌书屋 | `com.yingchuan.hp.cool18` | 小说 | `1.0.1` | `plugins/hp-cool18.ycplugin` | 中文小说社区，支持推荐、热门、分类、搜索与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 色文网 | `com.yingchuan.hp.book18` | 小说 | `1.0.0` | `plugins/hp-book18.ycplugin` | 中文长篇与短篇小说，支持推荐、搜索、目录和正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 
-> 含 `18+` 标记的插件与采集站导入后默认隐藏，需在客户端开启显示成人/隐藏内容后展示；部分海外或受 Cloudflare 保护的站点需配合代理环境、导入浏览器会话或配置自建网关使用。全部 **122** 个插件包（33 常规 + 89 未知混合）的 `manifest.integrity.files` SHA-256 哈希均由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
+> 含 `18+` 标记的插件与采集站导入后默认隐藏，需在客户端开启显示成人/隐藏内容后展示；部分海外或受 Cloudflare 保护的站点需配合代理环境、导入浏览器会话或配置自建网关使用。分类订阅、推荐订阅和独立扩展中的每个插件包的 `manifest.integrity.files` SHA-256 哈希均由 [scripts/check_plugins.py](scripts/check_plugins.py) 离线校验。
 
 ### 来源仓库与原作者致谢（Attribution）
 

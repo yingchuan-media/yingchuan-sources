@@ -801,6 +801,15 @@
       "adult": true,
       "version": "1.0.0",
       "description": "创作者竖屏短视频推荐与搜索，支持公开视频播放与账号登录 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.comic.smbc",
+      "name": "SMBC",
+      "manifest": "../plugins/comic-smbc.ycplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "按官方 RSS 浏览近期英文单页漫画，内容分级未确认，归入混合订阅。"
     }
   ],
   "cms": [
