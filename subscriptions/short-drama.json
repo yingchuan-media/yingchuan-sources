@@ -27,6 +27,24 @@
       "adult": false,
       "version": "1.0.1",
       "description": "短剧聚合站：首页/分类/搜索/详情/播放"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.reelshort",
+      "name": "ReelShort",
+      "manifest": "../plugins/shortdrama-reelshort.ycplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "繁中推荐短剧与片名搜索，仅列出公开免费集。"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.netshort",
+      "name": "NetShort",
+      "manifest": "../plugins/shortdrama-netshort.ycplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "简中首页搜索与免费分集，仅解析当前未锁定的公开集。"
     }
   ],
   "cms": []

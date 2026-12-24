@@ -45,6 +45,42 @@
       "adult": false,
       "version": "1.0.0",
       "description": "古腾堡计划（Project Gutenberg）公共领域世界名著与中文经典阅读源，支持官方目录检索、自动分章与干净正文排版"
+    },
+    {
+      "id": "com.yingchuan.novel.17k",
+      "name": "17K小说",
+      "manifest": "../plugins/novel-17k.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "站点首页选书、书名过滤、公开目录及章节阅读。"
+    },
+    {
+      "id": "com.yingchuan.novel.zongheng",
+      "name": "纵横中文网",
+      "manifest": "../plugins/novel-zongheng.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "首页推荐和书名搜索，按官方目录筛选免费章节。"
+    },
+    {
+      "id": "com.yingchuan.novel.dushu",
+      "name": "读书网国学",
+      "manifest": "../plugins/novel-dushu.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "国学首页书目检索、古籍篇章目录与正文。"
+    },
+    {
+      "id": "com.yingchuan.novel.standardebooks",
+      "name": "Standard Ebooks",
+      "manifest": "../plugins/novel-standardebooks.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "最新英文书目、书名检索，按单页版章节结构分章阅读。"
     }
   ],
   "cms": []

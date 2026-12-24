@@ -1,0 +1,45 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.video.cctv",
+    "name": "央视网新闻联播",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "新闻联播栏目分页，支持在最近一百条节目标题和简介中检索。",
+    "type": "video",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "api.cntv.cn",
+        "vdn.apps.cntv.cn"
+      ],
+      "media": [
+        "newcntv.qcloudcdn.com",
+        "hls.cntv.lxdns.com",
+        "*.cctvpic.com"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-H/jpLECOLMN7s46CWrPLCkcdUwBDrWk+yhqU0gE5jmE="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cctv.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  const response = await host.http.get(url, {headers});\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\nfunction video(title, episodes, desc = '', cover) {\n  requireValue(episodes.length, '没有可用的公开分集', 'E_NOT_FOUND');\n  return {title:requireValue(title),desc,cover,lines:[{name:'官方',episodes}]};\n}\nfunction result(streams) {\n  requireValue(streams.length, '未返回可用的公开线路','E_NOT_FOUND');\n  return {streams};\n}\n\nconst headers={Referer:'https://tv.cctv.com/'};\nconst categories=[{id:'news',name:'新闻联播'}];\nasync function list(page,size) {\n  const j=JSON.parse(await get('https://api.cntv.cn/NewVideo/getVideoListByColumn?id=TOPC1451528971114112&n='+size+'&p='+page+'&mode=0&serviceId=tvcctv',headers));\n  requireValue(Array.isArray(j.data?.list));\n  return unique(j.data.list.map(v=>({id:v.guid,title:v.title,cover:v.image,remarks:v.time,desc:v.brief})));\n}\nasync function info(id) {\n  requireValue(/^[0-9a-f]{32}$/i.test(id));\n  const v=JSON.parse(await get('https://vdn.apps.cntv.cn/api/getHttpVideoInfo.do?pid='+id,headers));\n  requireValue(v.public==='1' && v.play==='1' && v.is_invalid_copyright==='0' && v.is_protected==='0' && v.is_preview==='0',\n    '节目暂未公开或不支持播放','E_PERMISSION');\n  return v;\n}\nasync function category({page=1}) {\n  const items=await list(page,20);\n  return {items,page,hasMore:items.length===20};\n}\nexport default {\n  async home() {return {categories,...await category({})};},\n  category,\n  async search({keyword,page}) {\n    return pageOf((await list(1,100)).filter(v=>(v.title+' '+v.desc).includes(keyword)),page);\n  },\n  async detail({id}) {\n    const v=await info(id);\n    return video(v.title,[{id,name:v.title}],v.column);\n  },\n  async play({id,episodeId}) {\n    requireValue(id===episodeId);\n    const url=(await info(id)).hls_url;\n    requireValue(/^https:\\/\\/(?:newcntv\\.qcloudcdn\\.com|hls\\.cntv\\.lxdns\\.com)\\/[^?]+\\.m3u8(?:\\?|$)/.test(url));\n    return result([{url,format:'hls',headers}]);\n  }\n};\n"
+  }
+}

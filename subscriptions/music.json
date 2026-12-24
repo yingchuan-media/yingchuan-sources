@@ -63,6 +63,15 @@
       "adult": false,
       "version": "1.0.0",
       "description": "喜马拉雅有声书与播客插件：热门分类专辑、官方有声榜单、声音检索、专辑选集、单集文稿查看与公开音频直连；支持喜马拉雅 App 扫码/Cookie 登录及云端订阅专辑同步。"
+    },
+    {
+      "id": "com.yingchuan.music.storyfm",
+      "name": "故事FM",
+      "manifest": "../plugins/music-storyfm.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "公开播客的最新节目、分页合辑、标题搜索和单集解析，排除标注为显式内容的节目。"
     }
   ],
   "cms": []

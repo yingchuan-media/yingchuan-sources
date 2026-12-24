@@ -1,0 +1,39 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.query",
+    "name": "实用查询",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "地名坐标、实况天气、汇率和 ISBN 图书查询。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "geocoding-api.open-meteo.com",
+        "api.open-meteo.com",
+        "api.frankfurter.dev",
+        "openlibrary.org"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-g4zWkDjHDbdgarom5vy8TpvY1tQTMwlOnzsAf/bDwXA="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-query.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function recipe(id, name, description, url, fields, cards) {\n  return {\n    id, name, description, category:'query', mode:'recipe', featured:true,\n    recipe:{\n      inputs:fields.map(([id,label,placeholder]) => ({id,label,placeholder,type:'textField',required:true,action:'execute'})),\n      request:{method:'GET',url,headers:{Accept:'application/json'},responseType:'json',timeoutMs:15000,retries:0,followRedirects:true},\n      extract:{type:'jsonpath',rule:'$'},\n      output:{type:'components',components:cards.map(([path,title,extra],i) => ({id:'field'+i,component:'card',path,title,data:true,...extra})),\n        empty:{component:'empty',title:'未找到结果',text:'请检查输入或稍后重试'}}\n    }\n  };\n}\nexport default {\n  catalog() {\n    return {categories:[{id:'query',name:'信息查询'}],tools:[\n      recipe('city','地名查坐标','查找同名城市的经纬度 · Open-Meteo',\n        'https://geocoding-api.open-meteo.com/v1/search?name={name}&count=5&language=zh',\n        [['name','地名','上海']],[['$.results','城市与坐标',{bind:{title:'$.name',text:'$.country'},components:['admin1','latitude','longitude'].map((key,i) => ({component:'text',title:['省区','纬度','经度'][i],bind:{text:'$.'+key}}))}]]),\n      recipe('weather','实况天气','按经纬度查询 · Open-Meteo',\n        'https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=auto',\n        [['lat','纬度','31.23'],['lon','经度','121.47']],\n        [['$.current.time','当地时间'],['$.current.temperature_2m','气温（℃）'],['$.current.relative_humidity_2m','相对湿度（%）'],['$.current.wind_speed_10m','风速（km/h）']]),\n      recipe('exchange','汇率换算','查询一单位基准货币可兑换的金额 · Frankfurter',\n        'https://api.frankfurter.dev/v2/rate/{base}/{target}',\n        [['base','基准币种','CNY'],['target','目标币种（三位大写代码）','USD']],\n        [['$.date','日期'],['$.base','基准'],['$.quote','目标'],['$.rate','汇率']]),\n      recipe('isbn','ISBN 图书查询','输入 10 位或 13 位书号 · Open Library',\n        'https://openlibrary.org/isbn/{isbn}.json',[['isbn','ISBN','9780140328721']],\n        [['$.title','书名'],['$.publishers','出版社'],['$.publish_date','出版日期'],['$.number_of_pages','页数']])\n    ]};\n  }\n};\n"
+  }
+}

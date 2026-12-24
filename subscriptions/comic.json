@@ -27,6 +27,42 @@
       "adult": false,
       "version": "1.0.2",
       "description": "插画与漫画社区，默认全年龄安全内容，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可解锁个人订阅内容 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.yingchuan.comic.dongman",
+      "name": "咚漫",
+      "manifest": "../plugins/comic-dongman.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "每日更新与书名搜索，列出公开目录及分页。"
+    },
+    {
+      "id": "com.yingchuan.comic.webtoon",
+      "name": "LINE WEBTOON",
+      "manifest": "../plugins/comic-webtoon.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "繁中每日更新、目录检索与官方公开章节。"
+    },
+    {
+      "id": "com.yingchuan.comic.kuaikan",
+      "name": "快看漫画",
+      "manifest": "../plugins/comic-kuaikan.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "官网书目与公开免费话，仅显示免登录且未锁定的章节。"
+    },
+    {
+      "id": "com.yingchuan.comic.xkcd",
+      "name": "xkcd",
+      "manifest": "../plugins/comic-xkcd.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按日期翻页及标题检索，每期一话，含作者注释。"
     }
   ],
   "cms": []

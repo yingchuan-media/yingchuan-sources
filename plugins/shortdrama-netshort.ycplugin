@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.shortdrama.netshort",
+    "name": "NetShort",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "简中首页搜索与免费分集，仅解析当前未锁定的公开集。",
+    "type": "shortdrama",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "netshort.com"
+      ],
+      "media": [
+        "cfcdn.netshort.com",
+        "awscover.netshort.com"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-83G8lMiv+A9njp6rIZSxg/2UFdaZL2vPFOZVhQ/uCwI="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-netshort.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  const response = await host.http.get(url, {headers});\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\nfunction video(title, episodes, desc = '', cover) {\n  requireValue(episodes.length, '没有可用的公开分集', 'E_NOT_FOUND');\n  return {title:requireValue(title),desc,cover,lines:[{name:'官方',episodes}]};\n}\nfunction result(streams) {\n  requireValue(streams.length, '未返回可用的公开线路','E_NOT_FOUND');\n  return {streams};\n}\n\nfunction catalog(name, list, options) {\n  async function category({page = 1}) {\n    const items = unique(await list());\n    requireValue(items.length, '没有找到公开目录');\n    return pageOf(items, page);\n  }\n  return {\n    async home() { return {categories:[{id:'all',name}], ...await category({})}; },\n    category,\n    async search({keyword = '', page}) {\n      const items = unique(await list());\n      requireValue(items.length, '没有找到公开目录');\n      const key = keyword.trim().toLowerCase();\n      return pageOf(items.filter(i => i.title.toLowerCase().includes(key)),page);\n    },\n    ...options\n  };\n}\n\nfunction freeEpisodes(rows) {\n  return rows.map(n=>({id:String(n),name:'第 '+n+' 集'}));\n}\nfunction slug(value, pattern) {\n  let id;\n  try { id=decodeURIComponent(value); } catch (_) { return ''; }\n  return !/[\\\\/?#%\\s\"'<>]/.test(id) && pattern.test(id) ? id : '';\n}\n\nconst base='https://netshort.com/cn';\nconst pattern=/^.+-\\d{15,22}$/;\nasync function list() {\n  const h=await get(base);\n  const rows=[];\n  for (const m of h.matchAll(/href=\"\\/cn\\/episode\\/([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/g)) {\n    const id=slug(m[1],pattern);\n    if (id) rows.push({id,title:plain(m[2])||id.replace(/-\\d+$/,'')});\n  }\n  return rows;\n}\n// Read object literals from the public Next.js JSON chunks without executing page scripts.\nfunction field(text,key) {\n  const mark='\"'+key+'\":';\n  const i=text.indexOf(mark);\n  requireValue(i>=0);\n  const start=i+mark.length;\n  let depth=0,quoted=false;\n  for (let j=start;j<text.length;j++) {\n    const ch=text[j];\n    if (quoted && ch==='\\\\') { j++; continue; }\n    if (ch==='\"') quoted=!quoted;\n    if (!quoted && ch==='{') depth++;\n    if (!quoted && ch==='}' && --depth===0) return JSON.parse(text.slice(start,j+1));\n  }\n  throw host.error('E_PARSE','分集信息不完整');\n}\nasync function series(id,n='1') {\n  requireValue(slug(id,pattern)===id && id && /^[1-9]\\d{0,3}$/.test(n));\n  const h=await get(base+'/episode/'+encodeURIComponent(id)+(n==='1'?'':'-ep-'+n));\n  let text='';\n  for (const m of h.matchAll(/self\\.__next_f\\.push\\((\\[1,[\\s\\S]*?\\])\\)<\\/script>/g)) text+=JSON.parse(m[1])[1];\n  const v=field(text,'shortPlayDetailVo');\n  requireValue(v.shortPlayId===id.split('-').pop() && !v.isDelisted);\n  const episodes=v.videoEpisodeInfos.filter(e=>e.isLock===false && e.episodeNo>0);\n  return {v,episodes,current:field(text,'initialCurrentEpisodeInfo')};\n}\nexport default catalog('简中短剧 · 免费集',list,{\n  async detail({id}) {\n    const {v,episodes}=await series(id);\n    return video(v.shortPlayName,freeEpisodes(episodes.map(e=>e.episodeNo)),v.shotIntroduce,v.shortPlayCover);\n  },\n  async play({id,episodeId}) {\n    const {episodes,current}=await series(id,episodeId);\n    requireValue(current.isLock===false && String(current.episodeNo)===episodeId &&\n      episodes.some(e=>e.episodeId===current.episodeId && e.episodeNo===current.episodeNo),'该集未公开','E_PERMISSION');\n    requireValue(/^https:\\/\\/cfcdn\\.netshort\\.com\\/[^?]+/.test(current.playVoucher));\n    return result([{url:current.playVoucher,format:'mp4',headers:{Referer:base+'/'}}]);\n  }\n});\n"
+  }
+}

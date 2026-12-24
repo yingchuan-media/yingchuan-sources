@@ -1,0 +1,45 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.live.kuaishou",
+    "name": "快手直播",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "首页公开推荐直播及当前房间内搜索，播放时重新获取线路。",
+    "type": "live",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "live.kuaishou.com"
+      ],
+      "media": [
+        "*.pull.yximgs.com",
+        "*.yximgs.com",
+        "*.kwimgs.com"
+      ],
+      "storage": true
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-ROxtduda8610pw5aUzN8aVrIMdRsjGMeM6IcYk4QJZA="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-kuaishou.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  const response = await host.http.get(url, {headers});\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\nfunction video(title, episodes, desc = '', cover) {\n  requireValue(episodes.length, '没有可用的公开分集', 'E_NOT_FOUND');\n  return {title:requireValue(title),desc,cover,lines:[{name:'官方',episodes}]};\n}\nfunction result(streams) {\n  requireValue(streams.length, '未返回可用的公开线路','E_NOT_FOUND');\n  return {streams};\n}\n\nfunction catalog(name, list, options) {\n  async function category({page = 1}) {\n    const items = unique(await list());\n    requireValue(items.length, '没有找到公开目录');\n    return pageOf(items, page);\n  }\n  return {\n    async home() { return {categories:[{id:'all',name}], ...await category({})}; },\n    category,\n    async search({keyword = '', page}) {\n      const items = unique(await list());\n      requireValue(items.length, '没有找到公开目录');\n      const key = keyword.trim().toLowerCase();\n      return pageOf(items.filter(i => i.title.toLowerCase().includes(key)),page);\n    },\n    ...options\n  };\n}\n\nconst base='https://live.kuaishou.com/';\nasync function rooms() {\n  // The front page rotates on every request. Keep the same room selection briefly.\n  const recent = host.storage?.get('recommendations');\n  if (recent && Date.now()-recent.at < 45000) return recent.rows;\n  const h=await get(base);\n  const state=requireValue(h.match(/<script[^>]*>\\s*window\\.__INITIAL_STATE__\\s*=\\s*([\\s\\S]*?)<\\/script>/)?.[1]);\n  const body=state.split(';(function')[0];\n  const data=JSON.parse(body.slice(0,body.lastIndexOf('}')+1).replace(/\"(?:[^\"\\\\]|\\\\.)*\"|\\bundefined\\b/g,v=>v==='undefined'?'null':v));\n  const rows = unique(data.home.homeLiveStream.filter(r=>r.type==='live' && !r.privateLive && r.playUrls?.length).map(r=>({\n    id:r.author.id,title:r.caption || r.author.name,remarks:r.author.name,cover:r.poster,room:{playUrls:r.playUrls}\n  })));\n  if (rows.length) host.storage?.set('recommendations',{at:Date.now(),rows});\n  return rows;\n}\nasync function room(id) {\n  requireValue(/^[\\w-]+$/.test(id));\n  return requireValue((await rooms()).find(r=>r.id===id),'推荐房间已更换或下播','E_NOT_FOUND');\n}\nexport default catalog('首页直播',async ()=>(await rooms()).map(({room,...item})=>item),{\n  async detail({id}) {\n    const r=await room(id);\n    return video(r.title,[{id,name:'直播'}],r.remarks,r.cover);\n  },\n  async play({id,episodeId}) {\n    requireValue(id===episodeId);\n    const r=await room(id);\n    const lines=r.room.playUrls[0].adaptationSet.representation;\n    return result(lines.filter(x=>!x.hidden && /^https:\\/\\/[\\w.-]+\\.pull\\.yximgs\\.com\\/[^?]+\\.flv(?:\\?|$)/.test(x.url))\n      .map(x=>({name:x.name,url:x.url,format:'flv',headers:{Referer:base}})));\n  }\n});\n"
+  }
+}

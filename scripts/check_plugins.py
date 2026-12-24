@@ -28,7 +28,12 @@ REQUIRED_CAPABILITIES = {
     "live": ("play",),
     "music": ("play",),
     "novel": ("detail", "chapters", "content"),
+    "rss": ("feeds", "articles", "article"),
+    "tool": ("catalog",),
 }
+
+# iOS cannot decode these manifest types in a shared subscription.
+STANDALONE_TYPES = {"rss", "tool"}
 
 # yc1 v1. Each entry lists the host feature version and its prerequisite exports.
 VIDEO_FEATURES = {
@@ -41,7 +46,7 @@ VIDEO_FEATURES = {
 }
 
 ALLOWED_MANIFEST_KEYS = {
-    "requiredCapabilities",
+    "requiredCapabilities", "toolApiVersion",
     "schema", "id", "name", "version", "author", "description", "type",
     "adult", "language", "minAppVersion", "entry", "icon", "loginUrl",
     "permissions", "capabilities", "settings", "update", "integrity",
@@ -180,6 +185,11 @@ def _validate_manifest_fields(manifest):
     kind = manifest.get("type")
     if not isinstance(kind, str) or kind not in REQUIRED_CAPABILITIES:
         raise ValueError("Unsupported plugin type")
+    if kind == "tool":
+        if type(manifest.get("toolApiVersion")) is not int or manifest["toolApiVersion"] != 1:
+            raise ValueError("toolApiVersion must be 1 for tool plugins")
+    elif "toolApiVersion" in manifest:
+        raise ValueError("toolApiVersion is only valid for tool plugins")
 
     if type(manifest.get("adult")) is not bool:
         raise ValueError("Plugin manifest adult must be a boolean")
@@ -287,7 +297,7 @@ def validate_plugin_entry(item, plugins_dir, *, allow_parent_prefix=False, expec
 
     if not isinstance(item["name"], str) or not item["name"].strip():
         raise ValueError("Plugin entry name must be non-empty")
-    if item["type"] not in REQUIRED_CAPABILITIES:
+    if item["type"] not in REQUIRED_CAPABILITIES or item["type"] in STANDALONE_TYPES:
         raise ValueError(f"Unsupported plugin type in subscription: {item['type']!r}")
     if type(item["adult"]) is not bool:
         raise ValueError("Plugin entry adult flag must be boolean")
@@ -404,6 +414,20 @@ def check(root):
         pid = manifest["id"]
         if pid not in seen_unique:
             seen_unique.add(pid)
+            unique_manifests.append(manifest)
+    extensions = root / "extensions"
+    if extensions.is_symlink() or (extensions.exists() and not extensions.is_dir()):
+        raise ValueError("Expected a regular extension directory")
+    if extensions.is_dir():
+        for path in sorted(extensions.iterdir()):
+            if path.is_symlink() or not path.is_file() or not MANIFEST_FILE_RE.fullmatch(path.name):
+                raise ValueError(f"Invalid standalone plugin path: {path.name}")
+            manifest = validate_bundle(read_json(path, limit=BUNDLE_MAX_BYTES))
+            if manifest["type"] not in STANDALONE_TYPES or manifest["adult"]:
+                raise ValueError(f"Unexpected standalone plugin type or rating: {path.name}")
+            if manifest["id"] in seen_unique:
+                raise ValueError(f"Duplicate standalone plugin ID: {manifest['id']}")
+            seen_unique.add(manifest["id"])
             unique_manifests.append(manifest)
     return unique_manifests
 

@@ -1,0 +1,44 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.rss.discovery",
+    "name": "音乐、短剧与频道发现",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "Audius、街声、酷我、Radio Browser、ShortMax 官方目录和 Telegram News、Solidot 公开消息。",
+    "type": "rss",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "api.audius.co",
+        "www.kuwo.cn",
+        "streetvoice.com",
+        "de1.api.radio-browser.info",
+        "t.me",
+        "audius.co",
+        "www.radio-browser.info",
+        "www.shorttv.live"
+      ]
+    },
+    "capabilities": [
+      "feeds",
+      "articles",
+      "article"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-zk7xkTj0Ew58E3SlEYShsuZMnKxHWMDn1rOcsLTSmwU="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-discovery.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  let response;\n  try { response = await host.http.get(url, {headers}); }\n  catch (error) {\n    if (!['E_TIMEOUT','E_NETWORK'].includes(error.code)) throw error;\n    response = await host.http.get(url, {headers});\n  }\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\nfunction feedApi(groups, feeds, parse) {\n  async function listing(feedId) {\n    const feed = requireValue(feeds.find(f => f.id === feedId), '没有此订阅', 'E_NOT_FOUND');\n    const rows = unique(parse(feedId, await get(feed.url)));\n    requireValue(rows.length, '未解析到有效条目');\n    return rows.map(row => ({...row, content:row.content || row.title, feedId, id:feedId + ':' + row.id, summary:(row.content || '').slice(0, 600)}));\n  }\n  return {\n    feeds() { return {groups, feeds}; },\n    async articles({feedId, query, page}) {\n      const rows = await listing(feedId);\n      const keyword = String(query || '').trim().toLowerCase();\n      return pageOf(rows.filter(a => (a.title + ' ' + a.summary).toLowerCase().includes(keyword)), page, 100);\n    },\n    async article({feedId, id}) {\n      const item = (await listing(feedId)).find(a => a.id === id);\n      return requireValue(item, '条目已移出最新列表', 'E_NOT_FOUND');\n    }\n  };\n}\n\nconst groups = [{id:'catalog',name:'曲目与电台目录'},{id:'news',name:'Telegram 公开频道'},{id:'drama',name:'短剧目录'}];\nconst feeds = [\n  ['audius', 'Audius 热门曲目', 'https://api.audius.co/v1/tracks/trending?limit=30'],\n  ['kuwo', '酷我音乐榜单', 'https://www.kuwo.cn/'],\n  ['street', '街声新歌', 'https://streetvoice.com/'],\n  ['radio', 'Radio Browser 中国电台', 'https://de1.api.radio-browser.info/json/stations/search?countrycode=CN&hidebroken=true&order=clickcount&reverse=true&limit=30'],\n  ['shortmax', 'ShortMax 繁中短剧', 'https://www.shorttv.live/zh-Hant'],\n  ['telegram', 'Telegram News', 'https://t.me/s/telegram'],\n  ['solidot', 'Solidot 频道', 'https://t.me/s/solidot']\n].map(([id,name,url]) => ({id,name,url,groupId:id==='shortmax'?'drama':url.startsWith('https://t.me/') ? 'news' : 'catalog'}));\nfunction parse(feedId, body) {\n  let data;\n  if (feedId === 'audius' || feedId === 'radio') {\n    try { data = JSON.parse(body); } catch (_) { throw host.error('E_PARSE','目录没有返回 JSON'); }\n  }\n  if (feedId === 'audius') {\n    requireValue(Array.isArray(data?.data));\n    return data.data.filter(t => t.id && !t.is_unlisted && !t.is_delete && !t.is_explicit &&\n      /^\\/[\\w.-]+\\/[^/\\\\?#\\s]+$/.test(t.permalink)).map(t => ({\n      id:t.id, title:t.title, content:t.user?.name, link:'https://audius.co'+t.permalink\n    }));\n  }\n  if (feedId === 'radio') {\n    requireValue(Array.isArray(data));\n    return data.filter(s => s.lastcheckok && /^[\\da-f-]+$/i.test(s.stationuuid) && !/adult|explicit|18\\+/i.test(s.tags)).map(s => ({\n      id:s.stationuuid, title:s.name, content:[s.language,s.tags].filter(Boolean).join(' · '),\n      link:'https://www.radio-browser.info/history/'+s.stationuuid\n    }));\n  }\n  const rows = [];\n  if (feedId === 'shortmax') {\n    for (const m of body.matchAll(/href=\"\\/zh-Hant\\/drama\\/([^\"?#/]+)-(\\d+)\"[^>]*>([\\s\\S]*?)<\\/a>/g)) {\n      const title = plain(m[3]);\n      if (title) rows.push({id:m[2],title,link:'https://www.shorttv.live/zh-Hant/drama/'+m[1]+'-'+m[2]});\n    }\n  } else if (feedId === 'street') {\n    const re = /<a\\b[^>]*href=\"(\\/[\\w.-]+\\/songs\\/(\\d+)\\/)\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\n    for (const m of body.matchAll(re)) rows.push({id:m[2],title:plain(m[3]),link:'https://streetvoice.com'+m[1]});\n  } else if (feedId === 'kuwo') {\n    for (const row of body.split('musicrid:\"MUSIC_').slice(1)) {\n      const m = row.match(/^(\\d+)\"[\\s\\S]{0,2500}?,name:(\"(?:[^\"\\\\]|\\\\.)*\")/);\n      if (m) rows.push({id:m[1], title:JSON.parse(m[2]),link:'https://www.kuwo.cn/play_detail/'+m[1]});\n    }\n  } else {\n    for (const row of body.split('data-post=\"'+feedId+'/').slice(1)) {\n      const id = row.match(/^(\\d+)\"/)?.[1];\n      const content = plain(row.match(/<div[^>]*\\btgme_widget_message_text\\b[^>]*>([\\s\\S]*?)<\\/div>/)?.[1]);\n      const publishedAtMs = Date.parse(row.match(/<time datetime=\"([^\"]+)\"/)?.[1]) || 0;\n      if (id && content) rows.push({id,title:content.slice(0,90),content,link:'https://t.me/'+feedId+'/'+id,publishedAtMs});\n    }\n    rows.reverse();\n  }\n  return rows;\n}\nexport default feedApi(groups, feeds, parse);\n"
+  }
+}

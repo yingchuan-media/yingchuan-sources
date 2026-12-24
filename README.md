@@ -33,16 +33,16 @@
 | 订阅分类 | 订阅直链 | 分级 | `yc1` 插件数 | MacCMS 采集站 | 收录内容概览 |
 | --- | --- | --- | ---: | ---: | --- |
 | **映川 · 推荐（推荐首选）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 28 | 0 | 按「长视频 → 短剧 → 音乐 → 漫画 → 小说 → 网盘」排序：长视频 8 项（B站、YouTube、抖音、影视、人人视频、虎牙/斗鱼/网易CC直播）、短剧 1 项（红果短剧）、音乐 7 项（网易云/QQ/酷狗/汽水/YouTube Music/全平台音乐/喜马拉雅）、漫画 3 项（包子漫画/MangaDex/Pixiv）、小说 4 项（番茄/七猫/哔哩轻小说/维基文库）、网盘 5 项（夸克/UC/百度/阿里/115网盘） |
-| **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 1 | 65 | 看剧AI 插件 + 65 项公开标准 MacCMS 综合影视与动漫采集接口（采集站需先在客户端开启「启用 MacCMS 采集站」） |
-| **映川 · 短剧** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 3 | 0 | SUB影视、短剧TV、短剧剧（扩展短剧聚合站插件；主力红果短剧见上方 `映川 · 推荐`） |
-| **映川 · 小说** | [subscriptions/novel.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json) | 常规（非 18+） | 5 | 0 | 番茄小说、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库（常规非 `18+` 完整小说插件分类订阅） |
-| **映川 · 音乐** | [subscriptions/music.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json) | 常规（非 18+） | 7 | 0 | 网易云音乐、汽水音乐、QQ 音乐、酷狗音乐、全平台音乐、YouTube Music、喜马拉雅 |
-| **映川 · 漫画** | [subscriptions/comic.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json) | 常规（非 18+） | 3 | 0 | MangaDex、包子漫画、Pixiv（常规非 `18+` 漫画插件分类订阅） |
+| **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 6 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播，含影视和动漫采集站 |
+| **映川 · 短剧** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 5 | 0 | SUB影视、短剧TV、短剧剧、ReelShort、NetShort |
+| **映川 · 小说** | [subscriptions/novel.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json) | 常规（非 18+） | 9 | 0 | 番茄小说、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库、17K小说、纵横中文网、读书网国学、Standard Ebooks |
+| **映川 · 音乐** | [subscriptions/music.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json) | 常规（非 18+） | 8 | 0 | 网易云音乐、汽水音乐、QQ 音乐、酷狗音乐、全平台音乐、YouTube Music、喜马拉雅、故事FM |
+| **映川 · 漫画** | [subscriptions/comic.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json) | 常规（非 18+） | 7 | 0 | MangaDex、包子漫画、Pixiv、咚漫、LINE WEBTOON、快看漫画、xkcd |
 | **映川 · 未知（18+ 混合订阅）** | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | `18+`（默认隐藏） | 89 | 38 | 长视频 50 项、音乐 2 项、短剧 13 项、漫画 17 项、小说 7 项（统一收纳全部 18+ 插件：JAV/综合视频、直播/录播、音声/ASMR、吃瓜图文视频流、短剧/短视频、漫画/写真/创作者与中英文小说）+ 成人/伦理 MacCMS 采集站 |
 
 ## 推荐插件订阅（`映川 · 推荐` / `yc1`）
 
-[plugins/subscription.json](plugins/subscription.json) 维护 **`映川 · 推荐`** 精选常规 `yc1` 插件订阅（共 **28** 个非 `18+` 插件，严格按 **长视频 → 短剧 → 音乐 → 漫画 → 小说 → 网盘** 排序：长视频 8 项、短剧 1 项、音乐 7 项、漫画 3 项、小说 4 项、网盘 5 项）。扩展源（看剧AI、SUB影视、短剧TV、短剧剧、古腾堡书库）分别归类在 `subscriptions/film-tv.json`、`subscriptions/short-drama.json` 与 `subscriptions/novel.json` 中按需导入：
+[plugins/subscription.json](plugins/subscription.json) 维护 **`映川 · 推荐`** 精选常规 `yc1` 插件订阅（共 **28** 个非 `18+` 插件，严格按 **长视频 → 短剧 → 音乐 → 漫画 → 小说 → 网盘** 排序：长视频 8 项、短剧 1 项、音乐 7 项、漫画 3 项、小说 4 项、网盘 5 项）。下方分类订阅提供更多可选站源。
 
 - **映川 · 推荐订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json`
 - **B站单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin`
@@ -94,6 +94,38 @@
 | 短剧剧 | `com.yingchuan.shortdrama.duanjujui` | 短剧 | `subscriptions/short-drama.json`（映川 · 短剧） | `1.0.1` | `plugins/shortdrama-duanjujui.ycplugin` |
 | 古腾堡书库 | `com.yingchuan.novel.gutenberg` | 小说 | `subscriptions/novel.json`（映川 · 小说） | `1.0.0` | `plugins/novel-gutenberg.ycplugin` |
 
+### 公开站源
+
+下列插件随对应的分类订阅更新。快手直播在影视分类。已添加分类订阅的用户可刷新订阅再选择新插件。搜索范围随各站公开目录而定，短剧只列出已确认免费的集数。
+
+| 名称 | 客户端标签 | 插件 | 范围 |
+| --- | --- | --- | --- |
+| AcFun | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-acfun.ycplugin) | 日榜、三日榜、周榜和全站视频搜索，支持分 P 及多清晰度公开线路。 |
+| 网易公开课 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-open163.ycplugin) | 推荐与搜索免费课程，按课程分集获取公开播放地址。 |
+| 央视网新闻联播 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cctv.ycplugin) | 新闻联播栏目分页，支持在最近一百条节目标题和简介中检索。 |
+| Blender 社区视频 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-blender.ycplugin) | Blender 官方 PeerTube 实例的公开授权视频，支持热门、最新与搜索。 |
+| 快手直播 | 直播 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-kuaishou.ycplugin) | 首页公开推荐直播及当前房间内搜索，播放时重新获取线路。 |
+| ReelShort | 短剧 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-reelshort.ycplugin) | 繁中推荐短剧与片名搜索，仅列出公开免费集。 |
+| NetShort | 短剧 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-netshort.ycplugin) | 简中首页搜索与免费分集，仅解析当前未锁定的公开集。 |
+| 17K小说 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-17k.ycplugin) | 站点首页选书、书名过滤、公开目录及章节阅读。 |
+| 纵横中文网 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-zongheng.ycplugin) | 首页推荐和书名搜索，按官方目录筛选免费章节。 |
+| 读书网国学 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-dushu.ycplugin) | 国学首页书目检索、古籍篇章目录与正文。 |
+| Standard Ebooks | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-standardebooks.ycplugin) | 最新英文书目、书名检索，按单页版章节结构分章阅读。 |
+| 故事FM | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-storyfm.ycplugin) | 公开播客的最新节目、分页合辑、标题搜索和单集解析，排除标注为显式内容的节目。 |
+| 咚漫 | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-dongman.ycplugin) | 每日更新与书名搜索，列出公开目录及分页。 |
+| LINE WEBTOON | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-webtoon.ycplugin) | 繁中每日更新、目录检索与官方公开章节。 |
+| 快看漫画 | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-kuaikan.ycplugin) | 官网书目与公开免费话，仅显示免登录且未锁定的章节。 |
+| xkcd | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-xkcd.ycplugin) | 按日期翻页及标题检索，每期一话，含作者注释。 |
+
+### 阅读、工具与直播清单
+
+桌面端和 Android 可单独导入下列阅读和工具插件。为保持 iOS 对分类订阅的兼容性，这些插件不写入通用订阅。
+
+- [中文阅读插件](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-reading.ycplugin) 提供十份 RSS 和 Atom。进入阅读模块添加插件订阅并刷新。Android 也可下载 [阅读 OPML](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/feeds/reading.opml) 批量导入其中九份。V2EX 仅在阅读插件中提供。两种方式任选其一可避免重复。
+- [音乐、短剧与频道发现](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-discovery.ycplugin) 在阅读模块显示 Audius、酷我音乐、街声、Radio Browser 的目录、ShortMax 繁中剧目以及 Telegram News 和 Solidot 的公开消息。点原文前往官方页面。该插件不提供音乐流、ShortMax 站内播放和私有频道同步。
+- [实用查询](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-query.ycplugin) 提供地名坐标、实况天气、汇率和 ISBN 图书查询。数据来自 [Open-Meteo](https://open-meteo.com/)、[Frankfurter](https://frankfurter.dev/) 和 [Open Library](https://openlibrary.org/)。执行查询时会把输入发送到对应服务。
+- [直播 M3U](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/feeds/live.m3u) 可在桌面端「TVBox / 直播」导入。含宜昌三峡两台、上虞、萧山、DW 英语、西班牙语、阿拉伯语频道和香港电台第二台。地方台来自 [IPTV-org](https://github.com/iptv-org/iptv/blob/master/streams/cn.m3u)，DW 使用官方 720p 子清单，香港电台使用官方播出地址。部分频道非全天播出，香港电台为纯音频。
+
 ## 采集站与混合订阅（`subscriptions/*.json`）
 
 <!-- source-inventory:start -->
@@ -113,7 +145,7 @@
 
 `v2` 分支的六份分类订阅均采用映川 `yc1` 原生订阅结构（`{ "name", "plugins", "cms" }`），移除了旧版 `cache_time` / `api_site` 外层结构及客户端原生适配器来源：
 
-- `subscriptions/film-tv.json`（`映川 · 影视`，已融合原动漫采集站）收纳看剧AI 插件与 65 项公开标准 MacCMS 采集接口；`subscriptions/short-drama.json`（`映川 · 短剧`）收纳 SUB影视、短剧TV、短剧剧 3 项常规短剧插件（均固定 `adult: false`）。
+- 影视分类同时收录长视频、直播和公开 MacCMS 采集接口。短剧分类提供扩展剧源，红果短剧保留在推荐订阅。
 - `subscriptions/novel.json`、`subscriptions/music.json`、`subscriptions/comic.json` 分别收纳常规非 `18+` 小说、音乐、漫画 `yc1` 插件（与 `plugins/subscription.json` 共享引用，便于按需单独订阅）。
 - 每项 `cms` 来源包含 `key`、`name`、`api`、`adult`（仅未知分类为 `true`）及可选公开 `detail` 地址，不再包含 `disabled`、`adapter` 或 `native` 字段。
 - **[subscriptions/unknown.json](subscriptions/unknown.json)** 采用 `plugins + cms` 混合格式，在同一份订阅内同时提供 **89 个 `18+` 直连 `yc1` 插件**（长视频 50 项、音乐 2 项、短剧 13 项、漫画 17 项、小说 7 项）与未知/成人 MacCMS 采集站，完整插件清单如下：

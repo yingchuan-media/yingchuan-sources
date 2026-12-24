@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.shortdrama.reelshort",
+    "name": "ReelShort",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "繁中推荐短剧与片名搜索，仅列出公开免费集。",
+    "type": "shortdrama",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.reelshort.com"
+      ],
+      "media": [
+        "v-mps.crazymaplestudios.com",
+        "v-img.crazymaplestudios.com"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-J0+m/BOaVr1u7wyPlPv69VarL9qli8HMPBF3AyVB7m0="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-reelshort.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  const response = await host.http.get(url, {headers});\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\nfunction video(title, episodes, desc = '', cover) {\n  requireValue(episodes.length, '没有可用的公开分集', 'E_NOT_FOUND');\n  return {title:requireValue(title),desc,cover,lines:[{name:'官方',episodes}]};\n}\nfunction result(streams) {\n  requireValue(streams.length, '未返回可用的公开线路','E_NOT_FOUND');\n  return {streams};\n}\n\nfunction catalog(name, list, options) {\n  async function category({page = 1}) {\n    const items = unique(await list());\n    requireValue(items.length, '没有找到公开目录');\n    return pageOf(items, page);\n  }\n  return {\n    async home() { return {categories:[{id:'all',name}], ...await category({})}; },\n    category,\n    async search({keyword = '', page}) {\n      const items = unique(await list());\n      requireValue(items.length, '没有找到公开目录');\n      const key = keyword.trim().toLowerCase();\n      return pageOf(items.filter(i => i.title.toLowerCase().includes(key)),page);\n    },\n    ...options\n  };\n}\n\nfunction freeEpisodes(rows) {\n  return rows.map(n=>({id:String(n),name:'第 '+n+' 集'}));\n}\nfunction slug(value, pattern) {\n  let id;\n  try { id=decodeURIComponent(value); } catch (_) { return ''; }\n  return !/[\\\\/?#%\\s\"'<>]/.test(id) && pattern.test(id) ? id : '';\n}\n\nconst base='https://www.reelshort.com/zh-TW';\nconst pattern=/^.+-[a-f0-9]{24}$/;\nasync function list() {\n  const h=await get(base);\n  const rows=[];\n  for (const m of h.matchAll(/href=\"\\/(?:zh-TW\\/)?episodes\\/episode-1-([^\"?]+)-[a-z0-9]+(?:\\?[^\"]*)?\"/gi)) {\n    const id=slug(m[1],pattern);\n    if (id) rows.push({id,title:id.slice(0,-25).replace(/-/g,' ')});\n  }\n  return rows;\n}\nasync function pageData(path,id) {\n  const h=await get(base+path);\n  const raw=requireValue(h.match(/<script[^>]*\\bid=\"__NEXT_DATA__\"[^>]*>([\\s\\S]*?)<\\/script>/)?.[1]);\n  const p=JSON.parse(raw).props.pageProps;\n  requireValue(p.web_prohibit===0 && p.data?.book_id===id.slice(-24),'本剧未公开','E_PERMISSION');\n  return p.data;\n}\nasync function series(id) {\n  requireValue(slug(id,pattern)===id && id);\n  const v=await pageData('/movie/'+encodeURIComponent(id),id);\n  const episodes=v.online_base.filter(e=>e.status===1 && e.serial_number>0 && e.serial_number<v.paid_start && /^[a-z0-9]+$/i.test(e.chapter_id));\n  return {v,episodes};\n}\nexport default catalog('繁中短剧 · 免费集',list,{\n  async detail({id}) {\n    const {v,episodes}=await series(id);\n    return video(v.book_title,freeEpisodes(episodes.map(e=>e.serial_number)),v.special_desc,v.book_pic);\n  },\n  async play({id,episodeId}) {\n    const {episodes}=await series(id);\n    const e=requireValue(episodes.find(e=>String(e.serial_number)===episodeId),'该集未公开','E_PERMISSION');\n    const v=await pageData('/episodes/episode-'+episodeId+'-'+encodeURIComponent(id)+'-'+e.chapter_id,id);\n    requireValue(v.serial_number===e.serial_number && v.chapter_id===e.chapter_id && v.serial_number<v.paid_start);\n    requireValue(/^https:\\/\\/v-mps\\.crazymaplestudios\\.com\\/[^?]+\\.m3u8(?:\\?|$)/.test(v.video_url));\n    return result([{url:v.video_url,format:'hls',headers:{Referer:base+'/'}}]);\n  }\n});\n"
+  }
+}

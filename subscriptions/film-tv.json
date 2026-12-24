@@ -9,6 +9,51 @@
       "adult": false,
       "version": "1.0.3",
       "description": "kanju.ai 影视聚合源：推荐/分类/多维筛选/搜索/联想/详情/4K及官方多线路解析播放与分片弹幕。"
+    },
+    {
+      "id": "com.yingchuan.video.acfun",
+      "name": "AcFun",
+      "manifest": "../plugins/video-acfun.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "日榜、三日榜、周榜和全站视频搜索，支持分 P 及多清晰度公开线路。"
+    },
+    {
+      "id": "com.yingchuan.video.open163",
+      "name": "网易公开课",
+      "manifest": "../plugins/video-open163.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "推荐与搜索免费课程，按课程分集获取公开播放地址。"
+    },
+    {
+      "id": "com.yingchuan.video.cctv",
+      "name": "央视网新闻联播",
+      "manifest": "../plugins/video-cctv.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "新闻联播栏目分页，支持在最近一百条节目标题和简介中检索。"
+    },
+    {
+      "id": "com.yingchuan.video.blender",
+      "name": "Blender 社区视频",
+      "manifest": "../plugins/video-blender.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "Blender 官方 PeerTube 实例的公开授权视频，支持热门、最新与搜索。"
+    },
+    {
+      "id": "com.yingchuan.live.kuaishou",
+      "name": "快手直播",
+      "manifest": "../plugins/live-kuaishou.ycplugin",
+      "type": "live",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "首页公开推荐直播及当前房间内搜索，播放时重新获取线路。"
     }
   ],
   "cms": [
