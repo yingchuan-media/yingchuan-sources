@@ -148,7 +148,7 @@
 | 字谈字畅 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-typechat.ycplugin) | 中文字体和排印访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。 |
 | The Changelog | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-changelog.ycplugin) | 英语软件开发访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。 |
 | The Oatmeal | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-oatmeal.ycplugin) | 英文漫画。最新、热门和旧版归档，按标题检索公开漫画目录，排除外站、博客与游戏链接。 |
-| Penny Arcade | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-pennyarcade.ycplugin) | 英文漫画，提供官方归档页的历年代表作和标题搜索，不包含全部过刊。 |
+| Penny Arcade | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-pennyarcade.ycplugin) | 英文漫画。历年归档、年度逐期阅读和近期标签，使用原站漫画搜索。按年份从首篇顺序翻页。 |
 | Girl Genius | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-girlgenius.ycplugin) | 英文漫画。按日期和年份浏览官方场景索引与最新一话，标题检索限场景名。 |
 | War and Peas | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-warandpeas.ycplugin) | 英文漫画，提取官网文章中的公开漫画页，按页浏览并检索首页标题。 |
 

@@ -88,8 +88,8 @@
       "manifest": "../plugins/comic-pennyarcade.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.0",
-      "description": "英文漫画，提供官方归档页的历年代表作和标题搜索，不包含全部过刊。"
+      "version": "1.0.1",
+      "description": "英文漫画。历年归档、年度逐期阅读和近期标签，使用原站漫画搜索。按年份从首篇顺序翻页。"
     },
     {
       "id": "com.yingchuan.comic.girlgenius",

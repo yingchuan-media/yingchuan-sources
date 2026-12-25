@@ -327,3 +327,44 @@ test('RTHK handles malformed quotes in metadata and distinguishes unsupported st
   assert.match(d.desc,/不支持/);
   assert.deepEqual(d.lines,[]);
 });
+
+test('Penny Arcade follows the annual archive in order and stops before the next year', async () => {
+  const first='2025/12/29/one', last='2025/12/31/two';
+  const image='https://assets.penny-arcade.com/comics/';
+  const api=plugin('comic-pennyarcade', u => {
+    if(u.pathname==='/archive')return '<a href="/comic/'+first+'">2025</a><a href="/comic/random">Random</a>';
+    assert.ok(['/comic/'+first,'/comic/'+last].includes(u.pathname));
+    const next=u.pathname==='/comic/'+first ? last : '2026/01/02/three';
+    return '<title>Issue - Penny Arcade</title><div class="comic-area"><a>' +
+      '<img src="'+image+'panel-1.jpg"><img src="'+image+'panel-2.jpg"></a></div>' +
+      '<a href="/comic/'+next+'">Newer</a>';
+  }, new Map());
+  const home=await api.home();
+  assert.deepEqual(home.categories.map(c=>c.id),['all','2025']);
+  assert.deepEqual(home.items.map(i=>i.id),[first]);
+  assert.equal(home.items[0].cover,image+'panel-1.jpg');
+  const a=await api.category({id:'2025',page:1});
+  assert.equal(a.items[0].id,first);
+  assert.equal(a.hasMore,true);
+  assert.equal(a.items[0].cover,image+'panel-1.jpg');
+  const b=await api.category({id:'2025',page:2});
+  assert.equal(b.items[0].id,last);
+  assert.equal(b.hasMore,false);
+  const {images}=await api.pages({chapterId:last});
+  assert.deepEqual(images.map(i=>i.url),[image+'panel-1.jpg',image+'panel-2.jpg']);
+});
+
+test('Penny Arcade holds the rotating archive selection across page calls', async () => {
+  let calls=0;
+  const api=plugin('comic-pennyarcade', u => {
+    assert.equal(u.pathname,'/archive');
+    calls++;
+    return [1,2,3,4,5].map(n=>'<a href="/comic/2025/01/0'+n+'/sample">'+
+      '<img src="https://assets.penny-arcade.com/comics/'+n+'.jpg"></a>').join('');
+  }, new Map());
+  const first=await api.home();
+  const next=await api.category({id:'all',page:2,seenIds:first.items.map(i=>i.id)});
+  assert.equal(calls,1);
+  assert.equal(next.items[0].id,'2025/01/01/sample');
+  assert.equal(next.hasMore,false);
+});
