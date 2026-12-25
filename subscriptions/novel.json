@@ -151,8 +151,8 @@
       "manifest": "../plugins/novel-syosetu.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "日文小说综合榜、连载、完结和短篇。按日榜首页标题搜索，阅读公开正文。"
+      "version": "1.0.1",
+      "description": "浏览综合、连载、完结、短篇、题材、异世界转生及关注榜。按综合日榜首页标题搜索，阅读公开正文。"
     },
     {
       "id": "com.yingchuan.novel.tadu",

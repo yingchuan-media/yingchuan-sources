@@ -396,3 +396,26 @@ test('Girl Genius excludes a confirmed dead scene but preserves corrected dates'
   const {items}=await api.home();
   assert.deepEqual(items.map(r=>r.id),['20250414','20250411']);
 });
+
+test('Syosetu pages past chapter 5000 and validates a chapter against its own page', async () => {
+  const requested = [];
+  const api = plugin('novel-syosetu', u => {
+    requested.push(u.pathname+u.search);
+    if (u.pathname === '/n1234ab/5001/') return '<div class="p-novel__body"><p>正文</p></div>';
+    const page = Number(u.searchParams.get('p')||1);
+    const id = (page-1)*100+1;
+    return '<title>連載</title><a href="/n1234ab/' + id + '/" class="p-eplist__subtitle">本章</a>' +
+      '<a href="/n1234ab/99/">其他链接</a>' +
+      (page===1?'<a href="/n1234ab/?p=51">最後へ</a>':'');
+  });
+  assert.equal((await api.detail({id:'n1234ab'})).chapterCount,5001);
+  assert.deepEqual(requested,['/n1234ab/','/n1234ab/?p=51']);
+  const last = await api.chapters({id:'n1234ab',page:51});
+  assert.equal(last.hasMore,false);
+  assert.equal(last.chapters[0].id,'5001');
+  const content = await api.content({bookId:'n1234ab',chapterId:'5001'});
+  assert.equal(content.paragraphs[0].text,'正文');
+  await assert.rejects(api.content({bookId:'n1234ab',chapterId:'5002'}),{code:'E_NOT_FOUND'});
+  await assert.rejects(api.chapters({id:'n1234ab',page:0}),{code:'E_PARSE'});
+  await assert.rejects(api.content({bookId:'n1234ab',chapterId:'../'}),{code:'E_PARSE'});
+});

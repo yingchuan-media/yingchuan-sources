@@ -142,7 +142,7 @@
 | 数位经典 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-chineseclassic.ycplugin) | 浏览数位经典的近期发布、部落格和最新內容中的篇章。标题检索限近期发布首页，只读取公开网页正文。 |
 | Melolo 小说 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-melolo.ycplugin) | 按分类浏览英文小说，搜索首页作品，仅收录网页列出的公开章节。应用专享内容不提供。 |
 | Kakuyomu | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-kakuyomu.ycplugin) | 按周榜和题材浏览日文长篇小说，检索综合榜首页，阅读作品目录公开列出的章节。 |
-| 小説家になろう | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-syosetu.ycplugin) | 日文小说综合榜、连载、完结和短篇。按日榜首页标题搜索，阅读公开正文。 |
+| 小説家になろう | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-syosetu.ycplugin) | 浏览综合、连载、完结、短篇、题材、异世界转生及关注榜。按综合日榜首页标题搜索，阅读公开正文。 |
 | 塔读文学 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-tadu.ycplugin) | 首页及男女频榜单，搜索首页书名。仅阅读站点明确允许游客访问的正文，未接入付费解锁。 |
 | 少数派播客 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-sspai.ycplugin) | 数码与生活访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。 |
 | 字谈字畅 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-typechat.ycplugin) | 中文字体和排印访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。 |
