@@ -139,7 +139,7 @@
 | 熊猫频道 | 直播 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-ipanda.ycplugin) | 按地点浏览和检索官网直播机位，实际开播状态、地区和时段以频道授权为准。 |
 | 畅读热剧 MoboReels | 短剧 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-moboreels.ycplugin) | 按繁中分类翻页，按标题检索原站搜索结果。游客仅可看网页明确标为免费且未锁定的分集。未接入会员和付费解锁。 |
 | 汉典古籍 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-zdic.ycplugin) | 按经史子集及各部标签浏览古籍，标题检索限精选。按卷次排序，保留序和附录。 |
-| 数位经典 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-chineseclassic.ycplugin) | 浏览繁体中文经典与篇章，标题检索限近期作品。只读取公开网页正文，不下载附件。 |
+| 数位经典 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-chineseclassic.ycplugin) | 浏览数位经典的近期发布、部落格和最新內容中的篇章。标题检索限近期发布首页，只读取公开网页正文。 |
 | Melolo 小说 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-melolo.ycplugin) | 按分类浏览英文小说，搜索首页作品，仅收录网页列出的公开章节。应用专享内容不提供。 |
 | Kakuyomu | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-kakuyomu.ycplugin) | 按周榜和题材浏览日文长篇小说，检索综合榜首页，阅读作品目录公开列出的章节。 |
 | 小説家になろう | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-syosetu.ycplugin) | 日文小说综合榜、连载、完结和短篇。按日榜首页标题搜索，阅读公开正文。 |

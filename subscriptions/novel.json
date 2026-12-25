@@ -124,8 +124,8 @@
       "manifest": "../plugins/novel-chineseclassic.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "浏览繁体中文经典与篇章，标题检索限近期作品。只读取公开网页正文，不下载附件。"
+      "version": "1.0.1",
+      "description": "浏览数位经典的近期发布、部落格和最新內容中的篇章。标题检索限近期发布首页，只读取公开网页正文。"
     },
     {
       "id": "com.yingchuan.novel.melolo",

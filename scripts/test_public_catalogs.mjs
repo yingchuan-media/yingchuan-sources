@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
-function plugin(key, respond = () => assert.fail('unexpected HTTP request')) {
+function plugin(key, respond = () => assert.fail('unexpected HTTP request'), storage) {
   const folder = /^(rss|tool)-/.test(key) ? 'extensions' : 'plugins';
   const file = new URL('../' + folder + '/' + key + '.ycplugin', import.meta.url);
   const {manifest, files} = JSON.parse(readFileSync(file, 'utf8'));
   const host = {
+    storage,
     error: (code, message) => Object.assign(new Error(message), {code}),
     http: {
       async get(url) {
@@ -233,4 +234,51 @@ test('iPanda merges tracked room links with extra camera entries and keeps their
   const {items} = await api.home();
   assert.deepEqual(items.map(i=>i.id),['live:xmwl/11','live:xmwl/08']);
   assert.equal((await api.detail(items[0])).cover,'https://p1.img.cctvpic.com/11.jpg');
+});
+
+
+test('Chinese Classic uses the canonical front page and follows both pager formats', async () => {
+  const api = plugin('novel-chineseclassic', u => {
+    assert.equal(u.pathname, '/');
+    return '<h2><a href="/content/17">一</a></h2>' +
+      (u.search ? '' : '<a href="/node?page=1">下一頁</a>');
+  });
+  assert.equal((await api.home()).hasMore, true);
+  assert.equal((await api.category({id:'all',page:2})).hasMore, false);
+});
+
+test('Chinese Classic keeps named chapters and expands volumes without following external links', async () => {
+  const pages = new Map([
+    ['/content/37', '<h1>典籍</h1><div class="book-navigation"><ul>' +
+      '<li class="last collapsed"><a href="/content/38">上卷</a></li></ul></div>'],
+    ['/content/38', '<h1>上卷</h1><div class="book-navigation"><ul>' +
+      '<li><a href="/book/chapter1">一</a></li><li><a href="/content/39">二</a></li>' +
+      '<li><a href="/book/../private">忽略</a></li><li><a href="https://example.org/content/8">站外</a></li></ul></div>'],
+    ['/book/chapter1', '<h1>一</h1><div class="field-name-body"><p>正文</p></div>'],
+  ]);
+  const api = plugin('novel-chineseclassic', u => {
+    assert.ok(pages.has(u.pathname));
+    return pages.get(u.pathname);
+  });
+  const {chapters} = await api.chapters({id:'37'});
+  assert.deepEqual(chapters.map(c=>c.id), ['38','book/chapter1','39']);
+  const result = await api.content({bookId:'37',chapterId:'book/chapter1'});
+  assert.equal(result.paragraphs[0].text,'正文');
+  await assert.rejects(api.detail({id:'book/../private'}), {code:'E_PARSE'});
+  await assert.rejects(api.content({bookId:'37',chapterId:'book/other'}), {code:'E_NOT_FOUND'});
+});
+
+test('Chinese Classic skips repeated activity pages and retains the following entries', async () => {
+  const cache = new Map();
+  const api = plugin('novel-chineseclassic', u => {
+    const p = Number(u.searchParams.get('page'));
+    const link = p < 2 ? '/content/17' : '/book/chapter1';
+    return '<td property="dc:title"><a href="' + link + '">章</a></td>' +
+      (p < 2 ? '<a href="/tracker?page=' + (p+1) + '">下一頁</a>' : '');
+  }, cache);
+  const first = await api.category({id:'tracker',page:1});
+  assert.equal(first.items[0].id,'17');
+  const last = await api.category({id:'tracker',page:2});
+  assert.equal(last.items[0].id,'book/chapter1');
+  assert.equal(last.hasMore,false);
 });
