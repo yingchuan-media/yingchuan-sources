@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "4f6b3c5ff28e6c5c3163c3fdd63239553ffe7f57",
+  "sourceCommit": "3848a531b46fb404f12a50062e59b0e8b1ce4eb4",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -4371,6 +4371,31 @@
       ],
       "entryIntegrity": "sha256-c5XoWFILeQmfBb1zQBxonCfxQG6dKKfuntMfe+bFUpU=",
       "packageSha256": "0f63baef9ab6f50517b865cc733d1cddbf89ac1cf6ef6f74ad7a706bc1e1f23d"
+    },
+    {
+      "id": "com.yingchuan.video.jianpian",
+      "name": "荐片",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "荐片 H5 首页、Netflix、电影、电视剧、短剧、动漫、综艺、纪录片和周榜。在筛选中选择片库或频道栏目，支持专题与分页搜索。游客可用，仅提供支持的公开线路，会员及付费内容不提供。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "filterPanel",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-jianpian.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-moyET2pv6qmL6WZrn7vSJB9q5Emy4mB/gFQZPMZ2+HA=",
+      "packageSha256": "a15468bb259f738a87c86a3a1ff249386f64204c892400a4d5a993ea6432f4ba"
     },
     {
       "id": "com.yingchuan.video.kanju",
