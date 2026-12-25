@@ -1,0 +1,70 @@
+name: Publish plugin market
+
+on:
+  push:
+    branches: [v2]
+    paths:
+      - 'plugins/**'
+      - 'extensions/**'
+      - 'subscriptions/**'
+      - 'scripts/market_catalog.py'
+      - 'scripts/test_market_catalog.py'
+      - 'scripts/check_plugins.py'
+      - 'scripts/check_subscriptions.py'
+      - '.github/workflows/market-catalog.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: publish-plugin-market
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Even a re-run of an older job must build the current v2 inputs.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: v2
+          fetch-depth: 0
+          sparse-checkout: |
+            plugins
+            extensions
+            subscriptions
+            archive
+            builtins
+            scripts
+      - name: Validate packages and generate metadata
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s scripts -p 'test_market_catalog.py'
+          python3 -B scripts/market_catalog.py --output "$RUNNER_TEMP/official-market.json"
+          python3 -B scripts/market_catalog.py --check "$RUNNER_TEMP/official-market.json"
+      - name: Publish only the catalog on the market branch
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/v2
+          if ! git diff --quiet HEAD FETCH_HEAD -- plugins extensions subscriptions scripts/market_catalog.py; then
+            echo "Newer inputs are waiting for publication"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w "$RUNNER_TEMP/official-market.json")
+          tree=$(printf '100644 blob %s\tofficial-market.json\n' "$blob" | git mktree)
+          parents=()
+          if git show-ref --verify --quiet refs/remotes/origin/market; then
+            previous=$(git rev-parse refs/remotes/origin/market)
+            if [[ $(git rev-parse "$previous^{tree}") == "$tree" ]]; then
+              echo "Catalog is current"
+              exit 0
+            fi
+            parents=(-p "$previous")
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Publish plugin market from $(git rev-parse HEAD)")
+          git push origin "$commit:refs/heads/market"
