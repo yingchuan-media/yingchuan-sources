@@ -117,6 +117,15 @@
       "adult": false,
       "version": "1.0.0",
       "description": "英文漫画，按日期倒序浏览和标题搜索。含原站五个主题，保留英文版多图顺序。"
+    },
+    {
+      "id": "com.yingchuan.comic.phdcomics",
+      "name": "PHD Comics",
+      "manifest": "../plugins/comic-phdcomics.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按归档日期倒序，检索英文标题。收录有正文图的条目，保留多图顺序，排除纯视频和交互页。"
     }
   ],
   "cms": []

@@ -180,6 +180,15 @@
       "adult": false,
       "version": "1.0.0",
       "description": "按原站典籍总目录和篇章顺序阅读，支持书名及作者检索。"
+    },
+    {
+      "id": "com.yingchuan.novel.aozora",
+      "name": "青空文库夏目漱石",
+      "manifest": "../plugins/novel-aozora.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "夏目漱石公开作品，支持日文标题检索及旧编码 XHTML 正文阅读。仅含该作者的公开作品目录。"
     }
   ],
   "cms": []

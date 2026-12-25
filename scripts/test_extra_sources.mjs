@@ -162,3 +162,39 @@ test('Existential Comics keeps topic membership, subtitles and ordered distinct 
   assert.deepEqual(rows.images.map(i => i.url), [item.cover,'https://static.existentialcomics.com/comics/A&B2.jpg']);
   await assert.rejects(api.pages({mangaId:'8',chapterId:'7'}));
 });
+
+test('Aozora decodes CP932 chapter bytes and keeps base text without duplicate ruby readings', async () => {
+  const api = plugin('novel-aozora', u => {
+    if (u.pathname.endsWith('card1.html')) return '<title>図書カード：試験</title><a href="./files/1_2.html">test</a>';
+    assert.equal(u.pathname, '/cards/000148/files/1_2.html');
+    return 'PGRpdiBjbGFzcz0ibWFpbl90ZXh0Ij6T+pZ7jOqCzI6OjLE8YnIvPpSSgqI8cnVieT48cmI+lEw8L3JiPjxydD6Cy4KxPC9ydD48L3J1Ynk+gsWCt4FCPC9kaXY+';
+  });
+  const result = await api.content({bookId:'1',chapterId:'1_2.html'});
+  assert.deepEqual(result.paragraphs.map(p => p.text), ['日本語の試験','白い猫です。']);
+  await assert.rejects(api.content({bookId:'1',chapterId:'../bad'}));
+});
+
+test('PHD Comics skips interactive entries, duplicate layouts and banners outside the strip', async () => {
+  const api = plugin('comic-phdcomics', u => {
+    if (u.pathname.endsWith('archive_list.php')) return [1,1718,2].map(i =>
+      '<tr><td><a href=http://www.phdcomics.com/comics/archive.php?comicid=' + i + '>Date</a></td><td>Episode ' + i + '</td></tr>').join('');
+    const image = name => '<img src=http://www.phdcomics.com/comics/archive/phd' + name + '.gif>';
+    return '<title>PHD Comics: Story</title><!-- Actual comic REGULAR SCREEN--!>' +
+      image('01') + image('02') + image('01') + '<!--Actual Comic !-->' + image('advert');
+  });
+  assert.deepEqual((await api.home()).items.map(i => i.id), ['2','1']);
+  const {images} = await api.pages({mangaId:'2',chapterId:'2'});
+  assert.deepEqual(images.map(i => i.url), ['https://phdcomics.com/comics/archive/phd01.gif','https://phdcomics.com/comics/archive/phd02.gif']);
+  await assert.rejects(api.pages({mangaId:'1',chapterId:'2'}));
+});
+
+test('Aozora keeps the last line when the native reader caps paragraphs at 5000', async () => {
+  const lines = Array.from({length:5001}, (_,i) => 'line' + i);
+  const api = plugin('novel-aozora', u => {
+    if (u.pathname.endsWith('card1.html')) return '<title>Example</title><a href="./files/1_2.html">test</a>';
+    return Buffer.from('<div class="main_text">' + lines.join('<br>') + '</div>').toString('base64');
+  });
+  const result = await api.content({bookId:'1',chapterId:'1_2.html'});
+  assert.ok(result.paragraphs.length <= 5000);
+  assert.deepEqual(result.paragraphs.flatMap(p => p.text.split('\n')), lines);
+});
