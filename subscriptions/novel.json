@@ -115,8 +115,8 @@
       "manifest": "../plugins/novel-zdic.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "按经史子集浏览古籍。标题检索限首页，按卷次排序，保留序和附录。"
+      "version": "1.0.1",
+      "description": "按经史子集及各部标签浏览古籍，标题检索限精选。按卷次排序，保留序和附录。"
     },
     {
       "id": "com.yingchuan.novel.chineseclassic",

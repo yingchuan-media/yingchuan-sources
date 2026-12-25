@@ -106,8 +106,8 @@
       "manifest": "../plugins/video-knews.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "浏览首页新闻和标题检索。只播放网页公开提供的视频，纯图文条目不提供播放。"
+      "version": "1.0.1",
+      "description": "精选新闻、已结束的直播回看和看电视各栏目最新一期及片段。仅检索精选标题，预告不列作可播放视频。"
     },
     {
       "id": "com.yingchuan.video.ccctalks",
@@ -133,7 +133,7 @@
       "manifest": "../plugins/live-ipanda.ycplugin",
       "type": "live",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "按地点浏览和检索官网直播机位，实际开播状态、地区和时段以频道授权为准。"
     }
   ],

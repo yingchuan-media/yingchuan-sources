@@ -61,8 +61,8 @@
       "manifest": "../plugins/shortdrama-moboreels.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.0",
-      "description": "按繁中分类翻页，搜索首页短剧。游客仅可看网页明确标为免费且未锁定的分集。未接入会员和付费解锁。"
+      "version": "1.0.1",
+      "description": "按繁中分类翻页，按标题检索原站搜索结果。游客仅可看网页明确标为免费且未锁定的分集。未接入会员和付费解锁。"
     }
   ],
   "cms": []

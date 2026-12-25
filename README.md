@@ -133,12 +133,12 @@
 | 小辣椒与萝卜头 | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-peppercarrot.ycplugin) | David Revoy 和社区创作的简中漫画，按集浏览官方分页。 |
 | 新华网视频 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-xinhua.ycplugin) | 浏览新华网视频栏目，按标题检索当前目录，播放公开新闻视频。 |
 | 香港电台电视 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-rthk.ycplugin) | 按节目浏览港台电视，搜索鏗鏘集目录，播放公开重温分集。部分节目受地区或重温期限制。 |
-| 看看新闻 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-knews.ycplugin) | 浏览首页新闻和标题检索。只播放网页公开提供的视频，纯图文条目不提供播放。 |
+| 看看新闻 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-knews.ycplugin) | 精选新闻、已结束的直播回看和看电视各栏目最新一期及片段。仅检索精选标题，预告不列作可播放视频。 |
 | CCC 技术演讲 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ccctalks.ycplugin) | 按会议浏览 media.ccc.de 公开录像，首页检索最近一届收录的大会。仅列含公开视频的演讲。 |
 | ABC News 澳大利亚 | 直播 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-abcnews.ycplugin) | 澳大利亚 ABC 新闻频道官方英语直播。部分节目受地区和时段限制。 |
 | 熊猫频道 | 直播 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-ipanda.ycplugin) | 按地点浏览和检索官网直播机位，实际开播状态、地区和时段以频道授权为准。 |
-| 畅读热剧 MoboReels | 短剧 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-moboreels.ycplugin) | 按繁中分类翻页，搜索首页短剧。游客仅可看网页明确标为免费且未锁定的分集。未接入会员和付费解锁。 |
-| 汉典古籍 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-zdic.ycplugin) | 按经史子集浏览古籍。标题检索限首页，按卷次排序，保留序和附录。 |
+| 畅读热剧 MoboReels | 短剧 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-moboreels.ycplugin) | 按繁中分类翻页，按标题检索原站搜索结果。游客仅可看网页明确标为免费且未锁定的分集。未接入会员和付费解锁。 |
+| 汉典古籍 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-zdic.ycplugin) | 按经史子集及各部标签浏览古籍，标题检索限精选。按卷次排序，保留序和附录。 |
 | 数位经典 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-chineseclassic.ycplugin) | 浏览繁体中文经典与篇章，标题检索限近期作品。只读取公开网页正文，不下载附件。 |
 | Melolo 小说 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-melolo.ycplugin) | 按分类浏览英文小说，搜索首页作品，仅收录网页列出的公开章节。应用专享内容不提供。 |
 | Kakuyomu | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-kakuyomu.ycplugin) | 按周榜和题材浏览日文长篇小说，检索综合榜首页，阅读作品目录公开列出的章节。 |
@@ -147,7 +147,7 @@
 | 少数派播客 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-sspai.ycplugin) | 数码与生活访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。 |
 | 字谈字畅 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-typechat.ycplugin) | 中文字体和排印访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。 |
 | The Changelog | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-changelog.ycplugin) | 英语软件开发访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。 |
-| The Oatmeal | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-oatmeal.ycplugin) | 英文漫画，按站点目录翻页和首页标题检索。只收录正文中的漫画页。 |
+| The Oatmeal | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-oatmeal.ycplugin) | 英文漫画。最新、热门和旧版归档，按标题检索公开漫画目录，排除外站、博客与游戏链接。 |
 | Penny Arcade | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-pennyarcade.ycplugin) | 英文漫画，提供官方归档页的历年代表作和标题搜索，不包含全部过刊。 |
 | Girl Genius | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-girlgenius.ycplugin) | 英文漫画。按日期和年份浏览官方场景索引与最新一话，标题检索限场景名。 |
 | War and Peas | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-warandpeas.ycplugin) | 英文漫画，提取官网文章中的公开漫画页，按页浏览并检索首页标题。 |

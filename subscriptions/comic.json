@@ -79,8 +79,8 @@
       "manifest": "../plugins/comic-oatmeal.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.0",
-      "description": "英文漫画，按站点目录翻页和首页标题检索。只收录正文中的漫画页。"
+      "version": "1.0.1",
+      "description": "英文漫画。最新、热门和旧版归档，按标题检索公开漫画目录，排除外站、博客与游戏链接。"
     },
     {
       "id": "com.yingchuan.comic.pennyarcade",

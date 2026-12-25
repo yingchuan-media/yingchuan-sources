@@ -83,6 +83,29 @@ test('MoboReels filters locked entries and rechecks the current episode', async 
   }
 });
 
+test('MoboReels merges title and cover links in either order and confines image hosts', async () => {
+  const cdn = 'https://ai-dubbing-1255501118.cos.ap-guangzhou.myqcloud.com';
+  const img = (id, host) => '<a href="/drama/' + id + '"><img src="' + host + '/a.webp"></a>';
+  const title = id => '<a href="/drama/' + id + '">' + id + '</a>';
+  const api = plugin('shortdrama-moboreels', () =>
+    title('one-1') + img('one-1', cdn) + img('two-2', 'https://video-cdn3.cdreader.com') +
+    title('two-2') + img('three-3', cdn + '.example.org') + title('three-3'));
+  assert.deepEqual((await api.home()).items.map(i => i.cover),
+    [cdn + '/a.webp', 'https://video-cdn3.cdreader.com/a.webp', undefined]);
+});
+
+test('MoboReels searches beyond the first listing and excludes related links', async () => {
+  const api = plugin('shortdrama-moboreels', u => {
+    assert.equal(u.pathname, '/ft/search/story');
+    return '<a class="result-item-title-link" href="/drama/story-90">Story</a>' +
+      '<a href="/drama/story-22">Related story</a>' +
+      'window.__NUXT__=(function(a,b){return {list:[{seriesId:a,coverUrl:b,typeItemVOList:[]}]}}(90,"https://video-cdn3.cdreader.com/a.jpg",0))';
+  });
+  const r = await api.search({keyword:'story'});
+  assert.deepEqual(r.items, [{id:'story-90',title:'Story',cover:'https://video-cdn3.cdreader.com/a.jpg'}]);
+  await assert.rejects(api.search({keyword:'..'}), {code:'E_PARSE'});
+});
+
 test('Tadu rejects foreign and locked chapters before reading content', async () => {
   const api = plugin('novel-tadu', u => {
     if (u.pathname === '/book/12') return '<title>示例</title><a href="/book/12/31/">第一章</a>';
@@ -149,4 +172,65 @@ test('tool recipes use required inputs and fixed query hosts', () => {
       assert.ok(recipe.inputs.every(i => i.required && recipe.request.url.includes('{' + i.id + '}')));
     }
   }
+});
+
+test('Zdic uses the tag body only and supports books with no chapter links', async () => {
+  const api = plugin('novel-zdic', u => {
+    if (u.pathname === '/') return '<a href="/jibu/">集部</a><a href="/tags/8/">【诗】</a><a href="/jibu/3/">选集</a>';
+    if (u.pathname === '/tags/8/') return '<div class="gj-tag-widget"><div class="article-title"><a href="/jibu/3/">选集</a></div></div>' +
+      '<div class="gj-trending"><div class="article-title"><a href="/shibu/99/">侧栏</a></div></div>';
+    assert.equal(u.pathname, '/jibu/3/');
+    return '<title>选集 - 集部</title><div class="article-body"><p>单篇正文</p></div>';
+  });
+  const tag = (await api.home()).categories.find(i => i.id === 'tags/8');
+  assert.equal(tag.group, '集部');
+  const {items} = await api.category({id:tag.id});
+  assert.deepEqual(items.map(x => x.id), ['jibu/3']);
+  const [chapter] = (await api.chapters(items[0])).chapters;
+  const body = await api.content({bookId:items[0].id,chapterId:chapter.id});
+  assert.equal(body.paragraphs[0].text, '单篇正文');
+});
+
+test('Knews keeps replays separate from upcoming broadcasts and uses HTTPS for older episodes', async () => {
+  const api = plugin('video-knews', u => {
+    if (u.pathname === '/huikan/') return 'program_list:[{id:"abcd123",title:"栏目",cover:""}]';
+    if (u.hostname === 'live.kankanews.com' && u.pathname === '/') {
+      return ['预告','回看'].map((label,i) => '<div class="new-item"><a href="/live/abcd' + i +
+        '"><img alt="节目" src="https://p.statickksmg.com/a.jpg"></a><img alt="' + label + '"></div>').join('');
+    }
+    if (u.hostname === 'www.kankanews.com' && u.pathname === '/') return '<a href="/detail/abcd0"><img src="https://p.statickksmg.com/a.jpg" alt="新闻"></a>';
+    assert.equal(u.pathname, '/live/abcd1');
+    return '<title>节目_看看新闻</title><meta property="og:image" content="https://p.statickksmg.com/a.jpg">play_url:"http://mediaplay.kksmg.com/public.mp4"';
+  });
+  assert.ok((await api.home()).categories.some(c => c.id==='tv-abcd123'));
+  const {items} = await api.category({id:'replay'});
+  assert.deepEqual(items.map(i=>i.id), ['replay-abcd1']);
+  const {id,cover} = items[0];
+  assert.equal((await api.detail({id})).cover, cover);
+  assert.equal((await api.play({id,episodeId:id})).streams[0].url, 'https://mediaplay.kksmg.com/public.mp4');
+});
+
+test('Oatmeal follows the archive cursor and accepts panels in the dedicated misc directory', async () => {
+  const api = plugin('comic-oatmeal', u => {
+    if (u.pathname === '/comics/kitty_convict2') return '<title>Comic</title><div id="comic">' +
+      '<img src="https://s3.amazonaws.com/theoatmeal-img/misc/kitty_convict2/1.png">' +
+      '<img src="https://s3.amazonaws.com/theoatmeal-img/misc/banner.png"></div>';
+    assert.equal(u.search, '?page=2');
+    return '<a href="/comics/kitty_convict2"><img src="https://s3.amazonaws.com/theoatmeal-img/thumbnails/story.png" alt="Comic"></a>' +
+      '<a href="/comics_pg/page:3">Next</a>';
+  });
+  const r=await api.category({id:'archive',page:2});
+  assert.ok(r.hasMore);
+  assert.equal((await api.pages({chapterId:r.items[0].id})).images.length,1);
+});
+
+test('iPanda merges tracked room links with extra camera entries and keeps their covers', async () => {
+  const api = plugin('live-ipanda', u => {
+    const room = n => '<a href="https://live.ipanda.com/xmwl/'+n+'/index.shtml?ref=menu">' +
+      '<img src="https://p1.img.cctvpic.com/'+n+'.jpg" alt="机位'+n+'"></a>';
+    return u.hostname === 'www.ipanda.com' ? room('11') : room('11')+room('08');
+  });
+  const {items} = await api.home();
+  assert.deepEqual(items.map(i=>i.id),['live:xmwl/11','live:xmwl/08']);
+  assert.equal((await api.detail(items[0])).cover,'https://p1.img.cctvpic.com/11.jpg');
 });
