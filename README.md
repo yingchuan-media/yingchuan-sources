@@ -320,6 +320,8 @@
 
 ## 离线校验
 
+在已提交的 v2 工作树运行 `python3 -B scripts/market_catalog.py --output /tmp/official-market.json` 可导出客户端离线市场元数据。用 `--check /tmp/official-market.json` 重算并逐字节核对。输出保存在仓库外，记录最近一次变更插件、扩展或订阅的 Git 提交。只收录通过校验的包，不含脚本或 CMS。RSS 和工具仍单独分发，请勿将市场资源作为 yc1 通用订阅发布。
+
 ```sh
 python -B scripts/check_plugins.py
 python -B scripts/check_builtins.py
