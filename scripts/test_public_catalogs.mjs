@@ -282,3 +282,48 @@ test('Chinese Classic skips repeated activity pages and retains the following en
   assert.equal(last.items[0].id,'book/chapter1');
   assert.equal(last.hasMore,false);
 });
+
+test('RTHK preserves program information without offering an unavailable replay', async () => {
+  const id = 'dtt31/programme/example/episode/42';
+  const api = plugin('video-rthk', () =>
+    '<title>港台 | 本期</title>\n// file: "https://rthkvod2022.akamaized.net/disabled.m3u8"');
+  const detail = await api.detail({id});
+  assert.equal(detail.title, '本期');
+  assert.match(detail.desc, /暂无公开重温/);
+  assert.deepEqual(detail.lines, []);
+  await assert.rejects(api.play({id,episodeId:id}), {code:'E_NOT_FOUND'});
+});
+
+test('RTHK retains separators in the episode title and uses the active player source', async () => {
+  const id = 'dtt31/programme/example/episode/42';
+  const api = plugin('video-rthk', () =>
+    '<title>香港電台網站 : 電視|節目|主題 | 訪談 | 下集</title>\n' +
+    '// file: "https://rthkvod2022.akamaized.net/old.m3u8"\n' +
+    '{file: "https://rthkvod2022.akamaized.net/current.m3u8"}');
+  const detail = await api.detail({id});
+  assert.equal(detail.title, '主題 | 訪談 | 下集');
+  assert.equal(detail.lines[0].episodes[0].name, detail.title);
+  const played = await api.play({id,episodeId:id});
+  assert.equal(played.streams[0].url,'https://rthkvod2022.akamaized.net/current.m3u8');
+});
+
+test('RTHK uses the episode name when the page title ends with a date', async () => {
+  const api = plugin('video-rthk', () =>
+    '<title>香港電台網站 : 電視|節目|01/01/2026</title><meta name="episodeName" content="節目">');
+  const d = await api.detail({id:'dtt32/programme/example/episode/7'});
+  assert.equal(d.title, '節目');
+});
+
+test('RTHK handles malformed quotes in metadata and distinguishes unsupported streams', async () => {
+  const api = plugin('video-rthk', () =>
+    '<a href="/tv/dtt31/programme/example/episode/12"><img alt="Design "Ah!" Exhibition"><h2>Design "Ah!" Exhibition</h2></a>' +
+    '<title>港台|節目|Design "Ah!" Exhibition</title>' +
+    '<meta name="episodeName" content="Design "Ah!" Exhibition">' +
+    '{file: "https://example.org/old.m3u8"}');
+  const list=await api.category({id:'dtt31/programme/example',page:1});
+  assert.equal(list.items[0].title,'Design "Ah!" Exhibition');
+  const d=await api.detail({id:'dtt31/programme/example/episode/12'});
+  assert.equal(d.title,'Design "Ah!" Exhibition');
+  assert.match(d.desc,/不支持/);
+  assert.deepEqual(d.lines,[]);
+});

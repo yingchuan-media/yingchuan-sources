@@ -132,7 +132,7 @@
 | 津津乐道 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-jjld.ycplugin) | 公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。 |
 | 小辣椒与萝卜头 | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-peppercarrot.ycplugin) | David Revoy 和社区创作的简中漫画，按集浏览官方分页。 |
 | 新华网视频 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-xinhua.ycplugin) | 浏览新华网视频栏目，按标题检索当前目录，播放公开新闻视频。 |
-| 香港电台电视 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-rthk.ycplugin) | 按节目浏览港台电视，搜索鏗鏘集目录，播放公开重温分集。部分节目受地区或重温期限制。 |
+| 香港电台电视 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-rthk.ycplugin) | 按频道和节目浏览港台电视，翻页查看重温分集，搜索鏗鏘集最新各期。播放受地区和重温期限制。 |
 | 看看新闻 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-knews.ycplugin) | 精选新闻、已结束的直播回看和看电视各栏目最新一期及片段。仅检索精选标题，预告不列作可播放视频。 |
 | CCC 技术演讲 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ccctalks.ycplugin) | 按会议浏览 media.ccc.de 公开录像，首页检索最近一届收录的大会。仅列含公开视频的演讲。 |
 | ABC News 澳大利亚 | 直播 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-abcnews.ycplugin) | 澳大利亚 ABC 新闻频道官方英语直播。部分节目受地区和时段限制。 |

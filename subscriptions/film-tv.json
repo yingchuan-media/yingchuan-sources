@@ -97,8 +97,8 @@
       "manifest": "../plugins/video-rthk.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "按节目浏览港台电视，搜索鏗鏘集目录，播放公开重温分集。部分节目受地区或重温期限制。"
+      "version": "1.0.1",
+      "description": "按频道和节目浏览港台电视，翻页查看重温分集，搜索鏗鏘集最新各期。播放受地区和重温期限制。"
     },
     {
       "id": "com.yingchuan.video.knews",
