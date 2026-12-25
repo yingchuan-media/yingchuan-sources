@@ -1,0 +1,4872 @@
+{
+  "schema": 1,
+  "sourceCommit": "4f6b3c5ff28e6c5c3163c3fdd63239553ffe7f57",
+  "plugins": [
+    {
+      "id": "com.yingchuan.cloud.115",
+      "name": "115网盘",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-115.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-RrMNhc7sT40IFPSIy3tE3uPcJmsJBLC/GUG2GEkSgw0=",
+      "packageSha256": "6cd2fdb15e29cacc77d1d4af54bdfaadb50cb59cc263fe7edaf44d3b4ce5bb2f"
+    },
+    {
+      "id": "com.yingchuan.cloud.aliyun",
+      "name": "阿里网盘",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录外挂字幕挂载。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-aliyun.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-IuyK493B23BA4JXFiQWvEzUF1XRNI96i4mYD4KDufZA=",
+      "packageSha256": "af66df8daf8c6630528d8144e3043298ad961cef7369e1f6a1541b97d7b5c554"
+    },
+    {
+      "id": "com.yingchuan.cloud.baidu",
+      "name": "百度网盘",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录外挂字幕自动挂载。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-baidu.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-HBxVq1euopJGsu0PQCWuh6gMZ/iyqQVVD7bPSbwQUbk=",
+      "packageSha256": "7400e06dcb87a021619d6212cc9d9b579bc291dfe0daf1fa9fcefc5d1b0e1fcf"
+    },
+    {
+      "id": "com.yingchuan.cloud.quark",
+      "name": "夸克网盘",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-quark.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-4eiQaeWypupNZ8obdHp9OEKcWzLrTz6whleO80RxsFo=",
+      "packageSha256": "945116ae11a9a94da539040e212bb2f950459ebb21302e08abc73f869c2fb1f3"
+    },
+    {
+      "id": "com.yingchuan.cloud.uc",
+      "name": "UC网盘",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-uc.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-zGOysq4B6J5QbKqwLVZbCXcSzF2J+UBfhbbDD57AkN4=",
+      "packageSha256": "f3554998d3b12fac04b020c93d5543f478315cdb98cd87cf6a7e391f3f269e3b"
+    },
+    {
+      "id": "com.yingchuan.comic.baozimh",
+      "name": "包子漫画",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "游客可搜漫画、读公开章节。非会员登录后可在当前站点请求限登录章节。会员仍需原站返回章节图片，镜像之间不共享登录状态。自动复用本站有效会话。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-baozimh.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-/0VVdlaq3eXba7us5JXjbkmgj9JbpiBSWlKkWpPxG3M=",
+      "packageSha256": "dfeef6c7368f1fcf01c99afbc2656f4c3df28cc30b7aea4d856ebe009a333961"
+    },
+    {
+      "id": "com.yingchuan.comic.dongman",
+      "name": "咚漫",
+      "type": "comic",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "支持连载、完结、每周排期和题材分类，提供书名检索与公开章节。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-dongman.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-J8+OMQ1mid9Ye5wAKNNmIpH4Ul5U708wO3embjeQ01A=",
+      "packageSha256": "7bab3a10e4588494db020ec1fd1416d3eaab94299398792d0a9c089f18a51d33"
+    },
+    {
+      "id": "com.yingchuan.comic.existential",
+      "name": "Existential Comics",
+      "type": "comic",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "英文漫画，按日期倒序浏览和标题搜索。含原站五个主题，保留英文版多图顺序。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-existential.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-JOsdCiCyZEgKpjl17HuPdmSjEV2Td1O4oUpC5mMAQQs=",
+      "packageSha256": "194a46c9ae528d127f0aa773b5ef02487d917b23cbb010ae69e1f5b48b014c8e"
+    },
+    {
+      "id": "com.yingchuan.comic.girlgenius",
+      "name": "Girl Genius",
+      "type": "comic",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "英文漫画。按卷、场景和年份查阅，另可逐期回溯连载。前十二卷共用原站书封，支持场景名和八位日期检索。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-girlgenius.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-MtMbSlxUud7G8Zj58k65yKEerCGwO5OPnvJ5xl0KY9g=",
+      "packageSha256": "99c27f4158b2f7e232344ce531d30e2f3166eb26ec6f50e2e5acb3b587bf5f4b"
+    },
+    {
+      "id": "com.yingchuan.comic.jm18comic",
+      "name": "18comic 禁漫",
+      "type": "comic",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可读公开章节。非会员登录后可请求限登录章节。会员专属章节仍需原站授权，网页验证仅用于访问站点。支持多镜像。自动复用本站有效会话。",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-jm18comic.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-zMoaDOMt7AS4/EeX3mwtFMXJnuAx5K+ArtlCALofRhk=",
+      "packageSha256": "ec1416a126397a1897b309a96568e250fbf8d197455b56429d2aa584ae4f02c8"
+    },
+    {
+      "id": "com.yingchuan.comic.komikindo",
+      "name": "Komikindo",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "游客可搜索、阅读公开漫画。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-komikindo.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-WUYTlMzBcvjBJvE6HyQ+FWhVOz7gvqVjMqL2+1NweEc=",
+      "packageSha256": "fa26da166ffb6227964f74f4a502d258a4ce214d6021193b1bfb706bd1fe88fc"
+    },
+    {
+      "id": "com.yingchuan.comic.kuaikan",
+      "name": "快看漫画",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "游客可按题材翻页、搜索首页和阅读公开免费章节。非会员与会员均只能读免费章节，插件未接入登录，已过滤会员专属和单独付费章节。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-kuaikan.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-mEpugVy4p0kBYCSZ4bt1qfArq6hXPQxct1zj/MFihM0=",
+      "packageSha256": "48c8c23b6348cd516e31a0a7eb27356883ff5f5a1203588cb8354c3164a8b12d"
+    },
+    {
+      "id": "com.yingchuan.comic.manga18fx",
+      "name": "Manga18fx",
+      "type": "comic",
+      "version": "1.0.0",
+      "adult": true,
+      "description": "Manga18fx 英文成人韩漫（Manhwa）。不需要登录。",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-manga18fx.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-g4ayXRm2RjAMY6SdLzRYb45nMnR2Xu55j6n7a3y7ZPE=",
+      "packageSha256": "c0850fe5d40dd64ce18dc671d379b5291924ae01f30dc8e5a7184932f18c87f0"
+    },
+    {
+      "id": "com.yingchuan.comic.mangadex",
+      "name": "MangaDex",
+      "type": "comic",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "MangaDex 官方公开 API · 仅全年龄/轻度分级 · 中文与英文章节",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-mangadex.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-B/cbho1RQviMx8B5R3Zjk/GM6Lp47PqcBE6oC+Hm20g=",
+      "packageSha256": "ee9a7241318b931f3c884dc453eae2287ea479743565817ea56701c0c6c6ea0b"
+    },
+    {
+      "id": "com.yingchuan.comic.manwa",
+      "name": "漫蛙漫画",
+      "type": "comic",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可浏览榜单和公开章节。非会员登录后可读账号获准的章节。会员专属或单独购买的章节需对应授权，镜像间不共享登录状态。支持分类、搜索和章节阅读。自动复用本站有效会话。",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-manwa.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-Xhx1SyXPuDyXq/8AXZUZukzNaPDz08BazI5Q/dIbiWY=",
+      "packageSha256": "53ac820a9e5b102074d1359291beaf03edcca2082441b380f80df07586f0a9ea"
+    },
+    {
+      "id": "com.yingchuan.comic.oatmeal",
+      "name": "The Oatmeal",
+      "type": "comic",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "英文漫画。最新、热门和旧版归档，按标题检索公开漫画目录，排除外站、博客与游戏链接。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-oatmeal.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-Y66bhDZuGoWFl9Ln9w1ODQxtXwunBQ4vpgdMcqHYMos=",
+      "packageSha256": "0d3d64de8bbc5f2473dd997437b74a61f77a2d103a6a91fb93a39fa29fb2a033"
+    },
+    {
+      "id": "com.yingchuan.comic.pennyarcade",
+      "name": "Penny Arcade",
+      "type": "comic",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "英文漫画。历年归档、年度逐期阅读和近期标签，使用原站漫画搜索。按年份从首篇顺序翻页。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-pennyarcade.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-QHDsEuID1C/0FesicmfQ8r3USTSVaLaVfCIik/TsWrw=",
+      "packageSha256": "d50505cc84487e03094dc08ab47420454e0119f7cb6ed6aa7ccd32ab340098bb"
+    },
+    {
+      "id": "com.yingchuan.comic.peppercarrot",
+      "name": "小辣椒与萝卜头",
+      "type": "comic",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "David Revoy 和社区创作的简中漫画，按集浏览官方分页。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-peppercarrot.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-7ghuEmPfAL7mvr3bf5NXNdPCsHdyZGMTorFwnkIjUw8=",
+      "packageSha256": "ec6fb8b8530a982ce8b22e271799e915231ec0e994f033f432d8cdf040582a3f"
+    },
+    {
+      "id": "com.yingchuan.comic.phdcomics",
+      "name": "PHD Comics",
+      "type": "comic",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按归档日期倒序，检索英文标题。收录有正文图的条目，保留多图顺序，排除纯视频和交互页。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-phdcomics.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-rwH99BXZy4rZGiOjHJdxeiMt5S4YE4LcHFR4l68DgoY=",
+      "packageSha256": "9647a5281f4f1f31c2bb8495fc251b389a48a910477b97e3b85ba91f71552358"
+    },
+    {
+      "id": "com.yingchuan.comic.smbc",
+      "name": "SMBC",
+      "type": "comic",
+      "version": "1.0.0",
+      "adult": true,
+      "description": "按官方 RSS 浏览近期英文单页漫画，内容分级未确认，归入混合订阅。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-smbc.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-TDx3OGCVWxVPmKU/ArcRo5FUe34ZBQhhzDsBAcqCzLw=",
+      "packageSha256": "23949f91a9ea9515f9c19bb1ab10da926c6a9966a11df3b9a546e0ffdb7633c4"
+    },
+    {
+      "id": "com.yingchuan.comic.warandpeas",
+      "name": "War and Peas",
+      "type": "comic",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "英文漫画，提取官网文章中的公开漫画页，按页浏览并检索首页标题。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-warandpeas.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-LPCeN6CrAT0tWjixrYdwtaKE6BaYywo7RDwMvVrBYbU=",
+      "packageSha256": "4c943b3fe4d127e132d87792a581b3102181461846efed49b75e354eb40cc4bf"
+    },
+    {
+      "id": "com.yingchuan.comic.webtoon",
+      "name": "LINE WEBTOON",
+      "type": "comic",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "繁中每日更新、每周排期、完结作品和题材目录，支持书名搜索和公开章节。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-webtoon.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-ciHaG8hixgECzaiXKwo9HmPx7jycYNSyluD51tH6+3A=",
+      "packageSha256": "fb4dd68cd8b394c51d5d34df8119fafcc929ba1b7d46d16f339501832d9bc728"
+    },
+    {
+      "id": "com.yingchuan.comic.xkcd",
+      "name": "xkcd",
+      "type": "comic",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按日期翻页及标题检索，每期一话，含作者注释。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-xkcd.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-lvD2CeB5v54zK0YqRlJ7Ufr180XjvLZF+ERYcvK8L5k=",
+      "packageSha256": "f10d719651bb5ed340a36547b324551e1404de7e79ea72033c078b5ad368acdb"
+    },
+    {
+      "id": "com.yingchuan.hongguo",
+      "name": "红果短剧",
+      "type": "shortdrama",
+      "version": "2.0.35",
+      "adult": false,
+      "description": "游客可浏览免费短剧、漫画和小说。非会员扫码登录后可同步收藏、历史和播放进度。会员与非会员使用相同的插件功能，仅展示平台授权内容。支持榜单、搜索、多季切换和弹幕。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "suggestions",
+        "detail",
+        "play",
+        "danmaku",
+        "filterPanel",
+        "peopleRank",
+        "person",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountLogout",
+        "accountHistory",
+        "accountReportProgress",
+        "accountFavorites",
+        "accountSetFavorite",
+        "content:comic",
+        "content:novel",
+        "chapters",
+        "content",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-hongguo.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-qCMRQl9rn5uSl1lO83SHf5xllIO+LZpyTOcortZvr9k=",
+      "packageSha256": "02cdb9f38e11d7bd17bff98391e750539b6a8cd256a67a87db366a59b336e1c9"
+    },
+    {
+      "id": "com.yingchuan.hp.asmrgay",
+      "name": "ASMR Gay",
+      "type": "music",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "同人音声归档站，支持分类浏览、搜索与多音轨在线播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "asmr"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-asmrgay.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-XYqQJqZHL5GW92oF9TEhjvjUxaYSNWNk58CgdGu/Woo=",
+      "packageSha256": "328e8e630cfc9ec28dee719f95641e3f4c252a3115531a5d785e9f6d10b2cd3a"
+    },
+    {
+      "id": "com.yingchuan.hp.asmrhoney",
+      "name": "ASMRHoney",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "ASMR 视频与音声合集站，支持分区筛选、搜索、多音轨与字幕播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-asmrhoney.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-leI/UTkcVhz3jr5vBk22CQ59DhZjofQ9Exe9rQ3o3CY=",
+      "packageSha256": "e19199cd33821f80b32ee20520b010cb86d7c7c1121a8a74d680893d397ea7c6"
+    },
+    {
+      "id": "com.yingchuan.hp.asmrmoon",
+      "name": "ASMR Moon",
+      "type": "music",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "多语种同人音声归档站，支持中/日/英分区、搜索与多音轨播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "asmr"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-asmrmoon.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-dfXoOab3XDWFzLFoCkKiBQeqU739h3w4R6ajPB1jGUY=",
+      "packageSha256": "061e0f60b6a0ab2544a1d8ae978762b07e1423792d29dead33f3ab589340f033"
+    },
+    {
+      "id": "com.yingchuan.hp.av123",
+      "name": "123AV",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "JAV 视频，支持推荐、热门、搜索与 HLS 播放，支持 SubtitleCat 中文字幕自动匹配 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-av123.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-S/E8hVM1FIMew9B83YIK7HYkTLqCwwQ5QrwN0m2P+A4=",
+      "packageSha256": "42d50a9251ebc7c233de3e8d01def3ad48e54183b1a63ec74e34eb4c69504088"
+    },
+    {
+      "id": "com.yingchuan.hp.book18",
+      "name": "色文网",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "中文长篇与短篇小说，支持推荐、搜索、目录和正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-book18.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-6Gtg4SDzvhekFqBY6wdW2172qKiLaVJHrF7gmotwHXY=",
+      "packageSha256": "caecf47ed4bab51684a27a798bc6db89d723031248e9630d14b5774d593a4f61"
+    },
+    {
+      "id": "com.yingchuan.hp.cam4",
+      "name": "CAM4",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-cam4.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-b9Eq1AknvkOfDP6IXiwsLlU6OhOIq5vx7L2nJJT0LJ8=",
+      "packageSha256": "10978b9efcd03a7bbc9de24a115135fd4c05638d784b8e0f96b37ad94be732f6"
+    },
+    {
+      "id": "com.yingchuan.hp.camwhoresbay-recording",
+      "name": "CamwhoresBay 亚洲录播",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "韩国、日本与中国主播录播，支持搜索和 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-camwhoresbay-recording.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-v62WVmWdukFBX7Q0tzHNkiZa1nLLL+lRnFng0NWMXgg=",
+      "packageSha256": "959eef2e2c7ae7d9e2b7d9015ba8e8b0081fce8c388d21c9d496d938cb388ba7"
+    },
+    {
+      "id": "com.yingchuan.hp.canovel",
+      "name": "CA情色小说",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "中文长篇与短篇小说，支持分类、搜索、分页合并与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-canovel.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-2kIVBlYgZJQUrKnPAHIAQhLU53aVwsU0JFwiQLm8Fhg=",
+      "packageSha256": "1cd80b7a74626605554ca7f939628eafebc8f850a759ca5d29a6cb5d7117c94c"
+    },
+    {
+      "id": "com.yingchuan.hp.cool18",
+      "name": "禁忌书屋",
+      "type": "novel",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可搜索和阅读公开小说。非会员登录后可请求限登录正文。会员或付费章节需有对应阅读权限。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-cool18.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-/cJMcmf6HikzS3uFryY+SXB7IG6/YyXQ+f2NKF4KMs0=",
+      "packageSha256": "d39de59a48fa64d2b4712c27e403010213ba050cfa418ec81aed73313b3dfd8f"
+    },
+    {
+      "id": "com.yingchuan.hp.cosplaytele",
+      "name": "CosplayTele",
+      "type": "comic",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "CosplayTele（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-cosplaytele.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-PG17DUl/JJCwtEu+A0KdEAfj8O7qU761WnuMqLXOAY4=",
+      "packageSha256": "1ecb0728b8dacc33bfa01897d02cca0b601295b3be67c9b88d43e93e436069f1"
+    },
+    {
+      "id": "com.yingchuan.hp.danbooru",
+      "name": "Danbooru",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "二次元图片图集，保留站内安全、擦边与 R18 分级 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-danbooru.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-Sp0Wvg4lkdoLejAW7i+Rh0QXWIeReiGXSf3pQSNOXrI=",
+      "packageSha256": "c71b514e2d1c9beb61aa4af54657aaff366782e0da6daf1b9c538fd4ecbb0119"
+    },
+    {
+      "id": "com.yingchuan.hp.drama91",
+      "name": "91短剧",
+      "type": "shortdrama",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可浏览分类和公开短剧。非会员登录后可请求需要账号的分集。会员或付费分集仅在原站向当前账号开放时可播。支持推荐、搜索和分集播放。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-drama91.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-EMpSDSNeaXVb7FhP8loG57fd5kkpnA9AkJaxFr+ga3U=",
+      "packageSha256": "51f5e73b0564822d383ed4fceeddc72a4cb4b74258b69f03c423751cbfe9b503"
+    },
+    {
+      "id": "com.yingchuan.hp.ehentai",
+      "name": "E-Hentai",
+      "type": "comic",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可浏览公开画廊。非会员登录后可读取账号获准的画廊。会员仍受站点配额与访问范围限制，其他域名的访问资格需另行确认。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages",
+        "accountProfile"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-ehentai.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-2F7KUjzxZcayOQv/yZb1uVBrNXE9h2SmzzgZfDGohLo=",
+      "packageSha256": "fa906cb1623846f6e50da7e950c7ffe3ccb54946de520d078fe829769c13745e"
+    },
+    {
+      "id": "com.yingchuan.hp.eroasmr",
+      "name": "EroASMR",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "真人 ASMR 视频，支持浏览和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-eroasmr.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-n+TEMUuprSGVrhamT/7DFhmL3doPcpkLg1LjvjrAiUQ=",
+      "packageSha256": "14ff5c23aed4c6637b7af1e06ca907cfdcd3b0380c933b94001d44fa2765b62b"
+    },
+    {
+      "id": "com.yingchuan.hp.fanbox",
+      "name": "pixivFANBOX",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "游客可按创作者 ID 查看公开投稿和封面。非会员登录后可请求账号可见的投稿。会员须赞助对应作者及档位，插件只显示原站开放的图片。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-fanbox.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-5xfoHtYKae2yO90QL3rT1hKhUC9sBwnqIA21XXRRoFk=",
+      "packageSha256": "58b4d2cfeaf989efdb9a836d7f7f497f4a90429d5fd16b2a643f30704e96051e"
+    },
+    {
+      "id": "com.yingchuan.hp.fansly",
+      "name": "Fansly",
+      "type": "shortdrama",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "游客可搜索和看公开短视频。非会员登录后，原站确认会话才可请求限登录作品。会员须订阅对应创作者，单独付费作品需另购。若网页登录未同步有效会话，仅显示公开内容。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "accountProfile"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-fansly.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-fu9gPdRQ4NNh3YT4FsJ5iUR/XWt5oZxF3D+9jU5GPC0=",
+      "packageSha256": "994c46f850499882c19831566b85df07fc04d664f561b0b19f2c2b9e89389bc2"
+    },
+    {
+      "id": "com.yingchuan.hp.feed51cg",
+      "name": "51吃瓜网",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "51吃瓜图文视频资讯流，支持分类搜索、正文图文 AES 解密与内嵌多视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-feed51cg.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-jNizJIwCGq+tVZe8hdBDfO+fgi8i+3jWTj4AUjkF/qw=",
+      "packageSha256": "bbab60dfee232d59a1d0504a4dd4bd4a39473f4e559f60948506a80fc5f2f0f7"
+    },
+    {
+      "id": "com.yingchuan.hp.feedheiliao",
+      "name": "黑料网",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "吃瓜爆料资讯流，支持自动域名解析、正文图文 AES 解密与内嵌多视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-feedheiliao.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-F+gRPYO9/+r78cA+QJoQUboNtXaMTqswVpnGk5XM7kE=",
+      "packageSha256": "04918933e4a323f7fd12becf1fec5c0ccb0364389865970845cad91702e9b9f0"
+    },
+    {
+      "id": "com.yingchuan.hp.feedmrds",
+      "name": "每日大赛",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "吃瓜爆料资讯流，支持自动域名解析、正文图文 AES 解密与内嵌多视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-feedmrds.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-UfvRheQ/XYYSv9mPxmAL63hioJU8I5ip3GpKrEHHNnA=",
+      "packageSha256": "1b738e79b1e7191a19af209875ae309c6e766e3a0a2b33ef00f52929bf3d42c2"
+    },
+    {
+      "id": "com.yingchuan.hp.fyptt",
+      "name": "Fyptt",
+      "type": "shortdrama",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "竖屏短视频，支持连续播放和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-fyptt.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-p38DdbCjJA2R2qLUgUgGlUYNMauZt/l8fdO4mbK6kqw=",
+      "packageSha256": "6fd17197d29c70dfc830d4c1260f924d2a6fb93f401c4a4b15702abaa2f031c5"
+    },
+    {
+      "id": "com.yingchuan.hp.gelbooru",
+      "name": "Gelbooru",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "成人美图画廊，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-gelbooru.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-heysFfbFygboowaMW4xlcY8z+HBdf2R4Yj34rURsspI=",
+      "packageSha256": "f689ea484e01b176c68dc4682b1497d24449748db99a4b539ef081b847d6f56b"
+    },
+    {
+      "id": "com.yingchuan.hp.hanime",
+      "name": "Hanime.tv",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可浏览排行和多清晰度视频。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-hanime.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-3sL5SbeNqPQuA7IqNLlmB4Xmcu0/Q5GcXRkBLQ/MAxg=",
+      "packageSha256": "fae0646684706e9195264aad5d59fa7b9e1e5518ed2025b4c23ae228b8f0c659"
+    },
+    {
+      "id": "com.yingchuan.hp.hentaiasmr",
+      "name": "Hentai ASMR",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "音声 / ASMR 站点，支持浏览、搜索、多音轨目录与字幕播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-hentaiasmr.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-+VlwKvqJ4TlqAjLFkY97rgF6r4iLuyPZRRNHXHqtjNI=",
+      "packageSha256": "46695c52b497afe6ce6f322b0ec92e5ea534d62519581f973e7a36210f8d60df"
+    },
+    {
+      "id": "com.yingchuan.hp.hentaihaven",
+      "name": "HentaiHaven",
+      "type": "video",
+      "version": "1.0.4",
+      "adult": true,
+      "description": "游客可搜索和播放公开动画。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-hentaihaven.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-3qBwjUi1DAnp3QTO0GXVfI2DcbWPsk/vlbKf0nZC/VA=",
+      "packageSha256": "d08a396f628c0c0a3c0c0370724312b1fa126f17355d89a113510121486424dd"
+    },
+    {
+      "id": "com.yingchuan.hp.huangdou",
+      "name": "黄豆短剧",
+      "type": "shortdrama",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可看排行和公开短剧。非会员登录后可请求需要账号的分集。会员或付费分集仅在原站向当前账号开放时可播。支持分类、搜索和分集播放。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-huangdou.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-JH/LtUyUvYsVKSYVEStudXnODvnSVquCCqtASL4GRAQ=",
+      "packageSha256": "84e3a81456d13b52db8bca23722972c5dc1adba13cf61b7f76bd098dbb097424"
+    },
+    {
+      "id": "com.yingchuan.hp.iwara",
+      "name": "Iwara",
+      "type": "video",
+      "version": "1.0.4",
+      "adult": true,
+      "description": "游客可按分级搜索和播放视频。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-iwara.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-DcXgOfnooH23a7w4u+4tCQsmgz5fwV91nz+9+VUi8WU=",
+      "packageSha256": "cca5aeee8be253a0d990789039dc7c364dc06abfd68160050ed03d04f52ca31d"
+    },
+    {
+      "id": "com.yingchuan.hp.ixxx",
+      "name": "iXXX",
+      "type": "video",
+      "version": "1.0.4",
+      "adult": true,
+      "description": "游客可搜索和播放公开视频。登录入口用于网页验证，非会员可自动沿用原站已确认的年龄状态。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-ixxx.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-Dl1yR4mjRqVUBHg56ZVZam2c1jb+YhxMV9jafBltbOw=",
+      "packageSha256": "64bdb394a3eb93d2c40711af765a6fa45184727cdd86d63e313f21a538aba23d"
+    },
+    {
+      "id": "com.yingchuan.hp.jasmr",
+      "name": "JASMR",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "游客可搜索和收听公开音声。非会员登录后可请求限登录音轨。会员抢先听须有原站授权，仍标记为锁定的音轨无法播放。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-jasmr.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-nh40PvNnjltXUBYBrgUBuHdV5Q/pE583I4IkeFUvAnk=",
+      "packageSha256": "faed065eb2e200bb11beb25deb661deca7eeb9623bc571011e35c4bf73b118ed"
+    },
+    {
+      "id": "com.yingchuan.hp.koreanbj-recording",
+      "name": "KoreanBJ.club 录播",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可浏览热门录播。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-koreanbj-recording.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-H7yima8Zy31XEiaEQoUIU0wUzFUXzL06ARhulp66aeA=",
+      "packageSha256": "747e61a3f955fa763769aca2afeb3faeaf9611df64716761cac71ad707640427"
+    },
+    {
+      "id": "com.yingchuan.hp.literotica",
+      "name": "Literotica",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "英文情色小说社区，支持排行、分类、搜索与多页正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-literotica.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-Qx0bkE4TKHiXwYVArthHQiJJOrHaLz6X48SWIIncV4s=",
+      "packageSha256": "56ea46526705c66a880278e0a613fbb4e00b0b5415a074b780878f2c9dfa706d"
+    },
+    {
+      "id": "com.yingchuan.hp.literotica-audio",
+      "name": "Literotica Audio",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "Literotica 英文有声故事站，支持分类、搜索与音频在线播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-literotica-audio.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-GC8C54D8ENy2ZXzAoDuxffCu7Fr6rh9+QyR1oMIFKEM=",
+      "packageSha256": "fee0d34a6fdbf27bcf910b27072803d0d3ad49b88c822e004fca305969b547ba"
+    },
+    {
+      "id": "com.yingchuan.hp.lushstories",
+      "name": "Lush Stories",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "英文原创短篇小说站，支持推荐、最新、分类、搜索与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-lushstories.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-z79QwnbQwes/+l1EnGLpkwjxgIuc6Vl27VAK1nMi/gA=",
+      "packageSha256": "5699b6dfca7e88ab855d011af5e6298ce6db0dbff899bf7fe567c2b51e1b15da"
+    },
+    {
+      "id": "com.yingchuan.hp.myfans",
+      "name": "myfans.jp",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可看公开图文和试看视频。非会员登录后可请求账号已获授权的内容。会员须订阅相应创作者或单独购买，原站只返回试看时仍为试看。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-myfans.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-TJ7/aDmQGyzo7+REU3zMgD4UIE4lmJasFpAGFnCYKkE=",
+      "packageSha256": "709ea51a8f3499ce6dc75ad5a8dcf1875ae913e81d4e8cf6ba81c18c9ad34677"
+    },
+    {
+      "id": "com.yingchuan.hp.nhentai",
+      "name": "nhentai",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "海量同人志，官方 API，支持标签语法与语言过滤 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-nhentai.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-Kp8wTSRKfPSKuVfDWOScUhvKJbMk4kZtK2MXwCe1OtE=",
+      "packageSha256": "3b9142ec9e0bc96427e6121c4a0b39ff70d7c238278bc32bc8b2bb71336661df"
+    },
+    {
+      "id": "com.yingchuan.hp.nudecosplay",
+      "name": "NudeCosplay",
+      "type": "comic",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "NudeCosplay（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-nudecosplay.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-uBeR7/ox7CZtB1tMIA8v46PeqNRz0iJ9Gj7cIejr5Rc=",
+      "packageSha256": "d829b7ec15b999ae7ae626add23787348f713c524ccee0b29af9ec43867ccc91"
+    },
+    {
+      "id": "com.yingchuan.hp.pica",
+      "name": "哔咔漫画",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "游客需先在插件设置中填写本人账号，或沿用本机已有的专用账号。非会员自动登录后可搜索、浏览排行和阅读授权漫画。会员也受原站阅读权限限制。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-pica.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-pf3uHf2ESvkdtCp11Yc8QRwiJ3qxdlAjeYfIDzJkLaU=",
+      "packageSha256": "e4d912b1f2326b7fa557f77a02ed770e6a0fc016feb83c5d0464ab7b5bca3269"
+    },
+    {
+      "id": "com.yingchuan.hp.pixibb",
+      "name": "PixiBB",
+      "type": "comic",
+      "version": "1.0.5",
+      "adult": true,
+      "description": "游客可查看公开投稿。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-pixibb.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-PT79q1GoRWBB64Eqgbqqrxk8yUCk6F5P1Op4xYgiIpk=",
+      "packageSha256": "d5fa47ff95105417e8f870cabcd97e7f85e44aa3e676cb703fba70d5c193752f"
+    },
+    {
+      "id": "com.yingchuan.hp.pixiv",
+      "name": "Pixiv",
+      "type": "comic",
+      "version": "1.0.4",
+      "adult": false,
+      "description": "游客可看全年龄排行、搜索和多页作品。非会员登录后可查看原站向账号开放的限登录作品。会员也受作者公开范围和账号分级设置限制，付费赞助另计。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages",
+        "accountProfile"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-pixiv.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-PIIXBsiY7SRH1e/weijZWBDzhoz9VjGYSP4GWy2nVc8=",
+      "packageSha256": "6f00e8e235fd6c60ed4aced54fcedd122bfecdd3bdd1ec4bc209b16bd2cbb096"
+    },
+    {
+      "id": "com.yingchuan.hp.popkontv-recording",
+      "name": "PopkonTV 录播",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "韩国主播录播，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-popkontv-recording.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-BWT9GpT3qOdfPMwOP2TsXdhgBqdX1EajiX2PSJlWkz0=",
+      "packageSha256": "aabf0ca733d0f5f72770e54cbc69fc3607d74d698a7137c3d5a70dd42ddf1c4d"
+    },
+    {
+      "id": "com.yingchuan.hp.popkontv-shortvideo",
+      "name": "PopkonTV 短视频",
+      "type": "shortdrama",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "韩国主播短视频，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-popkontv-shortvideo.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-x5iz4V5kwwRh+5LpPbTxL4ueSHrY8QR7ZPcStqQajJs=",
+      "packageSha256": "d790b7a7a03c276921cee3b6b48b8f7267140d62a8c609940dc1705f581eee26"
+    },
+    {
+      "id": "com.yingchuan.hp.pornpics",
+      "name": "PornPics",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "国际写真图集，支持评分榜、热门、搜索与整套原图阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-pornpics.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-ZyselGRgElXXTEEA/FqEDe/DbZdJW3g89jqnVtY4Rjo=",
+      "packageSha256": "3a397bf4cea677e32adb7c00609309366b146f5d2d50546b10d8ebd33e7d527b"
+    },
+    {
+      "id": "com.yingchuan.hp.redgifs",
+      "name": "RedGifs",
+      "type": "shortdrama",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "短视频热门、搜索与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-redgifs.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-y0iEr8mIsODv9THZh8yEfegkbvpwdXqpyhyJ8tlqKs4=",
+      "packageSha256": "7188d1861c5733e08fb420bf2e0b9d770229eab90068e402c72332df92d6e57d"
+    },
+    {
+      "id": "com.yingchuan.hp.rouvideo",
+      "name": "肉视频",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "成人视频库，支持分类、搜索与原生 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-rouvideo.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-WGvrh2DF9D3iagO4iJAzWC/eVdwVanGw8hVxooCfUVY=",
+      "packageSha256": "b15c8317f51f58c496e86287fcb1fc5e97aa96e677669eee99cef8c46437b408"
+    },
+    {
+      "id": "com.yingchuan.hp.rouvideo-drama",
+      "name": "肉视频短剧",
+      "type": "shortdrama",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "AI短剧，支持推荐、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-rouvideo-drama.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-iK1XxwiZVganAwneQRW7jfsblhh0IktDfN2CrfIZWxo=",
+      "packageSha256": "e467fbc50ff2a6d13fdd27ea87e617cf73e25c3589fe444ba02319af40897253"
+    },
+    {
+      "id": "com.yingchuan.hp.rule34video",
+      "name": "Rule34Video",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-rule34video.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-Z7tiHx3038zJ5iRu6hvqxiRTV2wng6laqzGeorvhn3Y=",
+      "packageSha256": "2f6617abea98d9dcd926eb0e05fe6952d6d7a1018224f13c3076ea3abe95bd51"
+    },
+    {
+      "id": "com.yingchuan.hp.shorties",
+      "name": "Pornhub Shorties",
+      "type": "shortdrama",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "竖屏短视频推荐，上下滑动连续播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-shorties.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-LHC9rOrjhAUhG8fWk91yn43Ie6bikNNfeXs0SXzLWVc=",
+      "packageSha256": "35d59c8fa9655da1ab55c1956d377af7e6ceba00a822ceb606ac349949f2bb46"
+    },
+    {
+      "id": "com.yingchuan.hp.sinparty",
+      "name": "SinParty",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "公开直播列表，支持热门房间浏览与 HLS 直播流播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-sinparty.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-HXnIE9nOwbf3A5+XDs6TtxXBfkq/8jG1CcsZEw3yKrE=",
+      "packageSha256": "aa3573d9021454429551030dbd84287404aca2874b4eeafba90c5057cad1e0d5"
+    },
+    {
+      "id": "com.yingchuan.hp.soop",
+      "name": "SOOP",
+      "type": "video",
+      "version": "1.0.5",
+      "adult": true,
+      "description": "游客可看公开直播。非会员登录后可按原站认证状态访问直播间。会员仍需对应主播的订阅权限，受分级限制的房间暂不支持。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-soop.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-Yl4IPF3hSp0SsV6PTrZyjy6FiNZMcEgkDqft90+QbbY=",
+      "packageSha256": "12a56f8558db2bd685f01055575ba736427f64fca62db6493af85c66b99ef7fc"
+    },
+    {
+      "id": "com.yingchuan.hp.soop-recording",
+      "name": "SOOP 录播",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可看公开录播。非会员登录后可请求原站认可认证状态的公开录播。会员专享、订阅及按次付费录播暂不支持。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-soop-recording.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-S3n2zHX50eSUFPWM2Zbk3nEfNRB5TSGBdA8y1A+ukM8=",
+      "packageSha256": "3d494b8478bc973c656e7d73430feb099d55b94cb12a6ce5ffddd11657a5509c"
+    },
+    {
+      "id": "com.yingchuan.hp.soop-shortvideo",
+      "name": "SOOP 短视频",
+      "type": "shortdrama",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可看公开短视频。非会员登录后可请求原站认可认证状态的公开作品。会员专享、订阅及按次付费短视频暂不支持。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-soop-shortvideo.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-CG47jM5wS6DVqE9M6c8kTPr0mHlrJo+VwKbrclomIIE=",
+      "packageSha256": "44940649a5a3afcfb9fe914d916ebf8765d3b694fd25ae33c5ee7e7db162ff7c"
+    },
+    {
+      "id": "com.yingchuan.hp.spankbang",
+      "name": "SpankBang",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可搜索和播放公开视频。非会员登录后自动沿用原站已确认的年龄状态。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-spankbang.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-TA1qYfQum/5VqrJAV+55FdVQuc9Gry7gNs7WQZhzHQg=",
+      "packageSha256": "34044f391429d00fb35107f18af55121c0ac12e56b7f45705b97d38c09bf8eff"
+    },
+    {
+      "id": "com.yingchuan.hp.storiesonline",
+      "name": "StoriesOnline",
+      "type": "novel",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "游客可看目录和公开正文。非会员登录后可读账号开放的章节。会员专属小说和阅读额度由原站核定。支持排行、搜索和多章节阅读。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-storiesonline.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-xAdE6x8RkqCoY538NeNjBtXS5CisEIhbc97kzeUygCk=",
+      "packageSha256": "85e82cec186055fbf1257b0aa7fc1fc1ab867e4b161d030a703a3ed2d0d1580c"
+    },
+    {
+      "id": "com.yingchuan.hp.story69",
+      "name": "69成人小说网",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "繁体中文小说站，支持最新列表、分类筛选与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-story69.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-BKFhql2RrE6byUhC2oDWp+WpDxFtPiI/HBcw7HJunAc=",
+      "packageSha256": "a54571d786629a4878957509926ae6f9076c0a23757acd768969c582e387c687"
+    },
+    {
+      "id": "com.yingchuan.hp.stripchat-asia",
+      "name": "Stripchat 亚洲直播",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "亚洲区公开直播列表，支持在线 HLS 直播流播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-stripchat-asia.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-WU+G9CIe9id0QPEVH1n701Kz49A0/60Yh/oeqHpNK6k=",
+      "packageSha256": "3e7d313a2090ceca780736885493e987fe56343141b4610908f2655dd3f4610a"
+    },
+    {
+      "id": "com.yingchuan.hp.supjav",
+      "name": "SupJav",
+      "type": "video",
+      "version": "1.0.4",
+      "adult": true,
+      "description": "游客可搜索和使用多线路及字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-supjav.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-Uqg00yFlf1RyTmzlRUMEWWQtR800iYwHQq/U/PxdckU=",
+      "packageSha256": "4d1b671b02f1ba99889e0bf5bd1e39534a9f9b761534674d6dadc2fdc0627709"
+    },
+    {
+      "id": "com.yingchuan.hp.swag-shortvideo",
+      "name": "SWAG 短视频",
+      "type": "shortdrama",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可看免费短视频。非会员与会员均只能浏览公开免费内容，插件不提供登录或付费解锁。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-swag-shortvideo.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-1YT/MVgycBUCNlus2rUYnWNopYmbhRmh88675LXRiLU=",
+      "packageSha256": "6342f3daced96c6799f40d4a59808b117d4f74b0b6cfe72d611e2e9128014ec1"
+    },
+    {
+      "id": "com.yingchuan.hp.thumbzilla",
+      "name": "Thumbzilla",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "成人视频，支持热门、搜索和多清晰度 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-thumbzilla.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-R1fabhVaqv87Mb2EKqHmd1qz4LfuJHeupSypzPD1C1E=",
+      "packageSha256": "95875e03a889a780656b1c5a9dce54914b59d1979a0f5131530c9c7d56a2d5be"
+    },
+    {
+      "id": "com.yingchuan.hp.tikporn",
+      "name": "Tik.porn",
+      "type": "shortdrama",
+      "version": "1.0.4",
+      "adult": true,
+      "description": "游客可搜索和连续播放短视频。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-tikporn.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-HtQb1a5pOt8NFIicKfRbdQ8lxmLQ85svE8IDMP8zlB8=",
+      "packageSha256": "190bf1577ceb7b8ab68794b56f3b0c6b6e30d68a3edccbea83508cc2f1fc0916"
+    },
+    {
+      "id": "com.yingchuan.hp.tubesafari",
+      "name": "TubeSafari",
+      "type": "video",
+      "version": "1.0.4",
+      "adult": true,
+      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-tubesafari.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-xe1rVDDXtTgVXUFo3XXls3UR+84k2Kp9eX60EbY0YnM=",
+      "packageSha256": "0f438058ad5f70302fa4ca0c114f256e4139aef429a4306e4e030f2dd8a4c763"
+    },
+    {
+      "id": "com.yingchuan.hp.wnacg",
+      "name": "绅士漫画",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "汉化漫画与图集，支持多话合集和自动切换线路 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-wnacg.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-JP21/DrWw1qrxWhsr16y+nSxDaxaXJBQ27SFXbTD9GU=",
+      "packageSha256": "1b566d67d74e514506e26d164b646dde9a62e302b4acfa9dbef607bb792ce114"
+    },
+    {
+      "id": "com.yingchuan.hp.xhamster",
+      "name": "xHamster",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可搜索和播放公开影片。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-xhamster.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-4J1EyNr21WVqEGZFrbVSSx5h26Z1m4X+LqOTQBlkRj0=",
+      "packageSha256": "6d2aaf3648256998b492f03ace52333d49bdea6e75ed2e718459b925125b421b"
+    },
+    {
+      "id": "com.yingchuan.hp.xiuren",
+      "name": "秀人网",
+      "type": "comic",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "高清写真图集站，支持热门排行、分类筛选、搜索与多页原图浏览 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-xiuren.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-B2EA42bavOYolJT+WCHEGSBi4mWct2MklQA/FVozZlU=",
+      "packageSha256": "1560ba70cf7592ac29321ed96ebd22ac7732b496c0eb139588337e3098f89bff"
+    },
+    {
+      "id": "com.yingchuan.hp.xlovecam",
+      "name": "XloveCam",
+      "type": "video",
+      "version": "1.0.4",
+      "adult": true,
+      "description": "公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-xlovecam.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-OQW/95YhjWboaUNBQCEpRA/o5BbhWaextSP66hAaNiU=",
+      "packageSha256": "aa3f0ac00cbac27d133737c808766e0484a87257f046fa287cd2884b69f1204e"
+    },
+    {
+      "id": "com.yingchuan.hp.yandere",
+      "name": "yande.re",
+      "type": "comic",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "成人插画图库，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-yandere.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-WSDV8XLnf/nZ7c6VWRJPJlbcrZ/hGneACwrGou3aoqc=",
+      "packageSha256": "aac1bc4f8f23fb70e5bacc4299bed56c21a4071144c54babc242697225cc445a"
+    },
+    {
+      "id": "com.yingchuan.huangguo",
+      "name": "黄果短剧",
+      "type": "shortdrama",
+      "version": "1.1.8",
+      "adult": true,
+      "description": "黄果 AI 短剧：AI 站 + 视频站 + App 源三路子源，含成人内容，请确认已满 18 岁",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-huangguo.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-XtdWdqewys8CU8WCTws5S2DkXS0Bs5IS7uh78KLzSGM=",
+      "packageSha256": "74dc83e1552f8613519931e6ba7f15514505caf416d60aa4923199de8d9e902a"
+    },
+    {
+      "id": "com.yingchuan.live.abcnews",
+      "name": "ABC News 澳大利亚",
+      "type": "live",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "澳大利亚 ABC 新闻频道官方英语直播。部分节目受地区和时段限制。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-abcnews.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-qhBpoPU39s5UCaAS4VVeveVisOB18KWtItgej//wY78=",
+      "packageSha256": "dbad6fd21a34d798210d9f6c3779bab4c881797baba689c5c9f5ebb802ad73c5"
+    },
+    {
+      "id": "com.yingchuan.live.ipanda",
+      "name": "熊猫频道",
+      "type": "live",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按地点浏览和检索官网直播机位，实际开播状态、地区和时段以频道授权为准。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-ipanda.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-Yb8+R9qkKz8Wyc9kbEgsQek48yZWauU7yeJMDrSn2zQ=",
+      "packageSha256": "e8ddd758259afa7f648e55808caf3cb56c706da83cacb869bdbbd57b01680164"
+    },
+    {
+      "id": "com.yingchuan.live.kuaishou",
+      "name": "快手直播",
+      "type": "live",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "公开推荐和游戏分区直播，支持分区翻页和首页房间搜索。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-kuaishou.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-1jNlLxfe7GBfIxXZE3GSCFsco8qPhuhSQ3o9Bpvr0pE=",
+      "packageSha256": "e6362f807f84500469bbdcdd909fc5c282a15db9a1202f5222313f751b5b95b7"
+    },
+    {
+      "id": "com.yingchuan.live.tagesschau",
+      "name": "tagesschau24",
+      "type": "live",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "德国公共电视新闻频道官方直播，播放取决于所在地区。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-tagesschau.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-9umuSCyOSXhp0WsW+aTJtiZMN7o73tV7PI2HKeFvw6I=",
+      "packageSha256": "3dc36c7cf0d7b50f7710575595fd91854ae11020a46f01fcc42094eff5ad12d7"
+    },
+    {
+      "id": "com.yingchuan.music.catalog",
+      "name": "全平台音乐",
+      "type": "music",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "lyrics",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-catalog.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-Q34rQs/9+rxvPyDxLkHa59Mduw7MaBXaTRgiPYtXSkM=",
+      "packageSha256": "7503414a214e81be8ccc4db6ee2fda96a75f6bb63180ca1f7c4195ab31cc4727"
+    },
+    {
+      "id": "com.yingchuan.music.changelog",
+      "name": "The Changelog",
+      "type": "music",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "英语软件开发访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-changelog.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-2fTq7xsMP+GpCxsBYc9u33GC4LlMcs1x2uAPIS6jQNA=",
+      "packageSha256": "b8861bb1e1a7e3cf839365e22930b71b37a5d6fe8faa8dfa58630037688b71a8"
+    },
+    {
+      "id": "com.yingchuan.music.jjld",
+      "name": "津津乐道",
+      "type": "music",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-jjld.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-/2JEs5srZO1b23IuyOFuGzD8YGSIqqsoganxi7l9aJY=",
+      "packageSha256": "e6cfd9081059eff94bae47a25d4add821aa7a93229dbf3f176966ce5301dac7a"
+    },
+    {
+      "id": "com.yingchuan.music.kugou",
+      "name": "酷狗音乐",
+      "type": "music",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，按授权播放免费曲目或试听。会员可用音质和完整曲目以酷狗返回为准，数字专辑可能需另购。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "lyrics",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-kugou.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-Fc9HPSPFW2iXgQuAwPfc3fSH721D9lGdXfNg5iuKVGY=",
+      "packageSha256": "84cbb7c5e6295818a3f4f01249d9ff6e8c66399c1b2f3e237e6c7d7ba044e73c"
+    },
+    {
+      "id": "com.yingchuan.music.netease",
+      "name": "网易云音乐",
+      "type": "music",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "游客可搜歌、浏览榜单和歌单。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "daily",
+        "fm",
+        "lyrics",
+        "artist",
+        "album",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountPlaylists",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-netease.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-5a3SmEJ4KJVNoDavuC0Hmrv1XbFnjpG4KtFesaAAt5I=",
+      "packageSha256": "f4418de815eb311ed0edd13ae1b0aa56438ad16c394ba6ff35e7e0615f995c67"
+    },
+    {
+      "id": "com.yingchuan.music.noledge",
+      "name": "无知无用 Noledge",
+      "type": "music",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "无知无用 Noledge公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-noledge.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-bxJWMxQPwHOobSNXCCT6JJdEfWgqwJXlladZQMl3BdI=",
+      "packageSha256": "41fd452bc7e9d48597396274b140e6c5c8187d353566ae6b6fb48e2370bdd0ae"
+    },
+    {
+      "id": "com.yingchuan.music.pixelperfect",
+      "name": "新新人类 Pixel Perfect",
+      "type": "music",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "新新人类 Pixel Perfect公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-pixelperfect.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-loInkrrRO2iUC7lhzj5/wOaaocaAmBKLPHpAqPZD5v0=",
+      "packageSha256": "1f54503d046babeb4dade0d841099bcd24c9d512e018a4cad3dd13c9f65e2473"
+    },
+    {
+      "id": "com.yingchuan.music.pythonhunter",
+      "name": "捕蛇者说",
+      "type": "music",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "捕蛇者说公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-pythonhunter.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-K2KjMBlLoscCrS21ZXwF+XHlto2P0QcuR12za2X8p8c=",
+      "packageSha256": "31859aebc0320e9774bd65938045cea5fbeb8e48c443bbd0d65c28e67026e546"
+    },
+    {
+      "id": "com.yingchuan.music.qishui",
+      "name": "汽水音乐",
+      "type": "music",
+      "version": "1.0.3",
+      "adult": false,
+      "description": "游客可浏览热榜和公开歌单。非会员扫码或网页登录后可同步云歌单、播放账号可听曲目。会员可听范围和音质以汽水音乐返回为准。支持歌词。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "lyrics",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountPlaylists",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-qishui.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-S/tHHlUGuE0gg7NsosTL0Y3PbFzS86bsh0E6FDJs87Y=",
+      "packageSha256": "3d5103fd067a1bc3a56d360e6f4b863927846714f21e352d858d96289933df8f"
+    },
+    {
+      "id": "com.yingchuan.music.qq",
+      "name": "QQ 音乐",
+      "type": "music",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌单和歌词翻译。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "lyrics",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-qq.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-Z6MbQn/VmGG5tssXBvKvIQuAqXq1tdVf46e3reJAAdY=",
+      "packageSha256": "22a52c1afd2622ca158ef906c068a8daab159ff6f0169f5af25ae083e3d59998"
+    },
+    {
+      "id": "com.yingchuan.music.shengdongjixi",
+      "name": "声东击西",
+      "type": "music",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-shengdongjixi.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-HOcK0NAYXMBmsZbBdJqMonnjZ0QlsGHrGEbB3UQdN0w=",
+      "packageSha256": "16874c2976fe23f494f6da71ea3f4d2cc9a96d4fa4aa20ad71bad8647cf50cdb"
+    },
+    {
+      "id": "com.yingchuan.music.sspai",
+      "name": "少数派播客",
+      "type": "music",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "数码与生活访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-sspai.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-esVpnABzTQNJUSce78d2Q201R7P44tDSMSpXvvO8oBI=",
+      "packageSha256": "c0e7e5420f841ede289582910d2600f25237c7ab81570a87f358feccb9a62d87"
+    },
+    {
+      "id": "com.yingchuan.music.storyfm",
+      "name": "故事FM",
+      "type": "music",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "公开播客的最新节目、分页合辑、标题搜索和单集解析，排除标注为显式内容的节目。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-storyfm.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-g8Wr7YNLUxYdRuTfmrVN5M8ket7GZkjwxaeF4tOLCIc=",
+      "packageSha256": "28159677e892be3e839fa00e86af035706edd2d98c1c882eeee4d85fa81f2523"
+    },
+    {
+      "id": "com.yingchuan.music.sv101",
+      "name": "硅谷101",
+      "type": "music",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-sv101.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-2Wghxr9TvL+/gyKqT/a/8HVlJkTxgXa8I4Wrfrnu0QY=",
+      "packageSha256": "86861f9f7200cad9263825d5ce708bd6028ddd62dff0a2adb0f491ba79eb589d"
+    },
+    {
+      "id": "com.yingchuan.music.typechat",
+      "name": "字谈字畅",
+      "type": "music",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "中文字体和排印访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-typechat.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-vopP3h39vP1H9vnKus5qfuOuKc4xxfbBadjJbueIB1c=",
+      "packageSha256": "3d078079cfab9bd4f973135b53bdecea58b773d2be7da6199caf88a70facbc56"
+    },
+    {
+      "id": "com.yingchuan.music.watchoutside",
+      "name": "拆盒子",
+      "type": "music",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "拆盒子公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-watchoutside.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-yke68Rg8ESCtajTaRcZz9W3wp0TF3kG8OOacgETiVjk=",
+      "packageSha256": "39bd94d21c640881dc6475f44ce1f91b286b95f1e3b25ade7620322b92af5d91"
+    },
+    {
+      "id": "com.yingchuan.music.ximalaya",
+      "name": "喜马拉雅",
+      "type": "music",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "lyrics",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountPlaylists",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-ximalaya.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-ObwUjjQT+qf5LxLj+sDR8dDenTTaZUtgdi2OlUTOS8w=",
+      "packageSha256": "b5ed3a7c75596218cf44bfdde0afe81e15b9938ae34841044d935748c79742ca"
+    },
+    {
+      "id": "com.yingchuan.music.ytmusic",
+      "name": "YouTube Music",
+      "type": "music",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "游客可搜歌、查榜单和歌词。非会员登录后可请求需要账号的曲目。Premium 会员的音质和完整播放权限以平台返回为准，地区和版权限制仍适用。支持推荐歌单与歌单详情。自动校验已保存的原站会话。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "lyrics",
+        "accountProfile"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-ytmusic.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-gCWX2Js1ymb07FzElmzQhHTGH19QlDffvAGgHMP+8p4=",
+      "packageSha256": "13d1243761597a22346caffe5b1c9bc60bc03015c42743254e1adf9c8ac66f09"
+    },
+    {
+      "id": "com.yingchuan.novel.17k",
+      "name": "17K小说",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "首页选书、男女生分类书库翻页、首页书名过滤、公开目录及章节阅读。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-17k.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-uTDT06jwAOd3cpJWp9K18VLRcZNOW8Isn5jMxvhEmlY=",
+      "packageSha256": "9bb7fa150343c6b1e077cda557c7ffb6a28755fcb42f50f566bb765205a8b109"
+    },
+    {
+      "id": "com.yingchuan.novel.aozora",
+      "name": "青空文库夏目漱石",
+      "type": "novel",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "夏目漱石公开作品，支持日文标题检索及旧编码 XHTML 正文阅读。仅含该作者的公开作品目录。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-aozora.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-dlVCRi2YXAyevT4QFydGg8LTaJDzA4irqOGjYfwHkeY=",
+      "packageSha256": "234bd225f1dbe16fad431fa2c0d8c798676950c3e36950fa86d766e23db5a6c3"
+    },
+    {
+      "id": "com.yingchuan.novel.bilinovel",
+      "name": "哔哩轻小说",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "哔哩轻小说（bilinovel.com）中文轻小说源：排行榜、分类文库、搜索、分卷目录、自动拼接分页章节与插图",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-bilinovel.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-Iaawg2ZnnQ6Ica4EJ4rrubxCQ5OPdYnpDP7pAXVEYaY=",
+      "packageSha256": "7c07d35cd61eb02e40d4898b13695fe2e34de2dab91e5dd0ed4705d42ddaf358"
+    },
+    {
+      "id": "com.yingchuan.novel.chineseclassic",
+      "name": "数位经典",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "浏览数位经典的近期发布、部落格和最新內容中的篇章。标题检索限近期发布首页，只读取公开网页正文。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-chineseclassic.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-rUaN7rH+Op3OWf1aHG96FNiHNho6sXB5b8PdWuPCmbg=",
+      "packageSha256": "c4c78efe8fc210338ce49f783506905bbab1ee95cd0fb9bb4a33f7bb59c19548"
+    },
+    {
+      "id": "com.yingchuan.novel.dushu",
+      "name": "读书网国学",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按国学部类翻页，支持首页书目检索、古籍篇章目录与正文。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-dushu.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-m+wtzfJYkwFbTZag7fTL1U2paLyRGw2qM1wduMLnFaI=",
+      "packageSha256": "e39ebdb457ccd84e0988cc47a25b8beebb8c189c8f31af35cf59c0b041430cb8"
+    },
+    {
+      "id": "com.yingchuan.novel.fanqie",
+      "name": "番茄小说",
+      "type": "novel",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "游客可搜书、读免费章节。非会员登录后仅网页目录和正文请求使用原站会话。会员专享或仅限原站 App 的章节不保证可读。自动复用本站有效会话。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "suggestions",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-fanqie.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-Dzck8RYqddbAmz9jNF2fyVy7f6VTLe0/cU/FKEUoTeg=",
+      "packageSha256": "f344a09395226d2046d30d02e4e511944126e623beea62a8873cff9c3d9a3313"
+    },
+    {
+      "id": "com.yingchuan.novel.grimm",
+      "name": "格林童话中文版",
+      "type": "novel",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "以中文正文目录为准，含最美丽的童话和字母顺序。仅有外语入口的篇目不列入，支持中文标题搜索。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-grimm.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-e9heQCCDoaVtTV/h22s1vUh+7UxHzu/zXFBwo/7VVgw=",
+      "packageSha256": "689e7e4b2858babe4154266777936d2b6b83b340d8a25eafaf2d293cb5ed3b95"
+    },
+    {
+      "id": "com.yingchuan.novel.gushiji",
+      "name": "古诗集古文典籍",
+      "type": "novel",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按原站典籍总目录和篇章顺序阅读，支持书名及作者检索。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-gushiji.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-iAMWUlXGF/AFVTgqRWGQ/5owh4Dk8swl2dNSHZntK7g=",
+      "packageSha256": "8f7c1da7c2d361eea5670e180683c881cbb3986364708a1d198b4f5fb2284635"
+    },
+    {
+      "id": "com.yingchuan.novel.gutenberg",
+      "name": "古腾堡书库",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "古腾堡计划（Project Gutenberg）公共领域世界名著与中文经典阅读源，支持官方目录检索、自动分章与干净正文排版",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-gutenberg.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-+IK2sKWUVhZ92yTTzRRgSzeD1FAxLUcj6qXtXfRh6Fg=",
+      "packageSha256": "5f5c9e1399e15817ca76b83bf86ba83f47f9d39eced29c25dafdd2812ebe4d81"
+    },
+    {
+      "id": "com.yingchuan.novel.guwendao",
+      "name": "古文岛",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "支持经史子集各门类翻页、首页书目检索和公开古籍阅读。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-guwendao.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-Twm8iq1kvZ/lCZS+g9mlIgvypYdvQcmE7JWAqdlqzUE=",
+      "packageSha256": "5c662f5fbff5c78c8626eb772e812a336da43f86789d293adc680b58df694868"
+    },
+    {
+      "id": "com.yingchuan.novel.jjwxc",
+      "name": "晋江免费文库",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "免费文库当前推荐、短篇作品分页、首页书名过滤和公开章节。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-jjwxc.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-BChU+TW0xMk1SUBpbW0Xq33NYGF8dwJceQzKHoXAK4Q=",
+      "packageSha256": "6575b7cf55a63e623570ae63c74fd80678afa03ca3a36218a5fb7db8be08477d"
+    },
+    {
+      "id": "com.yingchuan.novel.kakuyomu",
+      "name": "Kakuyomu",
+      "type": "novel",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按周榜和题材浏览日文长篇小说，检索综合榜首页，阅读作品目录公开列出的章节。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-kakuyomu.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-nQ+9ZWBuu7NyNVm1j7AwH9o6UBTBSG1xA1T9p5u8Sx8=",
+      "packageSha256": "fabb72372cd0e1f273d711b0a49e34d6b42358008a2fce1283b4acf929ebc0e2"
+    },
+    {
+      "id": "com.yingchuan.novel.linovel",
+      "name": "轻之文库",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按热度和题材浏览书库，支持前两页书名搜索，按卷读取公开章节。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-linovel.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-Ndnv50tt/ObwTdpqyaDv/xPpruwpJe4Fo/1g/urIlCk=",
+      "packageSha256": "bc4646fd09b79da15d5b08ae5a344d1143472e935e6b6e4c110c12061fff2031"
+    },
+    {
+      "id": "com.yingchuan.novel.melolo",
+      "name": "Melolo 小说",
+      "type": "novel",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按分类浏览英文小说，搜索首页作品，仅收录网页列出的公开章节。应用专享内容不提供。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-melolo.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-d9Ef4AdZjtsw2/0gEywCrDSGGpMyg4KJ+95P702RRE0=",
+      "packageSha256": "883375f5863c9345ebb8d17ba7bb14291be91adaed7e059734bce35ac52f23cd"
+    },
+    {
+      "id": "com.yingchuan.novel.qimao",
+      "name": "七猫免费小说",
+      "type": "novel",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "七猫免费小说官网（qimao.com）正版小说源：男女频榜单、全部分类书库、搜索、详情、目录与正文阅读",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-qimao.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-KTDYXbwds0xnHU0G4SZkkQWg45GAnFZUFzK2+Gdudws=",
+      "packageSha256": "d9bfd33d55ffb4737453230fbef82c6394f9df69ed82eb1b166e80ed953a5e2a"
+    },
+    {
+      "id": "com.yingchuan.novel.standardebooks",
+      "name": "Standard Ebooks",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按原站题材和书名翻页检索，按单页版章节结构分章阅读。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-standardebooks.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-l0aVkd6yRKkLzs37AytPCsxgIjGJQ0F1a1LQWs91dnk=",
+      "packageSha256": "9f08bdb016d71fdc2a60cf57a30028b2a36a4bf8bf7be8a1721700f34bdf816f"
+    },
+    {
+      "id": "com.yingchuan.novel.syosetu",
+      "name": "小説家になろう",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "浏览综合、连载、完结、短篇、题材、异世界转生及关注榜。按综合日榜首页标题搜索，阅读公开正文。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-syosetu.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-R9k4MczdQGoHi4wZkW1Iwz0kvr++poNQNcKh0cd8zdk=",
+      "packageSha256": "c4bac225c204d0b4e36497a7bad1cde76b3e17a0065850fad0af90b37d40a76c"
+    },
+    {
+      "id": "com.yingchuan.novel.tadu",
+      "name": "塔读文学",
+      "type": "novel",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "首页及男女频榜单，搜索首页书名。仅阅读站点明确允许游客访问的正文，未接入付费解锁。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-tadu.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-BXguYFJNbZ95m0Fdo7sAK/lknVw4xat6uxUMNbqgNA4=",
+      "packageSha256": "b92fa9028e7928970877a41498936faf2765a582e9841d4abe539d35e5c3daaa"
+    },
+    {
+      "id": "com.yingchuan.novel.wikisource",
+      "name": "维基文库",
+      "type": "novel",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "维基文库（zh.wikisource.org）公共领域中文古籍与古典名著阅读源，官方 MediaWiki API，自动简体中文转换",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-wikisource.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-GLLfGFH4NEm0WlbE7tabwQfIfSCLS4DOeEqj9lQf+tw=",
+      "packageSha256": "0808b15901c8a210af32d8ea40c388cb2bab3c6d24f3d000dd22b1c2c69b7b3e"
+    },
+    {
+      "id": "com.yingchuan.novel.zdic",
+      "name": "汉典古籍",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按经史子集及各部标签浏览古籍，标题检索限精选。按卷次排序，保留序和附录。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-zdic.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-kq3jxos2XRcT8qrzLksHbyGJ833DOFl5StElfUsVXdI=",
+      "packageSha256": "9dd7b3c6a1dda6ed294f670a8e788ae642818c31d71750f03e9b99a139cbd7d8"
+    },
+    {
+      "id": "com.yingchuan.novel.zongheng",
+      "name": "纵横中文网",
+      "type": "novel",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按原站题材浏览分类书目，支持首页书名搜索和官方免费章节。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-zongheng.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
+      ],
+      "entryIntegrity": "sha256-zXXGS+Fbdstcn5LBlnny/pemezpcWwkzeF/w7Jit/1U=",
+      "packageSha256": "8c93cd78629c0ad18084148dbd574e20d1b7dd218ddf5c1527a1c226ba879708"
+    },
+    {
+      "id": "com.yingchuan.rss.discovery",
+      "name": "音乐、短剧与频道发现",
+      "type": "rss",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "Audius、街声、酷我、Radio Browser、ShortMax 官方目录和 Telegram News、Solidot 公开消息。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-discovery.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-zk7xkTj0Ew58E3SlEYShsuZMnKxHWMDn1rOcsLTSmwU=",
+      "packageSha256": "a59fa482117257a862db27e09503d86b53a3c8d9c2cf24f1aa4cdbfb65dc7582"
+    },
+    {
+      "id": "com.yingchuan.rss.product",
+      "name": "产品与技术阅读",
+      "type": "rss",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "虎嗅、人人都是产品经理和 AWS 中文博客。读取公开订阅，全文或摘要以原站提供为准。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-product.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-aiJzp/AGpUVTVO/TKPfJPWF8yjveg76+5plBDe6GS0w=",
+      "packageSha256": "1910b9d169b55a5e571c755143f832c00b786036400f64d906844262e2a6475a"
+    },
+    {
+      "id": "com.yingchuan.rss.reading",
+      "name": "中文阅读",
+      "type": "rss",
+      "version": "1.1.0",
+      "adult": false,
+      "description": "科技、软件、游戏与文化新闻，读取公开 RSS 和 Atom 的标题、摘要与原文链接。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-reading.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-eLiI/876uEj+Qxm7DDiv4cpQS76MYROWKdLwSlvDAU8=",
+      "packageSha256": "995a73099b7525ec1f9e926f235174aaa270bd1f410b79f1539fcb331e782521"
+    },
+    {
+      "id": "com.yingchuan.rss.techcn",
+      "name": "中文科技阅读",
+      "type": "rss",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "爱范儿、cnBeta 中文业界资讯、菜鸟教程、云风的 BLOG、微软中国新闻中心。按每份公开订阅的当前窗口阅读和检索，只有摘要时可打开原文。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-techcn.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-1pbagS3jaL6wB9SPfg0oDLDZb/pWmzZKZIs60gIzhJQ=",
+      "packageSha256": "96baf0441a8e513b42838c0513484bd216a7bbe3353e5501ce038eb93f20d01d"
+    },
+    {
+      "id": "com.yingchuan.rss.techworld",
+      "name": "海外科技与教育",
+      "type": "rss",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "Obsidian Blog、Arch Linux News、OMG! Ubuntu、TechCrunch、Education Next。按每份公开订阅的当前窗口阅读和检索，只有摘要时可打开原文。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-techworld.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-dMhZICTxf2dLfZgnftFOdLfZxG6Hv6kJF2AgeAC5PsA=",
+      "packageSha256": "3827676d50c58bf329dc0a989ef274527b114369cd8dd785863f92493b607d3d"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.duanjujui",
+      "name": "短剧剧",
+      "type": "shortdrama",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "短剧聚合站：首页/分类/搜索/详情/播放",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-duanjujui.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
+      ],
+      "entryIntegrity": "sha256-UvOdzjH+kjRHv6DKJfKaOdP1GXlpEoPOLujL/eEOOek=",
+      "packageSha256": "ee884c8bc5a95386f5b84eeeedfcee7bf4972f13a4f6851e00ec147f99a65e1e"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.duanjutv",
+      "name": "短剧TV",
+      "type": "shortdrama",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "短剧聚合站：分类/搜索/详情/播放",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-duanjutv.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
+      ],
+      "entryIntegrity": "sha256-diRxonJpAPA/PNcPBer8sfnvvi+pFZHdwPqHYi+iKJc=",
+      "packageSha256": "ea64e14d2bd98cbf52f6c5e26ca79f05eef19ea99e16309ff1c3bd29a88af687"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.flextv",
+      "name": "FlexTV",
+      "type": "shortdrama",
+      "version": "1.0.3",
+      "adult": false,
+      "description": "游客可浏览繁中分类剧库、搜索首页推荐和播放公开免费集。非会员与会员均只显示原站公开的分集，插件未接入登录、订阅或购买。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-flextv.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
+      ],
+      "entryIntegrity": "sha256-yT2il2LEZCdIfnH1kDKhX/o73PBQF24G+4LsSRN2MJw=",
+      "packageSha256": "9132209666677b70fa953f25178ff9df78cc534481e691e14654978c43b69b97"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.gdjct",
+      "name": "南粤清风微短剧",
+      "type": "shortdrama",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按剧名搜索，合并同剧各集并按集序播放。仅收录南粤清风视频栏目标题标明微短剧的正片。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-gdjct.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
+      ],
+      "entryIntegrity": "sha256-jILLkG+dsyQl5Tl8ZPluyNto8c8YVErAVUAjk19G2Zk=",
+      "packageSha256": "96683c6fecdb0bfd1a19eb83de146d65f872cc447318d82d1c95cccbd76d9ae4"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.gzjjjc",
+      "name": "广州廉洁文化微短剧",
+      "type": "shortdrama",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按剧名搜索，合并同剧各集并按集序播放。收录广州廉洁文化微短剧专题。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-gzjjjc.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
+      ],
+      "entryIntegrity": "sha256-XhLS0pkMzfw13j7k7A3Z7eX2QktDgPZSO45yWOium44=",
+      "packageSha256": "b15bfb7a007b0767da9d0894a9041faf300e775cd84415e9ce1055bae8b21197"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.moboreels",
+      "name": "畅读热剧 MoboReels",
+      "type": "shortdrama",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按繁中分类翻页，按标题检索原站搜索结果。游客仅可看网页明确标为免费且未锁定的分集。未接入会员和付费解锁。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-moboreels.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
+      ],
+      "entryIntegrity": "sha256-fxLdWvFbpfi20kTqyPockclDUaoUtLzYNRoPFXAVTKw=",
+      "packageSha256": "a5377e15ec11133d47ea7e50b77efc422760cced6c1bf7ec35e833def19d0639"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.netshort",
+      "name": "NetShort",
+      "type": "shortdrama",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "游客可按题材翻页、搜索简中首页和观看免费集。非会员与会员均只显示公开未锁定的分集，插件未接入登录或购买。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-netshort.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
+      ],
+      "entryIntegrity": "sha256-r0SW5XMBU0kzAbQP7DnLu4KwxcpCLMG1+C7yN3W2DzM=",
+      "packageSha256": "03cab676e9041d1534d91df31c167fb74a801a9ce3f0b895247847eefaa6fe56"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.reelshort",
+      "name": "ReelShort",
+      "type": "shortdrama",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "游客可浏览繁中推荐、分类剧库、搜索和观看免费集。非会员与会员均只显示公开免费集，插件未接入登录或购买。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-reelshort.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
+      ],
+      "entryIntegrity": "sha256-VhCcvyfI28V/DHvRFDU0aKnmxK6cxU0f9cUYzwZRMBI=",
+      "packageSha256": "d56256fdfd25ab96bce69e32eb583e4825b7bda62d657316f0d77584faec80d7"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.shanekids",
+      "name": "超短剧",
+      "type": "shortdrama",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "超短剧 · 18+ AI色情与擦边短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-shanekids.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-V9JYcvtt6onALeSmqb/ZCdo06bV0n/SoTjSN2OHu7N4=",
+      "packageSha256": "72e86e4ccfa6852148c194db6346a107a5041a3af5e689a003c854c7bac9ba69"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.subvod",
+      "name": "SUB影视",
+      "type": "shortdrama",
+      "version": "1.1.5",
+      "adult": false,
+      "description": "短剧聚合站：首页、分类、搜索、详情、播放",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-subvod.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
+      ],
+      "entryIntegrity": "sha256-eXAePODK67ec2MtT+i5XhOz8+s23l8Q7mhfS1I0N5kg=",
+      "packageSha256": "c2793bec71b6e09a919b0cf68fd92906ab753a203812d7b91bac16918d052e52"
+    },
+    {
+      "id": "com.yingchuan.tool.freedictionary",
+      "name": "Free Dictionary",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "查询英语单词的音标、词性、释义和用法。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-freedictionary.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-Mi61qrlWw6y/0NAPcljrElP1CG7H1W0CpcWJ4j8IGNA=",
+      "packageSha256": "d5c85ddb7a707788431e759ff29da29dfa7f0737f8646247e4bd49915214b1bf"
+    },
+    {
+      "id": "com.yingchuan.tool.freetogame",
+      "name": "FreeToGame 游戏资料",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按平台浏览免费游戏资料，输入编号查询简介及系统要求。不提供游戏下载。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-freetogame.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-XfcKg/glRMV+QfEj8ZJvjuK0SnZR4Wvplty2A635MFw=",
+      "packageSha256": "ed392f47daa6a120eb968c216b1f06ce9078c1679a8f1d8e51713bf5425352aa"
+    },
+    {
+      "id": "com.yingchuan.tool.hko",
+      "name": "香港天文台",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "查询香港九天天气、分区观测、本地预报及现行天气警告。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-hko.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-k2fh2ygLHGnq3OFoQPu7wcun/edemRxpT6IQztsmq5I=",
+      "packageSha256": "febc171c46c950d4828ec798103ac62c1842974b4b56e82f086d1cd546b307cd"
+    },
+    {
+      "id": "com.yingchuan.tool.itunes",
+      "name": "iTunes 音乐资料",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "香港区专辑搜索、曲目查询与原站链接。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-itunes.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-r6EOf4/zq2W6OtGBp6EYkFfY2AitwQc+3BklFOl77ZA=",
+      "packageSha256": "39197318cda8f39894a7c473842eff7c0f1ecbee55bd5fdd320f874ad259dde7"
+    },
+    {
+      "id": "com.yingchuan.tool.moedict",
+      "name": "萌典",
+      "type": "tool",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "查询繁体中文词语的读音、释义和例句。输入词会发送到萌典。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-moedict.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-h685OQzYo1aNuIPg7KJC5uyNOnzYAbVAQ0KcY6wYCt8=",
+      "packageSha256": "19fa7c9c9bd01cfb8f044293a5e6c41a089e31d71c5c91e99e5edf48e7bac908"
+    },
+    {
+      "id": "com.yingchuan.tool.pokeapi",
+      "name": "PokéAPI 物种资料",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按图鉴编号或英文名查询物种、多语名称和基础属性。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-pokeapi.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-+BczoC3Z+L2Zfn8t0W81CkGebTvcsdauXOIHO4SP+I8=",
+      "packageSha256": "08a94db6482bc266a02786ca0e05f46911b81539f9431e43daf40fa4d92a215d"
+    },
+    {
+      "id": "com.yingchuan.tool.query",
+      "name": "实用查询",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "地名坐标、实况天气、汇率和 ISBN 图书查询。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-query.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-g4zWkDjHDbdgarom5vy8TpvY1tQTMwlOnzsAf/bDwXA=",
+      "packageSha256": "2fd39645c07e9f5996d760bf2aefe194739f4afcd3efe5a7b02905873cf9f359"
+    },
+    {
+      "id": "com.yingchuan.tool.usgs",
+      "name": "USGS 地震快讯",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "查看美国地质调查局全球近一小时及近一天的地震事件。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-usgs.ycplugin",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-WIB+fl4W8CkH/fL9yw5frv5GfiekOWJCOQj/rZVo27w=",
+      "packageSha256": "3fc7caff7ea8e02f62d16228563997485146c9d55a5261cbeb2e649b0a717342"
+    },
+    {
+      "id": "com.yingchuan.video.911bl",
+      "name": "911爆料",
+      "type": "video",
+      "version": "1.0.13",
+      "adult": true,
+      "description": "911爆料：首页、今日大瓜、正文图文与多视频卡片、搜索和 HLS 播放。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-911bl.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-7fRhSh3TDkVlGYLI5X9pQPuSlMd1WnAVC0CfilJYRuY=",
+      "packageSha256": "8851198bebf153d9bfce55836c5c1e64873dc527bb9341f57cca0f124aaaedb0"
+    },
+    {
+      "id": "com.yingchuan.video.91porn",
+      "name": "91Porn",
+      "type": "video",
+      "version": "1.0.19",
+      "adult": true,
+      "description": "游客可看公开列表和可用影片。非会员登录后可查看账号状态和原站开放的限登录影片。会员专属影片及观看次数以原站授权为准。自动复用本站有效会话。",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-91porn.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-drKxZac8QKEmajhnPqgBa5FOC9HhXH26GiV1YHZ82UY=",
+      "packageSha256": "4369a5c2ff371bbda6158c4bc5fcb954ee0a3ff7b991f3991862381fa9bff288"
+    },
+    {
+      "id": "com.yingchuan.video.acfun",
+      "name": "AcFun",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "分区日榜、全站日榜、三日榜、周榜和视频搜索，支持分 P 及多清晰度公开线路。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-acfun.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-GgdOtrHmTdOAjrcZ7BF0/uDJYy3hJ5ucNUSR9bMCHGk=",
+      "packageSha256": "8faf4736c1a34ac9c1a46dd9c38f4d55ce706b96f9686862f311512aed410e76"
+    },
+    {
+      "id": "com.yingchuan.video.av01",
+      "name": "AV01",
+      "type": "video",
+      "version": "1.0.6",
+      "adult": true,
+      "description": "AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索、HLS 签名播放与 SubtitleCat 中文字幕自动匹配。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "filterPanel"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-av01.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-VSycb8Wj+6REX0QjfXbmfb6I900hikCYvugclsqofaQ=",
+      "packageSha256": "2c6d7dbfcfb05f93b05ffcf9846dc4a7c659bfd75cf0b2fde89b25173160381b"
+    },
+    {
+      "id": "com.yingchuan.video.bilibili",
+      "name": "B站",
+      "type": "video",
+      "version": "1.4.9",
+      "adult": false,
+      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、弹幕、评论和 DASH 双轨播放。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "person",
+        "play",
+        "danmaku",
+        "comments",
+        "commentReplies",
+        "filterPanel",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountHistory",
+        "accountFavorites",
+        "accountReportProgress",
+        "accountSetFavorite",
+        "accountLogout"
+      ],
+      "requiredCapabilities": {
+        "playback.externalAudio": 1,
+        "video.homeContinuation": 1,
+        "video.comments": 1,
+        "video.commentReplies": 1,
+        "person.sort": 1
+      },
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-2ocNQO4bNfhiDc+GHN325akCMmS79CDBqjDSrIQj0zE=",
+      "packageSha256": "f7cfe3c41fa1448202da550586cac5d1515d7759949fed0e2ee94d87b4c99243"
+    },
+    {
+      "id": "com.yingchuan.video.blender",
+      "name": "Blender 社区视频",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "Blender 官方 PeerTube 公开授权视频，支持热门、最新、实例分类与搜索。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-blender.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-JVdMfk40/k4VbbL8BZWDkTLbzIi8/aeW7E5FU42hNVc=",
+      "packageSha256": "820513bca753a6cac6ec263e841643473c9baec71807e31efbf5cbde707b5835"
+    },
+    {
+      "id": "com.yingchuan.video.cc",
+      "name": "网易CC直播",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": false,
+      "description": "网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "danmaku"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cc.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-oCHUfcY8BGDKKwpzHzkvtGIudmQKVmnQwNVRKivzNsc=",
+      "packageSha256": "e2214b27cc667d916d5a3b559e2747fc9d1ce65f6f1044279006ed053ae12c59"
+    },
+    {
+      "id": "com.yingchuan.video.ccctalks",
+      "name": "CCC 技术演讲",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按会议浏览 media.ccc.de 公开录像，首页检索最近一届收录的大会。仅列含公开视频的演讲。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ccctalks.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-BMPFaXU3CShuY3oErJdbFl9I7/U75xjxGndHKkeptx0=",
+      "packageSha256": "5fb40bd4ff63fe361e3e8f4017be1f8f50270da69a06e2c7755b2f5546b4a1b2"
+    },
+    {
+      "id": "com.yingchuan.video.cctv",
+      "name": "央视网新闻联播",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按央视栏目分组浏览和翻页，支持在最近一百条新闻联播标题和简介中检索。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cctv.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-+ONc71uAk6zeGi/7ODYI0gVUCL88BYHnSPOo584PUU4=",
+      "packageSha256": "1278a6c0708f6c851ac348f0e694095d8ed951a0d87fae472eba9bd5d1cd1630"
+    },
+    {
+      "id": "com.yingchuan.video.cgtn",
+      "name": "CGTN 视频",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "CGTN 视频栏目、专题和精选节目，支持视频页标题搜索。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cgtn.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-ZnouX9LPCyGg7L5BUpu03EGX4PlRYq48KQrY1k6OdHY=",
+      "packageSha256": "4b79454822055957b1e2d6da1b51fec0916e812758617755fb9d618c042ea033"
+    },
+    {
+      "id": "com.yingchuan.video.chinanews",
+      "name": "中国新闻网",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "中新视频精选、最新、新闻分类翻页和特色栏目，支持首页标题搜索。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-chinanews.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-YcFPvH8eYEbXgvy75DpPLj+oa1a0XGRLAENUQ4dMm/Q=",
+      "packageSha256": "e7cc85d0066a4e7d1d326277f2384dc04aff6bf93928cf78a9d175d38253c61d"
+    },
+    {
+      "id": "com.yingchuan.video.cinema",
+      "name": "影视",
+      "type": "video",
+      "version": "1.2.4",
+      "adult": false,
+      "description": "游客可搜片和使用公开线路。非会员登录后仅看剧 AI 线路使用该账号会话。会员权益不跨线路共享，插件会过滤标记为 VIP 的线路。支持影视筛选、每日放送、演员资料和线路优选。可复用网页会话或用已保存的本人账号自动登录。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "suggestions",
+        "detail",
+        "play",
+        "filterPanel",
+        "peopleRank",
+        "person",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cinema.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-nLaICyUFxkghRmK1wDPtzR1lWsDqzhcuVsPabVV7jzA=",
+      "packageSha256": "7e28abc095b3644f9c8e4791717d4be7f0668ac626df98c7f01aefb504f8f019"
+    },
+    {
+      "id": "com.yingchuan.video.douyin",
+      "name": "抖音",
+      "type": "video",
+      "version": "1.0.8",
+      "adult": false,
+      "description": "游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、作者主页、评论和弹幕。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "suggestions",
+        "detail",
+        "play",
+        "person",
+        "comments",
+        "commentReplies",
+        "danmaku",
+        "accountProfile",
+        "accountHistory",
+        "accountFavorites",
+        "accountLogout"
+      ],
+      "requiredCapabilities": {
+        "video.homeContinuation": 1,
+        "video.comments": 1,
+        "video.commentReplies": 1
+      },
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-douyin.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-O34UssnvIkdhAbb3q/qMNbTim9SPRdVZGtH0U2FlP/o=",
+      "packageSha256": "54bba70774ba5c6dd9b1d576656861421852542cdec403ef2273ced59c445a11"
+    },
+    {
+      "id": "com.yingchuan.video.douyu",
+      "name": "斗鱼直播",
+      "type": "video",
+      "version": "1.0.4",
+      "adult": false,
+      "description": "斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "danmaku"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-douyu.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-BXdoxS/miJdoMX4aOEqnSZNjIenNfG8yF22GMA4J9Hg=",
+      "packageSha256": "b1661676a7778b6ab1e8398efb71eed81966a9aeaff0d915a0ea9d5c00ea20d3"
+    },
+    {
+      "id": "com.yingchuan.video.eporner",
+      "name": "Eporner",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": true,
+      "description": "Eporner · 官方公开 API · HLS + MP4 多画质",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-eporner.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-edQAg6XtIQicN/pJObw7QBIs/WtPS/LaD2G9kDHKWjY=",
+      "packageSha256": "ca7771426918cc43e555a857c7fa120759237ad5acb9367829ba8c7d8b38bae6"
+    },
+    {
+      "id": "com.yingchuan.video.fcjav",
+      "name": "FCJav",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "FCJav 直连视频插件：支持最新/去码/无码流出/素人等分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-fcjav.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-k2VCon4ebFSXZd90FPfc0oqaHbGqvHG8/TECdF13A0o=",
+      "packageSha256": "8e6a7028cd4ba30ae33b080e82701a57271a78067009956a99ecf9b03843a4e1"
+    },
+    {
+      "id": "com.yingchuan.video.hanime1",
+      "name": "Hanime1",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "游客可浏览和播放公开动画。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-hanime1.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-NG0CZq7xAs0bM1NIb+e18xb510NBz2XVtmnTq0hhj9I=",
+      "packageSha256": "07e82c44e3e318fe2f42b3b9aae87d00079f36598c8dd057d8df86cdc09ffcd5"
+    },
+    {
+      "id": "com.yingchuan.video.hqporner",
+      "name": "HQPorner",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": true,
+      "description": "游客可播放多画质视频。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-hqporner.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-xG3m3c1IASMoaTNIjCLTV2WPMqPheykCdkC+Ed50xDs=",
+      "packageSha256": "3f85663e1853740833bd09a8ec4c2947040ad2f952070310418ab21ed6239ea8"
+    },
+    {
+      "id": "com.yingchuan.video.huya",
+      "name": "虎牙直播",
+      "type": "video",
+      "version": "1.0.2",
+      "adult": false,
+      "description": "虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "danmaku"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-huya.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-5iqMrRzL7BbzVxpMSPKfc3reg2hrYeBeY2XPxDv6A10=",
+      "packageSha256": "ec131c8512eee4c83cce97bc2026459bf248aed52325a553d5aba07d7d9bcffc"
+    },
+    {
+      "id": "com.yingchuan.video.icac",
+      "name": "廉政行动",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "香港廉政公署自托管的廉政行动 2019 和 2022 两季，可按季名搜索。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-icac.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-hufR7kHdWlbSXgm+crdhaz0Ycke7dnIXda2f16lqhsk=",
+      "packageSha256": "a4897e0c79ebed55e939ad7ca85dc0a39c1375e01173b221bbeacd8d452fd63f"
+    },
+    {
+      "id": "com.yingchuan.video.jable",
+      "name": "Jable",
+      "type": "video",
+      "version": "1.0.4",
+      "adult": true,
+      "description": "游客可播放公开视频并匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-jable.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-CZC9iC22NuQdLXIYYrjVfY0mhkMgTSnnCIhgdbOhqM8=",
+      "packageSha256": "ca40c4c520c6f06e581d88540e3091a0467a08101f48d293313959032a982076"
+    },
+    {
+      "id": "com.yingchuan.video.javct",
+      "name": "JavCT",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "JavCT 直连视频插件：支持有码/无码/中文字幕/素人分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-javct.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-jPXCbCZj6st28DpAl17PJjx4M9qg29UsmMPNbMBawb4=",
+      "packageSha256": "58b70d6fe3da9eeac0d9a343a9e8bf95afc1f13bf63e4e680dc393d80da45fc6"
+    },
+    {
+      "id": "com.yingchuan.video.javgg",
+      "name": "JAVGG",
+      "type": "video",
+      "version": "1.0.8",
+      "adult": true,
+      "description": "游客可搜索、播放和匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
+      "minAppVersion": "1.0.18",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-javgg.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-c5XoWFILeQmfBb1zQBxonCfxQG6dKKfuntMfe+bFUpU=",
+      "packageSha256": "0f63baef9ab6f50517b865cc733d1cddbf89ac1cf6ef6f74ad7a706bc1e1f23d"
+    },
+    {
+      "id": "com.yingchuan.video.kanju",
+      "name": "看剧AI",
+      "type": "video",
+      "version": "1.0.5",
+      "adult": false,
+      "description": "游客可浏览片单、搜索和播放公开线路。非会员登录后可使用账号获准的线路和剩余额度。会员画质、4K 和可用次数以原站对该片的授权为准。支持多维筛选、分集和弹幕。可复用网页会话或用已保存的本人账号自动登录。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "filterPanel",
+        "search",
+        "suggestions",
+        "detail",
+        "play",
+        "danmaku",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-kanju.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-IaB6G307wFTEEoTmoeJJ1UShmzzirFlmrqzc+qk11DQ=",
+      "packageSha256": "eddedba936adec8286e4c0ca94b97e907794105ad8be6593021ecd4008e60dfe"
+    },
+    {
+      "id": "com.yingchuan.video.kanju.adult",
+      "name": "看剧AI · 午夜剧场",
+      "type": "video",
+      "version": "1.0.6",
+      "adult": true,
+      "description": "游客需先登录。非会员登录并在原站完成年龄确认后，可在账号权限内浏览和播放。会员也受专区授权和词元余额限制，打开新片单可能消耗词元。支持动态片单、筛选和搜索。可复用网页会话或用已保存的本人账号自动登录。本人可在设置中授权自动同步年龄确认。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "filterPanel",
+        "search",
+        "detail",
+        "play",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-kanju-adult.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-1QWx0xxX+zWqiKBH4sH370lk2t51/ELJ8EWGizybRn8=",
+      "packageSha256": "0dea7bfc6b8f0238e748a2db6e8d347c3db1a2f706c1195bbb10e64c73a866d9"
+    },
+    {
+      "id": "com.yingchuan.video.knews",
+      "name": "看看新闻",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "精选新闻、已结束的直播回看和看电视各栏目最新一期及片段。仅检索精选标题，预告不列作可播放视频。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-knews.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-XrI1GcHqlfbFMPXrEBBYJ0Cl18hzDX+NKfaqxbkET3o=",
+      "packageSha256": "a258fa1414c1089796f3cd0f470e9e8ce281e2005d2d6f1fa7a0435fe1522428"
+    },
+    {
+      "id": "com.yingchuan.video.missav",
+      "name": "MissAV",
+      "type": "video",
+      "version": "1.0.6",
+      "adult": true,
+      "description": "游客可播放公开视频并匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-missav.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-BOu2gK9I5CkWiZ1Z9gXPmOBqJHbmLFqtRgP/7mtt+BI=",
+      "packageSha256": "4b6d2b77f74b4faaa76d30d9057a5c2ad2b30d9d60f9ff69bd22bce0678e4bd5"
+    },
+    {
+      "id": "com.yingchuan.video.nasa",
+      "name": "NASA 视频库",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "支持全部公开视频翻页、航天与天文专题、视频检索与多档 MP4。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-nasa.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-y1TQCEn9l1jRYSDeogDYdGr2LuEBsSX/uPQUYb6mGd4=",
+      "packageSha256": "ac450c585b0459b3219174da07e50969658500f367c7f40304f83d0a57d9231e"
+    },
+    {
+      "id": "com.yingchuan.video.open163",
+      "name": "网易公开课",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按名校、学科和专题浏览公开课，支持课程搜索、分页和公开分集。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-open163.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-zQHTQ/DPIXNbXhv5gEpTnkd6HZe/rMSgquo2eRdyFpw=",
+      "packageSha256": "272df763286ba7aae470f0c0970d97726e62d80ad7aa11c5ae0bef9f264b07e0"
+    },
+    {
+      "id": "com.yingchuan.video.playav",
+      "name": "PlayAV",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "PlayAV 直连视频插件：支持日本有码/无码/国产/欧美/动漫分类、搜索、HLS 播放与 SubtitleCat 中文字幕自动匹配。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-playav.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-/6IA8buMXlq2/5eb6ERTYwdE4j/gCbD5LQTH7+7vOoI=",
+      "packageSha256": "0901a2120f17d7a7564b4c08f9cc3616f4554ff66c737105704b2d607d225655"
+    },
+    {
+      "id": "com.yingchuan.video.pornhub",
+      "name": "Pornhub",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": true,
+      "description": "Pornhub · HLS 1080P/720P/480P（需代理）",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-pornhub.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-69D8E6/HyTCTyj5YBGDBDvVLbIuSSdLY6f44C2/Bun0=",
+      "packageSha256": "0461310b64de7cf62342d67dc6e3a68bda74c1d5e92317695aae4cd031711be4"
+    },
+    {
+      "id": "com.yingchuan.video.redtube",
+      "name": "RedTube",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": true,
+      "description": "RedTube · HLS + MP4 多画质（需代理）",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-redtube.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-TlBTqa4IgObPLIwGz2e8sodsowh3YIsO2bZ8qUyDluk=",
+      "packageSha256": "321da36d9a9a95982c785a9dde157c15e8bce9f52614ded81dc91d7ce7b7db95"
+    },
+    {
+      "id": "com.yingchuan.video.renren",
+      "name": "人人视频",
+      "type": "video",
+      "version": "1.0.4",
+      "adult": false,
+      "description": "游客可浏览剧集和网页端免费集。非会员登录后可同步收藏、历史和进度。会员只能看网页版对该账号开放的集数和画质，版权限制仍适用。支持扫码登录、多季选集、弹幕和评论。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "filterPanel",
+        "search",
+        "suggestions",
+        "detail",
+        "play",
+        "danmaku",
+        "comments",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountHistory",
+        "accountReportProgress",
+        "accountFavorites",
+        "accountSetFavorite",
+        "accountLogout"
+      ],
+      "requiredCapabilities": {
+        "video.homeContinuation": 1,
+        "video.comments": 1
+      },
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-renren.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-9RIUgHoW1EWOD8kNPdUl7hX4HaJIFRWt0aY/MY4eXnc=",
+      "packageSha256": "7abf3b92c68756b10434de81898d67c19effd1a895485774da91a131f93dca60"
+    },
+    {
+      "id": "com.yingchuan.video.rthk",
+      "name": "香港电台电视",
+      "type": "video",
+      "version": "1.0.1",
+      "adult": false,
+      "description": "按频道和节目浏览港台电视，翻页查看重温分集，搜索鏗鏘集最新各期。播放受地区和重温期限制。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-rthk.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-ky3+iBK4Zbt2IA9IkUcV1RsxYNMFkRdTcntgJvzerEA=",
+      "packageSha256": "0988970b7c271d9a64d612ee63080b34e972cdfe29681a62dc340f6b53a9b8f1"
+    },
+    {
+      "id": "com.yingchuan.video.thdh",
+      "name": "探花视频",
+      "type": "video",
+      "version": "1.0.3",
+      "adult": true,
+      "description": "游客可浏览目录和原站公开影片。非会员登录后可请求限登录的播放页。会员影片需原站授权，插件仅播放页面实际提供的可用线路。自动复用本站有效会话。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-thdh.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-qvnCMEHlZ2qCfPDZdSdrrGih1zVabJLvdbTJToPC7Ro=",
+      "packageSha256": "32ebaf4c80cc2034868a0415346ed8e45bae88bdb9ed018de54a56697431b2ed"
+    },
+    {
+      "id": "com.yingchuan.video.tx634",
+      "name": "634影视",
+      "type": "video",
+      "version": "1.1.3",
+      "adult": true,
+      "description": "634.tv：12 分区、排序筛选、搜索联想、多线路按码率择优 ｜ 18+",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "suggestions",
+        "detail",
+        "play",
+        "filterPanel"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-tx634.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-jCE4j2jon0Pj9eA36+qilTFMaq5UKQ/2dW9qYSD2cX4=",
+      "packageSha256": "4575435cf4a98b80d8b1ba73380dbf66746e6b6900d009f1a56ebfbd7385b718"
+    },
+    {
+      "id": "com.yingchuan.video.weathernews",
+      "name": "Weathernews 日本天气",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "日本七个地区的最新天气短片，按地区搜索。固定地址滚动更新。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-weathernews.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-UA0eb9iUBJ6RkJCGhouDQ+PmnPrpiINfIJVYYehxLVk=",
+      "packageSha256": "a655c4935144a7e58b2d2a2924d6491c8d1fa4bc5f44ad85ef471b4ef63f69c2"
+    },
+    {
+      "id": "com.yingchuan.video.xinhua",
+      "name": "新华网视频",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "浏览新华网视频栏目，按标题检索当前目录，播放公开新闻视频。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-xinhua.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-xINMPKwVRAaJU0DpZLme62JaEpbdNJZtktz2yDNc6OA=",
+      "packageSha256": "73c5e27883140532548348cd566478cad7258caf70b49504a97dcea44a2bf938"
+    },
+    {
+      "id": "com.yingchuan.video.xnxx",
+      "name": "XNXX",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": true,
+      "description": "XNXX · HLS 自适应 + MP4（需代理）",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-xnxx.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-tIx7HoTfPcPPMufPRT6+ndpRArL0E1YqrcbEwtrcLaw=",
+      "packageSha256": "1e6ae7338981d9cd679b5c10a56b4bf8f333669572159c15c080753bb43c6c0b"
+    },
+    {
+      "id": "com.yingchuan.video.xvideos",
+      "name": "XVideos",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": true,
+      "description": "XVideos · HLS 自适应 + MP4（需代理）",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-xvideos.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-1qgLX+RLkFLGYsHbNa76s433dmvjMxgsEc4lYCOTvWI=",
+      "packageSha256": "0c7f9063afa8727509f3bfdb401be8c6b84ea707e9c1eda48724e7b51736ea10"
+    },
+    {
+      "id": "com.yingchuan.video.youporn",
+      "name": "YouPorn",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": true,
+      "description": "YouPorn · HLS + MP4 多画质（需代理）",
+      "minAppVersion": "1.5",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-youporn.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
+      ],
+      "entryIntegrity": "sha256-uEhBlpXooYuqy8TSlUyUSd/cDcolNfVRWvarHRtoG4c=",
+      "packageSha256": "92c58951eb95de23f22a48c4be907c5185e39630bcbd778192a42017701311f1"
+    },
+    {
+      "id": "com.yingchuan.video.youtube",
+      "name": "YouTube",
+      "type": "video",
+      "version": "1.0.13",
+      "adult": false,
+      "description": "游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持字幕、评论与 DASH/HLS 播放。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "suggestions",
+        "detail",
+        "play",
+        "person",
+        "comments",
+        "commentReplies",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "requiredCapabilities": {
+        "playback.externalAudio": 1,
+        "playback.externalSubtitles": 1,
+        "video.homeContinuation": 1,
+        "video.comments": 1,
+        "video.commentReplies": 1,
+        "person.sort": 1
+      },
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-youtube.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-Kac7cLPgrZbhYezq361S36YZ1jCJbrlUowto0JBZbD4=",
+      "packageSha256": "6e7103f01db436ef4fe2dffb7342addc97168bb6b1b697add5ff5659ffe7d4eb"
+    }
+  ]
+}
