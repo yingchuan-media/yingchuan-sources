@@ -33,7 +33,7 @@
 | 订阅分类 | 订阅直链 | 分级 | `yc1` 插件数 | MacCMS 采集站 | 收录内容概览 |
 | --- | --- | --- | ---: | ---: | --- |
 | **映川 · 推荐（推荐首选）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 28 | 0 | 按「长视频 → 短剧 → 音乐 → 漫画 → 小说 → 网盘」排序：长视频 8 项（B站、YouTube、抖音、影视、人人视频、虎牙/斗鱼/网易CC直播）、短剧 1 项（红果短剧）、音乐 7 项（网易云/QQ/酷狗/汽水/YouTube Music/全平台音乐/喜马拉雅）、漫画 3 项（包子漫画/MangaDex/Pixiv）、小说 4 项（番茄/七猫/哔哩轻小说/维基文库）、网盘 5 项（夸克/UC/百度/阿里/115网盘） |
-| **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 18 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播、中国新闻网、CGTN 视频、NASA 视频库、新华网视频、香港电台电视、看看新闻、CCC 技术演讲、ABC News 澳大利亚、熊猫频道、tagesschau24、Weathernews 日本天气、廉政行动，含影视和动漫采集站 |
+| **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 19 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播、中国新闻网、CGTN 视频、NASA 视频库、新华网视频、香港电台电视、看看新闻、CCC 技术演讲、ABC News 澳大利亚、熊猫频道、tagesschau24、Weathernews 日本天气、廉政行动、荐片，含影视和动漫采集站 |
 | **映川 · 短剧** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 9 | 0 | SUB影视、短剧TV、短剧剧、ReelShort、NetShort、FlexTV、畅读热剧 MoboReels、南粤清风微短剧、广州廉洁文化微短剧 |
 | **映川 · 小说** | [subscriptions/novel.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json) | 常规（非 18+） | 21 | 0 | 番茄小说、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库、17K小说、纵横中文网、读书网国学、Standard Ebooks、轻之文库、古文岛、晋江免费文库、汉典古籍、数位经典、Melolo 小说、Kakuyomu、小説家になろう、塔读文学、格林童话中文版、古诗集古文典籍、青空文库夏目漱石 |
 | **映川 · 音乐** | [subscriptions/music.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json) | 常规（非 18+） | 18 | 0 | 网易云音乐、汽水音乐、QQ 音乐、酷狗音乐、全平台音乐、YouTube Music、喜马拉雅、故事FM、硅谷101、声东击西、津津乐道、少数派播客、字谈字畅、The Changelog、无知无用 Noledge、新新人类 Pixel Perfect、捕蛇者说、拆盒子 |
@@ -165,6 +165,7 @@
 | 拆盒子 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-watchoutside.ycplugin) | 拆盒子公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。 |
 | 青空文库夏目漱石 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-aozora.ycplugin) | 夏目漱石公开作品，支持日文标题检索及旧编码 XHTML 正文阅读。仅含该作者的公开作品目录。 |
 | PHD Comics | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-phdcomics.ycplugin) | 按归档日期倒序，检索英文标题。收录有正文图的条目，保留多图顺序，排除纯视频和交互页。 |
+| 荐片 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-jianpian.ycplugin) | 荐片 H5 首页、Netflix、电影、电视剧、短剧、动漫、综艺、纪录片和周榜。在筛选中选择片库或频道栏目，支持专题与分页搜索。游客可用，仅提供支持的公开线路，会员及付费内容不提供。 |
 
 ### 阅读、工具与直播清单
 

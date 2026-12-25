@@ -162,6 +162,15 @@
       "adult": false,
       "version": "1.0.0",
       "description": "香港廉政公署自托管的廉政行动 2019 和 2022 两季，可按季名搜索。"
+    },
+    {
+      "id": "com.yingchuan.video.jianpian",
+      "name": "荐片",
+      "manifest": "../plugins/video-jianpian.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "荐片 H5 首页、Netflix、电影、电视剧、短剧、动漫、综艺、纪录片和周榜。在筛选中选择片库或频道栏目，支持专题与分页搜索。游客可用，仅提供支持的公开线路，会员及付费内容不提供。"
     }
   ],
   "cms": [
