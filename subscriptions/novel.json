@@ -162,6 +162,24 @@
       "adult": false,
       "version": "1.0.0",
       "description": "首页及男女频榜单，搜索首页书名。仅阅读站点明确允许游客访问的正文，未接入付费解锁。"
+    },
+    {
+      "id": "com.yingchuan.novel.grimm",
+      "name": "格林童话中文版",
+      "manifest": "../plugins/novel-grimm.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "以中文正文目录为准，含最美丽的童话和字母顺序。仅有外语入口的篇目不列入，支持中文标题搜索。"
+    },
+    {
+      "id": "com.yingchuan.novel.gushiji",
+      "name": "古诗集古文典籍",
+      "manifest": "../plugins/novel-gushiji.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按原站典籍总目录和篇章顺序阅读，支持书名及作者检索。"
     }
   ],
   "cms": []

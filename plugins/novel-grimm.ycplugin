@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.novel.grimm",
+    "name": "格林童话中文版",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "以中文正文目录为准，含最美丽的童话和字母顺序。仅有外语入口的篇目不列入，支持中文标题搜索。",
+    "type": "novel",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.grimmstories.com"
+      ],
+      "media": [
+        "www.grimmstories.com"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "chapters",
+      "content"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-e9heQCCDoaVtTV/h22s1vUh+7UxHzu/zXFBwo/7VVgw="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-grimm.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  let response;\n  try { response = await host.http.get(url, {headers}); }\n  catch (error) {\n    if (!['E_TIMEOUT','E_NETWORK'].includes(error.code)) throw error;\n    response = await host.http.get(url, {headers});\n  }\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\n\nfunction attr(tag,key) {\n  const m=new RegExp('\\\\s'+key+'\\\\s*=\\\\s*([\"\\\\x27])([\\\\s\\\\S]*?)\\\\1','i').exec(tag);\n  return (m?.[2]||'').replace(/&amp;/g,'&');\n}\nfunction anchors(h) {\n  return [...h.matchAll(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi)].map(([,tag,body])=>{\n    const img=body.match(/<img\\b[^>]*>/i)?.[0]||'';\n    return {href:attr(tag,'href'),label:plain(attr(img,'alt')||attr(tag,'title')||body),body,img:attr(img,'data-src')||attr(img,'src')};\n  });\n}\nfunction titleOf(h) {\n  return plain(h.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]);\n}\nfunction catalog(categories,loadPage,actions) {\n  async function category({id='all',page=1,seenIds=[]}={}) {\n    requireValue(Number.isSafeInteger(page) && page>0 && page<10000);\n    const r=await loadPage(id,page);\n    const v=Array.isArray(r)?pageOf(unique(r),page):r;\n    const prev=new Set(page>1?seenIds:[]);\n    return {...v,items:unique(v.items).filter(i=>!prev.has(i.id))};\n  }\n  return {\n    async home(){\n      const c=await categories();\n      const first=await category({id:c[0].id});\n      requireValue(first.items.length,'未找到公开条目');\n      return {categories:c,...first};\n    },\n    category,\n    async search({keyword='',page=1}){\n      const key=keyword.trim().toLowerCase();\n      const r=await loadPage('all',1);\n      const rows=unique(Array.isArray(r)?r:r.items);\n      return pageOf(rows.filter(i=>i.title.toLowerCase().includes(key)),page);\n    },\n    ...actions\n  };\n}\n\nfunction entries(h,pattern){\n  const rows=new Map();\n  for(const a of anchors(h)){\n    const id=a.href.match(pattern)?.[1];\n    if(!id)continue;\n    const v=rows.get(id)||{id};\n    if(!v.title && a.label && !/^(?:Read|Continue Reading|Read now|阅读更多|開始閱讀)$/.test(a.label)) v.title=a.label;\n    if(!v.cover && /^https:\\/\\//.test(a.img))v.cover=a.img;\n    rows.set(id,v);\n  }\n  return unique([...rows.values()]);\n}\nfunction text(h,open){\n  const m=requireValue(open.exec(h),'页面未提供公开正文','E_NOT_FOUND');\n  const tail=h.slice(m.index+m[0].length);\n  let depth=1;\n  for(const t of tail.matchAll(/<\\/?div\\b[^>]*>/gi)){\n    depth+=t[0][1]==='/'?-1:1;\n    if(!depth)return tail.slice(0,t.index).split(/<br\\b[^>]*>|<\\/(?:p|dd|blockquote|div)>|\\r?\\n/gi).map(plain).filter(Boolean);\n  }\n  throw host.error('E_PARSE','未找到正文结束位置');\n}\nfunction novel(categories,list,series,read){\n  return catalog(categories,list,{\n    async detail({id}) {\n      const {title,chapters,cover}=await series(id);\n      requireValue(chapters.length,'尚无公开章节','E_NOT_FOUND');\n      return {id,title:requireValue(title),cover,chapterCount:chapters.length};\n    },\n    async chapters({id}) {\n      const {chapters}=await series(id);\n      return {chapters:chapters.map(c=>({id:c.id,title:c.title,name:c.title})),hasMore:false};\n    },\n    async content({bookId,chapterId}){\n      const {chapters}=await series(bookId);\n      const c=requireValue(chapters.find(c=>c.id===chapterId),'不属于这部作品的公开章节','E_NOT_FOUND');\n      const rows=await read(bookId,c);\n      requireValue(rows.length,'无公开正文','E_NOT_FOUND');\n      return {title:c.title,paragraphs:rows.map((text,index)=>({index,text}))};\n    }\n  });\n}\n\nconst root='https://www.grimmstories.com/zh/grimm_tonghua/';\nconst categories=()=>[{id:'all',name:'中文故事'},{id:'favorites',name:'最美丽的童话'},{id:'titles',name:'字母顺序'}];\nasync function list(id){\n  requireValue(categories().some(c=>c.id===id));\n  const rows=[];\n  let end=1;\n  for(let p=1;p<=end;p++){\n    const h=await get(root+(id==='favorites'?'favorites':'index?page='+p));\n    if(id!=='favorites'){\n      for(const [,n] of h.matchAll(/\\/index\\?page=(\\d+)/g))end=Math.max(end,Number(n));\n      requireValue(end<=50);\n    }\n    for(const a of anchors(h)){\n      if(!a.href.startsWith(root) || !a.body.includes('posNR'))continue;\n      const title=plain(a.body.match(/<h3\\b[^>]*>([\\s\\S]*?)<\\/h3>/i)?.[1]);\n      const cover=/^https:\\/\\/www\\.grimmstories\\.com\\/images\\/stories\\/list\\/[\\w.-]+$/.test(a.img)?a.img:undefined;\n      rows.push({id:a.href.slice(root.length),title,cover});\n    }\n  }\n  if(id!=='titles')return unique(rows);\n  const names=new Map(rows.map(r=>[r.id,r]));\n  return unique(anchors(requireValue((await get(root+'titles')).match(/<ul class=\"list_link\">[\\s\\S]*?<\\/ul>/)?.[0])).filter(a=>a.href.startsWith(root)).map(a=>names.get(a.href.slice(root.length))));\n}\nasync function series(id){\n  const row=requireValue((await list('all')).find(r=>r.id===id));\n  return {...row,chapters:[{id,title:row.title}]};\n}\nasync function read(id){\n  requireValue(/^[a-z0-9_-]+$/.test(id));\n  return text(await get(root+id),/<div\\s+itemprop=\"text\"[^>]*>/i);\n}\nexport default novel(categories,list,series,read);\n"
+  }
+}

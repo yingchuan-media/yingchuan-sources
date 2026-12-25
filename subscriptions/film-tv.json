@@ -135,6 +135,33 @@
       "adult": false,
       "version": "1.0.1",
       "description": "按地点浏览和检索官网直播机位，实际开播状态、地区和时段以频道授权为准。"
+    },
+    {
+      "id": "com.yingchuan.live.tagesschau",
+      "name": "tagesschau24",
+      "manifest": "../plugins/live-tagesschau.ycplugin",
+      "type": "live",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "德国公共电视新闻频道官方直播，播放取决于所在地区。"
+    },
+    {
+      "id": "com.yingchuan.video.weathernews",
+      "name": "Weathernews 日本天气",
+      "manifest": "../plugins/video-weathernews.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "日本七个地区的最新天气短片，按地区搜索。固定地址滚动更新。"
+    },
+    {
+      "id": "com.yingchuan.video.icac",
+      "name": "廉政行动",
+      "manifest": "../plugins/video-icac.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "香港廉政公署自托管的廉政行动 2019 和 2022 两季，可按季名搜索。"
     }
   ],
   "cms": [

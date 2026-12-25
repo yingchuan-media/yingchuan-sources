@@ -108,6 +108,15 @@
       "adult": false,
       "version": "1.0.0",
       "description": "英文漫画，提取官网文章中的公开漫画页，按页浏览并检索首页标题。"
+    },
+    {
+      "id": "com.yingchuan.comic.existential",
+      "name": "Existential Comics",
+      "manifest": "../plugins/comic-existential.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "英文漫画，按日期倒序浏览和标题搜索。含原站五个主题，保留英文版多图顺序。"
     }
   ],
   "cms": []
