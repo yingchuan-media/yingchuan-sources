@@ -368,3 +368,31 @@ test('Penny Arcade holds the rotating archive selection across page calls', asyn
   assert.equal(next.items[0].id,'2025/01/01/sample');
   assert.equal(next.hasMore,false);
 });
+
+test('Girl Genius follows the older link past an empty comic slot and keeps the next page', async () => {
+  const dates = ['20240214','20240211','20240209','20240207'];
+  const api = plugin('comic-girlgenius', u => {
+    const date = u.searchParams.get('date');
+    if(!date)return '<option value="20240214">Archive</option>';
+    const next = dates[dates.indexOf(date)+1];
+    const older = next ? '<a href="comic.php?date='+next+'" title="The Previous Comic"></a>' : '';
+    return older+(date==='20240211' ? '<IMG ALT="Comic"</div>' :
+      '<img src="https://www.girlgeniusonline.com/ggmain/strips/ggmain'+date+'.jpg">');
+  }, new Map());
+  for(const [index,id] of ['20240214','20240209','20240207'].entries()){
+    const page=await api.category({id:'serial',page:index+1});
+    assert.equal(page.items[0].cover,'https://www.girlgeniusonline.com/ggmain/strips/ggmain'+id+'.jpg');
+    assert.equal(page.items[0].id,id);
+    assert.equal(page.hasMore,index<2);
+  }
+});
+
+test('Girl Genius excludes a confirmed dead scene but preserves corrected dates', async () => {
+  const api = plugin('comic-girlgenius', u => u.pathname.endsWith('books.php') ? '<html></html>' :
+    '<option value="20091027">Ad Interrupt</option>' +
+    '<option value="20250412">Get Outta Town, You</option>' +
+    '<option value="20250411">Get Outta Town, You</option>' +
+    '<option value="20250414">Next</option>');
+  const {items}=await api.home();
+  assert.deepEqual(items.map(r=>r.id),['20250414','20250411']);
+});

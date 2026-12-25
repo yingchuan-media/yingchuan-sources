@@ -97,8 +97,8 @@
       "manifest": "../plugins/comic-girlgenius.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.0",
-      "description": "英文漫画。按日期和年份浏览官方场景索引与最新一话，标题检索限场景名。"
+      "version": "1.0.1",
+      "description": "英文漫画。按卷、场景和年份查阅，另可逐期回溯连载。前十二卷共用原站书封，支持场景名和八位日期检索。"
     },
     {
       "id": "com.yingchuan.comic.warandpeas",
