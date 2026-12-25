@@ -33,11 +33,11 @@
 | 订阅分类 | 订阅直链 | 分级 | `yc1` 插件数 | MacCMS 采集站 | 收录内容概览 |
 | --- | --- | --- | ---: | ---: | --- |
 | **映川 · 推荐（推荐首选）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 28 | 0 | 按「长视频 → 短剧 → 音乐 → 漫画 → 小说 → 网盘」排序：长视频 8 项（B站、YouTube、抖音、影视、人人视频、虎牙/斗鱼/网易CC直播）、短剧 1 项（红果短剧）、音乐 7 项（网易云/QQ/酷狗/汽水/YouTube Music/全平台音乐/喜马拉雅）、漫画 3 项（包子漫画/MangaDex/Pixiv）、小说 4 项（番茄/七猫/哔哩轻小说/维基文库）、网盘 5 项（夸克/UC/百度/阿里/115网盘） |
-| **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 9 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播、中国新闻网、CGTN 视频、NASA 视频库，含影视和动漫采集站 |
-| **映川 · 短剧** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 6 | 0 | SUB影视、短剧TV、短剧剧、ReelShort、NetShort、FlexTV |
-| **映川 · 小说** | [subscriptions/novel.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json) | 常规（非 18+） | 12 | 0 | 番茄小说、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库、17K小说、纵横中文网、读书网国学、Standard Ebooks、轻之文库、古文岛、晋江免费文库 |
-| **映川 · 音乐** | [subscriptions/music.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json) | 常规（非 18+） | 11 | 0 | 网易云音乐、汽水音乐、QQ 音乐、酷狗音乐、全平台音乐、YouTube Music、喜马拉雅、故事FM、硅谷101、声东击西、津津乐道 |
-| **映川 · 漫画** | [subscriptions/comic.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json) | 常规（非 18+） | 8 | 0 | MangaDex、包子漫画、Pixiv、咚漫、LINE WEBTOON、快看漫画、xkcd、小辣椒与萝卜头 |
+| **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 15 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播、中国新闻网、CGTN 视频、NASA 视频库、新华网视频、香港电台电视、看看新闻、CCC 技术演讲、ABC News 澳大利亚、熊猫频道，含影视和动漫采集站 |
+| **映川 · 短剧** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 7 | 0 | SUB影视、短剧TV、短剧剧、ReelShort、NetShort、FlexTV、畅读热剧 MoboReels |
+| **映川 · 小说** | [subscriptions/novel.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json) | 常规（非 18+） | 18 | 0 | 番茄小说、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库、17K小说、纵横中文网、读书网国学、Standard Ebooks、轻之文库、古文岛、晋江免费文库、汉典古籍、数位经典、Melolo 小说、Kakuyomu、小説家になろう、塔读文学 |
+| **映川 · 音乐** | [subscriptions/music.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json) | 常规（非 18+） | 14 | 0 | 网易云音乐、汽水音乐、QQ 音乐、酷狗音乐、全平台音乐、YouTube Music、喜马拉雅、故事FM、硅谷101、声东击西、津津乐道、少数派播客、字谈字畅、The Changelog |
+| **映川 · 漫画** | [subscriptions/comic.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json) | 常规（非 18+） | 12 | 0 | MangaDex、包子漫画、Pixiv、咚漫、LINE WEBTOON、快看漫画、xkcd、小辣椒与萝卜头、The Oatmeal、Penny Arcade、Girl Genius、War and Peas |
 | **映川 · 未知（18+ 混合订阅）** | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | `18+`（默认隐藏） | 90 | 38 | 长视频 50 项、音乐 2 项、短剧 13 项、漫画 18 项、小说 7 项（统一收纳全部 18+ 插件：JAV/综合视频、直播/录播、音声/ASMR、吃瓜图文视频流、短剧/短视频、漫画/写真/创作者与中英文小说）+ 成人/伦理 MacCMS 采集站 |
 
 ## 推荐插件订阅（`映川 · 推荐` / `yc1`）
@@ -131,6 +131,26 @@
 | 声东击西 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-shengdongjixi.ycplugin) | 公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。 |
 | 津津乐道 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-jjld.ycplugin) | 公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。 |
 | 小辣椒与萝卜头 | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-peppercarrot.ycplugin) | David Revoy 和社区创作的简中漫画，按集浏览官方分页。 |
+| 新华网视频 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-xinhua.ycplugin) | 浏览新华网视频栏目，按标题检索当前目录，播放公开新闻视频。 |
+| 香港电台电视 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-rthk.ycplugin) | 按节目浏览港台电视，搜索鏗鏘集目录，播放公开重温分集。部分节目受地区或重温期限制。 |
+| 看看新闻 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-knews.ycplugin) | 浏览首页新闻和标题检索。只播放网页公开提供的视频，纯图文条目不提供播放。 |
+| CCC 技术演讲 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ccctalks.ycplugin) | 按会议浏览 media.ccc.de 公开录像，首页检索最近一届收录的大会。仅列含公开视频的演讲。 |
+| ABC News 澳大利亚 | 直播 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-abcnews.ycplugin) | 澳大利亚 ABC 新闻频道官方英语直播。部分节目受地区和时段限制。 |
+| 熊猫频道 | 直播 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-ipanda.ycplugin) | 按地点浏览和检索官网直播机位，实际开播状态、地区和时段以频道授权为准。 |
+| 畅读热剧 MoboReels | 短剧 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-moboreels.ycplugin) | 按繁中分类翻页，搜索首页短剧。游客仅可看网页明确标为免费且未锁定的分集。未接入会员和付费解锁。 |
+| 汉典古籍 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-zdic.ycplugin) | 按经史子集浏览古籍。标题检索限首页，按卷次排序，保留序和附录。 |
+| 数位经典 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-chineseclassic.ycplugin) | 浏览繁体中文经典与篇章，标题检索限近期作品。只读取公开网页正文，不下载附件。 |
+| Melolo 小说 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-melolo.ycplugin) | 按分类浏览英文小说，搜索首页作品，仅收录网页列出的公开章节。应用专享内容不提供。 |
+| Kakuyomu | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-kakuyomu.ycplugin) | 按周榜和题材浏览日文长篇小说，检索综合榜首页，阅读作品目录公开列出的章节。 |
+| 小説家になろう | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-syosetu.ycplugin) | 日文小说综合榜、连载、完结和短篇。按日榜首页标题搜索，阅读公开正文。 |
+| 塔读文学 | 小说 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-tadu.ycplugin) | 首页及男女频榜单，搜索首页书名。仅阅读站点明确允许游客访问的正文，未接入付费解锁。 |
+| 少数派播客 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-sspai.ycplugin) | 数码与生活访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。 |
+| 字谈字畅 | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-typechat.ycplugin) | 中文字体和排印访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。 |
+| The Changelog | 音乐 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-changelog.ycplugin) | 英语软件开发访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。 |
+| The Oatmeal | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-oatmeal.ycplugin) | 英文漫画，按站点目录翻页和首页标题检索。只收录正文中的漫画页。 |
+| Penny Arcade | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-pennyarcade.ycplugin) | 英文漫画，提供官方归档页的历年代表作和标题搜索，不包含全部过刊。 |
+| Girl Genius | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-girlgenius.ycplugin) | 英文漫画。按日期和年份浏览官方场景索引与最新一话，标题检索限场景名。 |
+| War and Peas | 漫画 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-warandpeas.ycplugin) | 英文漫画，提取官网文章中的公开漫画页，按页浏览并检索首页标题。 |
 
 ### 阅读、工具与直播清单
 
@@ -140,6 +160,9 @@
 - [音乐、短剧与频道发现](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-discovery.ycplugin) 在阅读模块显示 Audius、酷我音乐、街声、Radio Browser 的目录、ShortMax 繁中剧目以及 Telegram News 和 Solidot 的公开消息。点原文前往官方页面。该插件不提供音乐流、ShortMax 站内播放和私有频道同步。
 - [iTunes 音乐资料](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-itunes.ycplugin) 可按歌手或专辑名检索香港区专辑，复制专辑编号后查询曲目。查询词发给 Apple，结果提供原站链接，不提供歌曲播放。
 - [实用查询](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-query.ycplugin) 提供地名坐标、实况天气、汇率和 ISBN 图书查询。数据来自 [Open-Meteo](https://open-meteo.com/)、[Frankfurter](https://frankfurter.dev/) 和 [Open Library](https://openlibrary.org/)。执行查询时会把输入发送到对应服务。
+- [产品与技术阅读](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-product.ycplugin) 虎嗅、人人都是产品经理和 AWS 中文博客。读取公开订阅，全文或摘要以原站提供为准。
+- [萌典](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-moedict.ycplugin) 查询繁体中文词语的读音、释义和例句。输入词会发送到萌典。
+- [FreeToGame 游戏资料](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-freetogame.ycplugin) 按平台浏览免费游戏资料，输入编号查询简介及系统要求。不提供游戏下载。
 - [直播 M3U](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/feeds/live.m3u) 可在桌面端「TVBox / 直播」导入。含 17 路节目，覆盖宜昌、上虞、萧山、东莞、广州、江苏及兰州地方台，CGTN 英语和纪录频道、NHK WORLD-JAPAN、France 24 西班牙语、DW 三个语种及香港电台第二台。频道清单参考 IPTV-org 的[中国](https://github.com/iptv-org/iptv/blob/master/streams/cn.m3u)、[日本](https://github.com/iptv-org/iptv/blob/master/streams/jp.m3u)及[法国](https://github.com/iptv-org/iptv/blob/master/streams/fr.m3u)列表。DW 使用官方 720p 子清单，香港电台使用官方播出地址。部分频道非全天播出，香港电台为纯音频。
 
 ## 采集站与混合订阅（`subscriptions/*.json`）

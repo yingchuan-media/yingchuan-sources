@@ -54,6 +54,15 @@
       "adult": false,
       "version": "1.0.3",
       "description": "游客可浏览繁中分类剧库、搜索首页推荐和播放公开免费集。非会员与会员均只显示原站公开的分集，插件未接入登录、订阅或购买。"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.moboreels",
+      "name": "畅读热剧 MoboReels",
+      "manifest": "../plugins/shortdrama-moboreels.ycplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按繁中分类翻页，搜索首页短剧。游客仅可看网页明确标为免费且未锁定的分集。未接入会员和付费解锁。"
     }
   ],
   "cms": []

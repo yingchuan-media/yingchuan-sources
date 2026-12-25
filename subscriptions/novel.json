@@ -108,6 +108,60 @@
       "adult": false,
       "version": "1.0.1",
       "description": "免费文库当前推荐、短篇作品分页、首页书名过滤和公开章节。"
+    },
+    {
+      "id": "com.yingchuan.novel.zdic",
+      "name": "汉典古籍",
+      "manifest": "../plugins/novel-zdic.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按经史子集浏览古籍。标题检索限首页，按卷次排序，保留序和附录。"
+    },
+    {
+      "id": "com.yingchuan.novel.chineseclassic",
+      "name": "数位经典",
+      "manifest": "../plugins/novel-chineseclassic.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "浏览繁体中文经典与篇章，标题检索限近期作品。只读取公开网页正文，不下载附件。"
+    },
+    {
+      "id": "com.yingchuan.novel.melolo",
+      "name": "Melolo 小说",
+      "manifest": "../plugins/novel-melolo.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按分类浏览英文小说，搜索首页作品，仅收录网页列出的公开章节。应用专享内容不提供。"
+    },
+    {
+      "id": "com.yingchuan.novel.kakuyomu",
+      "name": "Kakuyomu",
+      "manifest": "../plugins/novel-kakuyomu.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按周榜和题材浏览日文长篇小说，检索综合榜首页，阅读作品目录公开列出的章节。"
+    },
+    {
+      "id": "com.yingchuan.novel.syosetu",
+      "name": "小説家になろう",
+      "manifest": "../plugins/novel-syosetu.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "日文小说综合榜、连载、完结和短篇。按日榜首页标题搜索，阅读公开正文。"
+    },
+    {
+      "id": "com.yingchuan.novel.tadu",
+      "name": "塔读文学",
+      "manifest": "../plugins/novel-tadu.ycplugin",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "首页及男女频榜单，搜索首页书名。仅阅读站点明确允许游客访问的正文，未接入付费解锁。"
     }
   ],
   "cms": []

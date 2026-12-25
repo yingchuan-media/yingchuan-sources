@@ -1,0 +1,36 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.freetogame",
+    "name": "FreeToGame 游戏资料",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "按平台浏览免费游戏资料，输入编号查询简介及系统要求。不提供游戏下载。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.freetogame.com"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-XfcKg/glRMV+QfEj8ZJvjuK0SnZR4Wvplty2A635MFw="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-freetogame.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function recipe(id, name, description, url, fields, cards) {\n  return {\n    id, name, description, category:'query', mode:'recipe', featured:true,\n    recipe:{\n      inputs:fields.map(([id,label,placeholder]) => ({id,label,placeholder,type:'textField',required:true,action:'execute'})),\n      request:{method:'GET',url,headers:{Accept:'application/json'},responseType:'json',timeoutMs:15000,retries:0,followRedirects:true},\n      extract:{type:'jsonpath',rule:'$'},\n      output:{type:'components',components:cards.map(([path,title,extra],i) => ({id:'field'+i,component:'card',path,title,data:true,...extra})),\n        empty:{component:'empty',title:'未找到结果',text:'请检查输入或稍后重试'}}\n    }\n  };\n}\n\nexport default {\n  catalog(){\n    return {categories:[{id:'query',name:'游戏资料'}],tools:[\n      recipe('games','平台游戏目录','输入 pc 或 browser，复制游戏编号查询详情',\n        'https://www.freetogame.com/api/games?platform={platform}',[['platform','平台','browser']],\n        [['$','游戏',{bind:{title:'$.title',text:'$.short_description'},components:[\n          {component:'text',title:'编号',bind:{text:'$.id'}},\n          {component:'text',title:'类型',bind:{text:'$.genre'}}]}]]),\n      recipe('game','游戏详情','查询公开游戏资料',\n        'https://www.freetogame.com/api/game?id={id}',[['id','游戏编号','540']],\n        [['$.title','名称'],['$.developer','开发者'],['$.platform','平台'],['$.description','介绍'],\n          ['$.minimum_system_requirements.os','系统'],['$.minimum_system_requirements.memory','内存']])\n    ]};\n  }\n};\n"
+  }
+}

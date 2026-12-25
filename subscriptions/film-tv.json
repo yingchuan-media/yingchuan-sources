@@ -81,6 +81,60 @@
       "adult": false,
       "version": "1.0.1",
       "description": "支持全部公开视频翻页、航天与天文专题、视频检索与多档 MP4。"
+    },
+    {
+      "id": "com.yingchuan.video.xinhua",
+      "name": "新华网视频",
+      "manifest": "../plugins/video-xinhua.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "浏览新华网视频栏目，按标题检索当前目录，播放公开新闻视频。"
+    },
+    {
+      "id": "com.yingchuan.video.rthk",
+      "name": "香港电台电视",
+      "manifest": "../plugins/video-rthk.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按节目浏览港台电视，搜索鏗鏘集目录，播放公开重温分集。部分节目受地区或重温期限制。"
+    },
+    {
+      "id": "com.yingchuan.video.knews",
+      "name": "看看新闻",
+      "manifest": "../plugins/video-knews.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "浏览首页新闻和标题检索。只播放网页公开提供的视频，纯图文条目不提供播放。"
+    },
+    {
+      "id": "com.yingchuan.video.ccctalks",
+      "name": "CCC 技术演讲",
+      "manifest": "../plugins/video-ccctalks.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按会议浏览 media.ccc.de 公开录像，首页检索最近一届收录的大会。仅列含公开视频的演讲。"
+    },
+    {
+      "id": "com.yingchuan.live.abcnews",
+      "name": "ABC News 澳大利亚",
+      "manifest": "../plugins/live-abcnews.ycplugin",
+      "type": "live",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "澳大利亚 ABC 新闻频道官方英语直播。部分节目受地区和时段限制。"
+    },
+    {
+      "id": "com.yingchuan.live.ipanda",
+      "name": "熊猫频道",
+      "manifest": "../plugins/live-ipanda.ycplugin",
+      "type": "live",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按地点浏览和检索官网直播机位，实际开播状态、地区和时段以频道授权为准。"
     }
   ],
   "cms": [

@@ -1,0 +1,44 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.video.rthk",
+    "name": "香港电台电视",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "按节目浏览港台电视，搜索鏗鏘集目录，播放公开重温分集。部分节目受地区或重温期限制。",
+    "type": "video",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.rthk.hk"
+      ],
+      "media": [
+        "www.rthk.hk",
+        "webstatic.rthk.hk",
+        "rthkvod2022.akamaized.net"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-L7JjkcdQvBKFTUGA6hlpEdhF6RfiSM5VWvNdBfqzK/Y="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-rthk.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  let response;\n  try { response = await host.http.get(url, {headers}); }\n  catch (error) {\n    if (!['E_TIMEOUT','E_NETWORK'].includes(error.code)) throw error;\n    response = await host.http.get(url, {headers});\n  }\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\n\nfunction attr(tag,key) {\n  const m=new RegExp('\\\\s'+key+'\\\\s*=\\\\s*([\"\\\\x27])([\\\\s\\\\S]*?)\\\\1','i').exec(tag);\n  return (m?.[2]||'').replace(/&amp;/g,'&');\n}\nfunction anchors(h) {\n  return [...h.matchAll(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi)].map(([,tag,body])=>{\n    const img=body.match(/<img\\b[^>]*>/i)?.[0]||'';\n    return {href:attr(tag,'href'),label:plain(attr(img,'alt')||attr(tag,'title')||body),body,img:attr(img,'data-src')||attr(img,'src')};\n  });\n}\nfunction titleOf(h) {\n  return plain(h.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]);\n}\nfunction catalog(categories,loadPage,actions) {\n  async function category({id='all',page=1,seenIds=[]}={}) {\n    requireValue(Number.isSafeInteger(page) && page>0 && page<10000);\n    const r=await loadPage(id,page);\n    const v=Array.isArray(r)?pageOf(unique(r),page):r;\n    const prev=new Set(page>1?seenIds:[]);\n    return {...v,items:unique(v.items).filter(i=>!prev.has(i.id))};\n  }\n  return {\n    async home(){\n      const c=await categories();\n      const first=await category({id:c[0].id});\n      requireValue(first.items.length,'未找到公开条目');\n      return {categories:c,...first};\n    },\n    category,\n    async search({keyword='',page=1}){\n      const key=keyword.trim().toLowerCase();\n      const r=await loadPage('all',1);\n      const rows=unique(Array.isArray(r)?r:r.items);\n      return pageOf(rows.filter(i=>i.title.toLowerCase().includes(key)),page);\n    },\n    ...actions\n  };\n}\n\nfunction stream(url,referer) {\n  requireValue(/^https:\\/\\/[^/\\s]+\\/[^<>\"\\s]+$/i.test(url),'未找到公开播放地址','E_NOT_FOUND');\n  const format=/\\.m3u8(?:[?#]|$)/i.test(url)?'hls':'mp4';\n  return {streams:[{url,format,headers:{Referer:referer}}]};\n}\nfunction single(categories,list,resolve,live=false){\n  return catalog(categories,list,{\n    async detail({id}){\n      const v=await resolve(id);\n      return {title:requireValue(v.title),cover:v.cover,desc:v.desc, ...(live?{mode:'live'}:{}),\n        lines:[{name:'官方',episodes:[{id,name:live?'直播':v.title}]}]};\n    },\n    async play({id,episodeId}){\n      requireValue(id===episodeId);\n      const v=await resolve(id);\n      return stream(v.url,v.page);\n    }\n  });\n}\n\nconst root='https://www.rthk.hk/tv/';\nconst focus='dtt31/programme/hkcc';\nconst path=/^dtt\\d+\\/programme\\/[\\w-]+$/;\nasync function categories(){\n  const out=[{id:'all',name:'鏗鏘集',isHome:true}];\n  const seen=new Set([focus]);\n  for(const a of anchors(await get(root.slice(0,-1)))){\n    const id=a.href.match(/^(?:https:\\/\\/www\\.rthk\\.hk)?\\/tv\\/(dtt\\d+\\/programme\\/[\\w-]+)\\/?(?:\\?.*)?$/)?.[1];\n    if(!id||!a.label||seen.has(id)||/^星期/.test(a.label)) continue;\n    seen.add(id);out.push({id,name:a.label.slice(0,38),group:id.split('/')[0].toUpperCase()});\n  }\n  return out;\n}\nasync function list(id){\n  const channel=id==='all'?focus:id;\n  requireValue(path.test(channel));\n  const h=await get(root+channel);\n  const rows=[];\n  const covers=new Map();\n  for(const a of anchors(h)){\n    const key=a.href.match(/\\/tv\\/(dtt\\d+\\/programme\\/[\\w-]+\\/episode\\/\\d+)/)?.[1];\n    if(!key || !key.startsWith(channel+'/') || /^https?:/.test(a.label))continue;\n    const title=(!a.label||a.label==='收看')?plain(h.match(new RegExp(key+'[^>]*>[\\\\s\\\\S]{0,450}?<(?:h\\\\d|p)[^>]*>([^<]+)'))?.[1]):a.label;\n    if(/^https:\\/\\/(?:www|webstatic)\\.rthk\\.hk\\//.test(a.img))covers.set(key,a.img);\n    if(title)rows.push({id:key,title,orientation:'landscape'});\n  }\n  return rows.map(v=>({...v,cover:covers.get(v.id)}));\n}\nasync function resolve(id){\n  requireValue(/^dtt\\d+\\/programme\\/[\\w-]+\\/episode\\/\\d+$/.test(id));\n  const page=root+id,h=await get(page);\n  const url=h.replace(/^[ \\t]*\\/\\/.*$/gm,'').match(/\\bfile:\\s*\"(https:\\/\\/rthkvod2022\\.akamaized\\.net\\/[^\"]+\\.m3u8(?:\\?[^\"]*)?)\"/)?.[1];\n  const cover=attr(h.match(/<meta\\b[^>]*property=\"og:image\"[^>]*>/i)?.[0]||'','content');\n  return {title:titleOf(h).split('|').pop(),cover,page,url:requireValue(url,'节目暂无公开重温','E_NOT_FOUND')};\n}\nexport default single(categories,list,resolve);\n"
+  }
+}

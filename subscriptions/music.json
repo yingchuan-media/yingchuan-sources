@@ -99,6 +99,33 @@
       "adult": false,
       "version": "1.0.1",
       "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。"
+    },
+    {
+      "id": "com.yingchuan.music.sspai",
+      "name": "少数派播客",
+      "manifest": "../plugins/music-sspai.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "数码与生活访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。"
+    },
+    {
+      "id": "com.yingchuan.music.typechat",
+      "name": "字谈字畅",
+      "manifest": "../plugins/music-typechat.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "中文字体和排印访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。"
+    },
+    {
+      "id": "com.yingchuan.music.changelog",
+      "name": "The Changelog",
+      "manifest": "../plugins/music-changelog.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "英语软件开发访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。"
     }
   ],
   "cms": []

@@ -1,0 +1,42 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.comic.pennyarcade",
+    "name": "Penny Arcade",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "英文漫画，提供官方归档页的历年代表作和标题搜索，不包含全部过刊。",
+    "type": "comic",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.penny-arcade.com"
+      ],
+      "media": [
+        "assets.penny-arcade.com"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "pages"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-AIUP9gq0VIl/XDEjpyj72ebbw2s9n50yRf44mEu+eyw="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-pennyarcade.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  let response;\n  try { response = await host.http.get(url, {headers}); }\n  catch (error) {\n    if (!['E_TIMEOUT','E_NETWORK'].includes(error.code)) throw error;\n    response = await host.http.get(url, {headers});\n  }\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\n\nfunction attr(tag,key) {\n  const m=new RegExp('\\\\s'+key+'\\\\s*=\\\\s*([\"\\\\x27])([\\\\s\\\\S]*?)\\\\1','i').exec(tag);\n  return (m?.[2]||'').replace(/&amp;/g,'&');\n}\nfunction anchors(h) {\n  return [...h.matchAll(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi)].map(([,tag,body])=>{\n    const img=body.match(/<img\\b[^>]*>/i)?.[0]||'';\n    return {href:attr(tag,'href'),label:plain(attr(img,'alt')||attr(tag,'title')||body),body,img:attr(img,'data-src')||attr(img,'src')};\n  });\n}\nfunction titleOf(h) {\n  return plain(h.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]);\n}\nfunction catalog(categories,loadPage,actions) {\n  async function category({id='all',page=1,seenIds=[]}={}) {\n    requireValue(Number.isSafeInteger(page) && page>0 && page<10000);\n    const r=await loadPage(id,page);\n    const v=Array.isArray(r)?pageOf(unique(r),page):r;\n    const prev=new Set(page>1?seenIds:[]);\n    return {...v,items:unique(v.items).filter(i=>!prev.has(i.id))};\n  }\n  return {\n    async home(){\n      const c=await categories();\n      const first=await category({id:c[0].id});\n      requireValue(first.items.length,'未找到公开条目');\n      return {categories:c,...first};\n    },\n    category,\n    async search({keyword='',page=1}){\n      const key=keyword.trim().toLowerCase();\n      const r=await loadPage('all',1);\n      const rows=unique(Array.isArray(r)?r:r.items);\n      return pageOf(rows.filter(i=>i.title.toLowerCase().includes(key)),page);\n    },\n    ...actions\n  };\n}\n\nfunction images(h,re){\n  const urls=(h.match(/<img\\b[^>]*>/gi)||[]).map(tag=>attr(tag,'src').replace(/^http:/,'https:').replace(/^\\/\\//,'https://'));\n  return [...new Set(urls.filter(u=>re.test(u)))];\n}\nfunction comic(categories,list,extract,referer){\n  return catalog(categories,list,{\n    async detail({id}){\n      const v=await extract(id);\n      requireValue(v.urls.length,'未找到公开漫画页','E_NOT_FOUND');\n      return {title:v.title,cover:v.urls[0],chapters:[{id,name:v.title}]};\n    },\n    async pages({chapterId}){\n      const v=await extract(chapterId);\n      requireValue(v.urls.length,'未找到公开漫画页','E_NOT_FOUND');\n      return {images:v.urls.map(url=>({url})),headers:{Referer:referer}};\n    }\n  });\n}\n\nconst root='https://www.penny-arcade.com/';\nasync function list(id){\n  requireValue(id==='all');\n  return unique(anchors(await get(root+'archive')).map(a=>{\n    const key=a.href.match(/^\\/comic\\/(\\d{4}\\/\\d\\d\\/\\d\\d\\/[\\w-]+)$/)?.[1];\n    if(key)return {id:key,title:key.slice(0,10)+' '+key.slice(11).replace(/-/g,' '),cover:a.img.startsWith('https://assets.penny-arcade.com/')?a.img:''};\n  })).sort((a,b)=>b.id.localeCompare(a.id));\n}\nasync function extract(id){\n  requireValue(/^\\d{4}\\/\\d\\d\\/\\d\\d\\/[\\w-]+$/.test(id));\n  const h=await get(root+'comic/'+id);\n  const main=h.split('class=\"comic-area\"')[1]||'';\n  return {title:titleOf(h),urls:images(main.split('</div>')[0],/^https:\\/\\/assets\\.penny-arcade\\.com\\/comics\\//)};\n}\nexport default comic(()=>[{id:'all',name:'历年归档'}],list,extract,root);\n"
+  }
+}

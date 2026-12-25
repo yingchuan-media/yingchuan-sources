@@ -72,6 +72,42 @@
       "adult": false,
       "version": "1.0.0",
       "description": "David Revoy 和社区创作的简中漫画，按集浏览官方分页。"
+    },
+    {
+      "id": "com.yingchuan.comic.oatmeal",
+      "name": "The Oatmeal",
+      "manifest": "../plugins/comic-oatmeal.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "英文漫画，按站点目录翻页和首页标题检索。只收录正文中的漫画页。"
+    },
+    {
+      "id": "com.yingchuan.comic.pennyarcade",
+      "name": "Penny Arcade",
+      "manifest": "../plugins/comic-pennyarcade.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "英文漫画，提供官方归档页的历年代表作和标题搜索，不包含全部过刊。"
+    },
+    {
+      "id": "com.yingchuan.comic.girlgenius",
+      "name": "Girl Genius",
+      "manifest": "../plugins/comic-girlgenius.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "英文漫画。按日期和年份浏览官方场景索引与最新一话，标题检索限场景名。"
+    },
+    {
+      "id": "com.yingchuan.comic.warandpeas",
+      "name": "War and Peas",
+      "manifest": "../plugins/comic-warandpeas.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "英文漫画，提取官网文章中的公开漫画页，按页浏览并检索首页标题。"
     }
   ],
   "cms": []

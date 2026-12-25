@@ -1,0 +1,42 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.music.changelog",
+    "name": "The Changelog",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "英语软件开发访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。",
+    "type": "music",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "changelog.com"
+      ],
+      "media": [
+        "op3.dev"
+      ]
+    },
+    "capabilities": [
+      "search",
+      "charts",
+      "playlists",
+      "playlistDetail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-paBp000bb5BzM05IlSb18u8bPhioDMoorpYzovMaNvQ="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-changelog.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  let response;\n  try { response = await host.http.get(url, {headers}); }\n  catch (error) {\n    if (!['E_TIMEOUT','E_NETWORK'].includes(error.code)) throw error;\n    response = await host.http.get(url, {headers});\n  }\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\nasync function load() {\n  const xml = await get('https://changelog.com/podcast/feed');\n  requireValue(/<rss\\b/i.test(xml) && !/<!DOCTYPE|<!ENTITY/i.test(xml));\n  const rows = unique((xml.match(/<item\\b[^>]*>[\\s\\S]*?<\\/item>/gi) || []).map(item => {\n    if (/<itunes:explicit>\\s*(true|yes|1)\\s*</i.test(item)) return;\n    const id = plain(item.match(/<guid\\b[^>]*>([\\s\\S]*?)<\\/guid>/)?.[1]);\n    const title = plain(item.match(/<title>([\\s\\S]*?)<\\/title>/)?.[1]);\n    const enclosure = item.match(/<enclosure\\b[^>]*>/)?.[0] || '';\n    const url = enclosure.match(/\\burl=\"(https:\\/\\/op3\\.dev\\/[^\\s\"<>]+)\"/)?.[1]?.replace(/&amp;/g,'&');\n    if (!url || !/\\btype=\"audio\\//.test(enclosure)) return;\n    const duration = (item.match(/<itunes:duration>([\\d:]+)/)?.[1] || '0').split(':').reduce((n,t) => n*60+Number(t),0);\n    return {id,title,artist:'The Changelog',album:'The Changelog',duration,url};\n  }));\n  requireValue(rows.length, '播客源暂无公开单集');\n  return rows;\n}\nconst track = ({url,...item}) => item;\nexport default {\n  async search({keyword='',page,limit=40}) {\n    return pageOf((await load()).filter(t => t.title.toLowerCase().includes(keyword.toLowerCase())).map(track),page,limit);\n  },\n  async charts({limit=30}) {\n    return {items:[{id:'new',name:'最新节目',tracks:(await load()).slice(0,limit).map(track)}]};\n  },\n  async playlists({page,limit=12}) {\n    const rows = await load();\n    const count=Math.max(1,Math.min(500,Number(limit)||12));\n    const size=Math.min(500,Math.max(50,Math.ceil(rows.length/count)));\n    return pageOf(rows.filter((r,i) => i%size===0).map((r,i) => ({\n      id:size===50?r.id:'batch:'+size+':'+r.id,name:r.title+' 等',trackCount:Math.min(size,rows.length-i*size)\n    })),page,count);\n  },\n  async playlistDetail({id}) {\n    const rows = await load();\n    const batch=id.match(/^batch:(\\d{2,3}):(.+)$/);\n    const size=batch?Number(batch[1]):50;\n    requireValue(size>=50 && size<=500,'无效合辑');\n    const index = rows.findIndex(t => t.id === (batch?batch[2]:id));\n    requireValue(index >= 0, '未找到播客合辑', 'E_NOT_FOUND');\n    return {tracks:rows.slice(index,index+size).map(track)};\n  },\n  async play({id}) {\n    const row = (await load()).find(t => t.id === id);\n    return {url:requireValue(row, '该集未公开', 'E_NOT_FOUND').url};\n  }\n};\n"
+  }
+}
