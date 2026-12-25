@@ -384,22 +384,13 @@
       "name": "天涯",
       "api": "https://ty.tyyszy5.com/api.php/provide/vod?ac=list"
     },
-    "lovedan.net": {
-      "name": "艾旦影视",
-      "api": "https://lovedan.net/api.php/provide/vod",
-      "detail": "https://lovedan.net"
-    },
-    "tvbox-dfaa8e71bccb3d910803980d": {
-      "name": "43 HG",
-      "api": "https://hong.hgyx.vip/api.php/provide/vod"
-    },
     "api_24": {
       "name": "最大点播",
       "api": "http://zuidazy.me/api.php/provide/vod",
       "detail": "http://zuidazy.me"
     },
     "hanxiaoquan": {
-      "name": "【不可用】韩小圈",
+      "name": "韩小圈",
       "api": "https://www.jennyhow.com",
       "adapter": "hanxiaoquan",
       "native": {
@@ -435,14 +426,14 @@
         ]
       }
     },
-    "www.maoyanzy.com": {
-      "name": "【不可用】猫眼资源",
-      "api": "https://api.maoyanapi.top/api.php/provide/vod",
-      "detail": "https://www.maoyanzy.com"
+    "lovedan.net": {
+      "name": "【不可用】艾旦影视",
+      "api": "https://lovedan.net/api.php/provide/vod",
+      "detail": "https://lovedan.net"
     },
-    "tvbox-a44e553153466fe88df19f38": {
-      "name": "【不可用】接口 猫眼影视",
-      "api": "https://maoyanzy.com/api.php/provide/vod"
+    "tvbox-dfaa8e71bccb3d910803980d": {
+      "name": "【不可用】43 HG",
+      "api": "https://hong.hgyx.vip/api.php/provide/vod"
     },
     "p2100.net": {
       "name": "【不可用】飘零资源",

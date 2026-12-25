@@ -1,20 +1,15 @@
 {
-  "last_checked_at": "2026-12-24T02:40:34+00:00",
+  "last_checked_at": "2026-12-25T02:36:58+00:00",
   "pending": {
-    "hanxiaoquan": {
-      "fingerprint": "59f713cf9ebef3d61dc0b9a31d3abffaf3757cbe581254c528a1104923411f19",
-      "first_failed": "2026-12-24",
-      "last_failed": "2026-12-24"
+    "lovedan.net": {
+      "fingerprint": "264db36492b6c3e76d08e821414a74d49da92d30601c20efbf177c9c3bffe9a9",
+      "first_failed": "2026-12-25",
+      "last_failed": "2026-12-25"
     },
-    "www.maoyanzy.com": {
-      "fingerprint": "4d6e6629366888cd17c8c2f9fa8ad7bd4ca6c1d3216e27259a0f23ee7c5e16a7",
-      "first_failed": "2026-12-19",
-      "last_failed": "2026-12-24"
-    },
-    "tvbox-a44e553153466fe88df19f38": {
-      "fingerprint": "f43969fa0a8ea0beb76d3f12af0a45fcf8c4215428f13d138bb154593b348d51",
-      "first_failed": "2026-12-19",
-      "last_failed": "2026-12-24"
+    "tvbox-dfaa8e71bccb3d910803980d": {
+      "fingerprint": "c3b68f6a6cf45a6c8753eee037761018d181c054fd7cff3818ce94bf7c5eae77",
+      "first_failed": "2026-12-25",
+      "last_failed": "2026-12-25"
     }
   },
   "archived": [
@@ -534,6 +529,27 @@
       },
       "first_failed": "2026-12-17",
       "last_failed": "2026-12-23"
+    },
+    {
+      "group": "film-tv",
+      "key": "www.maoyanzy.com",
+      "site": {
+        "name": "猫眼资源",
+        "api": "https://api.maoyanapi.top/api.php/provide/vod",
+        "detail": "https://www.maoyanzy.com"
+      },
+      "first_failed": "2026-12-19",
+      "last_failed": "2026-12-25"
+    },
+    {
+      "group": "film-tv",
+      "key": "tvbox-a44e553153466fe88df19f38",
+      "site": {
+        "name": "接口 猫眼影视",
+        "api": "https://maoyanzy.com/api.php/provide/vod"
+      },
+      "first_failed": "2026-12-19",
+      "last_failed": "2026-12-25"
     }
   ]
 }
