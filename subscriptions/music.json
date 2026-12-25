@@ -7,8 +7,8 @@
       "manifest": "../plugins/music-netease.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步"
+      "version": "1.0.2",
+      "description": "游客可搜歌、浏览榜单和歌单。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。"
     },
     {
       "id": "com.yingchuan.music.qishui",
@@ -16,8 +16,8 @@
       "manifest": "../plugins/music-qishui.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.2",
-      "description": "汽水音乐外部插件：官方热榜与歌单、原生扫码/网页登录、云歌单同步、歌词与高清音频直连解析"
+      "version": "1.0.3",
+      "description": "游客可浏览热榜和公开歌单。非会员扫码或网页登录后可同步云歌单、播放账号可听曲目。会员可听范围和音质以汽水音乐返回为准。支持歌词。"
     },
     {
       "id": "com.yingchuan.music.qq",
@@ -25,8 +25,8 @@
       "manifest": "../plugins/music-qq.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析"
+      "version": "1.0.2",
+      "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌单和歌词翻译。"
     },
     {
       "id": "com.yingchuan.music.kugou",
@@ -34,8 +34,8 @@
       "manifest": "../plugins/music-kugou.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "酷狗音乐外部插件：搜歌、官方榜单、精准歌词、网页登录与音频解析"
+      "version": "1.0.2",
+      "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，按授权播放免费曲目或试听。会员可用音质和完整曲目以酷狗返回为准，数字专辑可能需另购。"
     },
     {
       "id": "com.yingchuan.music.catalog",
@@ -52,8 +52,8 @@
       "manifest": "../plugins/music-ytmusic.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
-      "description": "YouTube Music 音乐插件：搜歌、官方排行榜、推荐歌单、歌单详情、歌词获取与高码率音频直连播放。"
+      "version": "1.0.1",
+      "description": "游客可搜歌、查榜单和歌词。非会员登录后可请求需要账号的曲目。Premium 会员的音质和完整播放权限以平台返回为准，地区和版权限制仍适用。支持推荐歌单与歌单详情。自动校验已保存的原站会话。"
     },
     {
       "id": "com.yingchuan.music.ximalaya",
@@ -61,8 +61,8 @@
       "manifest": "../plugins/music-ximalaya.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
-      "description": "喜马拉雅有声书与播客插件：热门分类专辑、官方有声榜单、声音检索、专辑选集、单集文稿查看与公开音频直连；支持喜马拉雅 App 扫码/Cookie 登录及云端订阅专辑同步。"
+      "version": "1.0.1",
+      "description": "游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。"
     },
     {
       "id": "com.yingchuan.music.storyfm",

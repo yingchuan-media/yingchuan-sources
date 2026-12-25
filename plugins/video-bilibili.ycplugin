@@ -3,12 +3,12 @@
     "schema": 1,
     "id": "com.yingchuan.video.bilibili",
     "name": "B站",
-    "version": "1.4.7",
+    "version": "1.4.8",
     "author": {
       "name": "YingChuan",
       "contact": "https://www.bilibili.com/"
     },
-    "description": "B站视频、番剧与直播：推荐翻页、热门、排行、搜索、分P详情、UP主最新和最早投稿、弹幕、评论与楼中楼分页、番剧和影视筛选、DASH 双轨播放与长视频快速跳转。支持扫码与 Cookie 登录、历史与收藏追番同步、播放进度上报。",
+    "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、弹幕、评论和 DASH 双轨播放。",
     "type": "video",
     "adult": false,
     "minAppVersion": "1.0.18",

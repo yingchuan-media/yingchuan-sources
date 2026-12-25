@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.music.qishui",
     "name": "汽水音乐",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "author": {
       "name": "iDuanJu"
     },
-    "description": "汽水音乐外部插件：官方热榜与歌单、原生扫码/网页登录、云歌单同步、歌词与高清音频直连解析",
+    "description": "游客可浏览热榜和公开歌单。非会员扫码或网页登录后可同步云歌单、播放账号可听曲目。会员可听范围和音质以汽水音乐返回为准。支持歌词。",
     "type": "music",
     "adult": false,
     "language": [

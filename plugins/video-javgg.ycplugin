@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.video.javgg",
     "name": "JAVGG",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "author": {
       "name": "YingChuan"
     },
-    "description": "JAVGG 视频插件：支持最新/热门/类型/女优分类、搜索、详情、HLS 播放与 SubtitleCat 中文字幕自动匹配，支持导入浏览器 Cookie 或配置自建网关/镜像地址。",
+    "description": "游客可搜索、播放和匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
     "type": "video",
     "adult": true,
     "minAppVersion": "1.0.18",

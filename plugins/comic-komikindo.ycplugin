@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.comic.komikindo",
     "name": "Komikindo",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "author": {
       "name": "YingChuan"
     },
-    "description": "Komikindo（印尼语）成人漫画 / 同人 / 韩漫。图片需要 Referer，插件已处理。",
+    "description": "游客可搜索、阅读公开漫画。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
     "type": "comic",
     "adult": true,
     "language": [

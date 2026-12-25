@@ -7,8 +7,8 @@
       "manifest": "../plugins/video-kanju.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.3",
-      "description": "kanju.ai 影视聚合源：推荐/分类/多维筛选/搜索/联想/详情/4K及官方多线路解析播放与分片弹幕。"
+      "version": "1.0.4",
+      "description": "游客可浏览片单、搜索和播放公开线路。非会员登录后可使用账号获准的线路和剩余额度。会员画质、4K 和可用次数以原站对该片的授权为准。支持多维筛选、分集和弹幕。可复用网页会话或用已保存的本人账号自动登录。"
     },
     {
       "id": "com.yingchuan.video.acfun",

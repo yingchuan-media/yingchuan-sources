@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.comic.kuaikan",
     "name": "快看漫画",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": {
       "name": "YingChuan"
     },
-    "description": "官网书目与公开免费话，仅显示免登录且未锁定的章节。",
+    "description": "游客可搜索和阅读公开免费章节。非会员与会员均只能读免费章节，插件未接入登录，已过滤会员专属和单独付费章节。",
     "type": "comic",
     "adult": false,
     "minAppVersion": "1.6",

@@ -3,12 +3,12 @@
     "schema": 1,
     "id": "com.yingchuan.hp.hanime",
     "name": "Hanime.tv",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "author": {
       "name": "twobirdsfly (Hentai-Park)",
       "contact": "https://github.com/twobirdsfly/Hentai-Park"
     },
-    "description": "里番目录、排行与搜索；支持应用内多清晰度播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+    "description": "游客可浏览排行和多清晰度视频。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
     "type": "video",
     "adult": true,
     "language": [

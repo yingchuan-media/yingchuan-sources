@@ -7,8 +7,8 @@
       "manifest": "../plugins/novel-fanqie.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.1",
-      "description": "番茄小说官网（fanqienovel.com）只读源：书城推荐、排行榜、详情、目录与正文；正文的字体混淆在插件内解码"
+      "version": "1.0.2",
+      "description": "游客可搜书、读免费章节。非会员登录后仅网页目录和正文请求使用原站会话。会员专享或仅限原站 App 的章节不保证可读。自动复用本站有效会话。"
     },
     {
       "id": "com.yingchuan.novel.qimao",

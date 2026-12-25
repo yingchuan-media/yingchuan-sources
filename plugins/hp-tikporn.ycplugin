@@ -3,12 +3,12 @@
     "schema": 1,
     "id": "com.yingchuan.hp.tikporn",
     "name": "Tik.porn",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "author": {
       "name": "YingChuan",
       "contact": "https://github.com/twobirdsfly/Hentai-Park"
     },
-    "description": "竖屏短视频推荐，支持连续播放和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+    "description": "游客可搜索和连续播放短视频。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
     "type": "shortdrama",
     "adult": true,
     "language": [

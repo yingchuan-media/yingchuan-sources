@@ -3,12 +3,12 @@
     "schema": 1,
     "id": "com.yingchuan.hp.supjav",
     "name": "SupJav",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "author": {
       "name": "twobirdsfly (Hentai-Park)",
       "contact": "https://github.com/twobirdsfly/Hentai-Park"
     },
-    "description": "JAV 视频，支持热门、搜索与多线路播放，支持 SubtitleCat 中文字幕自动匹配 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+    "description": "游客可搜索和使用多线路及字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
     "type": "video",
     "adult": true,
     "language": [

@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.hp.hentaihaven",
     "name": "HentaiHaven",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "author": {
       "name": "YingChuan"
     },
-    "description": "里番目录、搜索与 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+    "description": "游客可搜索和播放公开动画。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
     "type": "video",
     "adult": true,
     "language": [

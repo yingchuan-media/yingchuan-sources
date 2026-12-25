@@ -34,8 +34,8 @@
       "manifest": "../plugins/shortdrama-reelshort.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.0",
-      "description": "繁中推荐短剧与片名搜索，仅列出公开免费集。"
+      "version": "1.0.1",
+      "description": "游客可浏览繁中推荐、搜索和观看免费集。非会员与会员均只显示公开免费集，插件未接入登录或购买。"
     },
     {
       "id": "com.yingchuan.shortdrama.netshort",
@@ -43,8 +43,8 @@
       "manifest": "../plugins/shortdrama-netshort.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.0",
-      "description": "简中首页搜索与免费分集，仅解析当前未锁定的公开集。"
+      "version": "1.0.1",
+      "description": "游客可在简中首页搜索和观看免费集。非会员与会员均只显示公开未锁定的分集，插件未接入登录或购买。"
     },
     {
       "id": "com.yingchuan.shortdrama.flextv",
@@ -52,8 +52,8 @@
       "manifest": "../plugins/shortdrama-flextv.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.1",
-      "description": "繁中首页作品与目录内搜索。仅列出站方标为免费且价格为零的分集，播放时重新核对。"
+      "version": "1.0.2",
+      "description": "游客可浏览和播放公开免费集。非会员与会员均只显示原站公开的分集，插件未接入登录、订阅或购买。"
     }
   ],
   "cms": []

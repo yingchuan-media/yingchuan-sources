@@ -3,12 +3,12 @@
     "schema": 1,
     "id": "com.yingchuan.hp.swag-shortvideo",
     "name": "SWAG 短视频",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "author": {
       "name": "twobirdsfly (Hentai-Park)",
       "contact": "https://github.com/twobirdsfly/Hentai-Park"
     },
-    "description": "台湾与日本成人短视频，支持原生播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
+    "description": "游客可看免费短视频。非会员与会员均只能浏览公开免费内容，插件不提供登录或付费解锁。 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
     "type": "shortdrama",
     "adult": true,
     "language": [

@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.video.youtube",
     "name": "YouTube",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "author": {
       "name": "YingChuan"
     },
-    "description": "YouTube 视频插件：推荐翻页、直播识别与分类精选、搜索与联想、频道最新和最早作品、评论与楼中楼分页、多语言 WebVTT 字幕及高画质 DASH/HLS 直连播放。",
+    "description": "游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持字幕、评论与 DASH/HLS 播放。",
     "type": "video",
     "adult": false,
     "language": [

@@ -3,12 +3,12 @@
     "schema": 1,
     "id": "com.yingchuan.video.douyin",
     "name": "抖音",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "author": {
       "name": "YingChuan",
       "contact": "https://www.douyin.com/"
     },
-    "description": "抖音短视频与直播插件：推荐翻页、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与楼中楼分页、弹幕。支持网页和 Cookie 登录同步账号资料、观看历史、关注、喜欢、收藏与稍后再看。",
+    "description": "游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、作者主页、评论和弹幕。",
     "type": "video",
     "adult": false,
     "language": [

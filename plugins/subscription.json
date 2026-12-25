@@ -7,8 +7,8 @@
       "manifest": "video-bilibili.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.4.7",
-      "description": "B站视频、番剧与直播：推荐翻页、热门、排行、搜索、分P详情、UP主最新和最早投稿、弹幕、评论与楼中楼分页、番剧和影视筛选、DASH 双轨播放与长视频快速跳转。支持扫码与 Cookie 登录、历史与收藏追番同步、播放进度上报。"
+      "version": "1.4.8",
+      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、弹幕、评论和 DASH 双轨播放。"
     },
     {
       "id": "com.yingchuan.video.youtube",
@@ -16,8 +16,8 @@
       "manifest": "video-youtube.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.12",
-      "description": "YouTube 视频插件：推荐翻页、直播识别与分类精选、搜索与联想、频道最新和最早作品、评论与楼中楼分页、多语言 WebVTT 字幕及高画质 DASH/HLS 直连播放。"
+      "version": "1.0.13",
+      "description": "游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持字幕、评论与 DASH/HLS 播放。"
     },
     {
       "id": "com.yingchuan.video.douyin",
@@ -25,8 +25,8 @@
       "manifest": "video-douyin.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.6",
-      "description": "抖音短视频与直播插件：推荐翻页、14 个精选分区、热门直播、视频合集、作者主页、热搜联想、评论与楼中楼分页、弹幕。支持网页和 Cookie 登录同步账号资料、观看历史、关注、喜欢、收藏与稍后再看。"
+      "version": "1.0.7",
+      "description": "游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、作者主页、评论和弹幕。"
     },
     {
       "id": "com.yingchuan.video.cinema",
@@ -34,8 +34,8 @@
       "manifest": "video-cinema.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.2.3",
-      "description": "电影、剧集、综艺、动漫（含每日放送）高清海报发现、动态多维筛选、影视剧星榜与演员主页（介绍与参演作品）；详情页展示演职员头像并按当前影片动态展开全部可用线路，自动记忆优质线路优先使用。"
+      "version": "1.2.4",
+      "description": "游客可搜片和使用公开线路。非会员登录后仅看剧 AI 线路使用该账号会话。会员权益不跨线路共享，插件会过滤标记为 VIP 的线路。支持影视筛选、每日放送、演员资料和线路优选。可复用网页会话或用已保存的本人账号自动登录。"
     },
     {
       "id": "com.yingchuan.video.renren",
@@ -43,8 +43,8 @@
       "manifest": "video-renren.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.3",
-      "description": "人人视频（美剧/韩剧/日剧/电影/动漫）：精选频道、多维筛选、排行榜、搜索联想、多季选集、实时弹幕、评论分页与回复预览、阿里云 CDN 播放。支持 App 扫码与 Token 登录及云端收藏/历史进度同步。"
+      "version": "1.0.4",
+      "description": "游客可浏览剧集和网页端免费集。非会员登录后可同步收藏、历史和进度。会员只能看网页版对该账号开放的集数和画质，版权限制仍适用。支持扫码登录、多季选集、弹幕和评论。"
     },
     {
       "id": "com.yingchuan.video.huya",
@@ -79,8 +79,8 @@
       "manifest": "shortdrama-hongguo.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "2.0.34",
-      "description": "红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步；漫画、普通小说与经典动态分类、榜单和栏目分页阅读，共用一个登录入口"
+      "version": "2.0.35",
+      "description": "游客可浏览免费短剧、漫画和小说。非会员扫码登录后可同步收藏、历史和播放进度。会员与非会员使用相同的插件功能，仅展示平台授权内容。支持榜单、搜索、多季切换和弹幕。"
     },
     {
       "id": "com.yingchuan.music.netease",
@@ -88,8 +88,8 @@
       "manifest": "music-netease.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步"
+      "version": "1.0.2",
+      "description": "游客可搜歌、浏览榜单和歌单。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。"
     },
     {
       "id": "com.yingchuan.music.qq",
@@ -97,8 +97,8 @@
       "manifest": "music-qq.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析"
+      "version": "1.0.2",
+      "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌单和歌词翻译。"
     },
     {
       "id": "com.yingchuan.music.kugou",
@@ -106,8 +106,8 @@
       "manifest": "music-kugou.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "酷狗音乐外部插件：搜歌、官方榜单、精准歌词、网页登录与音频解析"
+      "version": "1.0.2",
+      "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，按授权播放免费曲目或试听。会员可用音质和完整曲目以酷狗返回为准，数字专辑可能需另购。"
     },
     {
       "id": "com.yingchuan.music.qishui",
@@ -115,8 +115,8 @@
       "manifest": "music-qishui.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.2",
-      "description": "汽水音乐外部插件：官方热榜与歌单、原生扫码/网页登录、云歌单同步、歌词与高清音频直连解析"
+      "version": "1.0.3",
+      "description": "游客可浏览热榜和公开歌单。非会员扫码或网页登录后可同步云歌单、播放账号可听曲目。会员可听范围和音质以汽水音乐返回为准。支持歌词。"
     },
     {
       "id": "com.yingchuan.music.ytmusic",
@@ -124,8 +124,8 @@
       "manifest": "music-ytmusic.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
-      "description": "YouTube Music 音乐插件：搜歌、官方排行榜、推荐歌单、歌单详情、歌词获取与高码率音频直连播放。"
+      "version": "1.0.1",
+      "description": "游客可搜歌、查榜单和歌词。非会员登录后可请求需要账号的曲目。Premium 会员的音质和完整播放权限以平台返回为准，地区和版权限制仍适用。支持推荐歌单与歌单详情。自动校验已保存的原站会话。"
     },
     {
       "id": "com.yingchuan.music.catalog",
@@ -142,8 +142,8 @@
       "manifest": "music-ximalaya.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
-      "description": "喜马拉雅有声书与播客插件：热门分类专辑、官方有声榜单、声音检索、专辑选集、单集文稿查看与公开音频直连；支持喜马拉雅 App 扫码/Cookie 登录及云端订阅专辑同步。"
+      "version": "1.0.1",
+      "description": "游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。"
     },
     {
       "id": "com.yingchuan.comic.baozimh",
@@ -151,8 +151,8 @@
       "manifest": "comic-baozimh.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.1",
-      "description": "国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退）"
+      "version": "1.0.2",
+      "description": "游客可搜漫画、读公开章节。非会员登录后可在当前站点请求限登录章节。会员仍需原站返回章节图片，镜像之间不共享登录状态。自动复用本站有效会话。"
     },
     {
       "id": "com.yingchuan.comic.mangadex",
@@ -169,8 +169,8 @@
       "manifest": "hp-pixiv.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.2",
-      "description": "插画与漫画社区，默认全年龄安全内容，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可解锁个人订阅内容 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+      "version": "1.0.3",
+      "description": "游客可看全年龄排行、搜索和多页作品。非会员登录后可查看原站向账号开放的限登录作品。会员也受作者公开范围和账号分级设置限制，付费赞助另计。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
       "id": "com.yingchuan.novel.fanqie",
@@ -178,8 +178,8 @@
       "manifest": "novel-fanqie.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.1",
-      "description": "番茄小说官网（fanqienovel.com）只读源：书城推荐、排行榜、详情、目录与正文；正文的字体混淆在插件内解码"
+      "version": "1.0.2",
+      "description": "游客可搜书、读免费章节。非会员登录后仅网页目录和正文请求使用原站会话。会员专享或仅限原站 App 的章节不保证可读。自动复用本站有效会话。"
     },
     {
       "id": "com.yingchuan.novel.qimao",

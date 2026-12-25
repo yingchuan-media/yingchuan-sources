@@ -3,12 +3,12 @@
     "schema": 1,
     "id": "com.yingchuan.music.ximalaya",
     "name": "喜马拉雅",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": {
       "name": "YingChuan",
       "contact": "https://www.ximalaya.com/"
     },
-    "description": "喜马拉雅有声书与播客插件：热门分类专辑、官方有声榜单、声音检索、专辑选集、单集文稿查看与公开音频直连；支持喜马拉雅 App 扫码/Cookie 登录及云端订阅专辑同步。",
+    "description": "游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。",
     "type": "music",
     "adult": false,
     "language": [

@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.shortdrama.netshort",
     "name": "NetShort",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": {
       "name": "YingChuan"
     },
-    "description": "简中首页搜索与免费分集，仅解析当前未锁定的公开集。",
+    "description": "游客可在简中首页搜索和观看免费集。非会员与会员均只显示公开未锁定的分集，插件未接入登录或购买。",
     "type": "shortdrama",
     "adult": false,
     "minAppVersion": "1.6",

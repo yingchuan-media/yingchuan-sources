@@ -3,12 +3,12 @@
     "schema": 1,
     "id": "com.yingchuan.video.renren",
     "name": "人人视频",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "author": {
       "name": "YingChuan",
       "contact": "https://mh.yichengwlkj.com/"
     },
-    "description": "人人视频（美剧/韩剧/日剧/电影/动漫）：精选频道、多维筛选、排行榜、搜索联想、多季选集、实时弹幕、评论分页与回复预览、阿里云 CDN 播放。支持 App 扫码与 Token 登录及云端收藏/历史进度同步。",
+    "description": "游客可浏览剧集和网页端免费集。非会员登录后可同步收藏、历史和进度。会员只能看网页版对该账号开放的集数和画质，版权限制仍适用。支持扫码登录、多季选集、弹幕和评论。",
     "type": "video",
     "adult": false,
     "language": [

@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.video.hqporner",
     "name": "HQPorner",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "author": {
       "name": "YingChuan"
     },
-    "description": "HQPorner · MP4 多画质（mydaddy.cc 嵌入页，需代理）",
+    "description": "游客可播放多画质视频。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
     "type": "video",
     "adult": true,
     "language": [

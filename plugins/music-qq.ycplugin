@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.music.qq",
     "name": "QQ 音乐",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "author": {
       "name": "iDuanJu"
     },
-    "description": "QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析",
+    "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌单和歌词翻译。",
     "type": "music",
     "adult": false,
     "language": [

@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.music.netease",
     "name": "网易云音乐",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "author": {
       "name": "iDuanJu"
     },
-    "description": "网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步",
+    "description": "游客可搜歌、浏览榜单和歌单。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。",
     "type": "music",
     "adult": false,
     "language": [

@@ -3,11 +3,11 @@
     "schema": 1,
     "id": "com.yingchuan.video.hanime1",
     "name": "Hanime1",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "author": {
       "name": "YingChuan"
     },
-    "description": "Hanime1.me · 里番 / 泡面番 / 3DCG（MP4 直链，常需 Cloudflare 验证）",
+    "description": "游客可浏览和播放公开动画。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
     "type": "video",
     "adult": true,
     "language": [

@@ -16,8 +16,8 @@
       "manifest": "../plugins/comic-baozimh.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.1",
-      "description": "国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退）"
+      "version": "1.0.2",
+      "description": "游客可搜漫画、读公开章节。非会员登录后可在当前站点请求限登录章节。会员仍需原站返回章节图片，镜像之间不共享登录状态。自动复用本站有效会话。"
     },
     {
       "id": "com.yingchuan.hp.pixiv",
@@ -25,8 +25,8 @@
       "manifest": "../plugins/hp-pixiv.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.2",
-      "description": "插画与漫画社区，默认全年龄安全内容，支持排行、搜索和多页原图阅读；登录或填写 PHPSESSID 可解锁个人订阅内容 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+      "version": "1.0.3",
+      "description": "游客可看全年龄排行、搜索和多页作品。非会员登录后可查看原站向账号开放的限登录作品。会员也受作者公开范围和账号分级设置限制，付费赞助另计。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
       "id": "com.yingchuan.comic.dongman",
@@ -52,8 +52,8 @@
       "manifest": "../plugins/comic-kuaikan.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.0",
-      "description": "官网书目与公开免费话，仅显示免登录且未锁定的章节。"
+      "version": "1.0.1",
+      "description": "游客可搜索和阅读公开免费章节。非会员与会员均只能读免费章节，插件未接入登录，已过滤会员专属和单独付费章节。"
     },
     {
       "id": "com.yingchuan.comic.xkcd",
