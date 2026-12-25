@@ -126,6 +126,42 @@
       "adult": false,
       "version": "1.0.1",
       "description": "英语软件开发访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。"
+    },
+    {
+      "id": "com.yingchuan.music.noledge",
+      "name": "无知无用 Noledge",
+      "manifest": "../plugins/music-noledge.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "无知无用 Noledge公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。"
+    },
+    {
+      "id": "com.yingchuan.music.pixelperfect",
+      "name": "新新人类 Pixel Perfect",
+      "manifest": "../plugins/music-pixelperfect.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "新新人类 Pixel Perfect公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。"
+    },
+    {
+      "id": "com.yingchuan.music.pythonhunter",
+      "name": "捕蛇者说",
+      "manifest": "../plugins/music-pythonhunter.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "捕蛇者说公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。"
+    },
+    {
+      "id": "com.yingchuan.music.watchoutside",
+      "name": "拆盒子",
+      "manifest": "../plugins/music-watchoutside.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "拆盒子公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。"
     }
   ],
   "cms": []

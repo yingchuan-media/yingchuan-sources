@@ -1,0 +1,36 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.pokeapi",
+    "name": "PokéAPI 物种资料",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "按图鉴编号或英文名查询物种、多语名称和基础属性。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "pokeapi.co"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-+BczoC3Z+L2Zfn8t0W81CkGebTvcsdauXOIHO4SP+I8="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-pokeapi.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function recipe(id, name, description, url, fields, cards) {\n  return {\n    id, name, description, category:'query', mode:'recipe', featured:true,\n    recipe:{\n      inputs:fields.map(([id,label,placeholder]) => ({id,label,placeholder,type:'textField',required:true,action:'execute'})),\n      request:{method:'GET',url,headers:{Accept:'application/json'},responseType:'json',timeoutMs:15000,retries:0,followRedirects:true},\n      extract:{type:'jsonpath',rule:'$'},\n      output:{type:'components',components:cards.map(([path,title,extra],i) => ({id:'field'+i,component:'card',path,title,data:true,...extra})),\n        empty:{component:'empty',title:'未找到结果',text:'请检查输入或稍后重试'}}\n    }\n  };\n}\n\nexport default {\n  catalog(){\n    return {categories:[{id:'query',name:'PokéAPI 物种资料'}],tools:[\n      recipe('directory','物种目录','浏览全国图鉴中的物种英文名称',\n        'https://pokeapi.co/api/v2/pokemon-species/?limit=2000',[],\n        [['$.count','物种总数'],['$.results','物种',{bind:{text:'$.name'}}]]),\n      recipe('species','物种资料','输入全国图鉴编号或英文名',\n        'https://pokeapi.co/api/v2/pokemon-species/{species}',[[\"species\", \"编号或英文名\", \"25\"]],\n        [[\"$.id\", \"编号\"], [\"$.names\", \"名称\", {\"components\": [{\"component\": \"text\", \"title\": \"名称\", \"path\": \"$.name\"}, {\"component\": \"text\", \"title\": \"语言\", \"path\": \"$.language.name\"}]}], [\"$.genera\", \"分类\", {\"components\": [{\"component\": \"text\", \"title\": \"分类\", \"path\": \"$.genus\"}, {\"component\": \"text\", \"title\": \"语言\", \"path\": \"$.language.name\"}]}], [\"$.habitat.name\", \"栖息地\"], [\"$.capture_rate\", \"捕获度\"], [\"$.varieties\", \"形态\", {\"components\": [{\"component\": \"text\", \"title\": \"形态名称\", \"path\": \"$.pokemon.name\"}]}]]),\n      recipe('stats','基础属性','输入全国图鉴编号或英文名',\n        'https://pokeapi.co/api/v2/pokemon/{species}',[[\"species\", \"编号或英文名\", \"25\"]],\n        [[\"$.name\", \"名称\"], [\"$.height\", \"身高（分米）\"], [\"$.weight\", \"体重（百克）\"], [\"$.types\", \"属性\", {\"components\": [{\"component\": \"text\", \"title\": \"类型\", \"path\": \"$.type.name\"}]}], [\"$.abilities\", \"特性\", {\"components\": [{\"component\": \"text\", \"title\": \"名称\", \"path\": \"$.ability.name\"}, {\"component\": \"text\", \"title\": \"隐藏\", \"path\": \"$.is_hidden\"}]}], [\"$.stats\", \"种族值\", {\"components\": [{\"component\": \"text\", \"title\": \"属性\", \"path\": \"$.stat.name\"}, {\"component\": \"text\", \"title\": \"基础值\", \"path\": \"$.base_stat\"}, {\"component\": \"text\", \"title\": \"努力值\", \"path\": \"$.effort\"}]}]])\n    ]};\n  }\n};\n"
+  }
+}

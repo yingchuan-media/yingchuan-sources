@@ -63,6 +63,24 @@
       "adult": false,
       "version": "1.0.1",
       "description": "按繁中分类翻页，按标题检索原站搜索结果。游客仅可看网页明确标为免费且未锁定的分集。未接入会员和付费解锁。"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.gdjct",
+      "name": "南粤清风微短剧",
+      "manifest": "../plugins/shortdrama-gdjct.ycplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按剧名搜索，合并同剧各集并按集序播放。仅收录南粤清风视频栏目标题标明微短剧的正片。"
+    },
+    {
+      "id": "com.yingchuan.shortdrama.gzjjjc",
+      "name": "广州廉洁文化微短剧",
+      "manifest": "../plugins/shortdrama-gzjjjc.ycplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按剧名搜索，合并同剧各集并按集序播放。收录广州廉洁文化微短剧专题。"
     }
   ],
   "cms": []

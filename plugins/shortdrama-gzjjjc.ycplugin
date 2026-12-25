@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.shortdrama.gzjjjc",
+    "name": "广州廉洁文化微短剧",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "按剧名搜索，合并同剧各集并按集序播放。收录广州廉洁文化微短剧专题。",
+    "type": "shortdrama",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.gzjjjc.gov.cn"
+      ],
+      "media": [
+        "www.gzjjjc.gov.cn",
+        "gdvideo.southcn.com"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-XhLS0pkMzfw13j7k7A3Z7eX2QktDgPZSO45yWOium44="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-gzjjjc.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  let response;\n  try { response = await host.http.get(url, {headers}); }\n  catch (error) {\n    if (!['E_TIMEOUT','E_NETWORK'].includes(error.code)) throw error;\n    response = await host.http.get(url, {headers});\n  }\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\n\nfunction attr(tag,key) {\n  const m=new RegExp('\\\\s'+key+'\\\\s*=\\\\s*([\"\\\\x27])([\\\\s\\\\S]*?)\\\\1','i').exec(tag);\n  return (m?.[2]||'').replace(/&amp;/g,'&');\n}\nfunction anchors(h) {\n  return [...h.matchAll(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi)].map(([,tag,body])=>{\n    const img=body.match(/<img\\b[^>]*>/i)?.[0]||'';\n    return {href:attr(tag,'href'),label:plain(attr(img,'alt')||attr(tag,'title')||body),body,img:attr(img,'data-src')||attr(img,'src')};\n  });\n}\nfunction titleOf(h) {\n  return plain(h.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]);\n}\nfunction catalog(categories,loadPage,actions) {\n  async function category({id='all',page=1,seenIds=[]}={}) {\n    requireValue(Number.isSafeInteger(page) && page>0 && page<10000);\n    const r=await loadPage(id,page);\n    const v=Array.isArray(r)?pageOf(unique(r),page):r;\n    const prev=new Set(page>1?seenIds:[]);\n    return {...v,items:unique(v.items).filter(i=>!prev.has(i.id))};\n  }\n  return {\n    async home(){\n      const c=await categories();\n      const first=await category({id:c[0].id});\n      requireValue(first.items.length,'未找到公开条目');\n      return {categories:c,...first};\n    },\n    category,\n    async search({keyword='',page=1}){\n      const key=keyword.trim().toLowerCase();\n      const r=await loadPage('all',1);\n      const rows=unique(Array.isArray(r)?r:r.items);\n      return pageOf(rows.filter(i=>i.title.toLowerCase().includes(key)),page);\n    },\n    ...actions\n  };\n}\n\nfunction stream(url,referer) {\n  requireValue(/^https:\\/\\/[^/\\s]+\\/[^<>\"\\s]+$/i.test(url),'未找到公开播放地址','E_NOT_FOUND');\n  const format=/\\.m3u8(?:[?#]|$)/i.test(url)?'hls':'mp4';\n  return {streams:[{url,format,headers:{Referer:referer}}]};\n}\nfunction single(categories,list,resolve,live=false){\n  return catalog(categories,list,{\n    async detail({id}){\n      const v=await resolve(id);\n      return {title:requireValue(v.title),cover:v.cover,desc:v.desc, ...(live?{mode:'live'}:{}),\n        lines:[{name:'官方',episodes:[{id,name:live?'直播':v.title}]}]};\n    },\n    async play({id,episodeId}){\n      requireValue(id===episodeId);\n      const v=await resolve(id);\n      return stream(v.url,v.page);\n    }\n  });\n}\n\nconst root='https://www.gzjjjc.gov.cn/ljgzw/ztzl/ljwhwdj/';\nconst index='https://www.gzjjjc.gov.cn/ljgzw/ztzl/ljwhwdj/index.html';\n\nasync function archive(){\n  const shows=new Map();\n  const first=await get(index);\n  const end=Math.max(1,...Array.from(first.matchAll(/\\/index_(\\d+)\\.html/g),m=>Number(m[1])));\n  requireValue(end<=40);\n  for(let p=1;p<=end;p++){\n    const h=p===1?first:await get(root+'index_'+p+'.html');\n    for(const a of anchors(h)){\n      const post=a.href.match(/\\/content\\/post_(\\d+)\\.html$/)?.[1];\n      const title=a.label.match(/《([^》]+)》/)?.[1];\n      const page=a.href.replace(/^http:/,'https:');\n      if(!post || !title || !/微短剧/.test(a.label) || /预告|即将/.test(a.label) || !page.startsWith(root.split('/').slice(0,3).join('/')+'/'))continue;\n      if(!shows.has(title))shows.set(title,[]);\n      const entries=shows.get(title);\n      if(entries.some(e=>e.post===post))continue;\n      const num=a.label.match(/第([一二三四五六七八九十\\d]+)集/)?.[1];\n      entries.push({post,page,label:a.label.split('》').pop(),order:Number(num)||' 一二三四五六七八九十'.indexOf(num)});\n    }\n  }\n  return Array.from(shows,([title,entries])=>{\n    entries.sort((a,b)=>a.order-b.order);\n    return {id:entries[0].post,title,entries};\n  });\n}\nasync function sources({post,page,label}){\n  const h=(await get(page)).replace(/\\\\+\\//g,'/');\n  return h.split(/var\\s+playerOpt\\s*=/).slice(1).map((part,i)=>{\n    const urls=part.match(/https:\\/\\/gdvideo\\.southcn\\.com\\/[\\w./-]+\\.mp4/g)||[];\n    const url=urls.find(u=>u.endsWith('-sd.mp4'))||urls[0];\n    const cover=part.match(/https?:\\/\\/www\\.(?:gzjjjc|gdjct\\.gd)\\.gov\\.cn\\/video\\/[\\w./-]+\\.(?:jpe?g|png)/i)?.[0]?.replace(/^http:/,'https:');\n    return {id:post+'-'+i,name:label||'第'+(i+1)+'集',cover,url:requireValue(url),page};\n  });\n}\nasync function listing(keyword,page){\n  const v=pageOf((await archive()).filter(r=>r.title.toLowerCase().includes(keyword)),page,4);\n  const items=[];\n  for(const {title,id,entries} of v.items){\n    const {cover}=requireValue((await sources(entries[0]))[0]);\n    items.push({id,title,cover});\n  }\n  return {...v,items};\n}\nexport default catalog(()=>[{id:'all',name:'微短剧'}],(id,page)=>{\n  requireValue(id==='all');\n  return listing('',page);\n},{\n  search({keyword='',page=1}){return listing(keyword.trim().toLowerCase(),page);},\n  async detail({id}){\n    const {title,entries}=requireValue((await archive()).find(r=>r.id===id));\n    const episodes=[];\n    for(const entry of entries){\n      for(const {id,name,cover} of await sources(entry))episodes.push({id,name,cover});\n    }\n    return {title,cover:requireValue(episodes[0]).cover,lines:[{name:'官方',episodes}]};\n  },\n  async play({id,episodeId}){\n    const {entries}=requireValue((await archive()).find(r=>r.id===id));\n    const entry=requireValue(entries.find(e=>episodeId.startsWith(e.post+'-')));\n    const {url,page}=requireValue((await sources(entry)).find(r=>r.id===episodeId));\n    return stream(url,page);\n  }\n});\n"
+  }
+}
