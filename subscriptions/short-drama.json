@@ -7,7 +7,7 @@
       "manifest": "../plugins/shortdrama-subvod.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.1.4",
+      "version": "1.1.5",
       "description": "短剧聚合站：首页、分类、搜索、详情、播放"
     },
     {
@@ -16,7 +16,7 @@
       "manifest": "../plugins/shortdrama-duanjutv.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "短剧聚合站：分类/搜索/详情/播放"
     },
     {
@@ -34,8 +34,8 @@
       "manifest": "../plugins/shortdrama-reelshort.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.1",
-      "description": "游客可浏览繁中推荐、搜索和观看免费集。非会员与会员均只显示公开免费集，插件未接入登录或购买。"
+      "version": "1.0.2",
+      "description": "游客可浏览繁中推荐、分类剧库、搜索和观看免费集。非会员与会员均只显示公开免费集，插件未接入登录或购买。"
     },
     {
       "id": "com.yingchuan.shortdrama.netshort",
@@ -43,8 +43,8 @@
       "manifest": "../plugins/shortdrama-netshort.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.1",
-      "description": "游客可在简中首页搜索和观看免费集。非会员与会员均只显示公开未锁定的分集，插件未接入登录或购买。"
+      "version": "1.0.2",
+      "description": "游客可按题材翻页、搜索简中首页和观看免费集。非会员与会员均只显示公开未锁定的分集，插件未接入登录或购买。"
     },
     {
       "id": "com.yingchuan.shortdrama.flextv",
@@ -52,8 +52,8 @@
       "manifest": "../plugins/shortdrama-flextv.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.2",
-      "description": "游客可浏览和播放公开免费集。非会员与会员均只显示原站公开的分集，插件未接入登录、订阅或购买。"
+      "version": "1.0.3",
+      "description": "游客可浏览繁中分类剧库、搜索首页推荐和播放公开免费集。非会员与会员均只显示原站公开的分集，插件未接入登录、订阅或购买。"
     }
   ],
   "cms": []

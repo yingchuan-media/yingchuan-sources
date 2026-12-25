@@ -7,7 +7,7 @@
       "manifest": "../plugins/video-kanju.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "游客可浏览片单、搜索和播放公开线路。非会员登录后可使用账号获准的线路和剩余额度。会员画质、4K 和可用次数以原站对该片的授权为准。支持多维筛选、分集和弹幕。可复用网页会话或用已保存的本人账号自动登录。"
     },
     {
@@ -16,8 +16,8 @@
       "manifest": "../plugins/video-acfun.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "日榜、三日榜、周榜和全站视频搜索，支持分 P 及多清晰度公开线路。"
+      "version": "1.0.1",
+      "description": "分区日榜、全站日榜、三日榜、周榜和视频搜索，支持分 P 及多清晰度公开线路。"
     },
     {
       "id": "com.yingchuan.video.open163",
@@ -25,8 +25,8 @@
       "manifest": "../plugins/video-open163.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "推荐与搜索免费课程，按课程分集获取公开播放地址。"
+      "version": "1.0.1",
+      "description": "按名校、学科和专题浏览公开课，支持课程搜索、分页和公开分集。"
     },
     {
       "id": "com.yingchuan.video.cctv",
@@ -34,8 +34,8 @@
       "manifest": "../plugins/video-cctv.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "新闻联播栏目分页，支持在最近一百条节目标题和简介中检索。"
+      "version": "1.0.1",
+      "description": "按央视栏目分组浏览和翻页，支持在最近一百条新闻联播标题和简介中检索。"
     },
     {
       "id": "com.yingchuan.video.blender",
@@ -43,8 +43,8 @@
       "manifest": "../plugins/video-blender.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "Blender 官方 PeerTube 实例的公开授权视频，支持热门、最新与搜索。"
+      "version": "1.0.1",
+      "description": "Blender 官方 PeerTube 公开授权视频，支持热门、最新、实例分类与搜索。"
     },
     {
       "id": "com.yingchuan.live.kuaishou",
@@ -52,8 +52,8 @@
       "manifest": "../plugins/live-kuaishou.ycplugin",
       "type": "live",
       "adult": false,
-      "version": "1.0.0",
-      "description": "首页公开推荐直播及当前房间内搜索，播放时重新获取线路。"
+      "version": "1.0.1",
+      "description": "公开推荐和游戏分区直播，支持分区翻页和首页房间搜索。"
     },
     {
       "id": "com.yingchuan.video.chinanews",
@@ -61,8 +61,8 @@
       "manifest": "../plugins/video-chinanews.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "中新视频首页精选，支持当前轮播节目查询与播放。"
+      "version": "1.0.1",
+      "description": "中新视频精选、最新、新闻分类翻页和特色栏目，支持首页标题搜索。"
     },
     {
       "id": "com.yingchuan.video.cgtn",
@@ -70,8 +70,8 @@
       "manifest": "../plugins/video-cgtn.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "CGTN 英文视频页精选，支持当前轮播节目查询与播放。"
+      "version": "1.0.1",
+      "description": "CGTN 视频栏目、专题和精选节目，支持视频页标题搜索。"
     },
     {
       "id": "com.yingchuan.video.nasa",
@@ -79,8 +79,8 @@
       "manifest": "../plugins/video-nasa.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "月球探测、火星和韦布望远镜专题，支持视频检索与多档 MP4。"
+      "version": "1.0.1",
+      "description": "支持全部公开视频翻页、航天与天文专题、视频检索与多档 MP4。"
     }
   ],
   "cms": [

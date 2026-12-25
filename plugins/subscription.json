@@ -7,7 +7,7 @@
       "manifest": "video-bilibili.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.4.8",
+      "version": "1.4.9",
       "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、弹幕、评论和 DASH 双轨播放。"
     },
     {
@@ -25,7 +25,7 @@
       "manifest": "video-douyin.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.7",
+      "version": "1.0.8",
       "description": "游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、作者主页、评论和弹幕。"
     },
     {
@@ -52,7 +52,7 @@
       "manifest": "video-huya.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。"
     },
     {
@@ -61,7 +61,7 @@
       "manifest": "video-douyu.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。"
     },
     {
@@ -70,7 +70,7 @@
       "manifest": "video-cc.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。"
     },
     {
@@ -169,7 +169,7 @@
       "manifest": "hp-pixiv.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可看全年龄排行、搜索和多页作品。非会员登录后可查看原站向账号开放的限登录作品。会员也受作者公开范围和账号分级设置限制，付费赞助另计。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -187,7 +187,7 @@
       "manifest": "novel-qimao.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "七猫免费小说官网（qimao.com）正版小说源：男女频榜单、全部分类书库、搜索、详情、目录与正文阅读"
     },
     {
@@ -196,7 +196,7 @@
       "manifest": "novel-bilinovel.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "哔哩轻小说（bilinovel.com）中文轻小说源：排行榜、分类文库、搜索、分卷目录、自动拼接分页章节与插图"
     },
     {
@@ -205,7 +205,7 @@
       "manifest": "novel-wikisource.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "维基文库（zh.wikisource.org）公共领域中文古籍与古典名著阅读源，官方 MediaWiki API，自动简体中文转换"
     },
     {

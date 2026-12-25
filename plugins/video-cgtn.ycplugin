@@ -3,22 +3,26 @@
     "schema": 1,
     "id": "com.yingchuan.video.cgtn",
     "name": "CGTN 视频",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": {
       "name": "YingChuan"
     },
-    "description": "CGTN 英文视频页精选，支持当前轮播节目查询与播放。",
+    "description": "CGTN 视频栏目、专题和精选节目，支持视频页标题搜索。",
     "type": "video",
     "adult": false,
     "minAppVersion": "1.6",
     "entry": "main.js",
     "permissions": {
       "http": [
-        "www.cgtn.com"
+        "www.cgtn.com",
+        "news.cgtn.com",
+        "newsus.cgtn.com"
       ],
       "media": [
         "video.cgtn.com",
-        "videous.cgtn.com"
+        "videous.cgtn.com",
+        "news.cgtn.com",
+        "newsus.cgtn.com"
       ]
     },
     "capabilities": [
@@ -30,7 +34,7 @@
     ],
     "integrity": {
       "files": {
-        "main.js": "sha256-O5U1L73NDk4mIuE9B8yPEB/i9blNomjvTLW/RQ3cn5o="
+        "main.js": "sha256-ZnouX9LPCyGg7L5BUpu03EGX4PlRYq48KQrY1k6OdHY="
       }
     },
     "update": {
@@ -38,6 +42,6 @@
     }
   },
   "files": {
-    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  const response = await host.http.get(url, {headers});\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\nfunction catalog(name, list, options) {\n  async function category({page = 1}) {\n    const items = unique(await list());\n    requireValue(items.length, '没有找到公开目录');\n    return pageOf(items, page);\n  }\n  return {\n    async home() { return {categories:[{id:'all',name}], ...await category({})}; },\n    category,\n    async search({keyword = '', page}) {\n      const items = unique(await list());\n      requireValue(items.length, '没有找到公开目录');\n      const key = keyword.trim().toLowerCase();\n      return pageOf(items.filter(i => i.title.toLowerCase().includes(key)),page);\n    },\n    ...options\n  };\n}\n\nfunction attr(tag,name) {\n  return (tag.match(new RegExp('\\\\s'+name+'=([\"\\\\x27])([\\\\s\\\\S]*?)\\\\1','i'))?.[2] || '').replace(/&amp;/g,'&');\n}\n\nasync function cards() {\n  const h=await get('https://www.cgtn.com/video'), rows=[];\n  for(const [tag] of h.matchAll(/<div\\b[^>]*\\sdata-video=[^>]+>/gi)) {\n    const id=attr(tag,'data-id'),title=plain(attr(tag,'data-headline')),url=attr(tag,'data-video');\n    if(!/^\\d+$/.test(id) || !title || !/^https:\\/\\/(?:video|videous)\\.cgtn\\.com\\/[^\\s\\\\?#]+\\.m3u8$/.test(url)) continue;\n    const img=attr(tag,'data-cover');\n    const cover=/^https:\\/\\/(?:video|videous)\\.cgtn\\.com\\//.test(img)?img:undefined;\n    rows.push({id,title,cover,url});\n  }\n  return unique(rows);\n}\n\nasync function select(id) {\n  requireValue(/^\\d+$/.test(id),'无效条目');\n  return requireValue((await cards()).find(row=>row.id===id),'节目已移出当前列表','E_NOT_FOUND');\n}\nexport default catalog('精选视频',async()=> (await cards()).map(({url,...item})=>item),{\n  async detail({id}) {\n    const {title,cover}=await select(id);\n    return {title,cover,lines:[{name:'官方',episodes:[{id,name:'正片'}]}]};\n  },\n  async play({id,episodeId}) {\n    requireValue(id===episodeId,'播放条目不匹配');\n    const {url}=await select(id);\n    return {streams:[{name:'官方',url,format:'hls'}]};\n  }\n});\n"
+    "main.js": "function requireValue(value, message = '站点数据格式有变', code = 'E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\nasync function get(url, headers = {}) {\n  const response = await host.http.get(url, {headers});\n  requireValue(response.status >= 200 && response.status < 300, '请求失败 ' + response.status, 'E_HTTP');\n  return requireValue(response.body, '未收到站点内容');\n}\nfunction plain(value) {\n  return String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&(nbsp|amp|quot|lt|gt|apos|#39);/g, (_, k) => ({nbsp:' ', amp:'&', quot:'\"', lt:'<', gt:'>', apos:\"'\", '#39':\"'\"})[k])\n    .replace(/\\s+/g,' ').trim();\n}\nfunction unique(rows) {\n  const seen = new Set();\n  return rows.filter(row => row && row.id && row.title && !seen.has(row.id) && seen.add(row.id));\n}\nfunction pageOf(rows, page = 1, size = 24) {\n  const start = (Math.max(1, page) - 1) * size;\n  return {items: rows.slice(start, start + size), page, hasMore: start + size < rows.length};\n}\n\nfunction attr(tag,name) {\n  return (tag.match(new RegExp('\\\\s'+name+'=([\"\\\\x27])([\\\\s\\\\S]*?)\\\\1','i'))?.[2] || '').replace(/&amp;/g,'&');\n}\n\nfunction featured(h) {\n  const rows=[];\n  for(const [tag] of h.matchAll(/<div\\b[^>]*\\sdata-video=[^>]+>/gi)) {\n    const id=attr(tag,'data-id'),title=plain(attr(tag,'data-headline')),url=attr(tag,'data-video');\n    if(!/^\\d+$/.test(id) || !title || !/^https:\\/\\/(?:video|videous)\\.cgtn\\.com\\/[^\\s\\\\?#]+\\.m3u8$/.test(url)) continue;\n    const img=attr(tag,'data-cover');\n    const cover=/^https:\\/\\/(?:video|videous)\\.cgtn\\.com\\//.test(img)?img:undefined;\n    rows.push({id,title,cover,url});\n  }\n  return unique(rows);\n}\n\nconst indexUrl='https://www.cgtn.com/video';\nfunction article(id) {\n  return /^https:\\/\\/news(?:us)?\\.cgtn\\.com\\/news\\/\\d{4}-\\d\\d-\\d\\d\\/[\\w-]+\\/p\\.html$/.test(id);\n}\nfunction index(h) {\n  const groups=new Map();\n  let name='';\n  const parts=h.split(/<(?:h2|div)\\b[^>]*class=\"(?:divider-title[^\"]*|only-title[^\"]*|title)\"[^>]*>\\s*([A-Z][A-Z ]+)\\s*<\\/(?:h2|div)>/);\n  for (let i=0;i<parts.length;i+=2) {\n    name=parts[i-1] || '精选';\n    const entries=new Map();\n    for(const [,tag,body] of parts[i].matchAll(/<a\\b([^>]*href=\"https:\\/\\/news(?:us)?\\.cgtn\\.com\\/news\\/[^>]+)>([\\s\\S]*?)<\\/a>/gi)) {\n      const id=attr(tag,'href');\n      if (!article(id)) continue;\n      const row=entries.get(id) || {id};\n      const title=plain(attr(tag,'data-label') || body);\n      if (title && !/^[\\d:]+$/.test(title)) row.title=title;\n      const img=attr(body.match(/<img\\b[^>]*>/i)?.[0] || '','data-src');\n      if (/^https:\\/\\/(?:news|newsus|video|videous)\\.cgtn\\.com\\//.test(img)) row.cover=img;\n      entries.set(id,row);\n    }\n    const rows=unique([...entries.values()]);\n    if (rows.length) groups.set(name,unique([...(groups.get(name)||[]),...rows]));\n  }\n  return groups;\n}\nfunction channels(h) {\n  return [{id:'latest',name:'全部视频'},...[...index(h).keys()].filter(label=>label!=='精选').map(name=>({id:'group:'+name,name}))];\n}\nfunction front(h) {\n  const top=featured(h).map(({url,...v})=>v);\n  return top.concat(unique([...index(h).values()].flat()).filter(v=>!top.some(t=>t.title===v.title)));\n}\nasync function category({id='all',page=1}) {\n  const h=await get(indexUrl);\n  if (id==='all') return pageOf(front(h),page);\n  const groups=index(h);\n  if (id==='latest') return pageOf(unique([...groups.values()].flat()),page);\n  requireValue(id.startsWith('group:'));\n  return pageOf(requireValue(groups.get(id.slice(6))),page);\n}\nasync function articleData(id) {\n  requireValue(article(id),'无效条目');\n  const h=await get(id);\n  const title=plain(h.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]).replace(/ - CGTN$/,'');\n  const url=h.match(/\"contentUrl\"\\s*:\\s*\"(https:\\/\\/(?:video|videous)\\.cgtn\\.com\\/[^\\s\"\\\\?#]+\\.m3u8)\"/i)?.[1];\n  return {title:requireValue(title),url:requireValue(url,'未找到公开视频','E_NOT_FOUND')};\n}\nasync function select(id) {\n  if (!/^\\d+$/.test(id)) return articleData(id);\n  return requireValue(featured(await get(indexUrl)).find(row=>row.id===id),'节目已移出当前列表','E_NOT_FOUND');\n}\nexport default {\n  async home() {\n    const h=await get(indexUrl);\n    const rows=front(h);\n    requireValue(rows.length,'没有找到公开目录');\n    return {categories:[{id:'all',name:'精选视频'},...channels(h)],...pageOf(rows)};\n  },\n  category,\n  async search({keyword='',page=1}) {\n    const key=keyword.trim().toLowerCase();\n    return pageOf(front(await get(indexUrl)).filter(v=>v.title.toLowerCase().includes(key)),page);\n  },\n  async detail({id}) {\n    const {title,cover}=await select(id);\n    return {title,cover,lines:[{name:'官方',episodes:[{id,name:'正片'}]}]};\n  },\n  async play({id,episodeId}) {\n    requireValue(id===episodeId,'播放条目不匹配');\n    const {url}=await select(id);\n    return {streams:[{name:'官方',url,format:'hls'}]};\n  }\n};\n"
   }
 }

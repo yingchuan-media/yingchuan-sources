@@ -25,7 +25,7 @@
       "manifest": "../plugins/hp-pixiv.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可看全年龄排行、搜索和多页作品。非会员登录后可查看原站向账号开放的限登录作品。会员也受作者公开范围和账号分级设置限制，付费赞助另计。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -34,8 +34,8 @@
       "manifest": "../plugins/comic-dongman.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.0",
-      "description": "每日更新与书名搜索，列出公开目录及分页。"
+      "version": "1.0.1",
+      "description": "支持连载、完结、每周排期和题材分类，提供书名检索与公开章节。"
     },
     {
       "id": "com.yingchuan.comic.webtoon",
@@ -43,8 +43,8 @@
       "manifest": "../plugins/comic-webtoon.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.0",
-      "description": "繁中每日更新、目录检索与官方公开章节。"
+      "version": "1.0.1",
+      "description": "繁中每日更新、每周排期、完结作品和题材目录，支持书名搜索和公开章节。"
     },
     {
       "id": "com.yingchuan.comic.kuaikan",
@@ -52,8 +52,8 @@
       "manifest": "../plugins/comic-kuaikan.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.1",
-      "description": "游客可搜索和阅读公开免费章节。非会员与会员均只能读免费章节，插件未接入登录，已过滤会员专属和单独付费章节。"
+      "version": "1.0.2",
+      "description": "游客可按题材翻页、搜索首页和阅读公开免费章节。非会员与会员均只能读免费章节，插件未接入登录，已过滤会员专属和单独付费章节。"
     },
     {
       "id": "com.yingchuan.comic.xkcd",
@@ -61,7 +61,7 @@
       "manifest": "../plugins/comic-xkcd.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "按日期翻页及标题检索，每期一话，含作者注释。"
     },
     {

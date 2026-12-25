@@ -16,7 +16,7 @@
       "manifest": "../plugins/novel-qimao.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "七猫免费小说官网（qimao.com）正版小说源：男女频榜单、全部分类书库、搜索、详情、目录与正文阅读"
     },
     {
@@ -25,7 +25,7 @@
       "manifest": "../plugins/novel-bilinovel.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "哔哩轻小说（bilinovel.com）中文轻小说源：排行榜、分类文库、搜索、分卷目录、自动拼接分页章节与插图"
     },
     {
@@ -34,7 +34,7 @@
       "manifest": "../plugins/novel-wikisource.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "维基文库（zh.wikisource.org）公共领域中文古籍与古典名著阅读源，官方 MediaWiki API，自动简体中文转换"
     },
     {
@@ -43,7 +43,7 @@
       "manifest": "../plugins/novel-gutenberg.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "古腾堡计划（Project Gutenberg）公共领域世界名著与中文经典阅读源，支持官方目录检索、自动分章与干净正文排版"
     },
     {
@@ -52,8 +52,8 @@
       "manifest": "../plugins/novel-17k.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "站点首页选书、书名过滤、公开目录及章节阅读。"
+      "version": "1.0.1",
+      "description": "首页选书、男女生分类书库翻页、首页书名过滤、公开目录及章节阅读。"
     },
     {
       "id": "com.yingchuan.novel.zongheng",
@@ -61,8 +61,8 @@
       "manifest": "../plugins/novel-zongheng.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "首页推荐和书名搜索，按官方目录筛选免费章节。"
+      "version": "1.0.1",
+      "description": "按原站题材浏览分类书目，支持首页书名搜索和官方免费章节。"
     },
     {
       "id": "com.yingchuan.novel.dushu",
@@ -70,8 +70,8 @@
       "manifest": "../plugins/novel-dushu.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "国学首页书目检索、古籍篇章目录与正文。"
+      "version": "1.0.1",
+      "description": "按国学部类翻页，支持首页书目检索、古籍篇章目录与正文。"
     },
     {
       "id": "com.yingchuan.novel.standardebooks",
@@ -79,8 +79,8 @@
       "manifest": "../plugins/novel-standardebooks.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "最新英文书目、书名检索，按单页版章节结构分章阅读。"
+      "version": "1.0.1",
+      "description": "按原站题材和书名翻页检索，按单页版章节结构分章阅读。"
     },
     {
       "id": "com.yingchuan.novel.linovel",
@@ -88,8 +88,8 @@
       "manifest": "../plugins/novel-linovel.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "按热度浏览书库，支持前两页书名搜索，按卷读取公开章节。"
+      "version": "1.0.1",
+      "description": "按热度和题材浏览书库，支持前两页书名搜索，按卷读取公开章节。"
     },
     {
       "id": "com.yingchuan.novel.guwendao",
@@ -97,8 +97,8 @@
       "manifest": "../plugins/novel-guwendao.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "古籍书目、篇章目录与原文阅读。"
+      "version": "1.0.1",
+      "description": "支持经史子集各门类翻页、首页书目检索和公开古籍阅读。"
     },
     {
       "id": "com.yingchuan.novel.jjwxc",
@@ -106,8 +106,8 @@
       "manifest": "../plugins/novel-jjwxc.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "免费文库当前推荐、书名过滤、完整目录和公开章节。"
+      "version": "1.0.1",
+      "description": "免费文库当前推荐、短篇作品分页、首页书名过滤和公开章节。"
     }
   ],
   "cms": []

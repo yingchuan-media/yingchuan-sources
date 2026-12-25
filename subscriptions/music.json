@@ -70,7 +70,7 @@
       "manifest": "../plugins/music-storyfm.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "公开播客的最新节目、分页合辑、标题搜索和单集解析，排除标注为显式内容的节目。"
     },
     {
@@ -79,7 +79,7 @@
       "manifest": "../plugins/music-sv101.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。"
     },
     {
@@ -88,7 +88,7 @@
       "manifest": "../plugins/music-shengdongjixi.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。"
     },
     {
@@ -97,7 +97,7 @@
       "manifest": "../plugins/music-jjld.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。"
     }
   ],

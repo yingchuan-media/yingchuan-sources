@@ -7,7 +7,7 @@
       "manifest": "../plugins/video-av01.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "AV01 视频直连插件：支持最新/热门/专题分类、制作商/女优/类别多维筛选、搜索、HLS 签名播放与 SubtitleCat 中文字幕自动匹配。"
     },
     {
@@ -25,7 +25,7 @@
       "manifest": "../plugins/hp-drama91.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可浏览分类和公开短剧。非会员登录后可请求需要账号的分集。会员或付费分集仅在原站向当前账号开放时可播。支持推荐、搜索和分集播放。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -34,7 +34,7 @@
       "manifest": "../plugins/hp-fyptt.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "竖屏短视频，支持连续播放和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -43,7 +43,7 @@
       "manifest": "../plugins/hp-popkontv-shortvideo.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "韩国主播短视频，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -52,7 +52,7 @@
       "manifest": "../plugins/hp-shorties.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "竖屏短视频推荐，上下滑动连续播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -61,7 +61,7 @@
       "manifest": "../plugins/hp-redgifs.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "短视频热门、搜索与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -70,7 +70,7 @@
       "manifest": "../plugins/hp-soop-shortvideo.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可看公开短视频。非会员登录后可请求原站认可认证状态的公开作品。会员专享、订阅及按次付费短视频暂不支持。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -79,7 +79,7 @@
       "manifest": "../plugins/hp-swag-shortvideo.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可看免费短视频。非会员与会员均只能浏览公开免费内容，插件不提供登录或付费解锁。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -88,7 +88,7 @@
       "manifest": "../plugins/hp-tikporn.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可搜索和连续播放短视频。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -97,7 +97,7 @@
       "manifest": "../plugins/hp-rouvideo-drama.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "AI短剧，支持推荐、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -106,7 +106,7 @@
       "manifest": "../plugins/shortdrama-huangguo.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.1.7",
+      "version": "1.1.8",
       "description": "黄果 AI 短剧：AI 站 + 视频站 + App 源三路子源，含成人内容，请确认已满 18 岁"
     },
     {
@@ -115,7 +115,7 @@
       "manifest": "../plugins/hp-huangdou.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可看排行和公开短剧。非会员登录后可请求需要账号的分集。会员或付费分集仅在原站向当前账号开放时可播。支持分类、搜索和分集播放。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -124,7 +124,7 @@
       "manifest": "../plugins/hp-av123.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "JAV 视频，支持推荐、热门、搜索与 HLS 播放，支持 SubtitleCat 中文字幕自动匹配 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -133,7 +133,7 @@
       "manifest": "../plugins/video-tx634.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.1.2",
+      "version": "1.1.3",
       "description": "634.tv：12 分区、排序筛选、搜索联想、多线路按码率择优 ｜ 18+"
     },
     {
@@ -142,7 +142,7 @@
       "manifest": "../plugins/video-911bl.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.12",
+      "version": "1.0.13",
       "description": "911爆料：首页、今日大瓜、正文图文与多视频卡片、搜索和 HLS 播放。"
     },
     {
@@ -160,7 +160,7 @@
       "manifest": "../plugins/hp-cam4.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -169,7 +169,7 @@
       "manifest": "../plugins/hp-camwhoresbay-recording.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "韩国、日本与中国主播录播，支持搜索和 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -187,7 +187,7 @@
       "manifest": "../plugins/hp-eroasmr.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "真人 ASMR 视频，支持浏览和搜索 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -205,7 +205,7 @@
       "manifest": "../plugins/hp-hanime.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可浏览排行和多清晰度视频。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -223,7 +223,7 @@
       "manifest": "../plugins/hp-hentaihaven.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可搜索和播放公开动画。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -232,7 +232,7 @@
       "manifest": "../plugins/hp-iwara.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可按分级搜索和播放视频。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -250,7 +250,7 @@
       "manifest": "../plugins/hp-koreanbj-recording.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可浏览热门录播。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -268,7 +268,7 @@
       "manifest": "../plugins/hp-popkontv-recording.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "韩国主播录播，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -295,7 +295,7 @@
       "manifest": "../plugins/hp-rule34video.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -304,7 +304,7 @@
       "manifest": "../plugins/hp-soop.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "游客可看公开直播。非会员登录后可按原站认证状态访问直播间。会员仍需对应主播的订阅权限，受分级限制的房间暂不支持。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -313,7 +313,7 @@
       "manifest": "../plugins/hp-soop-recording.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可看公开录播。非会员登录后可请求原站认可认证状态的公开录播。会员专享、订阅及按次付费录播暂不支持。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -322,7 +322,7 @@
       "manifest": "../plugins/hp-spankbang.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可搜索和播放公开视频。非会员登录后自动沿用原站已确认的年龄状态。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -331,7 +331,7 @@
       "manifest": "../plugins/hp-supjav.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可搜索和使用多线路及字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -340,7 +340,7 @@
       "manifest": "../plugins/hp-thumbzilla.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "成人视频，支持热门、搜索和多清晰度 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -349,7 +349,7 @@
       "manifest": "../plugins/hp-tubesafari.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -376,7 +376,7 @@
       "manifest": "../plugins/hp-xlovecam.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "公开直播间 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -394,7 +394,7 @@
       "manifest": "../plugins/hp-ixxx.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可搜索和播放公开视频。登录入口用于网页验证，非会员可自动沿用原站已确认的年龄状态。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -403,7 +403,7 @@
       "manifest": "../plugins/hp-xhamster.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可搜索和播放公开影片。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -412,7 +412,7 @@
       "manifest": "../plugins/video-thdh.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可浏览目录和原站公开影片。非会员登录后可请求限登录的播放页。会员影片需原站授权，插件仅播放页面实际提供的可用线路。自动复用本站有效会话。"
     },
     {
@@ -421,7 +421,7 @@
       "manifest": "../plugins/hp-rouvideo.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "成人视频库，支持分类、搜索与原生 HLS 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -439,7 +439,7 @@
       "manifest": "../plugins/hp-cosplaytele.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "CosplayTele（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -448,7 +448,7 @@
       "manifest": "../plugins/hp-danbooru.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "二次元图片图集，保留站内安全、擦边与 R18 分级 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -457,7 +457,7 @@
       "manifest": "../plugins/hp-ehentai.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可浏览公开画廊。非会员登录后可读取账号获准的画廊。会员仍受站点配额与访问范围限制，其他域名的访问资格需另行确认。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -466,7 +466,7 @@
       "manifest": "../plugins/hp-gelbooru.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "成人美图画廊，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -493,7 +493,7 @@
       "manifest": "../plugins/hp-nudecosplay.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "NudeCosplay（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -502,7 +502,7 @@
       "manifest": "../plugins/hp-pixibb.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "游客可查看公开投稿。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -511,7 +511,7 @@
       "manifest": "../plugins/hp-pornpics.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "国际写真图集，支持评分榜、热门、搜索与整套原图阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -520,7 +520,7 @@
       "manifest": "../plugins/hp-nhentai.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "海量同人志，官方 API，支持标签语法与语言过滤 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -529,7 +529,7 @@
       "manifest": "../plugins/hp-yandere.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "成人插画图库，支持评分排序、搜索与原图 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -538,7 +538,7 @@
       "manifest": "../plugins/comic-manwa.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可浏览榜单和公开章节。非会员登录后可读账号获准的章节。会员专属或单独购买的章节需对应授权，镜像间不共享登录状态。支持分类、搜索和章节阅读。自动复用本站有效会话。"
     },
     {
@@ -547,7 +547,7 @@
       "manifest": "../plugins/hp-wnacg.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "汉化漫画与图集，支持多话合集和自动切换线路 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -556,7 +556,7 @@
       "manifest": "../plugins/video-kanju-adult.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "游客需先登录。非会员登录并在原站完成年龄确认后，可在账号权限内浏览和播放。会员也受专区授权和词元余额限制，打开新片单可能消耗词元。支持动态片单、筛选和搜索。可复用网页会话或用已保存的本人账号自动登录。本人可在设置中授权自动同步年龄确认。"
     },
     {
@@ -565,7 +565,7 @@
       "manifest": "../plugins/shortdrama-shanekids.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "超短剧 · 18+ AI色情与擦边短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。"
     },
     {
@@ -601,7 +601,7 @@
       "manifest": "../plugins/hp-cool18.ycplugin",
       "type": "novel",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可搜索和阅读公开小说。非会员登录后可请求限登录正文。会员或付费章节需有对应阅读权限。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -610,7 +610,7 @@
       "manifest": "../plugins/hp-book18.ycplugin",
       "type": "novel",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "中文长篇与短篇小说，支持推荐、搜索、目录和正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -619,7 +619,7 @@
       "manifest": "../plugins/hp-canovel.ycplugin",
       "type": "novel",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "中文长篇与短篇小说，支持分类、搜索、分页合并与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -628,7 +628,7 @@
       "manifest": "../plugins/hp-story69.ycplugin",
       "type": "novel",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "繁体中文小说站，支持最新列表、分类筛选与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -637,7 +637,7 @@
       "manifest": "../plugins/hp-literotica.ycplugin",
       "type": "novel",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "英文情色小说社区，支持排行、分类、搜索与多页正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -646,7 +646,7 @@
       "manifest": "../plugins/hp-lushstories.ycplugin",
       "type": "novel",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "英文原创短篇小说站，支持推荐、最新、分类、搜索与正文阅读 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -655,7 +655,7 @@
       "manifest": "../plugins/hp-storiesonline.ycplugin",
       "type": "novel",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "游客可看目录和公开正文。非会员登录后可读账号开放的章节。会员专属小说和阅读额度由原站核定。支持排行、搜索和多章节阅读。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -664,7 +664,7 @@
       "manifest": "../plugins/hp-hentaiasmr.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "音声 / ASMR 站点，支持浏览、搜索、多音轨目录与字幕播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -673,7 +673,7 @@
       "manifest": "../plugins/hp-asmrhoney.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "ASMR 视频与音声合集站，支持分区筛选、搜索、多音轨与字幕播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -682,7 +682,7 @@
       "manifest": "../plugins/hp-jasmr.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "游客可搜索和收听公开音声。非会员登录后可请求限登录音轨。会员抢先听须有原站授权，仍标记为锁定的音轨无法播放。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -691,7 +691,7 @@
       "manifest": "../plugins/hp-asmrmoon.ycplugin",
       "type": "music",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "多语种同人音声归档站，支持中/日/英分区、搜索与多音轨播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -700,7 +700,7 @@
       "manifest": "../plugins/hp-asmrgay.ycplugin",
       "type": "music",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "同人音声归档站，支持分类浏览、搜索与多音轨在线播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -709,7 +709,7 @@
       "manifest": "../plugins/hp-literotica-audio.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Literotica 英文有声故事站，支持分类、搜索与音频在线播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -718,7 +718,7 @@
       "manifest": "../plugins/hp-feedheiliao.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "吃瓜爆料资讯流，支持自动域名解析、正文图文 AES 解密与内嵌多视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -727,7 +727,7 @@
       "manifest": "../plugins/hp-feedmrds.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "吃瓜爆料资讯流，支持自动域名解析、正文图文 AES 解密与内嵌多视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -736,7 +736,7 @@
       "manifest": "../plugins/hp-feed51cg.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "51吃瓜图文视频资讯流，支持分类搜索、正文图文 AES 解密与内嵌多视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -745,7 +745,7 @@
       "manifest": "../plugins/hp-xiuren.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "高清写真图集站，支持热门排行、分类筛选、搜索与多页原图浏览 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -754,7 +754,7 @@
       "manifest": "../plugins/hp-pica.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "游客需先在插件设置中填写本人账号，或沿用本机已有的专用账号。非会员自动登录后可搜索、浏览排行和阅读授权漫画。会员也受原站阅读权限限制。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -763,7 +763,7 @@
       "manifest": "../plugins/hp-myfans.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可看公开图文和试看视频。非会员登录后可请求账号已获授权的内容。会员须订阅相应创作者或单独购买，原站只返回试看时仍为试看。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -772,7 +772,7 @@
       "manifest": "../plugins/hp-fanbox.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "游客可按创作者 ID 查看公开投稿和封面。非会员登录后可请求账号可见的投稿。会员须赞助对应作者及档位，插件只显示原站开放的图片。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -781,7 +781,7 @@
       "manifest": "../plugins/hp-stripchat-asia.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "亚洲区公开直播列表，支持在线 HLS 直播流播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -790,7 +790,7 @@
       "manifest": "../plugins/hp-sinparty.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "公开直播列表，支持热门房间浏览与 HLS 直播流播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -799,7 +799,7 @@
       "manifest": "../plugins/hp-fansly.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "游客可搜索和看公开短视频。非会员登录后，原站确认会话才可请求限登录作品。会员须订阅对应创作者，单独付费作品需另购。若网页登录未同步有效会话，仅显示公开内容。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
