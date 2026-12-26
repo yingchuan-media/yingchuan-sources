@@ -1,15 +1,40 @@
 {
-  "last_checked_at": "2026-12-25T02:36:58+00:00",
+  "last_checked_at": "2026-12-26T02:22:35+00:00",
   "pending": {
+    "tvbox-669206549ca535a328f57e7b": {
+      "fingerprint": "3d8818f667a0a84f46de6a84e8fefcf56c13847d833e9874dd08dc362fda87be",
+      "first_failed": "2026-12-26",
+      "last_failed": "2026-12-26"
+    },
+    "tvbox-b88e9a7d64d1b6f6de43459d": {
+      "fingerprint": "dc3e211dfb726c3a9d3a3323caf93660323e41791a2817c63cac918e0a8c30cd",
+      "first_failed": "2026-12-26",
+      "last_failed": "2026-12-26"
+    },
+    "tvbox-e86eec9ebd2867ab9a4c12be": {
+      "fingerprint": "2d9ccfd8a1ca3502972bd4e59caf2a78e514df20260ee4043f497d9f2db51aff",
+      "first_failed": "2026-12-26",
+      "last_failed": "2026-12-26"
+    },
+    "iqiyizyapi.com": {
+      "fingerprint": "eb3f4faf1cdb2e79224ff43180876fbb7f98bf52f90658c7944d5c6428681103",
+      "first_failed": "2026-12-26",
+      "last_failed": "2026-12-26"
+    },
+    "hanxiaoquan": {
+      "fingerprint": "59f713cf9ebef3d61dc0b9a31d3abffaf3757cbe581254c528a1104923411f19",
+      "first_failed": "2026-12-26",
+      "last_failed": "2026-12-26"
+    },
     "lovedan.net": {
       "fingerprint": "264db36492b6c3e76d08e821414a74d49da92d30601c20efbf177c9c3bffe9a9",
       "first_failed": "2026-12-25",
-      "last_failed": "2026-12-25"
+      "last_failed": "2026-12-26"
     },
     "tvbox-dfaa8e71bccb3d910803980d": {
       "fingerprint": "c3b68f6a6cf45a6c8753eee037761018d181c054fd7cff3818ce94bf7c5eae77",
       "first_failed": "2026-12-25",
-      "last_failed": "2026-12-25"
+      "last_failed": "2026-12-26"
     }
   },
   "archived": [

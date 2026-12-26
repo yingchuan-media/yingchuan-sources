@@ -16,11 +16,6 @@
       "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
       "detail": ""
     },
-    "tvbox-669206549ca535a328f57e7b": {
-      "name": "魔都影视",
-      "api": "https://www.moduzy.com/api.php/provide/vod",
-      "disabled": false
-    },
     "www.ryzyw.com": {
       "name": "如意资源",
       "api": "https://cj.rycjapi.com/api.php/provide/vod",
@@ -177,10 +172,6 @@
       "name": "非凡影视",
       "api": "http://ffzy5.tv/api.php/provide/vod?ac=list"
     },
-    "tvbox-b88e9a7d64d1b6f6de43459d": {
-      "name": "66 360",
-      "api": "https://360zy.tv/api.php/provide/vod"
-    },
     "tvbox-90e7454f02d8b46f1b45635a": {
       "name": "优质资源歪歪兹",
       "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php"
@@ -196,10 +187,6 @@
     "tvbox-ebc3f498b660108843cf05ef": {
       "name": "36 牛牛",
       "api": "https://niuniuzy3.com/api.php/provide/vod"
-    },
-    "tvbox-e86eec9ebd2867ab9a4c12be": {
-      "name": "360 采集",
-      "api": "https://360zy.com/api.php/provide/vod"
     },
     "tvbox-bcd6f62ea15b88740bf1128e": {
       "name": "OK资源",
@@ -262,11 +249,6 @@
     "yszzq-221": {
       "name": "天涯影视资源网",
       "api": "https://tyyszyapi.com/api.php/provide/vod/at/xml/?ac=list/"
-    },
-    "iqiyizyapi.com": {
-      "name": "爱奇艺",
-      "api": "https://iqiyizyapi.com/api.php/provide/vod",
-      "detail": "https://iqiyizyapi.com"
     },
     "zuida.xyz": {
       "name": "最大资源",
@@ -389,8 +371,26 @@
       "api": "http://zuidazy.me/api.php/provide/vod",
       "detail": "http://zuidazy.me"
     },
+    "tvbox-669206549ca535a328f57e7b": {
+      "name": "【不可用】魔都影视",
+      "api": "https://www.moduzy.com/api.php/provide/vod",
+      "disabled": false
+    },
+    "tvbox-b88e9a7d64d1b6f6de43459d": {
+      "name": "【不可用】66 360",
+      "api": "https://360zy.tv/api.php/provide/vod"
+    },
+    "tvbox-e86eec9ebd2867ab9a4c12be": {
+      "name": "【不可用】360 采集",
+      "api": "https://360zy.com/api.php/provide/vod"
+    },
+    "iqiyizyapi.com": {
+      "name": "【不可用】爱奇艺",
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "detail": "https://iqiyizyapi.com"
+    },
     "hanxiaoquan": {
-      "name": "韩小圈",
+      "name": "【不可用】韩小圈",
       "api": "https://www.jennyhow.com",
       "adapter": "hanxiaoquan",
       "native": {
