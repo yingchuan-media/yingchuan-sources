@@ -32,7 +32,7 @@
 
 | 订阅分类 | 订阅直链 | 分级 | `yc1` 插件数 | MacCMS 采集站 | 收录内容概览 |
 | --- | --- | --- | ---: | ---: | --- |
-| **映川 · 推荐（推荐首选）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 28 | 0 | 按「长视频 → 短剧 → 音乐 → 漫画 → 小说 → 网盘」排序：长视频 8 项（B站、YouTube、抖音、影视、人人视频、虎牙/斗鱼/网易CC直播）、短剧 1 项（红果短剧）、音乐 7 项（网易云/QQ/酷狗/汽水/YouTube Music/全平台音乐/喜马拉雅）、漫画 3 项（包子漫画/MangaDex/Pixiv）、小说 4 项（番茄/七猫/哔哩轻小说/维基文库）、网盘 5 项（夸克/UC/百度/阿里/115网盘） |
+| **映川 · 推荐（推荐首选）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 28 | 0 | 按「长视频 → 直播 → 短剧 → 音乐 → 漫画 → 小说 → 网盘」排序：长视频 5 项（B站、YouTube、抖音、影视、人人视频）、直播 3 项（虎牙/斗鱼/网易CC直播）、短剧 1 项（红果短剧）、音乐 7 项（网易云/QQ/酷狗/汽水/YouTube Music/全平台音乐/喜马拉雅）、漫画 3 项（包子漫画/MangaDex/Pixiv）、小说 4 项（番茄/七猫/哔哩轻小说/维基文库）、网盘 5 项（夸克/UC/百度/阿里/115网盘） |
 | **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 18 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播、中国新闻网、CGTN 视频、NASA 视频库、新华网视频、香港电台电视、看看新闻、CCC 技术演讲、ABC News 澳大利亚、熊猫频道、tagesschau24、Weathernews 日本天气、廉政行动，含影视和动漫采集站 |
 | **映川 · 短剧** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 9 | 0 | SUB影视、短剧TV、短剧剧、ReelShort、NetShort、FlexTV、畅读热剧 MoboReels、南粤清风微短剧、广州廉洁文化微短剧 |
 | **映川 · 小说** | [subscriptions/novel.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json) | 常规（非 18+） | 21 | 0 | 番茄小说、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库、17K小说、纵横中文网、读书网国学、Standard Ebooks、轻之文库、古文岛、晋江免费文库、汉典古籍、数位经典、Melolo 小说、Kakuyomu、小説家になろう、塔读文学、格林童话中文版、古诗集古文典籍、青空文库夏目漱石 |
@@ -42,7 +42,7 @@
 
 ## 推荐插件订阅（`映川 · 推荐` / `yc1`）
 
-[plugins/subscription.json](plugins/subscription.json) 维护 **`映川 · 推荐`** 精选常规 `yc1` 插件订阅（共 **28** 个非 `18+` 插件，严格按 **长视频 → 短剧 → 音乐 → 漫画 → 小说 → 网盘** 排序：长视频 8 项、短剧 1 项、音乐 7 项、漫画 3 项、小说 4 项、网盘 5 项）。下方分类订阅提供更多可选站源。
+[plugins/subscription.json](plugins/subscription.json) 维护 **`映川 · 推荐`** 精选常规 `yc1` 插件订阅（共 **28** 个非 `18+` 插件，严格按 **长视频 → 直播 → 短剧 → 音乐 → 漫画 → 小说 → 网盘** 排序：长视频 5 项、直播 3 项、短剧 1 项、音乐 7 项、漫画 3 项、小说 4 项、网盘 5 项）。下方分类订阅提供更多可选站源。
 
 - **映川 · 推荐订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json`
 - **B站单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin`
@@ -64,9 +64,9 @@
 | 抖音 | `com.yingchuan.video.douyin` | 长视频 | `1.0.8` | `plugins/video-douyin.ycplugin` | 游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、作者主页、评论和弹幕。 |
 | 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.2.4` | `plugins/video-cinema.ycplugin` | 游客可搜片和使用公开线路。非会员登录后仅看剧 AI 线路使用该账号会话。会员权益不跨线路共享，插件会过滤标记为 VIP 的线路。支持影视筛选、每日放送、演员资料和线路优选。可复用网页会话或用已保存的本人账号自动登录。 |
 | 人人视频 | `com.yingchuan.video.renren` | 长视频 | `1.0.4` | `plugins/video-renren.ycplugin` | 游客可浏览剧集和网页端免费集。非会员登录后可同步收藏、历史和进度。会员只能看网页版对该账号开放的集数和画质，版权限制仍适用。支持扫码登录、多季选集、弹幕和评论。 |
-| 虎牙直播 | `com.yingchuan.video.huya` | 长视频 | `1.0.2` | `plugins/video-huya.ycplugin` | 虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。 |
-| 斗鱼直播 | `com.yingchuan.video.douyu` | 长视频 | `1.0.4` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。 |
-| 网易CC直播 | `com.yingchuan.video.cc` | 长视频 | `1.0.3` | `plugins/video-cc.ycplugin` | 网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。 |
+| 虎牙直播 | `com.yingchuan.video.huya` | 直播 | `1.0.3` | `plugins/video-huya.ycplugin` | 虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。 |
+| 斗鱼直播 | `com.yingchuan.video.douyu` | 直播 | `1.0.5` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。 |
+| 网易CC直播 | `com.yingchuan.video.cc` | 直播 | `1.0.4` | `plugins/video-cc.ycplugin` | 网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。 |
 | 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.35` | `plugins/shortdrama-hongguo.ycplugin` | 游客可浏览免费短剧、漫画和小说。非会员扫码登录后可同步收藏、历史和播放进度。会员与非会员使用相同的插件功能，仅展示平台授权内容。支持榜单、搜索、多季切换和弹幕。 |
 | 网易云音乐 | `com.yingchuan.music.netease` | 音乐 | `1.0.2` | `plugins/music-netease.ycplugin` | 游客可搜歌、浏览榜单和歌单。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。 |
 | QQ 音乐 | `com.yingchuan.music.qq` | 音乐 | `1.0.2` | `plugins/music-qq.ycplugin` | 游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌单和歌词翻译。 |
