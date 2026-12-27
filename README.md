@@ -350,6 +350,19 @@ python -B -m unittest discover -s scripts -p "test_*.py"
 
 校验范围包括全部 `yc1` 插件包（SHA-256 完整性、manifest 域名白名单与权限边界）、六份 `yc1` 分类订阅 JSON（`name`、`plugins`、`cms`）、旧版内置兼容配置与归档文件、字段及 `adult` 分类一致性、动态分类数量、256 项单订阅上限、稳定键及接口去重、名称与公开地址规范；同时拒绝旧版 `api_site` / `adapter` / `native` / `disabled` 字段。所有单元测试均采用合成夹具离线执行，不访问真实站源。
 
+### 导出与校验离线市场目录
+
+在 `v2` 分支的仓库根目录运行以下命令。先提交 `plugins/`、`extensions/` 和 `subscriptions/` 中的改动，并把输出文件放在仓库外。示例使用系统临时目录。
+
+```sh
+python3 -B scripts/market_catalog.py --output /tmp/official-market.json
+python3 -B scripts/market_catalog.py --check /tmp/official-market.json
+```
+
+`--output` 导出通过校验的插件和扩展元数据。`sourceCommit` 记录最近一次改动插件、扩展或订阅的 Git 提交。`--check` 重新生成目录并与指定文件逐字节比对，内容不一致时返回错误。
+
+市场目录不含插件脚本或 CMS 采集站，请勿将其作为 `yc1` 通用订阅发布。RSS 阅读和工具扩展也收录在市场目录中，仍需单独导入。
+
 ## 在线健康检测
 
 [手动运行与结果](https://github.com/yingchuan-media/yingchuan-sources/actions/workflows/source-health.yml)。计划每天 **06:17（UTC+8）**运行，GitHub 可能排队延迟。仅默认分支运行可更新下方自动区；其他分支手动运行只提供摘要和 artifact，不写回默认分支。
