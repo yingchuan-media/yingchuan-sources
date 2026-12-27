@@ -70,6 +70,41 @@ test('M3U is plain HTTPS, unique and needs no embedded credentials',()=>{
   assert.ok(seen.size);
 });
 
+test('NetShort keeps the first title but prefers the matching poster over a carousel banner', async()=>{
+  const ids=['show-1234567890123456','other-1234567890123457','extra-1234567890123458'];
+  const cdn='https://awscover.netshort.com/';
+  const link=(i,body)=>`<a href="/cn/episode/${ids[i]}">${body}</a>`;
+  const h=link(0,'First')+`<img src="${cdn}banner.jpg">`+
+    link(1,'Second')+`<img src="${cdn}second.jpg">`+
+    link(2,'<img src="https://awscover.netshort.com.invalid/x.jpg">Third')+
+    link(0,`<img src="${cdn}poster.jpg?a=1&amp;b=2">`);
+  const api=load('shortdrama-netshort',()=>h);
+  for (const result of [await api.home(),await api.category({id:'all-plots'}),await api.search({})]) {
+    assert.deepEqual(result.items.map(row=>row.id),ids);
+    assert.equal(result.items[0].title,'First');
+    assert.deepEqual(result.items.map(row=>row.cover),[cdn+'poster.jpg?a=1&b=2',cdn+'second.jpg',undefined]);
+  }
+});
+
+test('ReelShort associates public banner, shelf and category covers by book ID',async()=>{
+  const keys=['a','b','c'].map(x=>x.repeat(24));
+  const img='https://v-img.crazymaplestudios.com/one.jpg';
+  const mps='https://v-mps.crazymaplestudios.com/two.jpg';
+  const books=[{book_id:keys[1],book_pic:mps},{book_id:keys[0],book_pic:img},
+    {book_id:keys[2],book_pic:'https://v-img.crazymaplestudios.com.invalid/three.jpg'}];
+  const feed={banners:[{jump_param:books[1]}],bookShelfList:[{books:[books[0],books[2]]}]};
+  const links=keys.map(key=>`<a href="/zh-TW/episodes/episode-1-show-${key}-abc">Show</a>`).join('');
+  const api=load('shortdrama-reelshort',url=>{
+    const pageProps=url.includes('/tags/')?{books}:{fallback:{'/api/ms/hall/webInfo':feed}};
+    return links+'<script id="__NEXT_DATA__">'+JSON.stringify({props:{pageProps}})+'</script>';
+  });
+  for (const result of [await api.home(),await api.category({id:'all-movies'}),await api.search({})]) {
+    assert.deepEqual(result.items.map(row=>row.cover),[img,mps,undefined]);
+  }
+  const broken=load('shortdrama-reelshort',()=>links+'<script id="__NEXT_DATA__">{</script>');
+  assert.equal((await broken.home()).items.length,3);
+});
+
 test('both short drama plugins recheck locks and episode identity at play time', async()=>{
   const key='a'.repeat(24);
   const series={book_id:key,book_title:'A',paid_start:2,online_base:[
@@ -185,6 +220,28 @@ test('Kuaikan only reads primitive fields, excludes locked chapters and rechecks
   assert.equal((await p.pages({chapterId:'2'})).images.length,1);
   locked=true;
   await assert.rejects(p.pages({chapterId:'2'}));
+});
+
+test('Zongheng keeps book order and binds static and lazy covers to the matching book',async()=>{
+  const root='https://static.zongheng.com/upload/cover/';
+  const link=(id,body)=>'<a href="//www.zongheng.com/detail/'+id+'">'+body+'</a>';
+  const catalog=link(1,'One')+link(2,'Two')+link(3,'Three')+link(4,'Four')+link(5,'Five')+
+    link(2,'<img src="'+root+'two.jpg">')+link(5,'<img src="https://other.example/cover.png">')+
+    '<script>window.__NUXT__=(function(a,b,c){return {list:['+
+    '{bookId:3,bookCover:b},{bookId:a,imageUrl:"https:\\u002F\\u002Fstatic.zongheng.com/upload/cover/one.jpg"},'+
+    '{bookId:4,coverUrl:c},{bookId:5,imageUrl:"https://other.example/cover.png"}]}}'+
+    '(1,"'+root+'three.jpg","'+root+'four.jpg"));</script>';
+  const plugin=load('novel-zongheng',url=>url.includes('/detail/')?
+    '<title>One</title><meta name="og:image" content="'+root+'detail.jpg">':catalog,
+    async()=>({status:200,body:JSON.stringify({code:0,result:{chapterList:[]}})}));
+  for (const result of [await plugin.home(),await plugin.category({id:'8101'})]) {
+    assert.deepEqual(result.items.map(x=>x.id),['1','2','3','4','5']);
+    assert.deepEqual(result.items.map(x=>x.cover||''),[root+'one.jpg',root+'two.jpg',root+'three.jpg',root+'four.jpg','']);
+  }
+  assert.equal((await plugin.search({keyword:'one'})).items[0].cover,root+'one.jpg');
+  assert.equal((await plugin.detail({id:'1'})).cover,root+'detail.jpg');
+  const broken=load('novel-zongheng',()=>catalog.replace('(1,"','(notJSON,"'));
+  assert.equal((await broken.home()).items[1].cover,root+'two.jpg');
 });
 
 test('Zongheng filters paid and foreign chapter IDs and orders free content',async()=>{

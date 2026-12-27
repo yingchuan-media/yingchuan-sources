@@ -7,7 +7,7 @@
       "manifest": "video-bilibili.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.4.9",
+      "version": "1.4.10",
       "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、弹幕、评论和 DASH 双轨播放。"
     },
     {

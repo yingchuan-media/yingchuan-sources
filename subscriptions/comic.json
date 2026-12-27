@@ -34,7 +34,7 @@
       "manifest": "../plugins/comic-dongman.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "支持连载、完结、每周排期和题材分类，提供书名检索与公开章节。"
     },
     {
@@ -43,7 +43,7 @@
       "manifest": "../plugins/comic-webtoon.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "繁中每日更新、每周排期、完结作品和题材目录，支持书名搜索和公开章节。"
     },
     {
@@ -52,7 +52,7 @@
       "manifest": "../plugins/comic-kuaikan.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可按题材翻页、搜索首页和阅读公开免费章节。非会员与会员均只能读免费章节，插件未接入登录，已过滤会员专属和单独付费章节。"
     },
     {
@@ -61,7 +61,7 @@
       "manifest": "../plugins/comic-xkcd.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "按日期翻页及标题检索，每期一话，含作者注释。"
     },
     {
@@ -70,7 +70,7 @@
       "manifest": "../plugins/comic-peppercarrot.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "David Revoy 和社区创作的简中漫画，按集浏览官方分页。"
     },
     {

@@ -259,7 +259,7 @@
       "manifest": "../plugins/video-missav.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.6",
+      "version": "1.0.7",
       "description": "游客可播放公开视频并匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。"
     },
     {
@@ -412,7 +412,7 @@
       "manifest": "../plugins/video-thdh.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可浏览目录和原站公开影片。非会员登录后可请求限登录的播放页。会员影片需原站授权，插件仅播放页面实际提供的可用线路。自动复用本站有效会话。"
     },
     {
@@ -808,7 +808,7 @@
       "manifest": "../plugins/comic-smbc.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "按官方 RSS 浏览近期英文单页漫画，内容分级未确认，归入混合订阅。"
     }
   ],

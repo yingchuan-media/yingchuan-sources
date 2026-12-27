@@ -34,7 +34,7 @@
       "manifest": "../plugins/shortdrama-reelshort.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可浏览繁中推荐、分类剧库、搜索和观看免费集。非会员与会员均只显示公开免费集，插件未接入登录或购买。"
     },
     {
@@ -43,7 +43,7 @@
       "manifest": "../plugins/shortdrama-netshort.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可按题材翻页、搜索简中首页和观看免费集。非会员与会员均只显示公开未锁定的分集，插件未接入登录或购买。"
     },
     {

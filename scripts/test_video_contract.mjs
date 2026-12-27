@@ -3,10 +3,10 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 
 // Exercise the shipped JS in fresh runtimes. No HTTP, credentials, or media.
-function load(name, calls = {}, storage = new Map(), cookie = '') {
+function load(name, calls = {}, storage = new Map(), cookie = '', has) {
   const {manifest, files} = JSON.parse(readFileSync(new URL(`../plugins/video-${name}.ycplugin`, import.meta.url)));
   const host = {
-    storage, cookie: {get: () => cookie},
+    storage, has, cookie: {get: () => cookie},
     error: (code, message) => Object.assign(new Error(message), {code}),
     http: {request: async req => ({status: 200, body: calls.next(JSON.parse(req.body))})},
   };
@@ -208,6 +208,89 @@ test('Bilibili keeps audio headers and a muxed backup from a single response', a
   assert.equal(result.streams[0].audioUrl,prefix+'a');
   assert.deepEqual(result.streams[0].audioHeaders,result.streams[0].headers);
   assert.equal(result.streams[1].url,prefix+'mux');
+});
+
+test('Bilibili scopes optional BCC subtitles to the requested part and keeps trusted URLs intact', async () => {
+  const requests = [];
+  const url = '//aisubtitle.hdslb.com/bfs/ai_subtitle/track.json?key=one%2Ftwo&x=1';
+  const row = {lan:'ai-zh',lan_doc:'中文',subtitle_url:url};
+  const api = async (route,params,signed) => {
+    if (route === '/x/player/wbi/playurl') return {durl:[{url:'https://cdn.bilivideo.com/movie'}]};
+    requests.push({route,params,signed});
+    return {cid:123,bvid:'BV1111111111',subtitle:{subtitles:[
+      null,{},...['','http://i0.hdslb.com/a','https://i0.hdslb.com.evil.org/a','https://bad.test@i0.hdslb.com/a',
+        'https://i0.hdslb.com\\@bad.test/a','https://i0.hdslb.com/'+'x'.repeat(32768)].map(subtitle_url=>({...row,subtitle_url})),
+      row,{...row,subtitle_url:'https:'+url},
+      ...Array.from({length:20},(_,i)=>({lan:'en',lan_doc:'English',subtitle_url:'https://i0.hdslb.com/bfs/subtitle/'+i+'.json'})),
+    ]}};
+  };
+  const arg={episodeId:'BV1111111111:123'};
+  const legacy=await load('bilibili',{api}).plugin.play(arg);
+  assert.equal(legacy.subtitles,undefined);
+  assert.equal(requests.length,0);
+  const result=await load('bilibili',{api},new Map(),'',key=>key==='subtitles.bcc').plugin.play(arg);
+  assert.deepEqual(requests,[{route:'/x/player/wbi/v2',params:{bvid:'BV1111111111',cid:'123'},signed:true}]);
+  assert.deepEqual(result.streams,legacy.streams);
+  assert.equal(result.subtitles.length,16);
+  assert.deepEqual(result.subtitles[0],{name:'中文',lang:'ai-zh',format:'bcc',url:'https:'+url,headers:result.streams[0].headers});
+  assert.equal(result.subtitles[1].lang,'en');
+  assert.equal(result.subtitles[1].url,'https://i0.hdslb.com/bfs/subtitle/0.json');
+});
+
+test('Bilibili ignores unavailable, restricted and mismatched subtitles without changing playback', async () => {
+  const track={lan:'en',subtitle_url:'https://i0.hdslb.com/bfs/subtitle/test.json'};
+  const subtitle={subtitles:[track]};
+  const video={durl:[{url:'https://cdn.bilivideo.com/test'}]};
+  for (const meta of [null,{},new Error('timeout'),{need_login_subtitle:true,subtitle},
+    {cid:999,subtitle},{bvid:'BV2222222222',subtitle},{subtitle:{subtitles:[{...track,subtitle_url:''}]}}]) {
+    const api=async route=>{
+      if (route==='/x/player/wbi/playurl') return video;
+      if (meta instanceof Error) throw meta;
+      return meta;
+    };
+    const r=await load('bilibili',{api},new Map(),'',()=>true).plugin.play({episodeId:'BV1111111111:123'});
+    assert.equal(r.streams[0].url,video.durl[0].url);
+    assert.equal(r.subtitles,undefined);
+  }
+});
+
+test('Bilibili uses the episode-specific archived aid and cid for bangumi',async()=>{
+  const seen=[];
+  const api=async(route,params)=>{
+    if(route==='/pgc/player/web/playurl')return {durl:[{url:'https://cdn.bilivideo.com/test'}]};
+    seen.push(params);
+    return {aid:321,cid:456,subtitle:{subtitles:[{lan:'zh-CN',subtitle_url:'//subtitle.bilibili.com/test.json'}]}};
+  };
+  const storage=new Map([['bili_meta_v1',{eps:{55:{aid:'321',cid:'456'}}}]]);
+  const {plugin}=load('bilibili',{api},storage,'',key=>key==='subtitles.bcc');
+  const hit=await plugin.play({id:'ss10',episodeId:'ep:55:456'});
+  assert.equal(hit.subtitles[0].headers.Referer,'https://www.bilibili.com/bangumi/play/ep55');
+  await plugin.play({id:'ss10',episodeId:'ep:55:999'});
+  await plugin.play({id:'ss10',episodeId:'ep:56:456'});
+  assert.deepEqual(seen,[{aid:'321',cid:'456',ep_id:'55'}]);
+});
+
+test('Bilibili makes one bounded subtitle request and never refreshes access on rejection',async()=>{
+  const {manifest,files}=JSON.parse(readFileSync(new URL('../plugins/video-bilibili.ycplugin',import.meta.url)));
+  const requests=[];
+  const host={
+    has:key=>key==='subtitles.bcc',
+    storage:new Map([['bili_anon_v1',{key:'x'.repeat(32),exp:Date.now()+60000}]]),
+    crypto:{md5:()=> '0'.repeat(32)},
+    error:(code,message)=>Object.assign(new Error(message),{code}),
+    http:{get:async(raw,opts)=>{
+      const path=new URL(raw).pathname;
+      requests.push([path,opts.timeout,opts.redirect]);
+      const data={durl:[{url:'https://cdn.bilivideo.com/test'}]};
+      return {status:200,body:JSON.stringify(path==='/x/player/wbi/playurl'?{code:0,data}:{code:-403})};
+    }},
+  };
+  const plugin=new Function('host',files[manifest.entry].replace('export default','return'))(host);
+  const result=await plugin.play({episodeId:'BV1111111111:123'});
+  assert.equal(result.streams.length,1);
+  assert.equal(result.subtitles,undefined);
+  assert.deepEqual(requests,[['/x/player/wbi/playurl',20000,undefined],['/x/player/wbi/v2',1200,'manual']]);
+  assert.ok(host.storage.has('bili_anon_v1'));
 });
 
 test('Home identifies its actual continuation category and stops on duplicate or final pages', async () => {

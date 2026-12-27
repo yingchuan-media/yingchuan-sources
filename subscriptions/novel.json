@@ -61,7 +61,7 @@
       "manifest": "../plugins/novel-zongheng.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "按原站题材浏览分类书目，支持首页书名搜索和官方免费章节。"
     },
     {

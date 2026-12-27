@@ -235,6 +235,31 @@ test('FANBOX locks and site rejection take precedence over a cover preview', asy
   await assert.rejects(guest.api.detail({ id: '1' }), login);
 });
 
+test('THDH follows the paginated catalog and stops at the last nonempty page', async () => {
+  const prefix = '/index.php/vod/show/id/34';
+  const card = id => `<a href="/index.php/vod/detail/id/${id}.html">
+    <div class="module-poster-item-title">Item ${id}</div></a>`;
+  const { api, calls } = fixture('video-thdh', ({ path }) => {
+    if (path === prefix + '.html') {
+      return [200, card(1) + card(1) + `<a href="${prefix}/page/2.html">2</a>`];
+    }
+    assert.equal(path, prefix + '/page/2.html');
+    return [200, card(2) + `<div id="page">
+      <a href="${prefix}/page/1.html">1</a>
+      <span class="page-link page-number page-current display">2</span>
+      <a class="page-next" href="${prefix}/page/2.html">Next</a>
+      <a href="/index.php/vod/show/id/35/page/3.html">Other</a>
+    </div>`];
+  });
+  const first = await api.category({ id: 't34', page: 1 });
+  const last = await api.category({ id: 't34', page: 2 });
+  assert.deepEqual(Array.from(first.items, item => item.id), ['1']);
+  assert.equal(first.hasMore, true);
+  assert.deepEqual(Array.from(last.items, item => item.id), ['2']);
+  assert.equal(last.hasMore, false);
+  assert.equal(calls.length, 2);
+});
+
 test('no access is inferred from poster paths or paid-page metadata', async () => {
   for (const [html, expected] of [['请先登录', login], ['您没有权限访问', denied], ['<div></div>', { code: 'E_NOT_FOUND' }]]) {
     const { api, calls } = fixture('video-thdh', () => [200, html]);
