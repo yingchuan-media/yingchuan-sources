@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "e622de663c873d192d75670946f72b2887acb554",
+  "sourceCommit": "1a349654d3503ea260ac5c779434d8d1df205742",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -171,7 +171,7 @@
       "id": "com.yingchuan.comic.dongman",
       "name": "咚漫",
       "type": "comic",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "adult": false,
       "description": "支持连载、完结、每周排期和题材分类，提供书名检索与公开章节。",
       "minAppVersion": "1.6",
@@ -188,8 +188,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
       ],
-      "entryIntegrity": "sha256-J8+OMQ1mid9Ye5wAKNNmIpH4Ul5U708wO3embjeQ01A=",
-      "packageSha256": "7bab3a10e4588494db020ec1fd1416d3eaab94299398792d0a9c089f18a51d33"
+      "entryIntegrity": "sha256-9ueDfZ/P1tSrsJ+PBoF9ollgQ1faZbLssdsoxat9SJ4=",
+      "packageSha256": "dfb4ae93fee271e6442a832c590416f2fabd8a86e019d33be7dc1030175009dc"
     },
     {
       "id": "com.yingchuan.comic.existential",
@@ -291,7 +291,7 @@
       "id": "com.yingchuan.comic.kuaikan",
       "name": "快看漫画",
       "type": "comic",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "adult": false,
       "description": "游客可按题材翻页、搜索首页和阅读公开免费章节。非会员与会员均只能读免费章节，插件未接入登录，已过滤会员专属和单独付费章节。",
       "minAppVersion": "1.6",
@@ -308,8 +308,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
       ],
-      "entryIntegrity": "sha256-mEpugVy4p0kBYCSZ4bt1qfArq6hXPQxct1zj/MFihM0=",
-      "packageSha256": "48c8c23b6348cd516e31a0a7eb27356883ff5f5a1203588cb8354c3164a8b12d"
+      "entryIntegrity": "sha256-VaxviLcrPg/VVOaD3IPRveOdnXlqzZA1+khIFza8j1c=",
+      "packageSha256": "eda6c393d607bb3b6cf7935a111d043481b0d7b578e3296d41eec2a9bccede95"
     },
     {
       "id": "com.yingchuan.comic.manga18fx",
@@ -436,7 +436,7 @@
       "id": "com.yingchuan.comic.peppercarrot",
       "name": "小辣椒与萝卜头",
       "type": "comic",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "adult": false,
       "description": "David Revoy 和社区创作的简中漫画，按集浏览官方分页。",
       "minAppVersion": "1.6",
@@ -453,8 +453,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
       ],
-      "entryIntegrity": "sha256-7ghuEmPfAL7mvr3bf5NXNdPCsHdyZGMTorFwnkIjUw8=",
-      "packageSha256": "ec6fb8b8530a982ce8b22e271799e915231ec0e994f033f432d8cdf040582a3f"
+      "entryIntegrity": "sha256-4Eg0tK+nZmJkg2oRR3stzSrmFhmePjrHPTNKySaPBcg=",
+      "packageSha256": "1bbe3b97b19dfa6693aa31b7a5b2ef4b2857903a8d41b441c3cdbb352c6998d0"
     },
     {
       "id": "com.yingchuan.comic.phdcomics",
@@ -484,7 +484,7 @@
       "id": "com.yingchuan.comic.smbc",
       "name": "SMBC",
       "type": "comic",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "adult": true,
       "description": "按官方 RSS 浏览近期英文单页漫画，内容分级未确认，归入混合订阅。",
       "minAppVersion": "1.6",
@@ -501,8 +501,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
       ],
-      "entryIntegrity": "sha256-TDx3OGCVWxVPmKU/ArcRo5FUe34ZBQhhzDsBAcqCzLw=",
-      "packageSha256": "23949f91a9ea9515f9c19bb1ab10da926c6a9966a11df3b9a546e0ffdb7633c4"
+      "entryIntegrity": "sha256-q6JGOCy0WZuTNr6vPekycDW8H1/S5mSkAHTAgMOMvis=",
+      "packageSha256": "1e073629be0fcd125986194d8fe1b3a1c376a99dbad8a4e7d9ca56b4af93cb16"
     },
     {
       "id": "com.yingchuan.comic.warandpeas",
@@ -532,7 +532,7 @@
       "id": "com.yingchuan.comic.webtoon",
       "name": "LINE WEBTOON",
       "type": "comic",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "adult": false,
       "description": "繁中每日更新、每周排期、完结作品和题材目录，支持书名搜索和公开章节。",
       "minAppVersion": "1.6",
@@ -549,14 +549,14 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
       ],
-      "entryIntegrity": "sha256-ciHaG8hixgECzaiXKwo9HmPx7jycYNSyluD51tH6+3A=",
-      "packageSha256": "fb4dd68cd8b394c51d5d34df8119fafcc929ba1b7d46d16f339501832d9bc728"
+      "entryIntegrity": "sha256-ddVLE5o07s/C8bHdE2Vl/mFQGp5tq5a++9PrKsxMq84=",
+      "packageSha256": "1218bba46abd117e78ff51a1d8d131470d6e3a89244ec0cf6dc397078b9edb6e"
     },
     {
       "id": "com.yingchuan.comic.xkcd",
       "name": "xkcd",
       "type": "comic",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "adult": false,
       "description": "按日期翻页及标题检索，每期一话，含作者注释。",
       "minAppVersion": "1.6",
@@ -573,8 +573,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
       ],
-      "entryIntegrity": "sha256-lvD2CeB5v54zK0YqRlJ7Ufr180XjvLZF+ERYcvK8L5k=",
-      "packageSha256": "f10d719651bb5ed340a36547b324551e1404de7e79ea72033c078b5ad368acdb"
+      "entryIntegrity": "sha256-MR+06PkSnBcWhs8pvO6VGuZbU3ejOp30bwH1q8Xbbmw=",
+      "packageSha256": "9751d103898ad1757fb3d2992047c31bacc6dcc7b7f00db70d69c3aa9fd10c2b"
     },
     {
       "id": "com.yingchuan.hongguo",
@@ -3261,7 +3261,7 @@
       "id": "com.yingchuan.novel.zongheng",
       "name": "纵横中文网",
       "type": "novel",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "adult": false,
       "description": "按原站题材浏览分类书目，支持首页书名搜索和官方免费章节。",
       "minAppVersion": "1.6",
@@ -3279,8 +3279,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
       ],
-      "entryIntegrity": "sha256-zXXGS+Fbdstcn5LBlnny/pemezpcWwkzeF/w7Jit/1U=",
-      "packageSha256": "8c93cd78629c0ad18084148dbd574e20d1b7dd218ddf5c1527a1c226ba879708"
+      "entryIntegrity": "sha256-1pHumK1MngR/bcMXegV8FzoIQNau+bs4WXJEGywOwKU=",
+      "packageSha256": "98cb170b8fd3174e12b736401f12228dd3f46919c55be753012661e057df8ec8"
     },
     {
       "id": "com.yingchuan.rss.discovery",
@@ -3530,7 +3530,7 @@
       "id": "com.yingchuan.shortdrama.netshort",
       "name": "NetShort",
       "type": "shortdrama",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "adult": false,
       "description": "游客可按题材翻页、搜索简中首页和观看免费集。非会员与会员均只显示公开未锁定的分集，插件未接入登录或购买。",
       "minAppVersion": "1.6",
@@ -3547,14 +3547,14 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
       ],
-      "entryIntegrity": "sha256-r0SW5XMBU0kzAbQP7DnLu4KwxcpCLMG1+C7yN3W2DzM=",
-      "packageSha256": "03cab676e9041d1534d91df31c167fb74a801a9ce3f0b895247847eefaa6fe56"
+      "entryIntegrity": "sha256-pOMHQWNVcmKAIDbCn/q04/zqOmxJIrIyfVpFsm7FmgQ=",
+      "packageSha256": "c8af56f7e40e3ffef195ad04459439b20a63e1bc5780fcbe88fc0f8967afcc56"
     },
     {
       "id": "com.yingchuan.shortdrama.reelshort",
       "name": "ReelShort",
       "type": "shortdrama",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "adult": false,
       "description": "游客可浏览繁中推荐、分类剧库、搜索和观看免费集。非会员与会员均只显示公开免费集，插件未接入登录或购买。",
       "minAppVersion": "1.6",
@@ -3571,8 +3571,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
       ],
-      "entryIntegrity": "sha256-VhCcvyfI28V/DHvRFDU0aKnmxK6cxU0f9cUYzwZRMBI=",
-      "packageSha256": "d56256fdfd25ab96bce69e32eb583e4825b7bda62d657316f0d77584faec80d7"
+      "entryIntegrity": "sha256-w8O8ao+ZTsTrtrwR4Y2Mo2MQDO8nAIzFezMC9vLcPt0=",
+      "packageSha256": "e5a9e15d388f6e1954c2af43adce414624c9742d0d5b7587334a37cb65473568"
     },
     {
       "id": "com.yingchuan.shortdrama.shanekids",
@@ -3886,7 +3886,7 @@
       "id": "com.yingchuan.video.bilibili",
       "name": "B站",
       "type": "video",
-      "version": "1.4.9",
+      "version": "1.4.10",
       "adult": false,
       "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、弹幕、评论和 DASH 双轨播放。",
       "minAppVersion": "1.0.18",
@@ -3923,8 +3923,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-2ocNQO4bNfhiDc+GHN325akCMmS79CDBqjDSrIQj0zE=",
-      "packageSha256": "f7cfe3c41fa1448202da550586cac5d1515d7759949fed0e2ee94d87b4c99243"
+      "entryIntegrity": "sha256-lIIYE6ggOFClHrHoATxur+IJ1muGKeSaa4yqnJuaKyU=",
+      "packageSha256": "b15094e22b978e11ecc2cc05fb76185a75b897603d8cfffc5b338e0e85bdc529"
     },
     {
       "id": "com.yingchuan.video.blender",
@@ -4490,7 +4490,7 @@
       "id": "com.yingchuan.video.missav",
       "name": "MissAV",
       "type": "video",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "adult": true,
       "description": "游客可播放公开视频并匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
       "minAppVersion": "1.5",
@@ -4507,8 +4507,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
       ],
-      "entryIntegrity": "sha256-BOu2gK9I5CkWiZ1Z9gXPmOBqJHbmLFqtRgP/7mtt+BI=",
-      "packageSha256": "4b6d2b77f74b4faaa76d30d9057a5c2ad2b30d9d60f9ff69bd22bce0678e4bd5"
+      "entryIntegrity": "sha256-y1DWtsDlqybVBtjhKi3GqRA+NRAnnqswrukumCHA9W4=",
+      "packageSha256": "fccfc5cd9641786fbbd0eb0df5db4d31f0b29e3334ca4a9ed8954d9dc236a3cf"
     },
     {
       "id": "com.yingchuan.video.nasa",
@@ -4698,7 +4698,7 @@
       "id": "com.yingchuan.video.thdh",
       "name": "探花视频",
       "type": "video",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "adult": true,
       "description": "游客可浏览目录和原站公开影片。非会员登录后可请求限登录的播放页。会员影片需原站授权，插件仅播放页面实际提供的可用线路。自动复用本站有效会话。",
       "minAppVersion": "1.6.50",
@@ -4715,8 +4715,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
       ],
-      "entryIntegrity": "sha256-qvnCMEHlZ2qCfPDZdSdrrGih1zVabJLvdbTJToPC7Ro=",
-      "packageSha256": "32ebaf4c80cc2034868a0415346ed8e45bae88bdb9ed018de54a56697431b2ed"
+      "entryIntegrity": "sha256-pElOMB29UUAmtIYVhfpCSxNhfvtoVMWU/C7aqdHYypI=",
+      "packageSha256": "8ab4f6c5bf205bcebb910f79da901f181dfec19ec484e4c177898dade2e7855e"
     },
     {
       "id": "com.yingchuan.video.tx634",
