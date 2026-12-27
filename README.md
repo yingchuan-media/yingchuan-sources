@@ -104,7 +104,7 @@
 
 | 名称 | 客户端标签 | 插件 | 范围 |
 | --- | --- | --- | --- |
-| AcFun | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-acfun.ycplugin) | 分区日榜、全站日榜、三日榜、周榜和视频搜索，支持分 P 及多清晰度公开线路。 |
+| AcFun | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-acfun.ycplugin) | 分区日榜、全站日榜、三日榜、周榜和视频搜索。支持分 P 弹幕、多清晰度公开线路、评论与楼中楼，以及按最新或最早浏览作者视频。 |
 | 网易公开课 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-open163.ycplugin) | 按名校、学科和专题浏览公开课，支持课程搜索、分页和公开分集。 |
 | 央视网新闻联播 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cctv.ycplugin) | 按央视栏目分组浏览和翻页，支持在最近一百条新闻联播标题和简介中检索。 |
 | Blender 社区视频 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-blender.ycplugin) | Blender 官方 PeerTube 公开授权视频，支持热门、最新、实例分类与搜索。 |
