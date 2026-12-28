@@ -1,20 +1,20 @@
 {
-  "last_checked_at": "2026-12-27T01:32:24+00:00",
+  "last_checked_at": "2026-12-28T02:11:27+00:00",
   "pending": {
+    "hanxiaoquan": {
+      "fingerprint": "59f713cf9ebef3d61dc0b9a31d3abffaf3757cbe581254c528a1104923411f19",
+      "first_failed": "2026-12-28",
+      "last_failed": "2026-12-28"
+    },
     "api_41": {
       "fingerprint": "81306f363704fd83cc369a79726b21f623f4ee36cc8a62397e2196e8c40c067c",
       "first_failed": "2026-12-27",
-      "last_failed": "2026-12-27"
-    },
-    "tvbox-bcd6f62ea15b88740bf1128e": {
-      "fingerprint": "28e87501cdea59848fee5b4e6a79b12ec9d3e4eea0e821ca6ea834eae8e3fe0a",
-      "first_failed": "2026-12-27",
-      "last_failed": "2026-12-27"
+      "last_failed": "2026-12-28"
     },
     "tvbox-dfaa8e71bccb3d910803980d": {
       "fingerprint": "c3b68f6a6cf45a6c8753eee037761018d181c054fd7cff3818ce94bf7c5eae77",
       "first_failed": "2026-12-25",
-      "last_failed": "2026-12-27"
+      "last_failed": "2026-12-28"
     }
   },
   "archived": [

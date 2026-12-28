@@ -380,8 +380,17 @@
       "api": "https://iqiyizyapi.com/api.php/provide/vod",
       "detail": "https://iqiyizyapi.com"
     },
+    "lovedan.net": {
+      "name": "艾旦影视",
+      "api": "https://lovedan.net/api.php/provide/vod",
+      "detail": "https://lovedan.net"
+    },
+    "tvbox-bcd6f62ea15b88740bf1128e": {
+      "name": "OK资源",
+      "api": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/xml"
+    },
     "hanxiaoquan": {
-      "name": "韩小圈",
+      "name": "【不可用】韩小圈",
       "api": "https://www.jennyhow.com",
       "adapter": "hanxiaoquan",
       "native": {
@@ -417,19 +426,10 @@
         ]
       }
     },
-    "lovedan.net": {
-      "name": "艾旦影视",
-      "api": "https://lovedan.net/api.php/provide/vod",
-      "detail": "https://lovedan.net"
-    },
     "api_41": {
       "name": "【不可用】量子资源2",
       "api": "https://cj.lziapi.com/api.php/provide/vod",
       "detail": ""
-    },
-    "tvbox-bcd6f62ea15b88740bf1128e": {
-      "name": "【不可用】OK资源",
-      "api": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/xml"
     },
     "tvbox-dfaa8e71bccb3d910803980d": {
       "name": "【不可用】43 HG",
