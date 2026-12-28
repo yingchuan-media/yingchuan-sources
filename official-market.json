@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "1a349654d3503ea260ac5c779434d8d1df205742",
+  "sourceCommit": "216afd03d5add6f46cad096be964c4260ea80b20",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -3034,9 +3034,9 @@
       "id": "com.yingchuan.novel.kakuyomu",
       "name": "Kakuyomu",
       "type": "novel",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "adult": false,
-      "description": "按周榜和题材浏览日文长篇小说，检索综合榜首页，阅读作品目录公开列出的章节。",
+      "description": "分长篇、短篇和全部篇幅浏览各题材的日、周、月、年及累计榜，搜索综合长篇周榜首页，阅读公开章节。",
       "minAppVersion": "1.6",
       "capabilities": [
         "home",
@@ -3052,8 +3052,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
       ],
-      "entryIntegrity": "sha256-nQ+9ZWBuu7NyNVm1j7AwH9o6UBTBSG1xA1T9p5u8Sx8=",
-      "packageSha256": "fabb72372cd0e1f273d711b0a49e34d6b42358008a2fce1283b4acf929ebc0e2"
+      "entryIntegrity": "sha256-POt73M1IgdTJw6yKTO92VXR40+ZyS/Qk0NAK41Ytnps=",
+      "packageSha256": "746043a97ba8a9cfb3fa44a90474b8994999db316ab2aa255e44a0f6877dccb9"
     },
     {
       "id": "com.yingchuan.novel.linovel",
@@ -3084,9 +3084,9 @@
       "id": "com.yingchuan.novel.melolo",
       "name": "Melolo 小说",
       "type": "novel",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "adult": false,
-      "description": "按分类浏览英文小说，搜索首页作品，仅收录网页列出的公开章节。应用专享内容不提供。",
+      "description": "按全部小说和题材浏览英文书库，按原站页码翻页，检索推荐书名。仅阅读公开网页章节。",
       "minAppVersion": "1.6",
       "capabilities": [
         "home",
@@ -3102,8 +3102,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
       ],
-      "entryIntegrity": "sha256-d9Ef4AdZjtsw2/0gEywCrDSGGpMyg4KJ+95P702RRE0=",
-      "packageSha256": "883375f5863c9345ebb8d17ba7bb14291be91adaed7e059734bce35ac52f23cd"
+      "entryIntegrity": "sha256-e11hR5Jri3gWEifzl0oBh2Zs5fRFmvCsUx2QEn4txZo=",
+      "packageSha256": "8e71cdbc1e61eda4e66c76c934c0934c554ae8d3cae09f7bdf4145ed9540d5c4"
     },
     {
       "id": "com.yingchuan.novel.qimao",
@@ -3185,9 +3185,9 @@
       "id": "com.yingchuan.novel.tadu",
       "name": "塔读文学",
       "type": "novel",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "adult": false,
-      "description": "首页及男女频榜单，搜索首页书名。仅阅读站点明确允许游客访问的正文，未接入付费解锁。",
+      "description": "浏览男女频推荐、榜单和书库题材、状态、字数及排序。搜索男频首页书名，只读取明确允许游客访问的正文。",
       "minAppVersion": "1.6",
       "capabilities": [
         "home",
@@ -3203,8 +3203,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
       ],
-      "entryIntegrity": "sha256-BXguYFJNbZ95m0Fdo7sAK/lknVw4xat6uxUMNbqgNA4=",
-      "packageSha256": "b92fa9028e7928970877a41498936faf2765a582e9841d4abe539d35e5c3daaa"
+      "entryIntegrity": "sha256-lTZB32OW3hCsEvIoMG7MIlceYIR6cAaOJeDVgzAwqxk=",
+      "packageSha256": "8dd544f45bfd0bfe3a1cf016ecd22a12217f40303523010c841ba158d01adc88"
     },
     {
       "id": "com.yingchuan.novel.wikisource",
@@ -3645,9 +3645,9 @@
       "id": "com.yingchuan.tool.freetogame",
       "name": "FreeToGame 游戏资料",
       "type": "tool",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "adult": false,
-      "description": "按平台浏览免费游戏资料，输入编号查询简介及系统要求。不提供游戏下载。",
+      "description": "按平台、类型或多个标签筛选游戏，按编号查询系统要求。部分编号接口不可用时可用官网资料页短名查简介。不提供游戏下载。",
       "minAppVersion": "1.6",
       "capabilities": [
         "catalog"
@@ -3657,8 +3657,8 @@
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-freetogame.ycplugin",
       "source": "extensions",
       "subscriptions": [],
-      "entryIntegrity": "sha256-XfcKg/glRMV+QfEj8ZJvjuK0SnZR4Wvplty2A635MFw=",
-      "packageSha256": "ed392f47daa6a120eb968c216b1f06ce9078c1679a8f1d8e51713bf5425352aa"
+      "entryIntegrity": "sha256-SVFvznNK8veAc5Fj6WbT0m2kUeVC7vALrdFDIIdligI=",
+      "packageSha256": "3fa04376c785ac3b3eff9b2472f11c70af1232f8503d05acbd32e55347d09d8e"
     },
     {
       "id": "com.yingchuan.tool.hko",
@@ -3979,9 +3979,9 @@
       "id": "com.yingchuan.video.ccctalks",
       "name": "CCC 技术演讲",
       "type": "video",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "adult": false,
-      "description": "按会议浏览 media.ccc.de 公开录像，首页检索最近一届收录的大会。仅列含公开视频的演讲。",
+      "description": "按会议浏览 media.ccc.de 的公开演讲目录，支持旧版演讲编号。搜索最近一届会议，播放有公开 MP4 录像的场次。",
       "minAppVersion": "1.6",
       "capabilities": [
         "home",
@@ -3996,8 +3996,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
       ],
-      "entryIntegrity": "sha256-BMPFaXU3CShuY3oErJdbFl9I7/U75xjxGndHKkeptx0=",
-      "packageSha256": "5fb40bd4ff63fe361e3e8f4017be1f8f50270da69a06e2c7755b2f5546b4a1b2"
+      "entryIntegrity": "sha256-Ehph3j1jAXQPxe8LXBS4XB/jkwGoIcdGgiII1yFXoyc=",
+      "packageSha256": "34dde5f6c222de671a41ba7914c616e719d0fb60a681870e2a86371bd637bc49"
     },
     {
       "id": "com.yingchuan.video.cctv",
@@ -4772,9 +4772,9 @@
       "id": "com.yingchuan.video.xinhua",
       "name": "新华网视频",
       "type": "video",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "adult": false,
-      "description": "浏览新华网视频栏目，按标题检索当前目录，播放公开新闻视频。",
+      "description": "浏览新华视频、健康解码、逐梦苍穹、国家相册等栏目和公开专题，检索首页标题。仅播放原站公开提供的视频。",
       "minAppVersion": "1.6",
       "capabilities": [
         "home",
@@ -4789,8 +4789,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
       ],
-      "entryIntegrity": "sha256-xINMPKwVRAaJU0DpZLme62JaEpbdNJZtktz2yDNc6OA=",
-      "packageSha256": "73c5e27883140532548348cd566478cad7258caf70b49504a97dcea44a2bf938"
+      "entryIntegrity": "sha256-bNyA7MZTjopPS8z4UjcgzpTUx+Kwj8fPIB8sU2dIQss=",
+      "packageSha256": "d6f7535b5772aea65ade02f5d3eafd77430f9dbcb218c87cd71822350d7e688c"
     },
     {
       "id": "com.yingchuan.video.xnxx",
