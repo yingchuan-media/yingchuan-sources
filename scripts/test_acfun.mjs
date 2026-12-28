@@ -214,3 +214,159 @@ test('AcFun validates external identifiers and pagination before sending request
   await assert.rejects(api.danmaku({id:'42',episodeId:'1:53#bad'}));
   assert.equal(requests,0);
 });
+
+function qrPlugin(respond) {
+  const storage = new Map();
+  const cookies = new Map();
+  const cookieKey = (scope, name) => `${new URL(scope).origin}|${name}`;
+  const request = (url, options, form) => {
+    const u = new URL(url);
+    assert.ok(u.origin === base || u.origin === 'https://scan.acfun.cn');
+    assert.ok(options.headers.Referer.startsWith(base + '/'));
+    const value = respond(u, form, options);
+    if (value && typeof value === 'object' && 'status' in value && 'body' in value) {
+      return {
+        status: value.status,
+        headers: value.headers || {},
+        body: typeof value.body === 'string' ? value.body : JSON.stringify(value.body),
+      };
+    }
+    return {
+      status: 200,
+      headers: {},
+      body: typeof value === 'string' ? value : JSON.stringify(value),
+    };
+  };
+  const host = {
+    error: (code, message) => Object.assign(new Error(message), {code}),
+    http: {get: request, post: (url, form, options) => request(url, options, form)},
+    storage: {
+      get: key => storage.get(key),
+      set: (key, val) => storage.set(key, val),
+      remove: key => storage.delete(key),
+    },
+    cookie: {
+      get: (scope, name) => cookies.get(cookieKey(scope, name)) || '',
+      set: (scope, name, val) => {
+        if (!val) cookies.delete(cookieKey(scope, name));
+        else cookies.set(cookieKey(scope, name), String(val));
+      },
+    },
+  };
+  const api = new Function('host', files[manifest.entry].replace('export default', 'return'))(host);
+  return {api, storage, cookies, cookieKey};
+}
+
+test('AcFun declares QR login permissions, runs scanResult -> acceptResult, persists cookies and loads profile', async () => {
+  assert.equal(manifest.permissions.login, true);
+  assert.equal(manifest.permissions.storage, true);
+  assert.ok(manifest.permissions.http.includes('scan.acfun.cn'));
+  assert.equal(manifest.loginUrl, 'https://www.acfun.cn/login/');
+  for (const cap of ['authQrStart', 'authQrPoll', 'accountProfile', 'accountLogout']) {
+    assert.ok(manifest.capabilities.includes(cap));
+  }
+
+  const calls = [];
+  const {api, cookies, cookieKey} = qrPlugin((url, _form, options) => {
+    calls.push({origin: url.origin, pathname: url.pathname, params: Object.fromEntries(url.searchParams), timeout: options.timeout});
+    if (url.pathname === '/rest/pc-direct/qr/start') {
+      assert.equal(url.searchParams.get('type'), 'WEB_LOGIN');
+      return {
+        result: 0,
+        expireTime: 120000,
+        imageData: 'iVBORw0KGgoAAAANSUhEUg==',
+        qrLoginToken: '1.token_acfun_demo_1234567890',
+        qrLoginSignature: 'sig_initial_12345678',
+        next: 'scanResult',
+      };
+    }
+    if (url.pathname === '/rest/pc-direct/qr/scanResult') {
+      assert.equal(url.searchParams.get('qrLoginToken'), '1.token_acfun_demo_1234567890');
+      assert.equal(url.searchParams.get('qrLoginSignature'), 'sig_initial_12345678');
+      return {
+        result: 0,
+        qrLoginSignature: 'sig_accept_87654321',
+        next: 'acceptResult',
+      };
+    }
+    if (url.pathname === '/rest/pc-direct/qr/acceptResult') {
+      assert.equal(url.searchParams.get('qrLoginToken'), '1.token_acfun_demo_1234567890');
+      assert.equal(url.searchParams.get('qrLoginSignature'), 'sig_accept_87654321');
+      return {
+        status: 200,
+        headers: {
+          'set-cookie': 'acPasstoken=tok_abc123==; Domain=.acfun.cn; Path=/; HttpOnly, auth_key=668899; Domain=.acfun.cn; Path=/, ac_username=AcFun%E7%94%A8%E6%88%B7; Path=/',
+        },
+        body: {result: 0, status: 'ACCEPTED'},
+      };
+    }
+    if (url.pathname === '/rest/pc-direct/user/personalInfo') {
+      return {
+        result: 0,
+        info: {
+          userId: 668899,
+          userName: '测试猴子',
+          headUrl: image,
+          level: 15,
+          signature: 'AC娘赛高',
+        },
+      };
+    }
+    throw new Error('Unexpected URL: ' + url.href);
+  });
+
+  const started = await api.authQrStart();
+  assert.equal(started.token, '1.token_acfun_demo_1234567890');
+  assert.equal(started.qrImage, 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==');
+  assert.equal(started.expiresIn, 120);
+  assert.equal(started.extra.longPoll, true);
+
+  // First poll: scanResult -> scanned, stores next signature for acceptResult
+  const p1 = await api.authQrPoll({token: started.token, extra: started.extra});
+  assert.equal(p1.status, 'scanned');
+
+  // Second poll: caller still passes initial extra; plugin reads updated step/signature from storage
+  const p2 = await api.authQrPoll({token: started.token, extra: started.extra});
+  assert.equal(p2.status, 'confirmed');
+  assert.equal(p2.profile.loggedIn, true);
+  assert.equal(p2.profile.id, '668899');
+  assert.equal(p2.profile.nickname, '测试猴子');
+  assert.equal(p2.profile.avatar, image);
+  assert.equal(p2.profile.level, 15);
+  assert.equal(p2.profile.subtitle, 'LV15 · AC娘赛高');
+  assert.equal(cookies.get(cookieKey(base, 'acPasstoken')), 'tok_abc123==');
+  assert.equal(cookies.get(cookieKey(base, 'auth_key')), '668899');
+
+  // Logout clears cookies
+  const logout = await api.accountLogout();
+  assert.equal(logout.ok, true);
+  assert.equal(cookies.has(cookieKey(base, 'acPasstoken')), false);
+  assert.equal(cookies.has(cookieKey(base, 'auth_key')), false);
+});
+
+test('AcFun handles QR expiry codes (100400002 / 10), timeout, rejection, and unauthenticated profile', async () => {
+  for (const expiredCode of [100400002, 10]) {
+    const {api} = qrPlugin(url => {
+      if (url.pathname === '/rest/pc-direct/qr/start') {
+        return {result: 0, expireTime: 120000, imageData: 'QUJD', qrLoginToken: '1.token_exp_1234567890', qrLoginSignature: 'sig_exp_12345678'};
+      }
+      return {result: expiredCode, error_msg: 'expired'};
+    });
+    const s = await api.authQrStart();
+    const r = await api.authQrPoll({token: s.token, extra: s.extra});
+    assert.equal(r.status, 'expired');
+  }
+
+  const {api: anonApi} = qrPlugin(() => ({status: 401, body: {result: -401, error_msg: 'user not login'}}));
+  assert.deepEqual(await anonApi.accountProfile(), {loggedIn: false});
+
+  const {api: timeoutApi} = qrPlugin(url => {
+    if (url.pathname === '/rest/pc-direct/qr/start') {
+      return {result: 0, expireTime: 120000, imageData: 'QUJD', qrLoginToken: '1.token_to_1234567890', qrLoginSignature: 'sig_to_12345678'};
+    }
+    throw Object.assign(new Error('timeout'), {code: 'E_TIMEOUT'});
+  });
+  const s2 = await timeoutApi.authQrStart();
+  const waiting = await timeoutApi.authQrPoll({token: s2.token, extra: s2.extra});
+  assert.equal(waiting.status, 'waiting');
+});

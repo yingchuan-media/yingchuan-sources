@@ -70,12 +70,12 @@
 | 斗鱼直播 | `com.yingchuan.video.douyu` | 直播 | `1.0.5` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。 |
 | 网易CC直播 | `com.yingchuan.video.cc` | 直播 | `1.0.4` | `plugins/video-cc.ycplugin` | 网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。 |
 | 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.35` | `plugins/shortdrama-hongguo.ycplugin` | 游客可浏览免费短剧、漫画和小说。非会员扫码登录后可同步收藏、历史和播放进度。会员与非会员使用相同的插件功能，仅展示平台授权内容。支持榜单、搜索、多季切换和弹幕。 |
-| 网易云音乐 | `com.yingchuan.music.netease` | 音乐 | `1.0.2` | `plugins/music-netease.ycplugin` | 游客可搜歌、浏览榜单和歌单。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。 |
-| QQ 音乐 | `com.yingchuan.music.qq` | 音乐 | `1.0.2` | `plugins/music-qq.ycplugin` | 游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌单和歌词翻译。 |
-| 酷狗音乐 | `com.yingchuan.music.kugou` | 音乐 | `1.0.2` | `plugins/music-kugou.ycplugin` | 游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，按授权播放免费曲目或试听。会员可用音质和完整曲目以酷狗返回为准，数字专辑可能需另购。 |
+| 网易云音乐 | `com.yingchuan.music.netease` | 音乐 | `1.1.0` | `plugins/music-netease.ycplugin` | 游客可搜歌、搜歌单，浏览榜单、新歌速递、新碟上架、分类歌单和热门歌手。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。 |
+| QQ 音乐 | `com.yingchuan.music.qq` | 音乐 | `1.1.0` | `plugins/music-qq.ycplugin` | 游客可搜歌、搜歌单，浏览榜单、分类歌单、新歌速递、新碟上架、热门歌手及歌手/专辑详情。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌词翻译。 |
+| 酷狗音乐 | `com.yingchuan.music.kugou` | 音乐 | `1.1.0` | `plugins/music-kugou.ycplugin` | 游客可搜歌、搜歌单，浏览榜单、推荐歌单、新歌速递与歌词。非会员登录后可查看账号资料，按授权播放免费曲目或试听。会员可用音质和完整曲目以酷狗返回为准，数字专辑可能需另购。 |
 | 汽水音乐 | `com.yingchuan.music.qishui` | 音乐 | `1.0.3` | `plugins/music-qishui.ycplugin` | 游客可浏览热榜和公开歌单。非会员扫码或网页登录后可同步云歌单、播放账号可听曲目。会员可听范围和音质以汽水音乐返回为准。支持歌词。 |
 | YouTube Music | `com.yingchuan.music.ytmusic` | 音乐 | `1.0.1` | `plugins/music-ytmusic.ycplugin` | 游客可搜歌、查榜单和歌词。非会员登录后可请求需要账号的曲目。Premium 会员的音质和完整播放权限以平台返回为准，地区和版权限制仍适用。支持推荐歌单与歌单详情。自动校验已保存的原站会话。 |
-| 全平台音乐 | `com.yingchuan.music.catalog` | 音乐 | `1.0.2` | `plugins/music-catalog.ycplugin` | 免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链 |
+| 全平台音乐 | `com.yingchuan.music.catalog` | 音乐 | `1.1.0` | `plugins/music-catalog.ycplugin` | 免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、搜歌单、热榜、分类歌单、新歌速递、新碟上架、热门歌手、歌手/专辑详情、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链 |
 | 喜马拉雅 | `com.yingchuan.music.ximalaya` | 音乐 | `1.0.1` | `plugins/music-ximalaya.ycplugin` | 游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。 |
 | 包子漫画 | `com.yingchuan.comic.baozimh` | 漫画 | `1.0.2` | `plugins/comic-baozimh.ycplugin` | 游客可搜漫画、读公开章节。非会员登录后可在当前站点请求限登录章节。会员仍需原站返回章节图片，镜像之间不共享登录状态。自动复用本站有效会话。 |
 | MangaDex | `com.yingchuan.comic.mangadex` | 漫画 | `1.0.1` | `plugins/comic-mangadex.ycplugin` | MangaDex 官方公开 API · 仅全年龄/轻度分级 · 中文与英文章节 |
@@ -106,7 +106,7 @@
 
 | 名称 | 客户端标签 | 插件 | 范围 |
 | --- | --- | --- | --- |
-| AcFun | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-acfun.ycplugin) | 分区日榜、全站日榜、三日榜、周榜和视频搜索。支持分 P 弹幕、多清晰度公开线路、评论与楼中楼，以及按最新或最早浏览作者视频。 |
+| AcFun | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-acfun.ycplugin) | 分区日榜、全站日榜、三日榜、周榜和视频搜索。支持扫码登录、分 P 弹幕、多清晰度线路、评论与楼中楼，以及按最新或最早浏览作者视频。 |
 | 网易公开课 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-open163.ycplugin) | 按名校、学科和专题浏览公开课，支持课程搜索、分页和公开分集。 |
 | 央视网新闻联播 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cctv.ycplugin) | 按央视栏目分组浏览和翻页，支持在最近一百条新闻联播标题和简介中检索。 |
 | Blender 社区视频 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-blender.ycplugin) | Blender 官方 PeerTube 公开授权视频，支持热门、最新、实例分类与搜索。 |

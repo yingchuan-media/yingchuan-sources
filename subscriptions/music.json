@@ -7,8 +7,8 @@
       "manifest": "../plugins/music-netease.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.2",
-      "description": "游客可搜歌、浏览榜单和歌单。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。"
+      "version": "1.1.0",
+      "description": "游客可搜歌、搜歌单，浏览榜单、新歌速递、新碟上架、分类歌单和热门歌手。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。"
     },
     {
       "id": "com.yingchuan.music.qishui",
@@ -25,8 +25,8 @@
       "manifest": "../plugins/music-qq.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.2",
-      "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌单和歌词翻译。"
+      "version": "1.1.0",
+      "description": "游客可搜歌、搜歌单，浏览榜单、分类歌单、新歌速递、新碟上架、热门歌手及歌手/专辑详情。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌词翻译。"
     },
     {
       "id": "com.yingchuan.music.kugou",
@@ -34,8 +34,8 @@
       "manifest": "../plugins/music-kugou.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.2",
-      "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，按授权播放免费曲目或试听。会员可用音质和完整曲目以酷狗返回为准，数字专辑可能需另购。"
+      "version": "1.1.0",
+      "description": "游客可搜歌、搜歌单，浏览榜单、推荐歌单、新歌速递与歌词。非会员登录后可查看账号资料，按授权播放免费曲目或试听。会员可用音质和完整曲目以酷狗返回为准，数字专辑可能需另购。"
     },
     {
       "id": "com.yingchuan.music.catalog",
@@ -43,8 +43,8 @@
       "manifest": "../plugins/music-catalog.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.2",
-      "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链"
+      "version": "1.1.0",
+      "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、搜歌单、热榜、分类歌单、新歌速递、新碟上架、热门歌手、歌手/专辑详情、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链"
     },
     {
       "id": "com.yingchuan.music.ytmusic",

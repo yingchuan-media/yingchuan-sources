@@ -16,8 +16,8 @@
       "manifest": "../plugins/video-acfun.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.1.0",
-      "description": "分区日榜、全站日榜、三日榜、周榜和视频搜索。支持分 P 弹幕、多清晰度公开线路、评论与楼中楼，以及按最新或最早浏览作者视频。"
+      "version": "1.2.0",
+      "description": "分区日榜、全站日榜、三日榜、周榜和视频搜索。支持扫码登录、分 P 弹幕、多清晰度线路、评论与楼中楼，以及按最新或最早浏览作者视频。"
     },
     {
       "id": "com.yingchuan.video.open163",
