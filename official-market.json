@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "216afd03d5add6f46cad096be964c4260ea80b20",
+  "sourceCommit": "4e396fc00e771733616c36f604e0efb3dd8ef287",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -479,6 +479,31 @@
       ],
       "entryIntegrity": "sha256-rwH99BXZy4rZGiOjHJdxeiMt5S4YE4LcHFR4l68DgoY=",
       "packageSha256": "9647a5281f4f1f31c2bb8495fc251b389a48a910477b97e3b85ba91f71552358"
+    },
+    {
+      "id": "com.yingchuan.comic.smartedu",
+      "name": "国家智慧教育教材",
+      "type": "comic",
+      "version": "1.1.0",
+      "adult": false,
+      "description": "支持国家中小学智慧教育平台网页登录。插件不区分会员和非会员，游客和登录用户均可按学段、年级、学科、版别和册次检索教材，阅读公开图片预览。完整 PDF 请在原站阅读。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages",
+        "accountProfile"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-smartedu.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
+      ],
+      "entryIntegrity": "sha256-4iyzyTGX7VoD7q7rn107c81SMYqIPtIW49OnSmo61FY=",
+      "packageSha256": "1daaab292d472eb39c0d78099e1adc40e80dfc7b7e4d48001d25a630d596a31c"
     },
     {
       "id": "com.yingchuan.comic.smbc",
@@ -4310,6 +4335,30 @@
       "packageSha256": "a4897e0c79ebed55e939ad7ca85dc0a39c1375e01173b221bbeacd8d452fd63f"
     },
     {
+      "id": "com.yingchuan.video.ifeng",
+      "name": "凤凰新闻",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "凤凰视频分类与凤凰卫视频道，支持检索两个首页的视频标题。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ifeng.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-KIjYEdbkm/JjwnL6N3jZoTmAznzrJdd52BH1IBtPCs8=",
+      "packageSha256": "322ee314e552652c89de03225a86f1cf3b57f64e698fe3b273877b68ef14d47f"
+    },
+    {
       "id": "com.yingchuan.video.jable",
       "name": "Jable",
       "type": "video",
@@ -4695,6 +4744,55 @@
       "packageSha256": "0988970b7c271d9a64d612ee63080b34e972cdfe29681a62dc340f6b53a9b8f1"
     },
     {
+      "id": "com.yingchuan.video.smartedu",
+      "name": "国家智慧教育课程",
+      "type": "video",
+      "version": "1.1.0",
+      "adult": false,
+      "description": "游客可检索分册、查看课时和播放公开课程。支持国家中小学智慧教育平台网页登录。插件不区分会员和非会员，登录后按账号授权请求播放清单。需专用播放器的课时请在原站观看。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "accountProfile"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-smartedu.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-ubVSJWZRJ9j62sSvHuvtA/g7/RxQ7ZYlBkPhogM1vnA=",
+      "packageSha256": "6c761585977a6288d6cf08219a1d24945039b834c91d08b52e8716d328f5f8c8"
+    },
+    {
+      "id": "com.yingchuan.video.ted",
+      "name": "TED",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按发布日期浏览 TED 精选演讲，按标题或英文网址中的讲者名搜索。仅播放详情页提供公开 HLS 的演讲。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ted.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-RToTh+4gYEP3czbXrila91wuLKBLipmFye9QCDEquSo=",
+      "packageSha256": "f3ef338ee1798f9327b3bfff5d82768e269e4e2d2c85b20ad74349fe782ea190"
+    },
+    {
       "id": "com.yingchuan.video.thdh",
       "name": "探花视频",
       "type": "video",
@@ -4717,6 +4815,30 @@
       ],
       "entryIntegrity": "sha256-pElOMB29UUAmtIYVhfpCSxNhfvtoVMWU/C7aqdHYypI=",
       "packageSha256": "8ab4f6c5bf205bcebb910f79da901f181dfec19ec484e4c177898dade2e7855e"
+    },
+    {
+      "id": "com.yingchuan.video.thepaper",
+      "name": "澎湃新闻",
+      "type": "video",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "澎湃新闻视频推荐、锋线视频、时政湃和 World湃公开点播。搜索仅匹配三个栏目最新一页的标题。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-thepaper.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-0sTYt28x1g+GPPqC+hQdqFPcckyCmjsebYvQIcKpxX4=",
+      "packageSha256": "85f2790f92347a8918f3d685826e2123a464a4f0460fcc565fde715d85389d87"
     },
     {
       "id": "com.yingchuan.video.tx634",
