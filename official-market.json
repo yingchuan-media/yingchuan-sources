@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "4e396fc00e771733616c36f604e0efb3dd8ef287",
+  "sourceCommit": "95dd276553d751c49fdb1c806d2b282c9c50dbf2",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -2313,9 +2313,9 @@
       "id": "com.yingchuan.music.catalog",
       "name": "全平台音乐",
       "type": "music",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "adult": false,
-      "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链",
+      "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、搜歌单、热榜、分类歌单、新歌速递、新碟上架、热门歌手、歌手/专辑详情、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链",
       "minAppVersion": "1.6",
       "capabilities": [
         "search",
@@ -2323,7 +2323,14 @@
         "playlists",
         "playlistDetail",
         "lyrics",
-        "play"
+        "play",
+        "searchPlaylists",
+        "newSongs",
+        "newAlbums",
+        "playlistCategories",
+        "artists",
+        "artist",
+        "album"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-catalog.ycplugin",
@@ -2332,8 +2339,8 @@
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
       ],
-      "entryIntegrity": "sha256-Q34rQs/9+rxvPyDxLkHa59Mduw7MaBXaTRgiPYtXSkM=",
-      "packageSha256": "7503414a214e81be8ccc4db6ee2fda96a75f6bb63180ca1f7c4195ab31cc4727"
+      "entryIntegrity": "sha256-HbbF8GKC+0C7IuDxwAdC9t3YVRvNW1ZBZDxRaf/R/CM=",
+      "packageSha256": "560bc40fef03b1bcc39144cf0302d995530f735cbee5ad343d3caf9c72f7b8e3"
     },
     {
       "id": "com.yingchuan.music.changelog",
@@ -2387,9 +2394,9 @@
       "id": "com.yingchuan.music.kugou",
       "name": "酷狗音乐",
       "type": "music",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "adult": false,
-      "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，按授权播放免费曲目或试听。会员可用音质和完整曲目以酷狗返回为准，数字专辑可能需另购。",
+      "description": "游客可搜歌、搜歌单，浏览榜单、推荐歌单、新歌速递与歌词。非会员登录后可查看账号资料，按授权播放免费曲目或试听。会员可用音质和完整曲目以酷狗返回为准，数字专辑可能需另购。",
       "minAppVersion": "1.6",
       "capabilities": [
         "play",
@@ -2397,7 +2404,11 @@
         "charts",
         "lyrics",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "playlists",
+        "playlistDetail",
+        "searchPlaylists",
+        "newSongs"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-kugou.ycplugin",
@@ -2406,16 +2417,16 @@
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
       ],
-      "entryIntegrity": "sha256-Fc9HPSPFW2iXgQuAwPfc3fSH721D9lGdXfNg5iuKVGY=",
-      "packageSha256": "84cbb7c5e6295818a3f4f01249d9ff6e8c66399c1b2f3e237e6c7d7ba044e73c"
+      "entryIntegrity": "sha256-bW1enoWi7xEJ0N4PXZA5OWADYv5kbtlqgtm7CHJj5wI=",
+      "packageSha256": "1a186589c76502d5937c73c168819b3b00ba625d5dc52b2c90552668adce5d6a"
     },
     {
       "id": "com.yingchuan.music.netease",
       "name": "网易云音乐",
       "type": "music",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "adult": false,
-      "description": "游客可搜歌、浏览榜单和歌单。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。",
+      "description": "游客可搜歌、搜歌单，浏览榜单、新歌速递、新碟上架、分类歌单和热门歌手。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。",
       "minAppVersion": "1.6",
       "capabilities": [
         "play",
@@ -2432,7 +2443,12 @@
         "authQrPoll",
         "accountProfile",
         "accountPlaylists",
-        "accountLogout"
+        "accountLogout",
+        "searchPlaylists",
+        "newSongs",
+        "newAlbums",
+        "playlistCategories",
+        "artists"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-netease.ycplugin",
@@ -2441,8 +2457,8 @@
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
       ],
-      "entryIntegrity": "sha256-5a3SmEJ4KJVNoDavuC0Hmrv1XbFnjpG4KtFesaAAt5I=",
-      "packageSha256": "f4418de815eb311ed0edd13ae1b0aa56438ad16c394ba6ff35e7e0615f995c67"
+      "entryIntegrity": "sha256-q15vHiomHEYYSnVU//38MaELeUxZe7LG+DrN96esBDE=",
+      "packageSha256": "d66cc47bc0f8c4bcfb509e33a5b1a98ef55abb36e4ed051293c9a4fa6532b3d7"
     },
     {
       "id": "com.yingchuan.music.noledge",
@@ -2551,9 +2567,9 @@
       "id": "com.yingchuan.music.qq",
       "name": "QQ 音乐",
       "type": "music",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "adult": false,
-      "description": "游客可搜歌、查榜单和歌词。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌单和歌词翻译。",
+      "description": "游客可搜歌、搜歌单，浏览榜单、分类歌单、新歌速递、新碟上架、热门歌手及歌手/专辑详情。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌词翻译。",
       "minAppVersion": "1.6",
       "capabilities": [
         "play",
@@ -2563,7 +2579,14 @@
         "playlistDetail",
         "lyrics",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "searchPlaylists",
+        "artist",
+        "album",
+        "newSongs",
+        "newAlbums",
+        "playlistCategories",
+        "artists"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-qq.ycplugin",
@@ -2572,8 +2595,8 @@
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
       ],
-      "entryIntegrity": "sha256-Z6MbQn/VmGG5tssXBvKvIQuAqXq1tdVf46e3reJAAdY=",
-      "packageSha256": "22a52c1afd2622ca158ef906c068a8daab159ff6f0169f5af25ae083e3d59998"
+      "entryIntegrity": "sha256-r41RFV4wyp8jw77UQFgV8c+2HFcwsLkOEsvg8xYdTKo=",
+      "packageSha256": "fceb155ce450435605a66ff3f9a2931a48e9148bc846607124a0087267607e33"
     },
     {
       "id": "com.yingchuan.music.shengdongjixi",
@@ -3853,9 +3876,9 @@
       "id": "com.yingchuan.video.acfun",
       "name": "AcFun",
       "type": "video",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "adult": false,
-      "description": "分区日榜、全站日榜、三日榜、周榜和视频搜索。支持分 P 弹幕、多清晰度公开线路、评论与楼中楼，以及按最新或最早浏览作者视频。",
+      "description": "分区日榜、全站日榜、三日榜、周榜和视频搜索。支持扫码登录、分 P 弹幕、多清晰度线路、评论与楼中楼，以及按最新或最早浏览作者视频。",
       "minAppVersion": "1.6",
       "capabilities": [
         "home",
@@ -3866,7 +3889,11 @@
         "danmaku",
         "comments",
         "commentReplies",
-        "person"
+        "person",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountLogout"
       ],
       "requiredCapabilities": {
         "video.comments": 1,
@@ -3879,8 +3906,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
       ],
-      "entryIntegrity": "sha256-rGMs4ss/DHD/uRoVzr4BVABTG1tuTZ/aOJ+j7nCG8p8=",
-      "packageSha256": "9a81f186a55049c04086f714b47eb4ebcffdc86b9b7f03b1c970f464606704d8"
+      "entryIntegrity": "sha256-EtRDtbhEasOyU30p6UHStJgHOSxZvrTzGlpAPUSGtE4=",
+      "packageSha256": "8c75dcf19fc527fb0d5de3fc5381be93ee69849e698934e9e8ac2541dd6b90ac"
     },
     {
       "id": "com.yingchuan.video.av01",
