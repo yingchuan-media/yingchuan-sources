@@ -7,8 +7,8 @@
       "manifest": "video-bilibili.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.4.10",
-      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、弹幕、评论和 DASH 双轨播放。"
+      "version": "1.4.11",
+      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。"
     },
     {
       "id": "com.yingchuan.video.youtube",
@@ -16,8 +16,8 @@
       "manifest": "video-youtube.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.13",
-      "description": "游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持字幕、评论与 DASH/HLS 播放。"
+      "version": "1.0.14",
+      "description": "游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持章节分段、字幕、评论与 DASH/HLS 播放。"
     },
     {
       "id": "com.yingchuan.video.douyin",
@@ -25,8 +25,8 @@
       "manifest": "video-douyin.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.8",
-      "description": "游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、作者主页、评论和弹幕。"
+      "version": "1.0.9",
+      "description": "游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、视频章节断点、作者主页、评论和弹幕。"
     },
     {
       "id": "com.yingchuan.video.cinema",

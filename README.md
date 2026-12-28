@@ -62,8 +62,8 @@
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
 | B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.4.9` | `plugins/video-bilibili.ycplugin` | 游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、弹幕、评论和 DASH 双轨播放。 |
-| YouTube | `com.yingchuan.video.youtube` | 长视频 | `1.0.13` | `plugins/video-youtube.ycplugin` | 游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持字幕、评论与 DASH/HLS 播放。 |
-| 抖音 | `com.yingchuan.video.douyin` | 长视频 | `1.0.8` | `plugins/video-douyin.ycplugin` | 游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、作者主页、评论和弹幕。 |
+| YouTube | `com.yingchuan.video.youtube` | 长视频 | `1.0.14` | `plugins/video-youtube.ycplugin` | 游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持字幕、评论与 DASH/HLS 播放。 |
+| 抖音 | `com.yingchuan.video.douyin` | 长视频 | `1.0.9` | `plugins/video-douyin.ycplugin` | 游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、作者主页、评论和弹幕。 |
 | 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.2.4` | `plugins/video-cinema.ycplugin` | 游客可搜片和使用公开线路。非会员登录后仅看剧 AI 线路使用该账号会话。会员权益不跨线路共享，插件会过滤标记为 VIP 的线路。支持影视筛选、每日放送、演员资料和线路优选。可复用网页会话或用已保存的本人账号自动登录。 |
 | 人人视频 | `com.yingchuan.video.renren` | 长视频 | `1.0.4` | `plugins/video-renren.ycplugin` | 游客可浏览剧集和网页端免费集。非会员登录后可同步收藏、历史和进度。会员只能看网页版对该账号开放的集数和画质，版权限制仍适用。支持扫码登录、多季选集、弹幕和评论。 |
 | 虎牙直播 | `com.yingchuan.video.huya` | 直播 | `1.0.3` | `plugins/video-huya.ycplugin` | 虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。 |

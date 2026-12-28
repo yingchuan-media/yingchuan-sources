@@ -370,3 +370,88 @@ test('AcFun handles QR expiry codes (100400002 / 10), timeout, rejection, and un
   const waiting = await timeoutApi.authQrPoll({token: s2.token, extra: s2.extra});
   assert.equal(waiting.status, 'waiting');
 });
+
+test('AcFun exposes full 73-category tree, paginates subchannels, merges channel DAY+WEEK, and plays bangumi', async () => {
+  const api = plugin(url => {
+    if (url.pathname === '/rest/pc-direct/rank/channel') {
+      const period = url.searchParams.get('rankPeriod');
+      const cid = url.searchParams.get('channelId');
+      if (cid === '1' && period === 'DAY') {
+        return {rankList: [{dougaId: '101', title: '日榜动画', coverUrl: image, userName: 'UP1', status: 2, contentType: 2, durationSec: 125}]};
+      }
+      if (cid === '1' && period === 'WEEK') {
+        return {rankList: [
+          {dougaId: '101', title: '日榜动画', coverUrl: image, userName: 'UP1', status: 2, contentType: 2, durationSec: 125},
+          {dougaId: '102', title: '周榜补齐动画', coverUrl: image, userName: 'UP2', status: 2, contentType: 2, durationSec: 3661},
+        ]};
+      }
+      return {rankList: [{dougaId: '999', title: '全站第一', coverUrl: image, userName: 'UP0', status: 2, contentType: 2}]};
+    }
+    if (url.pathname === '/v/list106/index.htm') {
+      assert.equal(url.searchParams.get('quickViewId'), 'listwrapper');
+      assert.equal(url.searchParams.get('ajaxpipe'), '1');
+      return JSON.stringify({
+        html: `<div class='list-wrapper' data-totalCount='4282'>
+          <div class='list-content-item'>
+            <a class='list-content-top' href='/v/ac49127488'><div class='list-content-data'><span class='viewCount'>681</span></div>
+            <img class='list-content-cover' src='https://imgs.aixifan.com/demo.jpg'/><span class='video-time'>02:19</span></a>
+            <h1 class='list-content-title'><a href='/v/ac49127488' title='动画综合精选'>动画综合精选</a></h1>
+            <a class='list-content-uplink' title='测试UP'>UP:测试UP</a>
+          </div>
+        </div>`,
+      });
+    }
+    if (url.pathname === '/bangumilist') {
+      assert.equal(url.searchParams.get('quickViewId'), 'bangumi-list');
+      return JSON.stringify({
+        html: `<div class="ac-mod-list" data-totalcount="122" data-pageSize="42"><ul class="ac-mod-ul">
+          <li class="ac-mod-li" data-aid="6147910">
+            <a href="https://www.acfun.cn/bangumi/aa6147910" title="大风歌"><img data-original="https://imgs.aixifan.com/dfg.jpg"/></a>
+            <a class="ac-mod-title" title="大风歌">大风歌</a>
+            <div class="ac-mod-info">全42集</div>
+          </li>
+        </ul></div>`,
+      });
+    }
+    if (url.pathname === '/bangumi/aa6147910') {
+      const bd = {bangumiTitle: '大风歌', introduction: '历史剧', coverImgHInfo: {thumbnailImageCdnUrl: 'https://tx-free-imgs.acfun.cn/dfg.jpg'}};
+      const bl = {items: [
+        {itemId: 2204184, videoId: 39342251, episodeName: '第1集', title: '01', needPay: false, paidForUser: true},
+        {itemId: 2204185, videoId: 39342252, episodeName: '第2集', title: 'VIP', needPay: true, paidForUser: false},
+      ]};
+      return 'window.pageInfo = window.bangumiData = ' + JSON.stringify(bd) + ';\nwindow.bangumiList = ' + JSON.stringify(bl) + ';\n';
+    }
+    if (url.pathname === '/bangumi/aa6147910_36188_2204184') {
+      const ks = JSON.stringify({adaptationSet: [{representation: [{qualityLabel: '1080P', url: 'https://ali-video.acfun.cn/dfg1.m3u8'}]}]});
+      return 'window.pageInfo = window.bangumiData = ' + JSON.stringify({currentVideoInfo: {id: 39342251, ksPlayJson: ks}}) + ';\n';
+    }
+    throw new Error('Unexpected URL: ' + url.href);
+  });
+
+  const home = await api.home();
+  assert.ok(home.categories.length >= 70);
+  assert.ok(home.categories.some(c => c.id === 'bangumi' && c.name === '番剧剧场'));
+  assert.ok(home.categories.some(c => c.id === 'sub:106' && c.group === '动画'));
+
+  const ch1 = await api.category({id: 'channel:1', page: 1});
+  assert.deepEqual(ch1.items.map(x => x.id), ['101', '102']);
+  assert.equal(ch1.items[0].duration, '2:05');
+  assert.equal(ch1.items[1].duration, '1:01:01');
+
+  const sub106 = await api.category({id: 'sub:106', page: 1});
+  assert.equal(sub106.items.length, 1);
+  assert.equal(sub106.items[0].id, '49127488');
+  assert.equal(sub106.items[0].duration, '02:19');
+  assert.equal(sub106.hasMore, true);
+
+  const bgList = await api.category({id: 'bangumi', page: 1});
+  assert.equal(bgList.items[0].id, 'aa6147910');
+  assert.equal(bgList.hasMore, true);
+
+  const bgDetail = await api.detail({id: 'aa6147910'});
+  assert.equal(bgDetail.title, '大风歌');
+  assert.deepEqual(bgDetail.lines[0].episodes.map(e => e.id), ['aa:6147910:2204184:39342251']);
+
+  const bgPlay = await api.play({id: 'aa6147910', episodeId: 'aa:6147910:2204184:39342251'});
+  assert.equal(bgPlay.streams[0].url, 'https://ali-video.acfun.cn/dfg1.m3u8');
+});

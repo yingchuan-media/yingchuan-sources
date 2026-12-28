@@ -16,8 +16,8 @@
       "manifest": "../plugins/video-acfun.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.2.0",
-      "description": "分区日榜、全站日榜、三日榜、周榜和视频搜索。支持扫码登录、分 P 弹幕、多清晰度线路、评论与楼中楼，以及按最新或最早浏览作者视频。"
+      "version": "1.3.0",
+      "description": "全站榜单、番剧剧场、10 大一级分区及 59 个细分二级子分区多页浏览与视频搜索。支持扫码登录、番剧播放、分 P 弹幕、多清晰度线路、评论与楼中楼，以及作者空间作品排序。"
     },
     {
       "id": "com.yingchuan.video.open163",
