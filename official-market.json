@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "95dd276553d751c49fdb1c806d2b282c9c50dbf2",
+  "sourceCommit": "67b8ae7764c7d49b641bd77109f061207f470425",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -3876,9 +3876,9 @@
       "id": "com.yingchuan.video.acfun",
       "name": "AcFun",
       "type": "video",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "adult": false,
-      "description": "分区日榜、全站日榜、三日榜、周榜和视频搜索。支持扫码登录、分 P 弹幕、多清晰度线路、评论与楼中楼，以及按最新或最早浏览作者视频。",
+      "description": "全站榜单、番剧剧场、10 大一级分区及 59 个细分二级子分区多页浏览与视频搜索。支持扫码登录、番剧播放、分 P 弹幕、多清晰度线路、评论与楼中楼，以及作者空间作品排序。",
       "minAppVersion": "1.6",
       "capabilities": [
         "home",
@@ -3906,8 +3906,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
       ],
-      "entryIntegrity": "sha256-EtRDtbhEasOyU30p6UHStJgHOSxZvrTzGlpAPUSGtE4=",
-      "packageSha256": "8c75dcf19fc527fb0d5de3fc5381be93ee69849e698934e9e8ac2541dd6b90ac"
+      "entryIntegrity": "sha256-gLbt4xuAVcQ0kDhpmXdeweFZga/mppnBmLeDSHpz7xM=",
+      "packageSha256": "7a397fd7aa5eb6bbf008e3ba936b0310526adcc03c552c42598cd9e33b3e8572"
     },
     {
       "id": "com.yingchuan.video.av01",
@@ -3938,9 +3938,9 @@
       "id": "com.yingchuan.video.bilibili",
       "name": "B站",
       "type": "video",
-      "version": "1.4.10",
+      "version": "1.4.11",
       "adult": false,
-      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、弹幕、评论和 DASH 双轨播放。",
+      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。",
       "minAppVersion": "1.0.18",
       "capabilities": [
         "home",
@@ -3975,8 +3975,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-lIIYE6ggOFClHrHoATxur+IJ1muGKeSaa4yqnJuaKyU=",
-      "packageSha256": "b15094e22b978e11ecc2cc05fb76185a75b897603d8cfffc5b338e0e85bdc529"
+      "entryIntegrity": "sha256-R0gz+rUpiqBs73ff7YqGQWxKVyps0AgY3gbHILoPg9U=",
+      "packageSha256": "d8afe68a3f6da04aa3e0db39ce838fe6df73cc879e4863645b443ed3f1fa4154"
     },
     {
       "id": "com.yingchuan.video.blender",
@@ -4157,9 +4157,9 @@
       "id": "com.yingchuan.video.douyin",
       "name": "抖音",
       "type": "video",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "adult": false,
-      "description": "游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、作者主页、评论和弹幕。",
+      "description": "游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、视频章节断点、作者主页、评论和弹幕。",
       "minAppVersion": "1.6.50",
       "capabilities": [
         "home",
@@ -4188,8 +4188,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-O34UssnvIkdhAbb3q/qMNbTim9SPRdVZGtH0U2FlP/o=",
-      "packageSha256": "54bba70774ba5c6dd9b1d576656861421852542cdec403ef2273ced59c445a11"
+      "entryIntegrity": "sha256-/c1Et9w/bGyburRlBowYGPTyu/8aRjgoN+tmZBOSilg=",
+      "packageSha256": "5bef7372fab07ccd029995b91f6e871117c25075f0af9aeb1351019cb945d337"
     },
     {
       "id": "com.yingchuan.video.douyu",
@@ -5017,9 +5017,9 @@
       "id": "com.yingchuan.video.youtube",
       "name": "YouTube",
       "type": "video",
-      "version": "1.0.13",
+      "version": "1.0.14",
       "adult": false,
-      "description": "游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持字幕、评论与 DASH/HLS 播放。",
+      "description": "游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持章节分段、字幕、评论与 DASH/HLS 播放。",
       "minAppVersion": "1.6.50",
       "capabilities": [
         "home",
@@ -5048,8 +5048,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-Kac7cLPgrZbhYezq361S36YZ1jCJbrlUowto0JBZbD4=",
-      "packageSha256": "6e7103f01db436ef4fe2dffb7342addc97168bb6b1b697add5ff5659ffe7d4eb"
+      "entryIntegrity": "sha256-KXyt3PjHJgdWo8A73+YYN+0rZVLjbt4gQstUp8ZWZXM=",
+      "packageSha256": "37b662942d597cf1485dcbe62cf06899b4153750aee783669bf0be05ff2d3ed9"
     }
   ]
 }
