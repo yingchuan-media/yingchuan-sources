@@ -48,6 +48,10 @@ test('Xinhua combines title and cover anchors and rejects unrelated media', asyn
   assert.equal(items.length, 1);
   assert.equal(items[0].title, '新闻标题');
   assert.equal(items[0].cover, 'https://www.news.cn/video/20250101/cover.jpg');
+  const detail=await api.detail({id});
+  assert.equal(detail.title,'新闻标题');
+  assert.match(detail.desc,/暂无公开/);
+  assert.deepEqual(detail.lines,[]);
   await assert.rejects(api.play({id, episodeId: id}), {code: 'E_NOT_FOUND'});
 });
 
@@ -107,6 +111,28 @@ test('MoboReels searches beyond the first listing and excludes related links', a
   await assert.rejects(api.search({keyword:'..'}), {code:'E_PARSE'});
 });
 
+test('CCC keeps the original case, short IDs and encoded spaces through pagination and playback', async () => {
+  const ids = ['98C007E2-A3B2-44FD-ADF5-D21224DE0988','import-0123456789abcdef01',
+    '0123456789abcdef',' sample','sample ',...Array.from({length:24}, (_,i) => 'talk_' + i)];
+  const api = plugin('video-ccctalks', u => {
+    if (u.pathname === '/public/conferences/demo') {
+      return JSON.stringify({events:[...ids,'../foreign','a%2Fb'].map(guid => ({guid,title:'talk'}))});
+    }
+    assert.ok(u.pathname.startsWith('/public/events/'));
+    const guid = decodeURIComponent(u.pathname.split('/').at(-1));
+    assert.ok(ids.includes(guid));
+    return JSON.stringify({guid,title:'talk',recordings:[{mime_type:'video/mp4',
+      recording_url:'https://cdn.media.ccc.de/demo.mp4'}]});
+  });
+  const first = await api.category({id:'demo'});
+  const second = await api.category({id:'demo',page:2,seenIds:first.items.map(r => r.id)});
+  assert.ok(first.hasMore && !second.hasMore);
+  const keys = [...first.items,...second.items].map(r => r.id);
+  assert.deepEqual(keys,ids.map(encodeURIComponent));
+  for (const id of keys) assert.equal((await api.play({id,episodeId:id})).streams.length,1);
+  for (const id of ['%2Fetc','a%252Fb','..','%20']) await assert.rejects(api.detail({id}),{code:'E_PARSE'});
+});
+
 test('Tadu rejects foreign and locked chapters before reading content', async () => {
   const api = plugin('novel-tadu', u => {
     if (u.pathname === '/book/12') return '<title>示例</title><a href="/book/12/31/">第一章</a>';
@@ -164,7 +190,7 @@ test('reading feeds isolate identical article ids and reject entity declarations
 });
 
 test('tool recipes use required inputs and fixed query hosts', () => {
-  for (const [key, domain, count] of [['moedict','www.moedict.tw',1], ['freetogame','www.freetogame.com',2]]) {
+  for (const [key, domain, count] of [['moedict','www.moedict.tw',1], ['freetogame','www.freetogame.com',5]]) {
     const {tools} = plugin('tool-' + key).catalog();
     assert.equal(tools.length, count);
     for (const {recipe} of tools) {
@@ -236,6 +262,21 @@ test('iPanda merges tracked room links with extra camera entries and keeps their
   assert.equal((await api.detail(items[0])).cover,'https://p1.img.cctvpic.com/11.jpg');
 });
 
+test('Xinhua separates written health reports and uses the matching video poster', async () => {
+  const id = '20250101/' + 'a'.repeat(32);
+  const story = '20250101/' + 'b'.repeat(32);
+  const img = 'https://vodpub6.v.news.cn/image/poster.jpg';
+  const catalog = '<div class="accordion1"><h3><a href="/video/' + story + '/c.html">图文</a></h3></div>' +
+    '<div class="part3_list"><a href="/video/' + id + '/c.html">节目</a></div>';
+  const video = '<title>节目-新华网</title><span class="pageVideo" poster="' + img +
+    '" video_src="https://vodpub6.v.news.cn/clip.mp4"></span>';
+  const api = plugin('video-xinhua', u => u.pathname.endsWith('index.htm') ? catalog : video);
+  const {items} = await api.category({id: 'x3'});
+  assert.deepEqual(items.map(v => v.id), [id]);
+  assert.equal((await api.detail({id})).cover, img);
+  const other = plugin('video-xinhua', () => video.replace(img, 'https://example.org/unrelated.jpg'));
+  assert.ok(!(await other.detail({id})).cover);
+});
 
 test('Chinese Classic uses the canonical front page and follows both pager formats', async () => {
   const api = plugin('novel-chineseclassic', u => {
@@ -314,6 +355,72 @@ test('RTHK uses the episode name when the page title ends with a date', async ()
   assert.equal(d.title, '節目');
 });
 
+test('Syosetu pages past chapter 5000 and validates a chapter against its own page', async () => {
+  const requested = [];
+  const api = plugin('novel-syosetu', u => {
+    requested.push(u.pathname+u.search);
+    if (u.pathname === '/n1234ab/5001/') return '<div class="p-novel__body"><p>正文</p></div>';
+    const page = Number(u.searchParams.get('p')||1);
+    const id = (page-1)*100+1;
+    return '<title>連載</title><a href="/n1234ab/' + id + '/" class="p-eplist__subtitle">本章</a>' +
+      '<a href="/n1234ab/99/">其他链接</a>' +
+      (page===1?'<a href="/n1234ab/?p=51">最後へ</a>':'');
+  });
+  assert.equal((await api.detail({id:'n1234ab'})).chapterCount,5001);
+  assert.deepEqual(requested,['/n1234ab/','/n1234ab/?p=51']);
+  const last = await api.chapters({id:'n1234ab',page:51});
+  assert.equal(last.hasMore,false);
+  assert.equal(last.chapters[0].id,'5001');
+  const content = await api.content({bookId:'n1234ab',chapterId:'5001'});
+  assert.equal(content.paragraphs[0].text,'正文');
+  await assert.rejects(api.content({bookId:'n1234ab',chapterId:'5002'}),{code:'E_NOT_FOUND'});
+  await assert.rejects(api.chapters({id:'n1234ab',page:0}),{code:'E_PARSE'});
+  await assert.rejects(api.content({bookId:'n1234ab',chapterId:'../'}),{code:'E_PARSE'});
+});
+
+test('Girl Genius follows the older link past an empty comic slot and keeps the next page', async () => {
+  const dates = ['20240214','20240211','20240209','20240207'];
+  const api = plugin('comic-girlgenius', u => {
+    const date = u.searchParams.get('date');
+    if(!date)return '<option value="20240214">Archive</option>';
+    const next = dates[dates.indexOf(date)+1];
+    const older = next ? '<a href="comic.php?date='+next+'" title="The Previous Comic"></a>' : '';
+    return older+(date==='20240211' ? '<IMG ALT="Comic"</div>' :
+      '<img src="https://www.girlgeniusonline.com/ggmain/strips/ggmain'+date+'.jpg">');
+  }, new Map());
+  for(const [index,id] of ['20240214','20240209','20240207'].entries()){
+    const page=await api.category({id:'serial',page:index+1});
+    assert.equal(page.items[0].cover,'https://www.girlgeniusonline.com/ggmain/strips/ggmain'+id+'.jpg');
+    assert.equal(page.items[0].id,id);
+    assert.equal(page.hasMore,index<2);
+  }
+});
+
+test('Xinhua skips poster-only posts without suppressing articles with video or missing summaries', async () => {
+  const img = '<p><img src="/poster.jpg" /></p>';
+  const rows = [img+'<p>&nbsp;</p>',img+'<video></video>',undefined].map((content,n)=>({
+    content,title:'条目'+n,publishUrl:'/video/20250101/'+String(n).repeat(32)+'/c.html'
+  }));
+  const api=plugin('video-xinhua',()=>JSON.stringify(rows));
+  const result=await api.category({id:'m5'});
+  assert.deepEqual(result.items.map(v=>v.title),['条目1','条目2']);
+});
+
+test('Xinhua handles legacy player paths only on the official archive host', async () => {
+  const id = 'www.xinhuanet.com:video/2018-01/01/c_1234567.htm';
+  const path = 'AA/BB/'+'a'.repeat(40)+'.mp4';
+  const make = file => plugin('video-xinhua', u => {
+    if(u.hostname==='www.xinhuanet.com')
+      return '<iframe src=" //vod.xinhuanet.com/v/vod_adv34.html?vid=123"></iframe>';
+    assert.equal(u.href,'https://vod.xinhuanet.com/getPathByVid/123.js');
+    return JSON.stringify(JSON.stringify({path:file}));
+  });
+  const play = api => api.play({id,episodeId:id});
+  assert.equal((await play(make(path))).streams[0].url,'https://oldvod2.v.news.cn/'+path);
+  await assert.rejects(play(make('../'+path)), {code:'E_NOT_FOUND'});
+  await assert.rejects(play(make('https://example.org/'+path)), {code:'E_NOT_FOUND'});
+});
+
 test('RTHK handles malformed quotes in metadata and distinguishes unsupported streams', async () => {
   const api = plugin('video-rthk', () =>
     '<a href="/tv/dtt31/programme/example/episode/12"><img alt="Design "Ah!" Exhibition"><h2>Design "Ah!" Exhibition</h2></a>' +
@@ -326,6 +433,16 @@ test('RTHK handles malformed quotes in metadata and distinguishes unsupported st
   assert.equal(d.title,'Design "Ah!" Exhibition');
   assert.match(d.desc,/不支持/);
   assert.deepEqual(d.lines,[]);
+});
+
+test('Girl Genius excludes a confirmed dead scene but preserves corrected dates', async () => {
+  const api = plugin('comic-girlgenius', u => u.pathname.endsWith('books.php') ? '<html></html>' :
+    '<option value="20091027">Ad Interrupt</option>' +
+    '<option value="20250412">Get Outta Town, You</option>' +
+    '<option value="20250411">Get Outta Town, You</option>' +
+    '<option value="20250414">Next</option>');
+  const {items}=await api.home();
+  assert.deepEqual(items.map(r=>r.id),['20250414','20250411']);
 });
 
 test('Penny Arcade follows the annual archive in order and stops before the next year', async () => {
@@ -369,53 +486,10 @@ test('Penny Arcade holds the rotating archive selection across page calls', asyn
   assert.equal(next.hasMore,false);
 });
 
-test('Girl Genius follows the older link past an empty comic slot and keeps the next page', async () => {
-  const dates = ['20240214','20240211','20240209','20240207'];
-  const api = plugin('comic-girlgenius', u => {
-    const date = u.searchParams.get('date');
-    if(!date)return '<option value="20240214">Archive</option>';
-    const next = dates[dates.indexOf(date)+1];
-    const older = next ? '<a href="comic.php?date='+next+'" title="The Previous Comic"></a>' : '';
-    return older+(date==='20240211' ? '<IMG ALT="Comic"</div>' :
-      '<img src="https://www.girlgeniusonline.com/ggmain/strips/ggmain'+date+'.jpg">');
-  }, new Map());
-  for(const [index,id] of ['20240214','20240209','20240207'].entries()){
-    const page=await api.category({id:'serial',page:index+1});
-    assert.equal(page.items[0].cover,'https://www.girlgeniusonline.com/ggmain/strips/ggmain'+id+'.jpg');
-    assert.equal(page.items[0].id,id);
-    assert.equal(page.hasMore,index<2);
-  }
-});
-
-test('Girl Genius excludes a confirmed dead scene but preserves corrected dates', async () => {
-  const api = plugin('comic-girlgenius', u => u.pathname.endsWith('books.php') ? '<html></html>' :
-    '<option value="20091027">Ad Interrupt</option>' +
-    '<option value="20250412">Get Outta Town, You</option>' +
-    '<option value="20250411">Get Outta Town, You</option>' +
-    '<option value="20250414">Next</option>');
-  const {items}=await api.home();
-  assert.deepEqual(items.map(r=>r.id),['20250414','20250411']);
-});
-
-test('Syosetu pages past chapter 5000 and validates a chapter against its own page', async () => {
-  const requested = [];
-  const api = plugin('novel-syosetu', u => {
-    requested.push(u.pathname+u.search);
-    if (u.pathname === '/n1234ab/5001/') return '<div class="p-novel__body"><p>正文</p></div>';
-    const page = Number(u.searchParams.get('p')||1);
-    const id = (page-1)*100+1;
-    return '<title>連載</title><a href="/n1234ab/' + id + '/" class="p-eplist__subtitle">本章</a>' +
-      '<a href="/n1234ab/99/">其他链接</a>' +
-      (page===1?'<a href="/n1234ab/?p=51">最後へ</a>':'');
-  });
-  assert.equal((await api.detail({id:'n1234ab'})).chapterCount,5001);
-  assert.deepEqual(requested,['/n1234ab/','/n1234ab/?p=51']);
-  const last = await api.chapters({id:'n1234ab',page:51});
-  assert.equal(last.hasMore,false);
-  assert.equal(last.chapters[0].id,'5001');
-  const content = await api.content({bookId:'n1234ab',chapterId:'5001'});
-  assert.equal(content.paragraphs[0].text,'正文');
-  await assert.rejects(api.content({bookId:'n1234ab',chapterId:'5002'}),{code:'E_NOT_FOUND'});
-  await assert.rejects(api.chapters({id:'n1234ab',page:0}),{code:'E_PARSE'});
-  await assert.rejects(api.content({bookId:'n1234ab',chapterId:'../'}),{code:'E_PARSE'});
+test('Kakuyomu keeps ranked works with blank titles and uses visible link text', async () => {
+  const api=plugin('novel-kakuyomu', () =>
+    '<li class="Rankings_item__1"><h3><a title=" " href="/works/123">　</a></h3></li>' +
+    '<li class="Rankings_item__2"><h3><a title="　" href="/works/456">Visible</a></h3></li>');
+  const {items}=await api.category({id:'all',page:1});
+  assert.deepEqual(items.map(i=>[i.id,i.title]),[['123','未命名作品 · 123'],['456','Visible']]);
 });

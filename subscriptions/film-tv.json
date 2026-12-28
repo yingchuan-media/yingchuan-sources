@@ -88,8 +88,8 @@
       "manifest": "../plugins/video-xinhua.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "浏览新华网视频栏目，按标题检索当前目录，播放公开新闻视频。"
+      "version": "1.0.1",
+      "description": "浏览新华视频、健康解码、逐梦苍穹、国家相册等栏目和公开专题，检索首页标题。仅播放原站公开提供的视频。"
     },
     {
       "id": "com.yingchuan.video.rthk",
@@ -115,8 +115,8 @@
       "manifest": "../plugins/video-ccctalks.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "按会议浏览 media.ccc.de 公开录像，首页检索最近一届收录的大会。仅列含公开视频的演讲。"
+      "version": "1.0.1",
+      "description": "按会议浏览 media.ccc.de 的公开演讲目录，支持旧版演讲编号。搜索最近一届会议，播放有公开 MP4 录像的场次。"
     },
     {
       "id": "com.yingchuan.live.abcnews",

@@ -133,8 +133,8 @@
       "manifest": "../plugins/novel-melolo.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "按分类浏览英文小说，搜索首页作品，仅收录网页列出的公开章节。应用专享内容不提供。"
+      "version": "1.0.1",
+      "description": "按全部小说和题材浏览英文书库，按原站页码翻页，检索推荐书名。仅阅读公开网页章节。"
     },
     {
       "id": "com.yingchuan.novel.kakuyomu",
@@ -142,8 +142,8 @@
       "manifest": "../plugins/novel-kakuyomu.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "按周榜和题材浏览日文长篇小说，检索综合榜首页，阅读作品目录公开列出的章节。"
+      "version": "1.0.1",
+      "description": "分长篇、短篇和全部篇幅浏览各题材的日、周、月、年及累计榜，搜索综合长篇周榜首页，阅读公开章节。"
     },
     {
       "id": "com.yingchuan.novel.syosetu",
@@ -160,8 +160,8 @@
       "manifest": "../plugins/novel-tadu.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.0",
-      "description": "首页及男女频榜单，搜索首页书名。仅阅读站点明确允许游客访问的正文，未接入付费解锁。"
+      "version": "1.0.1",
+      "description": "浏览男女频推荐、榜单和书库题材、状态、字数及排序。搜索男频首页书名，只读取明确允许游客访问的正文。"
     },
     {
       "id": "com.yingchuan.novel.grimm",

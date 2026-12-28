@@ -78,9 +78,42 @@ test('RSS excludes body illustrations and unapproved thumbnail hosts', async () 
   }
 });
 
+test('FreeToGame binds thumbnails on lists and details, and exposes API filters', () => {
+  const {tools} = bundle('tool-freetogame').api.catalog();
+  for (const id of ['games','category','filter','game']) {
+    const {recipe} = tools.find(tool => tool.id === id);
+    const card = recipe.output.components.find(row => row.path === '$');
+    assert.ok(card.components.some(c => c.component === 'image' && c.bind.src === '$.thumbnail'));
+    assert.ok(card.components.some(c => c.component === 'link' && c.bind.url === '$.freetogame_profile_url'));
+    assert.deepEqual(recipe.inputs.map(i => i.id).sort(),
+      [...recipe.request.url.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort());
+  }
+  const categories = tools.find(t => t.id === 'category').recipe.inputs[0];
+  assert.equal(categories.type, 'select');
+  assert.equal(new Set(categories.options).size, categories.options.length);
+  for (const k of ['mmorpg','third-person','pvp','mmorts']) assert.ok(categories.options.includes(k));
+});
+
 test('Moedict nests all definitions and examples under the corresponding reading', () => {
   const [word] = bundle('tool-moedict').api.catalog().tools;
   const readings = word.recipe.output.components.find(c => c.path === '$.heteronyms');
   const defs = readings.components.find(c => c.path === '$.definitions');
   for (const path of ['$.def','$.example','$.quote']) assert.ok(defs.components.some(c => c.path === path));
+});
+
+test('FreeToGame supports profile lookups independently of the numeric detail endpoint', () => {
+  const {tools} = bundle('tool-freetogame').api.catalog();
+  const profile = tools.find(t => t.id === 'profile').recipe;
+  assert.equal(profile.request.url, 'https://www.freetogame.com/{slug}');
+  assert.equal(profile.request.responseType, 'text');
+  assert.equal(profile.extract.type, 'css');
+  assert.ok(profile.extract.each);
+  assert.deepEqual(profile.output.components.map(c => c.path), ['$.[0]', '$.[1]']);
+  assert.equal(profile.inputs[0].id, 'slug');
+  for (const id of ['games', 'category', 'filter']) {
+    const fields = tools.find(t => t.id === id).recipe.output.components[0].components;
+    for (const name of ['publisher', 'developer', 'release_date', 'freetogame_profile_url']) {
+      assert.ok(fields.some(c => c.bind?.text === '$.' + name));
+    }
+  }
 });
