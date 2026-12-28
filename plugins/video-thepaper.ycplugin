@@ -1,0 +1,46 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.video.thepaper",
+    "name": "澎湃新闻",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "澎湃新闻视频推荐、锋线视频、时政湃和 World湃公开点播。搜索仅匹配三个栏目最新一页的标题。",
+    "type": "video",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.thepaper.cn"
+      ],
+      "media": [
+        "imgpai.thepaper.cn",
+        "image.thepaper.cn",
+        "img.thepaper.cn",
+        "cloudvideo.thepaper.cn"
+      ],
+      "storage": true
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-0sTYt28x1g+GPPqC+hQdqFPcckyCmjsebYvQIcKpxX4="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-thepaper.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "const root = 'https://www.thepaper.cn';\nconst channel = '26916';\nconst categories = [\n  {id:channel, name:'视频推荐', isHome:true},\n  {id:'26913', name:'锋线视频'},\n  {id:'142516', name:'时政湃'},\n  {id:'27260', name:'World湃'}\n];\n\nfunction check(value, message='澎湃新闻页面格式有变', code='E_PARSE') {\n  if (!value) throw host.error(code, message);\n  return value;\n}\n\nasync function read(path) {\n  const r = await host.http.get(root + path);\n  check(r.status === 200, '澎湃新闻请求失败 ' + r.status, 'E_HTTP');\n  const json = r.body.match(/<script\\b[^>]*\\bid=[\"']__NEXT_DATA__[\"'][^>]*>([\\s\\S]*?)<\\/script>/i)?.[1];\n  let data;\n  try { data = JSON.parse(json); } catch (_) {}\n  return check(data?.props?.pageProps);\n}\n\nfunction publicVideo(v) {\n  return v && !v.paywalled && !v.hideVideoFlag && v.videos && !v.videos.outLink;\n}\n\nfunction mp4(url) {\n  return typeof url === 'string' && /^https:\\/\\/cloudvideo\\.thepaper\\.cn\\/[^?#\\s\\\\]+\\.mp4(?:\\?[^#\\s\\\\]*)?$/i.test(url);\n}\n\nfunction cover(v) {\n  return [v.pic, v.smallPic, v.sharePic, v.videos.coverUrl, v.videos.coverUrlFirstFrame]\n    .find(url => /^https:\\/\\/(?:imgpai|image|img)\\.thepaper\\.cn\\/[^\\s\\\\]+$/i.test(url) && !url.includes('default_video_cover'));\n}\n\nfunction streams(v) {\n  const info = v.videos;\n  const list = Array.isArray(info.playInfos) ? info.playInfos : [];\n  const urls = new Set();\n  const result = [];\n  function add(url, name) {\n    if (!mp4(url) || urls.has(url)) return;\n    urls.add(url);\n    result.push({name, url, format:'mp4', headers:{Referer:root + '/newsDetail_forward_' + v.contId}});\n  }\n  for (const [key, name] of [['hd','高清'], ['sd','标清'], ['ld','流畅']]) {\n    if (key === 'hd') add(info.hdurl, name);\n    for (const item of list) if (item?.quality === key && !item.outLink) add(item.url, name);\n  }\n  add(info.url, '原视频');\n  return result;\n}\n\nfunction cards(rows) {\n  const items = [], seen = new Set();\n  for (const v of rows) {\n    if (!publicVideo(v) || !v.name || !/^\\d+$/.test(v.contId) || !streams(v).length) continue;\n    const id = String(v.contId);\n    if (seen.has(id)) continue;\n    seen.add(id);\n    items.push({id, title:v.name, cover:cover(v), orientation:'landscape',\n      badges:[v.nodeInfo?.name, v.videos.duration].filter(Boolean)});\n  }\n  return items;\n}\n\nasync function readPage(id, time) {\n  const aggregate = id === channel;\n  const path = (aggregate ? '/channel_' : '/list_') + id;\n  const props = await read(path + (time ? '?startTime=' + time : ''));\n  const data = check(aggregate ? props.data?.data : props.data);\n  check(Array.isArray(data.list) && String(data.nodeInfo?.nodeId) === id);\n  const top = aggregate && !time ? props.topData?.data?.recommendImg : null;\n  const items = cards(Array.isArray(top) ? top.concat(data.list) : data.list);\n  const next = String(data.startTime || '');\n  return {items, next:data.hasNext && /^\\d{13}$/.test(next) && (!time || next < time) ? next : ''};\n}\n\n// Home, category and searches often request the same four first pages.\n// Cache only public cards and the cursor, never media URLs or per-call exclusions.\nasync function fetchPage(id, time, seen) {\n  const key = 'first-' + id;\n  const cached = !time && host.storage?.get(key);\n  const age = Date.now() - cached?.updated;\n  const fresh = age >= 0 && age < 120000 && Array.isArray(cached?.items);\n  const page = fresh ? cached : await readPage(id, time);\n  if (!time && !fresh && page.items.length) {\n    try { host.storage?.set(key, {...page, updated:Date.now()}); }\n    catch (e) { if (e.code !== 'E_STORAGE_FULL') throw e; }\n  }\n  return {items:page.items.filter(v => !seen.has(v.id) && seen.add(v.id)), next:page.next};\n}\n\nasync function category({id=channel, page=1, cursor, seenIds=[]}={}) {\n  check(categories.some(c => c.id === id) && Number.isSafeInteger(page) && page > 0);\n  const seen = new Set(page > 1 ? seenIds : []);\n  let time = '';\n  if (page > 1 && cursor) {\n    const parts = String(cursor).split(':');\n    check(parts.length === 3 && parts[0] === id && parts[1] === String(page) && /^\\d{13}$/.test(parts[2]));\n    time = parts[2];\n  } else if (page > 1) {\n    // Older callers only send a page number. Bound the number of replayed requests.\n    check(page <= 8, '请从上一页继续加载', 'E_PARSE');\n    for (let n=1; n<page; ++n) {\n      time = (await fetchPage(id, time, seen)).next;\n      if (!time) return {items:[], page, hasMore:false};\n    }\n  }\n  const result = await fetchPage(id, time, seen);\n  const hasMore = !!result.next;\n  return {items:result.items, page, hasMore,\n    ...(hasMore ? {nextCursor:id + ':' + (page+1) + ':' + result.next} : {})};\n}\n\nasync function resolve(id) {\n  check(/^\\d{1,16}$/.test(id));\n  const v = (await read('/newsDetail_forward_' + id)).detailData?.contentDetail;\n  check(publicVideo(v) && String(v.contId) === id && v.name, '未找到该公开视频', 'E_NOT_FOUND');\n  const media = streams(v);\n  check(media.length, '该视频暂无公开播放地址', 'E_NOT_FOUND');\n  return {v, media};\n}\n\nexport default {\n  async home() {\n    return {categories, ...await category()};\n  },\n  category,\n  async search({keyword='', page=1}) {\n    const key = keyword.trim().toLowerCase();\n    const items = [], seen = new Set();\n    if (key && page === 1) {\n      for (const c of categories.slice(1)) {\n        const batch = await fetchPage(c.id, '', seen);\n        items.push(...batch.items.filter(i => i.title.toLowerCase().includes(key)));\n      }\n    }\n    return {items, page, hasMore:false};\n  },\n  async detail({id}) {\n    const {v} = await resolve(id);\n    return {title:v.name, cover:cover(v), desc:[v.summary, v.author, v.pubTime].filter(Boolean).join('\\n'),\n      lines:[{name:'澎湃新闻', episodes:[{id, name:v.name}]}]};\n  },\n  async play({id, episodeId}) {\n    check(id === episodeId);\n    return {streams:(await resolve(id)).media};\n  }\n};\n"
+  }
+}

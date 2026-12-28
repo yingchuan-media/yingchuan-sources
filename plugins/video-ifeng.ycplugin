@@ -1,0 +1,45 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.video.ifeng",
+    "name": "凤凰新闻",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "凤凰视频分类与凤凰卫视频道，支持检索两个首页的视频标题。",
+    "type": "video",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "v.ifeng.com",
+        "phtv.ifeng.com",
+        "shankapi.ifeng.com"
+      ],
+      "media": [
+        "*.ifengimg.com",
+        "video19.ifeng.com"
+      ]
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-KIjYEdbkm/JjwnL6N3jZoTmAznzrJdd52BH1IBtPCs8="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ifeng.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "const video = 'https://v.ifeng.com/';\r\nconst tv = 'https://phtv.ifeng.com/';\r\nconst api = 'https://shankapi.ifeng.com/';\r\nconst size = 24;\r\nfunction check(value, message = '凤凰网返回格式异常', code = 'E_PARSE') {\r\n  if (!value) throw host.error(code, message);\r\n  return value;\r\n}\r\nasync function get(url, referer) {\r\n  const r = await host.http.get(url, {headers:{Referer:referer}});\r\n  check(r.status === 200, '凤凰网请求失败 ' + r.status, 'E_HTTP');\r\n  return check(r.body);\r\n}\r\nfunction parse(text) {\r\n  try { return JSON.parse(text); }\r\n  catch (_) { throw host.error('E_PARSE', '凤凰网数据解析失败'); }\r\n}\r\nasync function index(root) {\r\n  const html = await get(root, root);\r\n  return parse(check(html.match(/\\bvar\\s+allData\\s*=\\s*(\\{[^\\r\\n]*\\})\\s*;/)?.[1]));\r\n}\r\nfunction clean(value) {\r\n  return String(value || '').replace(/&(amp|lt|gt|quot|#34|#39|nbsp);/g,\r\n    (_, k) => ({amp:'&', lt:'<', gt:'>', quot:'\"', '#34':'\"', '#39':\"'\", nbsp:' '})[k]).trim();\r\n}\r\nfunction picture(value) {\r\n  const url = clean(value).replace(/^(?:http:)?\\/\\//,'https://');\r\n  // The resized thumbnail wrapper can reject HEAD. Prefer the original poster also used by og:image.\r\n  const original = url.replace(/^https:\\/\\/d\\.ifengimg\\.com\\/w\\d+_h\\d+_q\\d+\\/(x0\\.ifengimg\\.com\\/)/,'https://$1');\r\n  if (/^https:\\/\\/[\\w-]+\\.ifengimg\\.com\\/[^<>\"\\s]+$/i.test(original)) return original;\r\n}\r\nfunction cards(rows, seenIds = []) {\r\n  const seen = new Set(seenIds);\r\n  const items = [];\r\n  for (const v of rows) {\r\n    if (v.type && !['video','miniVideo'].includes(v.type)) continue;\r\n    const id = v.base62Id || v.url?.match(/^https?:\\/\\/[\\w-]+\\.ifeng\\.com\\/c\\/([A-Za-z0-9]+)(?:[?#]|$)/)?.[1];\r\n    const title = clean(v.title);\r\n    if (!id || !/^[A-Za-z0-9]{6,20}$/.test(id) || !title || seen.has(id)) continue;\r\n    seen.add(id);\r\n    const cover = picture(v.posterUrl) || picture(v.thumbnail) || picture(v.thumbnails?.image?.[0]?.url);\r\n    items.push({id,title,cover,orientation:'landscape'});\r\n  }\r\n  return items;\r\n}\r\nfunction featured(d) {\r\n  return Object.entries(d).flatMap(([k,v]) => {\r\n    if (k === 'slideData') return v.filter(x => x.url?.includes('//v.ifeng.com/c/') || x.guid);\r\n    return Array.isArray(v) && /^(brandsRec|hotTopics|feed|.+Videos|.+Rec)$/.test(k) ? v : [];\r\n  });\r\n}\r\nfunction broadcast(d) {\r\n  return Object.entries(d).flatMap(([k,v]) => {\r\n    if (/^jinpaijiemuContentVideo\\d+$/.test(k)) return v.data || [];\r\n    return Array.isArray(v) && /^(newsList|slideData|.+Content\\d*)$/.test(k) ? v : [];\r\n  });\r\n}\r\nfunction categories(v, t) {\r\n  check(Array.isArray(v.navData) && Array.isArray(t.subNav));\r\n  const list = [{id:'all',name:'凤凰视频'},{id:'tv',name:'凤凰卫视'}];\r\n  for (const item of v.navData.flatMap(x => x.children || [x])) {\r\n    const id = item.url?.match(/\\/shanklist\\/v\\/(27-(?:\\d+-)+)$/)?.[1];\r\n    if (id) list.push({id,name:item.title,group:'凤凰视频'});\r\n  }\r\n  for (const item of t.subNav) {\r\n    if (/^\\d+$/.test(item.dynamicid)) list.push({id:'tv-'+item.dynamicid,name:item.title,group:'凤凰卫视'});\r\n  }\r\n  return list;\r\n}\r\nfunction slice(items, page) {\r\n  const end = page * size;\r\n  return {items:items.slice(end-size,end),page,hasMore:end < items.length};\r\n}\r\nfunction validate(page) {\r\n  check(Number.isSafeInteger(page) && page > 0 && page < 10000);\r\n}\r\nasync function category({id='all',page=1,seenIds=[]}={}) {\r\n  validate(page);\r\n  if (id === 'all') return slice(cards(featured(await index(video))), page);\r\n  if (id === 'tv') return slice(cards(broadcast(await index(tv))), page);\r\n  const channel = /^tv-(\\d{1,12})$/.exec(id);\r\n  let data, hasMore;\r\n  if (channel) {\r\n    const res = parse(await get(api+'season/phtv/channel/getChannelLIst/'+channel[1]+'/'+page, tv));\r\n    data = check(res.code === 0 && res.data?.code === 1 && res.data);\r\n    hasMore = data.toIndex < data.total;\r\n  } else {\r\n    check(/^27-(?:\\d{1,8}-){1,4}$/.test(id));\r\n    const text = await get(api+'api/getVideoStream/'+page+'/'+size+'/'+id+'/1/getVideoStream',video);\r\n    const res = parse(check(text.match(/^\\s*getVideoStream\\(([\\s\\S]*)\\);?\\s*$/)?.[1]));\r\n    data = check(res.code === 0 && res.data);\r\n    // getVideoStream reports 100000 even on empty lists.\r\n    hasMore = data.data?.length === size;\r\n  }\r\n  check(Array.isArray(data.data));\r\n  const items = cards(data.data, page > 1 ? seenIds : []);\r\n  return {items,page,hasMore:hasMore && items.length > 0};\r\n}\r\nasync function resolve(id) {\r\n  check(/^[A-Za-z0-9]{6,20}$/.test(id));\r\n  const page = video+'c/'+id;\r\n  const html = await get(page, video);\r\n  const meta = {};\r\n  for (const [tag] of html.matchAll(/<meta\\b[^>]+>/gi)) {\r\n    const key = tag.match(/\\sproperty=[\"']og:(\\w+)[\"']/i)?.[1];\r\n    if (key) meta[key] = clean(tag.match(/\\scontent=([\"'])(.*?)\\1/i)?.[2]);\r\n  }\r\n  const url = meta.video?.replace(/^http:/,'https:');\r\n  check(/^https:\\/\\/video19\\.ifeng\\.com\\/[^<>\"\\s]+\\.mp4(?:\\?[^<>\"\\s]*)?$/i.test(url || ''),'本条暂无公开播放地址','E_NOT_FOUND');\r\n  return {page,url,title:check(meta.title),cover:picture(meta.image),description:meta.description};\r\n}\r\nexport default {\r\n  async home() {\r\n    const v = await index(video), t = await index(tv);\r\n    const items = cards(featured(v));\r\n    check(items.length, '凤凰视频首页未找到公开视频');\r\n    return {categories:categories(v,t), ...slice(items,1)};\r\n  },\r\n  category,\r\n  async search({keyword='',page=1}) {\r\n    validate(page);\r\n    const q = keyword.trim().toLowerCase();\r\n    const rows = [...featured(await index(video)), ...broadcast(await index(tv))];\r\n    return slice(cards(rows).filter(x => x.title.toLowerCase().includes(q)),page);\r\n  },\r\n  async detail({id}) {\r\n    const {title,cover,description} = await resolve(id);\r\n    return {title,cover,desc:description,lines:[{name:'凤凰网',episodes:[{id,name:title}]}]};\r\n  },\r\n  async play({id,episodeId}) {\r\n    check(id === episodeId);\r\n    const {page,url} = await resolve(id);\r\n    return {streams:[{url,format:'mp4',headers:{Referer:page}}]};\r\n  }\r\n};\n"
+  }
+}

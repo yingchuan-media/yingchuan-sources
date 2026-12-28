@@ -126,6 +126,15 @@
       "adult": false,
       "version": "1.0.0",
       "description": "按归档日期倒序，检索英文标题。收录有正文图的条目，保留多图顺序，排除纯视频和交互页。"
+    },
+    {
+      "id": "com.yingchuan.comic.smartedu",
+      "name": "国家智慧教育教材",
+      "manifest": "../plugins/comic-smartedu.ycplugin",
+      "type": "comic",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "支持国家中小学智慧教育平台网页登录。插件不区分会员和非会员，游客和登录用户均可按学段、年级、学科、版别和册次检索教材，阅读公开图片预览。完整 PDF 请在原站阅读。"
     }
   ],
   "cms": []

@@ -171,6 +171,42 @@
       "adult": false,
       "version": "1.0.0",
       "description": "荐片 H5 首页、Netflix、电影、电视剧、短剧、动漫、综艺、纪录片和周榜。在筛选中选择片库或频道栏目，支持专题与分页搜索。游客可用，仅提供支持的公开线路，会员及付费内容不提供。"
+    },
+    {
+      "id": "com.yingchuan.video.ted",
+      "name": "TED",
+      "manifest": "../plugins/video-ted.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "按发布日期浏览 TED 精选演讲，按标题或英文网址中的讲者名搜索。仅播放详情页提供公开 HLS 的演讲。"
+    },
+    {
+      "id": "com.yingchuan.video.ifeng",
+      "name": "凤凰新闻",
+      "manifest": "../plugins/video-ifeng.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "凤凰视频分类与凤凰卫视频道，支持检索两个首页的视频标题。"
+    },
+    {
+      "id": "com.yingchuan.video.thepaper",
+      "name": "澎湃新闻",
+      "manifest": "../plugins/video-thepaper.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "澎湃新闻视频推荐、锋线视频、时政湃和 World湃公开点播。搜索仅匹配三个栏目最新一页的标题。"
+    },
+    {
+      "id": "com.yingchuan.video.smartedu",
+      "name": "国家智慧教育课程",
+      "manifest": "../plugins/video-smartedu.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "游客可检索分册、查看课时和播放公开课程。支持国家中小学智慧教育平台网页登录。插件不区分会员和非会员，登录后按账号授权请求播放清单。需专用播放器的课时请在原站观看。"
     }
   ],
   "cms": [
