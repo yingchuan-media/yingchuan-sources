@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "67b8ae7764c7d49b641bd77109f061207f470425",
+  "sourceCommit": "930a5241176b9eecd9e1df85012c409959ea542c",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -2424,31 +2424,39 @@
       "id": "com.yingchuan.music.netease",
       "name": "网易云音乐",
       "type": "music",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "adult": false,
-      "description": "游客可搜歌、搜歌单，浏览榜单、新歌速递、新碟上架、分类歌单和热门歌手。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。",
+      "description": "游客可搜歌、搜歌单，浏览官方榜单、分类歌单、新歌、新碟、热门歌手、电台节目与只读评论。非会员登录后可同步红心、管理云歌单、浏览音乐云盘与听歌排行、使用日推和私人 FM。支持在客户端选择上报实际听歌记录。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、完整歌单曲目、歌手简介、专辑和歌词翻译。",
       "minAppVersion": "1.6",
       "capabilities": [
         "play",
         "search",
+        "searchPlaylists",
         "charts",
         "playlists",
+        "playlistCategories",
         "playlistDetail",
+        "newSongs",
+        "newAlbums",
+        "artists",
         "daily",
         "fm",
         "lyrics",
         "artist",
         "album",
+        "podcasts",
+        "podcastDetail",
+        "comments",
         "authQrStart",
         "authQrPoll",
         "accountProfile",
         "accountPlaylists",
-        "accountLogout",
-        "searchPlaylists",
-        "newSongs",
-        "newAlbums",
-        "playlistCategories",
-        "artists"
+        "accountCloud",
+        "accountPlayRecord",
+        "accountLikedSongs",
+        "accountMusicWrite",
+        "accountScrobble",
+        "accountLogout"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-netease.ycplugin",
@@ -2457,8 +2465,8 @@
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
       ],
-      "entryIntegrity": "sha256-q15vHiomHEYYSnVU//38MaELeUxZe7LG+DrN96esBDE=",
-      "packageSha256": "d66cc47bc0f8c4bcfb509e33a5b1a98ef55abb36e4ed051293c9a4fa6532b3d7"
+      "entryIntegrity": "sha256-2OrGAQzRVe+BZmFIBTaV2MEQQPmt6AQkHUoMmiHz0A4=",
+      "packageSha256": "e1f375a8f50bd59d6484a93adc48d19c1e267e4de31fe08386be80bafe4d939d"
     },
     {
       "id": "com.yingchuan.music.noledge",
