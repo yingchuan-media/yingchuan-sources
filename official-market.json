@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "930a5241176b9eecd9e1df85012c409959ea542c",
+  "sourceCommit": "9fd3fd48dd59d8fa7c56b92102f90781f4f051c5",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -2308,6 +2308,32 @@
       ],
       "entryIntegrity": "sha256-9umuSCyOSXhp0WsW+aTJtiZMN7o73tV7PI2HKeFvw6I=",
       "packageSha256": "3dc36c7cf0d7b50f7710575595fd91854ae11020a46f01fcc42094eff5ad12d7"
+    },
+    {
+      "id": "com.yingchuan.live.twitch",
+      "name": "Twitch",
+      "type": "live",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "游客可浏览热门直播、多语言及游戏分区、搜索主播或分区并观看公开直播（匿名单分区约 30 条，含服务端贴片广告）。支持 Twitch 网页登录；非会员登录后可查看关注中的开播主播并按账号权限观看受限频道；Turbo 或频道订阅会员按官方账号权益免广告及观看订阅专享内容。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-twitch.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
+      ],
+      "entryIntegrity": "sha256-UIysbmRoAe+QDaMt1xsSWr4UkNcfP2xmNqqgJnt4FTw=",
+      "packageSha256": "6e56fb3017edca92b3457ca1a1b496c57e5ec015db09fe4216ce9e23336ddeca"
     },
     {
       "id": "com.yingchuan.music.catalog",
