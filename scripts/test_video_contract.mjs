@@ -227,7 +227,8 @@ test('Bilibili scopes optional BCC subtitles to the requested part and keeps tru
   const arg={episodeId:'BV1111111111:123'};
   const legacy=await load('bilibili',{api}).plugin.play(arg);
   assert.equal(legacy.subtitles,undefined);
-  assert.equal(requests.length,0);
+  assert.deepEqual(requests,[{route:'/x/player/wbi/v2',params:{bvid:'BV1111111111',cid:'123'},signed:true}]);
+  requests.length=0;
   const result=await load('bilibili',{api},new Map(),'',key=>key==='subtitles.bcc').plugin.play(arg);
   assert.deepEqual(requests,[{route:'/x/player/wbi/v2',params:{bvid:'BV1111111111',cid:'123'},signed:true}]);
   assert.deepEqual(result.streams,legacy.streams);
@@ -289,7 +290,7 @@ test('Bilibili makes one bounded subtitle request and never refreshes access on 
   const result=await plugin.play({episodeId:'BV1111111111:123'});
   assert.equal(result.streams.length,1);
   assert.equal(result.subtitles,undefined);
-  assert.deepEqual(requests,[['/x/player/wbi/playurl',20000,undefined],['/x/player/wbi/v2',1200,'manual']]);
+  assert.deepEqual(requests,[['/x/player/wbi/playurl',20000,undefined],['/x/player/wbi/v2',2500,'manual']]);
   assert.ok(host.storage.has('bili_anon_v1'));
 });
 

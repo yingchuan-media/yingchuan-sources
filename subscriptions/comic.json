@@ -25,7 +25,7 @@
       "manifest": "../plugins/hp-pixiv.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "游客可看全年龄排行、搜索和多页作品。非会员登录后可查看原站向账号开放的限登录作品。会员也受作者公开范围和账号分级设置限制，付费赞助另计。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
