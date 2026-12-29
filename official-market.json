@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "9fd3fd48dd59d8fa7c56b92102f90781f4f051c5",
+  "sourceCommit": "89808fdae47bc6b5369dbfcac525e845a7a3bcba",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -2334,6 +2334,38 @@
       ],
       "entryIntegrity": "sha256-UIysbmRoAe+QDaMt1xsSWr4UkNcfP2xmNqqgJnt4FTw=",
       "packageSha256": "6e56fb3017edca92b3457ca1a1b496c57e5ec015db09fe4216ce9e23336ddeca"
+    },
+    {
+      "id": "com.yingchuan.music.bilibili",
+      "name": "B站音乐",
+      "type": "music",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "游客可搜投稿和合集、浏览音乐榜和新歌速递，输入 BV 号或视频链接可按分 P 收听。非会员登录后可只读浏览本人创建的收藏夹。支持扫码和网页登录，会员音质与付费内容以账号授权和原站返回的独立音轨为准。",
+      "minAppVersion": "1.6.50",
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "newSongs",
+        "searchPlaylists",
+        "playlistDetail",
+        "album",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountPlaylists",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-bilibili.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
+      ],
+      "entryIntegrity": "sha256-tHxfGVGeTE+qbVxSFO7gIOBTkx8oP8Rge9A8kxIK2DE=",
+      "packageSha256": "dcffcebce98ee0f65b3f43fff98d9723eb3532d0de9a347ed1dc1d35d3ec5e33"
     },
     {
       "id": "com.yingchuan.music.catalog",
