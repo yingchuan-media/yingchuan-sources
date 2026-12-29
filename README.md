@@ -70,7 +70,7 @@
 | 斗鱼直播 | `com.yingchuan.video.douyu` | 直播 | `1.0.5` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。 |
 | 网易CC直播 | `com.yingchuan.video.cc` | 直播 | `1.0.4` | `plugins/video-cc.ycplugin` | 网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。 |
 | 红果短剧 | `com.yingchuan.hongguo` | 短剧 | `2.0.35` | `plugins/shortdrama-hongguo.ycplugin` | 游客可浏览免费短剧、漫画和小说。非会员扫码登录后可同步收藏、历史和播放进度。会员与非会员使用相同的插件功能，仅展示平台授权内容。支持榜单、搜索、多季切换和弹幕。 |
-| 网易云音乐 | `com.yingchuan.music.netease` | 音乐 | `1.1.0` | `plugins/music-netease.ycplugin` | 游客可搜歌、搜歌单，浏览榜单、新歌速递、新碟上架、分类歌单和热门歌手。非会员登录后可同步云歌单、使用日推和私人 FM。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、歌手、专辑和歌词翻译。 |
+| 网易云音乐 | `com.yingchuan.music.netease` | 音乐 | `1.2.0` | `plugins/music-netease.ycplugin` | 游客可搜歌、搜歌单，浏览官方榜单、分类歌单、新歌、新碟、热门歌手、电台节目与只读评论。非会员登录后可同步红心、管理云歌单、浏览音乐云盘与听歌排行、使用日推和私人 FM。支持在客户端选择上报实际听歌记录。黑胶会员曲目和音质以账号授权为准，付费专辑需另购。支持扫码登录、完整歌单曲目、歌手简介、专辑和歌词翻译。 |
 | QQ 音乐 | `com.yingchuan.music.qq` | 音乐 | `1.1.0` | `plugins/music-qq.ycplugin` | 游客可搜歌、搜歌单，浏览榜单、分类歌单、新歌速递、新碟上架、热门歌手及歌手/专辑详情。非会员登录后可查看账号资料，播放开放曲目或试听。会员曲目及无损音质以 QQ 音乐授权为准，数字专辑可能需另购。支持歌词翻译。 |
 | 酷狗音乐 | `com.yingchuan.music.kugou` | 音乐 | `1.1.0` | `plugins/music-kugou.ycplugin` | 游客可搜歌、搜歌单，浏览榜单、推荐歌单、新歌速递与歌词。非会员登录后可查看账号资料，按授权播放免费曲目或试听。会员可用音质和完整曲目以酷狗返回为准，数字专辑可能需另购。 |
 | 汽水音乐 | `com.yingchuan.music.qishui` | 音乐 | `1.0.3` | `plugins/music-qishui.ycplugin` | 游客可浏览热榜和公开歌单。非会员扫码或网页登录后可同步云歌单、播放账号可听曲目。会员可听范围和音质以汽水音乐返回为准。支持歌词。 |
