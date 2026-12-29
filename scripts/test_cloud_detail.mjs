@@ -65,6 +65,33 @@ function fixture(service, data, mutate = () => {}) {
     detail: (options = {}) => context.api.detail({ id, ...options }) };
 }
 
+// A false empty 115 response used to prune the last video even on a repeated listing.
+for (const flags of [{ errNo: 'AUTH_FAILED' }, { errNo: 0, errno: 99 }, { errno: 0, errNo: 99 },
+                     { errNo: null }, { errno: [] }, { errNo: false }, { errNo: '' }, { state: [1] }]) {
+  const failed = fixture('115', [], ({ payload }) => Object.assign(payload, flags));
+  await assert.rejects(failed.detail({ scanVersion: 1 }));
+  await assert.rejects(failed.detail());
+  assert.equal(failed.calls.length, 2);
+}
+for (const flags of [{}, { errNo: 0, errno: '0' }, { state: '1', errNo: 0 }]) {
+  const empty = fixture('115', [], ({ payload }) => Object.assign(payload, flags));
+  assert.equal((await empty.detail({ scanVersion: 1 })).complete, true);
+}
+
+// The providers can identify videos beyond the extension list used by legacy hosts.
+for (const service of ['115', 'aliyun', 'baidu']) {
+  const run = fixture(service, [{ id: '111', name: 'cam.3gp' }, { id: '222', name: 'cam.mts' }], ({ page }) => {
+    for (const file of page) {
+      if (service === '115') file.iv = 1;
+      else file.category = service === 'baidu' ? 1 : 'video';
+    }
+  });
+  const part = await run.detail({ scanVersion: 1 });
+  assert.equal(part.complete, true);
+  assert.deepEqual(Array.from(part.entries, e => e.kind), ['file', 'file']);
+  assert.equal(episodes(part).length, 2);
+}
+
 const failures = [];
 for (const service of services) {
   for (const n of [399, 400, 401, 601, 2501]) {

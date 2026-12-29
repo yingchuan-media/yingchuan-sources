@@ -259,7 +259,7 @@
       "manifest": "cloud-115.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。"
     }
   ]

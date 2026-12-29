@@ -98,7 +98,7 @@ Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进�
 | UC网盘 | `com.yingchuan.cloud.uc` | 网盘 | `1.0.3` | `plugins/cloud-uc.ycplugin` | UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。 |
 | 百度网盘 | `com.yingchuan.cloud.baidu` | 网盘 | `1.0.4` | `plugins/cloud-baidu.ycplugin` | 百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录外挂字幕自动挂载。 |
 | 阿里网盘 | `com.yingchuan.cloud.aliyun` | 网盘 | `1.0.3` | `plugins/cloud-aliyun.ycplugin` | 阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录外挂字幕挂载。 |
-| 115网盘 | `com.yingchuan.cloud.115` | 网盘 | `1.0.3` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。 |
+| 115网盘 | `com.yingchuan.cloud.115` | 网盘 | `1.0.4` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。 |
 
 ### 分类扩展常规插件（归类于对应分类订阅）
 
