@@ -32,7 +32,7 @@
 
 | 订阅分类 | 订阅直链 | 分级 | `yc1` 插件数 | MacCMS 采集站 | 收录内容概览 |
 | --- | --- | --- | ---: | ---: | --- |
-| **映川 · 推荐（推荐首选）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 29 | 0 | 按「长视频 → 直播 → 短剧 → 音乐 → 漫画 → 小说 → 网盘」排序：长视频 5 项（B站、YouTube、抖音、影视、人人视频）、直播 3 项（虎牙/斗鱼/网易CC直播）、短剧 1 项（红果短剧）、音乐 8 项（网易云/QQ/酷狗/汽水/YouTube Music/全平台音乐/喜马拉雅/B站音乐）、漫画 3 项（包子漫画/MangaDex/Pixiv）、小说 4 项（番茄/七猫/哔哩轻小说/维基文库）、网盘 5 项（夸克/UC/百度/阿里/115网盘） |
+| **映川 · 推荐（推荐首选）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 31 | 0 | 按「长视频 → 直播 → 短剧 → 音乐 → 漫画 → 小说 → 网盘」排序：长视频 5 项（B站、YouTube、抖音、影视、人人视频）、直播 3 项（虎牙/斗鱼/网易CC直播）、短剧 1 项（红果短剧）、音乐 8 项（网易云/QQ/酷狗/汽水/YouTube Music/全平台音乐/喜马拉雅/B站音乐）、漫画 3 项（包子漫画/MangaDex/Pixiv）、小说 4 项（番茄/七猫/哔哩轻小说/维基文库）、网盘 7 项（夸克网盘/UC网盘/百度网盘/阿里网盘/115网盘/天翼云盘/移动云盘） |
 | **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 24 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播、中国新闻网、CGTN 视频、NASA 视频库、新华网视频、香港电台电视、看看新闻、CCC 技术演讲、ABC News 澳大利亚、熊猫频道、tagesschau24、Weathernews 日本天气、廉政行动、荐片、TED、凤凰新闻、澎湃新闻、国家智慧教育课程、Twitch，含影视和动漫采集站 |
 | **映川 · 短剧** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 9 | 0 | SUB影视、短剧TV、短剧剧、ReelShort、NetShort、FlexTV、畅读热剧 MoboReels、南粤清风微短剧、广州廉洁文化微短剧 |
 | **映川 · 小说** | [subscriptions/novel.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json) | 常规（非 18+） | 21 | 0 | 番茄小说、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库、17K小说、纵横中文网、读书网国学、Standard Ebooks、轻之文库、古文岛、晋江免费文库、汉典古籍、数位经典、Melolo 小说、Kakuyomu、小説家になろう、塔读文学、格林童话中文版、古诗集古文典籍、青空文库夏目漱石 |
@@ -42,7 +42,7 @@
 
 ## 推荐插件订阅（`映川 · 推荐` / `yc1`）
 
-[plugins/subscription.json](plugins/subscription.json) 维护 **`映川 · 推荐`** 精选常规 `yc1` 插件订阅（共 **29** 个非 `18+` 插件，严格按 **长视频 → 直播 → 短剧 → 音乐 → 漫画 → 小说 → 网盘** 排序：长视频 5 项、直播 3 项、短剧 1 项、音乐 8 项、漫画 3 项、小说 4 项、网盘 5 项）。下方分类订阅提供更多可选站源。
+[plugins/subscription.json](plugins/subscription.json) 维护 **`映川 · 推荐`** 精选常规 `yc1` 插件订阅（共 **31** 个非 `18+` 插件，严格按 **长视频 → 直播 → 短剧 → 音乐 → 漫画 → 小说 → 网盘** 排序：长视频 5 项、直播 3 项、短剧 1 项、音乐 8 项、漫画 3 项、小说 4 项、网盘 7 项）。下方分类订阅提供更多可选站源。
 
 - **映川 · 推荐订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json`
 - **B站单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin`
@@ -99,6 +99,8 @@ Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进�
 | 百度网盘 | `com.yingchuan.cloud.baidu` | 网盘 | `1.0.4` | `plugins/cloud-baidu.ycplugin` | 百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录外挂字幕自动挂载。 |
 | 阿里网盘 | `com.yingchuan.cloud.aliyun` | 网盘 | `1.0.3` | `plugins/cloud-aliyun.ycplugin` | 阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录外挂字幕挂载。 |
 | 115网盘 | `com.yingchuan.cloud.115` | 网盘 | `1.0.4` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。 |
+| 天翼云盘 | `com.yingchuan.cloud.189` | 网盘 | `1.1.0` | `plugins/cloud-189.ycplugin` | 扫码登录天翼云盘，浏览个人云与家庭云，搜索影片、挂载目录、播放原画和匹配同目录字幕。 |
+| 移动云盘 | `com.yingchuan.cloud.139` | 网盘 | `1.0.1` | `plugins/cloud-139.ycplugin` | 中国移动云盘个人空间。网页登录后可浏览、搜索、挂载和播放，自动匹配同目录字幕。 |
 
 ### 分类扩展常规插件（归类于对应分类订阅）
 

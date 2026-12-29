@@ -261,6 +261,24 @@
       "adult": false,
       "version": "1.0.4",
       "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。"
+    },
+    {
+      "id": "com.yingchuan.cloud.189",
+      "name": "天翼云盘",
+      "manifest": "cloud-189.ycplugin",
+      "type": "cloud",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "扫码登录天翼云盘，浏览个人云与家庭云，搜索影片、挂载目录、播放原画和匹配同目录字幕。"
+    },
+    {
+      "id": "com.yingchuan.cloud.139",
+      "name": "移动云盘",
+      "manifest": "cloud-139.ycplugin",
+      "type": "cloud",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "中国移动云盘个人空间。网页登录后可浏览、搜索、挂载和播放，自动匹配同目录字幕。"
     }
   ]
 }
