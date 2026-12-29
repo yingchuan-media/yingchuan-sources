@@ -207,6 +207,15 @@
       "adult": false,
       "version": "1.1.0",
       "description": "游客可检索分册、查看课时和播放公开课程。支持国家中小学智慧教育平台网页登录。插件不区分会员和非会员，登录后按账号授权请求播放清单。需专用播放器的课时请在原站观看。"
+    },
+    {
+      "id": "com.yingchuan.live.twitch",
+      "name": "Twitch",
+      "manifest": "../plugins/live-twitch.ycplugin",
+      "type": "live",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "游客可浏览热门直播、多语言及游戏分区、搜索主播或分区并观看公开直播（匿名单分区约 30 条，含服务端贴片广告）。支持 Twitch 网页登录；非会员登录后可查看关注中的开播主播并按账号权限观看受限频道；Turbo 或频道订阅会员按官方账号权益免广告及观看订阅专享内容。"
     }
   ],
   "cms": [

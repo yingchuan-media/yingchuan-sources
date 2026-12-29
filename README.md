@@ -12,7 +12,7 @@
 
 | 分支 | 适用客户端 | 订阅与内容说明 |
 | --- | --- | --- |
-| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 推荐插件订阅（`plugins/subscription.json`，名称 `映川 · 推荐`，28 项精选常规插件）+ 六类 `yc1` 分类订阅（`{ "name", "plugins", "cms" }`：影视、短剧、小说、音乐、漫画、未知 / `18+` 混合订阅）· [MIT License](LICENSE) |
+| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 推荐插件订阅（`plugins/subscription.json`，名称 `映川 · 推荐`，29 项精选常规插件）+ 六类 `yc1` 分类订阅（`{ "name", "plugins", "cms" }`：影视、短剧、小说、音乐、漫画、未知 / `18+` 混合订阅）· [MIT License](LICENSE) |
 | **[`main`](https://github.com/yingchuan-media/yingchuan-sources/tree/main)** | 映川旧版 `0.1.x` 客户端 | 旧版 `cache_time` / `api_site` 采集订阅（含原生适配器来源）、内置站源配置（`builtins/native-v1.json`）与每日健康检测写回 |
 
 ## 快速导入（对应程序端 v2）
@@ -32,30 +32,35 @@
 
 | 订阅分类 | 订阅直链 | 分级 | `yc1` 插件数 | MacCMS 采集站 | 收录内容概览 |
 | --- | --- | --- | ---: | ---: | --- |
-| **映川 · 推荐（推荐首选）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 28 | 0 | 按「长视频 → 直播 → 短剧 → 音乐 → 漫画 → 小说 → 网盘」排序：长视频 5 项（B站、YouTube、抖音、影视、人人视频）、直播 3 项（虎牙/斗鱼/网易CC直播）、短剧 1 项（红果短剧）、音乐 7 项（网易云/QQ/酷狗/汽水/YouTube Music/全平台音乐/喜马拉雅）、漫画 3 项（包子漫画/MangaDex/Pixiv）、小说 4 项（番茄/七猫/哔哩轻小说/维基文库）、网盘 5 项（夸克/UC/百度/阿里/115网盘） |
-| **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 23 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播、中国新闻网、CGTN 视频、NASA 视频库、新华网视频、香港电台电视、看看新闻、CCC 技术演讲、ABC News 澳大利亚、熊猫频道、tagesschau24、Weathernews 日本天气、廉政行动、荐片、TED、凤凰新闻、澎湃新闻、国家智慧教育课程，含影视和动漫采集站 |
+| **映川 · 推荐（推荐首选）** | [plugins/subscription.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json) | 常规（非 18+） | 29 | 0 | 按「长视频 → 直播 → 短剧 → 音乐 → 漫画 → 小说 → 网盘」排序：长视频 5 项（B站、YouTube、抖音、影视、人人视频）、直播 3 项（虎牙/斗鱼/网易CC直播）、短剧 1 项（红果短剧）、音乐 8 项（网易云/QQ/酷狗/汽水/YouTube Music/全平台音乐/喜马拉雅/B站音乐）、漫画 3 项（包子漫画/MangaDex/Pixiv）、小说 4 项（番茄/七猫/哔哩轻小说/维基文库）、网盘 5 项（夸克/UC/百度/阿里/115网盘） |
+| **映川 · 影视（含动漫采集）** | [subscriptions/film-tv.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json) | 常规（非 18+） | 24 | 65 | 看剧AI、AcFun、网易公开课、央视网新闻联播、Blender 社区视频、快手直播、中国新闻网、CGTN 视频、NASA 视频库、新华网视频、香港电台电视、看看新闻、CCC 技术演讲、ABC News 澳大利亚、熊猫频道、tagesschau24、Weathernews 日本天气、廉政行动、荐片、TED、凤凰新闻、澎湃新闻、国家智慧教育课程、Twitch，含影视和动漫采集站 |
 | **映川 · 短剧** | [subscriptions/short-drama.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json) | 常规（非 18+） | 9 | 0 | SUB影视、短剧TV、短剧剧、ReelShort、NetShort、FlexTV、畅读热剧 MoboReels、南粤清风微短剧、广州廉洁文化微短剧 |
 | **映川 · 小说** | [subscriptions/novel.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json) | 常规（非 18+） | 21 | 0 | 番茄小说、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库、17K小说、纵横中文网、读书网国学、Standard Ebooks、轻之文库、古文岛、晋江免费文库、汉典古籍、数位经典、Melolo 小说、Kakuyomu、小説家になろう、塔读文学、格林童话中文版、古诗集古文典籍、青空文库夏目漱石 |
-| **映川 · 音乐** | [subscriptions/music.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json) | 常规（非 18+） | 18 | 0 | 网易云音乐、汽水音乐、QQ 音乐、酷狗音乐、全平台音乐、YouTube Music、喜马拉雅、故事FM、硅谷101、声东击西、津津乐道、少数派播客、字谈字畅、The Changelog、无知无用 Noledge、新新人类 Pixel Perfect、捕蛇者说、拆盒子 |
+| **映川 · 音乐** | [subscriptions/music.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json) | 常规（非 18+） | 19 | 0 | 网易云音乐、汽水音乐、QQ 音乐、酷狗音乐、全平台音乐、YouTube Music、喜马拉雅、故事FM、硅谷101、声东击西、津津乐道、少数派播客、字谈字畅、The Changelog、无知无用 Noledge、新新人类 Pixel Perfect、捕蛇者说、拆盒子、B站音乐 |
 | **映川 · 漫画** | [subscriptions/comic.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json) | 常规（非 18+） | 15 | 0 | MangaDex、包子漫画、Pixiv、咚漫、LINE WEBTOON、快看漫画、xkcd、小辣椒与萝卜头、The Oatmeal、Penny Arcade、Girl Genius、War and Peas、Existential Comics、PHD Comics、国家智慧教育教材 |
 | **映川 · 未知（18+ 混合订阅）** | [subscriptions/unknown.json](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json) | `18+`（默认隐藏） | 90 | 38 | 长视频 50 项、音乐 2 项、短剧 13 项、漫画 18 项、小说 7 项（统一收纳全部 18+ 插件：JAV/综合视频、直播/录播、音声/ASMR、吃瓜图文视频流、短剧/短视频、漫画/写真/创作者与中英文小说）+ 成人/伦理 MacCMS 采集站 |
 
 ## 推荐插件订阅（`映川 · 推荐` / `yc1`）
 
-[plugins/subscription.json](plugins/subscription.json) 维护 **`映川 · 推荐`** 精选常规 `yc1` 插件订阅（共 **28** 个非 `18+` 插件，严格按 **长视频 → 直播 → 短剧 → 音乐 → 漫画 → 小说 → 网盘** 排序：长视频 5 项、直播 3 项、短剧 1 项、音乐 7 项、漫画 3 项、小说 4 项、网盘 5 项）。下方分类订阅提供更多可选站源。
+[plugins/subscription.json](plugins/subscription.json) 维护 **`映川 · 推荐`** 精选常规 `yc1` 插件订阅（共 **29** 个非 `18+` 插件，严格按 **长视频 → 直播 → 短剧 → 音乐 → 漫画 → 小说 → 网盘** 排序：长视频 5 项、直播 3 项、短剧 1 项、音乐 8 项、漫画 3 项、小说 4 项、网盘 5 项）。下方分类订阅提供更多可选站源。
 
 - **映川 · 推荐订阅地址**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json`
 - **B站单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin`
+- **B站音乐单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-bilibili.ycplugin`
 - **影视单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cinema.ycplugin`
 - **红果短剧单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-hongguo.ycplugin`
 
 新版视频插件通过 `requiredCapabilities` 声明所需的 yc1 功能版本。YouTube、B站和抖音支持独立回复分页，人人视频显示最多 5 条回复预览。YouTube 的回复入口依赖当前视频和会话的短期分页信息，失效后请刷新评论。B站在能获取投稿总数时从投稿列表末尾读取最早作品。抖音未声明全量作品排序。
+
+**B站音乐**和 B站视频插件分别安装、独立登录。音乐搜索支持投稿标题、BV 号和 `www.bilibili.com/video/BV…` 视频链接。普通搜索结果默认播放第一 P，按 BV 号搜索可以展开分 P，链接中的 `?p=2` 可直接选中第二 P。歌单搜索按合集关键词查找投稿，详情按原站分 P 列出曲目，单段视频不会按时间戳拆歌。收藏夹按原站顺序读取前 500 个条目，仅列出有效视频。
 
 离线运行 `python -B scripts/check_plugins.py` 校验清单、订阅和脚本摘要，运行 `node --test scripts/test_video_contract.mjs scripts/test_youtube.mjs` 检查模拟响应下的分页、排序和播放字段。真实站点的可用性需另行验证。
 
 涉及登录的插件会在说明中区分游客、已登录的非会员和会员。通过站点验证只能恢复网页访问。会员内容、按次购买、创作者订阅、音画质量和地区限制以原站实际授权为准。请在对应插件中登录自己的账号，各插件独立保存会话。看剧 AI、午夜剧场和影视中的看剧 AI 线路优先使用网页会话，也可用已保存的本人账号自动登录。午夜剧场只有在插件设置中由本人开启年龄确认授权后才会同步一次，换号不会继承授权。哔咔使用插件设置内的本人账号或本机已有的专用账号。退出看剧 AI 后，重新网页登录可恢复自动登录。
 
 国家智慧教育课程和教材各自保存登录状态。在对应插件中选择「网页登录」，进入[国家中小学智慧教育平台](https://basic.smartedu.cn/)，点击「登录」。完成验证并回到平台后，如果窗口未自动关闭，点击「完成」。课程按当前账号授权请求播放清单。教材登录后仍显示公开图片预览。退出仅清除当前插件的本地会话。
+
+Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进入 [Twitch](https://www.twitch.tv/login) 完成账号验证后同步会话。非会员登录后可查看关注中的开播主播并按账号权限请求受限频道，Turbo 或频道订阅会员权益以官方返回为准；退出仅清除当前插件的本地会话。
 
 快看漫画、FlexTV、NetShort 和 ReelShort 只提供公开免费章节或分集，会员账号不会增加这些插件的可见目录。
 
@@ -77,6 +82,7 @@
 | YouTube Music | `com.yingchuan.music.ytmusic` | 音乐 | `1.0.1` | `plugins/music-ytmusic.ycplugin` | 游客可搜歌、查榜单和歌词。非会员登录后可请求需要账号的曲目。Premium 会员的音质和完整播放权限以平台返回为准，地区和版权限制仍适用。支持推荐歌单与歌单详情。自动校验已保存的原站会话。 |
 | 全平台音乐 | `com.yingchuan.music.catalog` | 音乐 | `1.1.0` | `plugins/music-catalog.ycplugin` | 免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、搜歌单、热榜、分类歌单、新歌速递、新碟上架、热门歌手、歌手/专辑详情、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链 |
 | 喜马拉雅 | `com.yingchuan.music.ximalaya` | 音乐 | `1.0.1` | `plugins/music-ximalaya.ycplugin` | 游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。 |
+| B站音乐 | `com.yingchuan.music.bilibili` | 音乐 | `1.0.0` | `plugins/music-bilibili.ycplugin` | 游客可搜投稿和合集、浏览音乐榜和新歌速递，输入 BV 号或视频链接可按分 P 收听。非会员登录后可只读浏览本人创建的收藏夹。支持扫码和网页登录，会员音质与付费内容以账号授权和原站返回的独立音轨为准。 |
 | 包子漫画 | `com.yingchuan.comic.baozimh` | 漫画 | `1.0.2` | `plugins/comic-baozimh.ycplugin` | 游客可搜漫画、读公开章节。非会员登录后可在当前站点请求限登录章节。会员仍需原站返回章节图片，镜像之间不共享登录状态。自动复用本站有效会话。 |
 | MangaDex | `com.yingchuan.comic.mangadex` | 漫画 | `1.0.1` | `plugins/comic-mangadex.ycplugin` | MangaDex 官方公开 API · 仅全年龄/轻度分级 · 中文与英文章节 |
 | Pixiv | `com.yingchuan.hp.pixiv` | 漫画 | `1.0.4` | `plugins/hp-pixiv.ycplugin` | 游客可看全年龄排行、搜索和多页作品。非会员登录后可查看原站向账号开放的限登录作品。会员也受作者公开范围和账号分级设置限制，付费赞助另计。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
@@ -173,6 +179,7 @@
 | 凤凰新闻 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ifeng.ycplugin) | 凤凰视频分类与凤凰卫视频道，支持检索两个首页的视频标题。 |
 | 澎湃新闻 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-thepaper.ycplugin) | 澎湃新闻视频推荐、锋线视频、时政湃和 World湃公开点播。搜索仅匹配三个栏目最新一页的标题。 |
 | 国家智慧教育课程 | 长视频 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-smartedu.ycplugin) | 游客可检索分册、查看课时和播放公开课程。支持国家中小学智慧教育平台网页登录。插件不区分会员和非会员，登录后按账号授权请求播放清单。需专用播放器的课时请在原站观看。 |
+| Twitch | 直播 | [单独导入](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-twitch.ycplugin) | 游客可浏览热门直播、多语言及游戏分区、搜索主播或分区并观看公开直播（匿名单分区约 30 条，含服务端贴片广告）。支持 Twitch 网页登录；非会员登录后可查看关注中的开播主播并按账号权限观看受限频道；Turbo 或频道订阅会员按官方账号权益免广告及观看订阅专享内容。 |
 
 ### 阅读、工具与直播清单
 
@@ -324,6 +331,7 @@
 | **s949492225（syiyi）** | https://github.com/s949492225/91porn | `plugins/video-91porn.ycplugin`（`com.yingchuan.video.91porn`）：91Porn 视频源插件源码与维护版本，完整保留原作者署名。 |
 | **s949492225（911爆料）** | https://github.com/s949492225/911bl | `plugins/video-911bl.ycplugin`（`com.yingchuan.video.911bl`）：911爆料独立插件，完整保留原作者署名。 |
 | **YingChuan 社区维护（原创 / 深度修改）** | https://github.com/yingchuan-media/yingchuan-sources | 映川原创插件（B站、YouTube、YouTube Music、影视、虎牙/斗鱼/网易CC直播、七猫免费小说、哔哩轻小说、维基文库、古腾堡书库、AV01、JAVGG、PlayAV、FCJav、JavCT、夸克/UC/百度/阿里/115网盘）及经过代码增强修改的插件（红果短剧、全平台音乐、酷狗音乐、MissAV、Jable、Hanime1、HQPorner、18comic 禁漫、Komikindo、漫蛙漫画）。 |
+| **Jmiao11 / bili-music** | https://github.com/Jmiao11/bili-music | B站音乐插件参考该项目的视频音轨播放、音乐榜和新歌速递接口，按映川 yc1 音乐协议独立实现。 |
 
 ## 旧版内置站源兼容配置
 
