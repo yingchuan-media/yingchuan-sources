@@ -23,6 +23,7 @@ SETTING_KEY_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9_]{0,31}$")
 
 REQUIRED_CAPABILITIES = {
     "video": ("detail", "play"),
+    "cloud": ("detail", "play"),
     "shortdrama": ("detail", "play"),
     "comic": ("detail", "pages"),
     "live": ("play",),

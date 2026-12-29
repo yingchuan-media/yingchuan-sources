@@ -7,7 +7,7 @@
       "manifest": "video-bilibili.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.4.11",
+      "version": "1.4.12",
       "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。"
     },
     {
@@ -16,7 +16,7 @@
       "manifest": "video-youtube.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.14",
+      "version": "1.0.15",
       "description": "游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持章节分段、字幕、评论与 DASH/HLS 播放。"
     },
     {
@@ -25,7 +25,7 @@
       "manifest": "video-douyin.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.9",
+      "version": "1.0.10",
       "description": "游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、视频章节断点、作者主页、评论和弹幕。"
     },
     {
@@ -52,7 +52,7 @@
       "manifest": "video-huya.ycplugin",
       "type": "live",
       "adult": false,
-      "version": "1.0.3",
+      "version": "1.0.5",
       "description": "虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。"
     },
     {
@@ -61,7 +61,7 @@
       "manifest": "video-douyu.ycplugin",
       "type": "live",
       "adult": false,
-      "version": "1.0.5",
+      "version": "1.0.7",
       "description": "斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。"
     },
     {
@@ -70,7 +70,7 @@
       "manifest": "video-cc.ycplugin",
       "type": "live",
       "adult": false,
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。"
     },
     {
@@ -115,7 +115,7 @@
       "manifest": "music-qishui.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可浏览热榜和公开歌单。非会员扫码或网页登录后可同步云歌单、播放账号可听曲目。会员可听范围和音质以汽水音乐返回为准。支持歌词。"
     },
     {
@@ -142,7 +142,7 @@
       "manifest": "music-ximalaya.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。"
     },
     {
@@ -151,7 +151,7 @@
       "manifest": "music-bilibili.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "游客可搜投稿和合集、浏览音乐榜和新歌速递，输入 BV 号或视频链接可按分 P 收听。非会员登录后可只读浏览本人创建的收藏夹。支持扫码和网页登录，会员音质与付费内容以账号授权和原站返回的独立音轨为准。"
     },
     {
@@ -178,7 +178,7 @@
       "manifest": "hp-pixiv.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "游客可看全年龄排行、搜索和多页作品。非会员登录后可查看原站向账号开放的限登录作品。会员也受作者公开范围和账号分级设置限制，付费赞助另计。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -187,7 +187,7 @@
       "manifest": "novel-fanqie.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.4",
       "description": "游客可搜书、读免费章节。非会员登录后仅网页目录和正文请求使用原站会话。会员专享或仅限原站 App 的章节不保证可读。自动复用本站有效会话。"
     },
     {
@@ -205,7 +205,7 @@
       "manifest": "novel-bilinovel.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "哔哩轻小说（bilinovel.com）中文轻小说源：排行榜、分类文库、搜索、分卷目录、自动拼接分页章节与插图"
     },
     {
@@ -221,45 +221,45 @@
       "id": "com.yingchuan.cloud.quark",
       "name": "夸克网盘",
       "manifest": "cloud-quark.ycplugin",
-      "type": "video",
+      "type": "cloud",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。"
     },
     {
       "id": "com.yingchuan.cloud.uc",
       "name": "UC网盘",
       "manifest": "cloud-uc.ycplugin",
-      "type": "video",
+      "type": "cloud",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。"
     },
     {
       "id": "com.yingchuan.cloud.baidu",
       "name": "百度网盘",
       "manifest": "cloud-baidu.ycplugin",
-      "type": "video",
+      "type": "cloud",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录外挂字幕自动挂载。"
     },
     {
       "id": "com.yingchuan.cloud.aliyun",
       "name": "阿里网盘",
       "manifest": "cloud-aliyun.ycplugin",
-      "type": "video",
+      "type": "cloud",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录外挂字幕挂载。"
     },
     {
       "id": "com.yingchuan.cloud.115",
       "name": "115网盘",
       "manifest": "cloud-115.ycplugin",
-      "type": "video",
+      "type": "cloud",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。"
     }
   ]

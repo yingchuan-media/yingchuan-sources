@@ -457,7 +457,7 @@
       "manifest": "../plugins/hp-ehentai.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可浏览公开画廊。非会员登录后可读取账号获准的画廊。会员仍受站点配额与访问范围限制，其他域名的访问资格需另行确认。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -601,7 +601,7 @@
       "manifest": "../plugins/hp-cool18.ycplugin",
       "type": "novel",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可搜索和阅读公开小说。非会员登录后可请求限登录正文。会员或付费章节需有对应阅读权限。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -655,7 +655,7 @@
       "manifest": "../plugins/hp-storiesonline.ycplugin",
       "type": "novel",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可看目录和公开正文。非会员登录后可读账号开放的章节。会员专属小说和阅读额度由原站核定。支持排行、搜索和多章节阅读。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -682,7 +682,7 @@
       "manifest": "../plugins/hp-jasmr.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可搜索和收听公开音声。非会员登录后可请求限登录音轨。会员抢先听须有原站授权，仍标记为锁定的音轨无法播放。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -763,7 +763,7 @@
       "manifest": "../plugins/hp-myfans.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可看公开图文和试看视频。非会员登录后可请求账号已获授权的内容。会员须订阅相应创作者或单独购买，原站只返回试看时仍为试看。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -772,7 +772,7 @@
       "manifest": "../plugins/hp-fanbox.ycplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可按创作者 ID 查看公开投稿和封面。非会员登录后可请求账号可见的投稿。会员须赞助对应作者及档位，插件只显示原站开放的图片。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -799,7 +799,7 @@
       "manifest": "../plugins/hp-fansly.ycplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可搜索和看公开短视频。非会员登录后，原站确认会话才可请求限登录作品。会员须订阅对应创作者，单独付费作品需另购。若网页登录未同步有效会话，仅显示公开内容。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {

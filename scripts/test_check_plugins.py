@@ -49,6 +49,25 @@ class PluginTests(unittest.TestCase):
         ):
             self.assertIn(expected, ids)
 
+    def test_cloud_protocol_and_drive_capabilities(self):
+        drives = [p for p in self.subscription["plugins"] if p["id"].startswith("com.yingchuan.cloud.")]
+        self.assertTrue(drives)
+        for entry in drives:
+            with self.subTest(plugin=entry["id"]):
+                bundle = plugins.read_json(self.root / "plugins" / entry["manifest"])
+                manifest = plugins.validate_bundle(bundle, expected_entry_meta=entry)
+                self.assertEqual(manifest["type"], "cloud")
+                for required in ("detail", "play"):
+                    invalid = copy.deepcopy(bundle)
+                    invalid["manifest"]["capabilities"].remove(required)
+                    with self.assertRaisesRegex(ValueError, f"requires capability: {required}"):
+                        plugins.validate_bundle(invalid)
+                # An old bundle remains valid on its own, never under a cloud offer.
+                manifest["type"] = "video"
+                plugins.validate_bundle(bundle)
+                with self.assertRaisesRegex(ValueError, "type"):
+                    plugins.validate_bundle(bundle, expected_entry_meta=entry)
+
     def test_versioned_capabilities_and_legacy_manifest(self):
         manifest = self.bundle["manifest"]
         manifest.pop("requiredCapabilities", None)

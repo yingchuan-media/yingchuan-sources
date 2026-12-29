@@ -16,7 +16,7 @@
       "manifest": "../plugins/music-qishui.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "游客可浏览热榜和公开歌单。非会员扫码或网页登录后可同步云歌单、播放账号可听曲目。会员可听范围和音质以汽水音乐返回为准。支持歌词。"
     },
     {
@@ -61,7 +61,7 @@
       "manifest": "../plugins/music-ximalaya.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。"
     },
     {
@@ -169,7 +169,7 @@
       "manifest": "../plugins/music-bilibili.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "游客可搜投稿和合集、浏览音乐榜和新歌速递，输入 BV 号或视频链接可按分 P 收听。非会员登录后可只读浏览本人创建的收藏夹。支持扫码和网页登录，会员音质与付费内容以账号授权和原站返回的独立音轨为准。"
     }
   ],
