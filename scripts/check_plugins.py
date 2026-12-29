@@ -23,6 +23,7 @@ SETTING_KEY_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9_]{0,31}$")
 
 REQUIRED_CAPABILITIES = {
     "video": ("detail", "play"),
+    "cloud": ("detail", "play"),
     "shortdrama": ("detail", "play"),
     "comic": ("detail", "pages"),
     "live": ("play",),
@@ -197,6 +198,8 @@ def _validate_manifest_fields(manifest):
     min_app = manifest.get("minAppVersion")
     if not isinstance(min_app, str) or not LOOSE_SEMVER_RE.fullmatch(min_app):
         raise ValueError("Invalid plugin minAppVersion")
+    if kind == "cloud" and tuple(map(int, min_app.split("."))) < (1, 6, 51):
+        raise ValueError("Cloud plugins require minAppVersion >= 1.6.51")
 
     entry = manifest.get("entry")
     if not isinstance(entry, str) or not ENTRY_FILE_RE.fullmatch(entry):

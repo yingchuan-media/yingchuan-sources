@@ -49,6 +49,25 @@ class PluginTests(unittest.TestCase):
         ):
             self.assertIn(expected, ids)
 
+    def test_cloud_contract_and_non_default_entry(self):
+        bundle = plugins.read_json(self.root / "plugins" / "cloud-quark.ycplugin")
+        m = bundle["manifest"]
+        self.assertEqual("cloud", m["type"])
+        old = m["entry"]
+        m["entry"] = "drive.js"
+        bundle["files"]["drive.js"] = bundle["files"].pop(old)
+        integrity = m["integrity"]["files"]
+        integrity["drive.js"] = integrity.pop(old)
+        plugins.validate_bundle(bundle)
+        for cap in ("detail", "play"):
+            broken = copy.deepcopy(bundle)
+            broken["manifest"]["capabilities"].remove(cap)
+            with self.assertRaisesRegex(ValueError, "requires capability"):
+                plugins.validate_bundle(broken)
+        m["minAppVersion"] = "1.6.50"
+        with self.assertRaisesRegex(ValueError, "minAppVersion"):
+            plugins.validate_bundle(bundle)
+
     def test_versioned_capabilities_and_legacy_manifest(self):
         manifest = self.bundle["manifest"]
         manifest.pop("requiredCapabilities", None)
