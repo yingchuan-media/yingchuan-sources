@@ -362,11 +362,6 @@
       "api": "http://zuidazy.me/api.php/provide/vod",
       "detail": "http://zuidazy.me"
     },
-    "tvbox-669206549ca535a328f57e7b": {
-      "name": "魔都影视",
-      "api": "https://www.moduzy.com/api.php/provide/vod",
-      "disabled": false
-    },
     "tvbox-b88e9a7d64d1b6f6de43459d": {
       "name": "66 360",
       "api": "https://360zy.tv/api.php/provide/vod"
@@ -374,11 +369,6 @@
     "tvbox-e86eec9ebd2867ab9a4c12be": {
       "name": "360 采集",
       "api": "https://360zy.com/api.php/provide/vod"
-    },
-    "iqiyizyapi.com": {
-      "name": "爱奇艺",
-      "api": "https://iqiyizyapi.com/api.php/provide/vod",
-      "detail": "https://iqiyizyapi.com"
     },
     "lovedan.net": {
       "name": "艾旦影视",
@@ -390,7 +380,7 @@
       "api": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/xml"
     },
     "hanxiaoquan": {
-      "name": "【不可用】韩小圈",
+      "name": "韩小圈",
       "api": "https://www.jennyhow.com",
       "adapter": "hanxiaoquan",
       "native": {
@@ -427,9 +417,19 @@
       }
     },
     "api_41": {
-      "name": "【不可用】量子资源2",
+      "name": "量子资源2",
       "api": "https://cj.lziapi.com/api.php/provide/vod",
       "detail": ""
+    },
+    "tvbox-669206549ca535a328f57e7b": {
+      "name": "【不可用】魔都影视",
+      "api": "https://www.moduzy.com/api.php/provide/vod",
+      "disabled": false
+    },
+    "iqiyizyapi.com": {
+      "name": "【不可用】爱奇艺",
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "detail": "https://iqiyizyapi.com"
     },
     "tvbox-dfaa8e71bccb3d910803980d": {
       "name": "【不可用】43 HG",
