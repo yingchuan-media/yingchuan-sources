@@ -1,0 +1,88 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.music.bilibili",
+    "name": "B站音乐",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "游客可搜投稿和合集、浏览音乐榜和新歌速递，输入 BV 号或视频链接可按分 P 收听。非会员登录后可只读浏览本人创建的收藏夹。支持扫码和网页登录，会员音质与付费内容以账号授权和原站返回的独立音轨为准。",
+    "type": "music",
+    "adult": false,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.6.50",
+    "entry": "main.js",
+    "loginUrl": "https://www.bilibili.com/",
+    "permissions": {
+      "http": [
+        "api.bilibili.com",
+        "www.bilibili.com",
+        "passport.bilibili.com"
+      ],
+      "media": [
+        "*.bilivideo.com",
+        "*.bilivideo.cn",
+        "*.acgvideo.com",
+        "*.hdslb.com"
+      ],
+      "storage": true,
+      "login": true,
+      "cookieShare": [
+        {
+          "from": "www.bilibili.com",
+          "to": [
+            "api.bilibili.com"
+          ],
+          "names": [
+            "SESSDATA",
+            "DedeUserID",
+            "buvid3",
+            "buvid4"
+          ]
+        },
+        {
+          "from": "passport.bilibili.com",
+          "to": [
+            "api.bilibili.com"
+          ],
+          "names": [
+            "SESSDATA",
+            "DedeUserID",
+            "buvid3",
+            "buvid4"
+          ]
+        }
+      ]
+    },
+    "capabilities": [
+      "play",
+      "search",
+      "charts",
+      "newSongs",
+      "searchPlaylists",
+      "playlistDetail",
+      "album",
+      "authQrStart",
+      "authQrPoll",
+      "accountProfile",
+      "accountPlaylists",
+      "accountLogout"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-bilibili.ycplugin",
+      "channel": "stable"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-tHxfGVGeTE+qbVxSFO7gIOBTkx8oP8Rge9A8kxIK2DE="
+      }
+    }
+  },
+  "files": {
+    "main.js": "/**\n * B站音乐 · yc1\n * 参考 Jmiao11/bili-music 的视频音轨、音乐榜、新歌及收藏夹模型。\n * WBI 请求沿用映川 B站插件的协议。只缓存公开签名参数，不保存临时播放地址。\n */\nconst API = 'https://api.bilibili.com';\nconst SITE = 'https://www.bilibili.com/';\nconst PASSPORT = 'https://passport.bilibili.com';\nconst HEADERS = {\n  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',\n  Referer: SITE\n};\nconst BV = /^BV[A-Za-z0-9]{10}$/;\nconst NUM = /^[1-9]\\d{0,19}$/;\nconst QR = /^[a-zA-Z0-9_-]{16,128}$/;\nconst NAV = '/x/web-interface/nav';\nconst WBI = 'wbi.v1';\n\nfunction fail(code, message) { throw host.error(code, message); }\nfunction clean(s) {\n  const entities = { amp: '&', quot: '\"', apos: \"'\", '#39': \"'\", lt: '<', gt: '>', nbsp: ' ' };\n  return String(s || '').replace(/<[^>]*>/g, '').replace(/&(amp|quot|apos|#39|lt|gt|nbsp);/g, (_, k) => entities[k])\n    .replace(/\\s+/g, ' ').trim();\n}\nfunction https(s) {\n  return String(s || '').trim().replace(/^(?:http:)?\\/\\//i, 'https://');\n}\nfunction cover(s) {\n  const url = https(s);\n  return /^https:\\/\\/(?:[a-z0-9-]+\\.)+hdslb\\.com\\/[^\\s\\\\]+$/i.test(url) ? url : '';\n}\nfunction count(n) { return Number.isSafeInteger(+n) && +n > 0 ? +n : 0; }\nfunction duration(value) {\n  const s = String(value || '');\n  if (!/^\\d+(?::\\d{1,2}){0,2}$/.test(s)) return 0;\n  const seconds = s.split(':').reduce((n, p) => n * 60 + Number(p), 0);\n  // yc1 宿主将大于 10000 的时长视为毫秒。\n  return seconds > 10000 ? seconds * 1000 : seconds;\n}\nfunction list(rows) {\n  if (!Array.isArray(rows)) fail('E_PARSE', 'B站列表结构已变化');\n  return rows;\n}\n\nasync function request(path, params, key, base) {\n  const args = Object.assign({}, params);\n  if (key) args.wts = Math.floor(Date.now() / 1000);\n  let query = Object.keys(args).sort().map(k => {\n    const value = String(args[k]);\n    return k + '=' + encodeURIComponent(key ? value.replace(/[!'()*]/g, '') : value);\n  }).join('&');\n  if (key) query += '&w_rid=' + host.crypto.md5(query + key);\n  const url = (base || API) + path + (query ? '?' + query : '');\n  const r = await host.http.request({ url, method: 'GET', headers: HEADERS, timeout: 10000 });\n  if (r.status === 412 || r.status === 429) fail('E_RATE_LIMIT', 'B站请求受限，请稍后重试');\n  if (r.status !== 200) fail('E_HTTP', 'B站返回 HTTP ' + r.status);\n  let body;\n  try { body = typeof r.body === 'string' ? JSON.parse(r.body) : r.body; }\n  catch (_) { fail('E_PARSE', 'B站未返回有效 JSON'); }\n  if (!body || typeof body.code !== 'number') fail('E_PARSE', 'B站响应格式无效');\n  const code = body.code;\n  if (code !== 0 && !(path === NAV && code === -101)) {\n    if (code === -101 || code === -104) fail('E_LOGIN_REQUIRED', '请登录B站音乐');\n    if (code === -352 || code === -403 || code === -412 || code === -509) {\n      if (key && code === -403) host.storage.remove(WBI);\n      fail('E_RATE_LIMIT', 'B站请求受限，请稍后重试（' + code + '）');\n    }\n    if (code === -10405 || code === 6002003) fail('E_GEO', '当前地区不可播放');\n    if (code === -10403 || code === 10015002) fail('E_PERMISSION', '当前账号无权收听此内容');\n    if (code === -404 || code === 62002 || code === 62004) fail('E_NOT_FOUND', '投稿不存在或已失效');\n    fail('E_INTERNAL', 'B站请求失败（' + code + '）' + clean(body.message));\n  }\n  if (path === NAV && code === -101 && !body.data) return { isLogin: false };\n  if (!body.data || typeof body.data !== 'object') fail('E_PARSE', 'B站缺少返回数据');\n  return body.data;\n}\n\n// 由宿主管理站点 Cookie，游客首次访问主页取得站点签发的访客标识。\nasync function signed(path, params) {\n  let cached;\n  try { cached = JSON.parse(host.storage.get(WBI) || 'null'); } catch (_) {}\n  if (!cached || !/^[\\da-f]{32}$/i.test(cached.key) || !(cached.expires > Date.now())) {\n    const home = await host.http.request({ url: SITE, method: 'GET', headers: HEADERS, timeout: 6000 });\n    if (home.status === 412 || home.status === 429) fail('E_RATE_LIMIT', 'B站请求受限，请稍后重试');\n    if (home.status !== 200) fail('E_HTTP', 'B站首页返回 HTTP ' + home.status);\n    const nav = await request(NAV);\n    const img = nav.wbi_img || {};\n    const file = url => (String(url).match(/\\/([\\da-f]{32})\\.\\w+(?:[?#].*)?$/i) || [])[1] || '';\n    const raw = file(img.img_url) + file(img.sub_url);\n    if (raw.length !== 64) fail('E_PARSE', 'B站未返回 WBI 参数');\n    const order = [46,47,18,2,53,8,23,32,15,50,10,31,58,3,45,35,27,43,5,49,33,9,42,19,29,28,14,39,12,38,41,13];\n    cached = { key: order.map(i => raw[i]).join(''), expires: Date.now() + 3600000 };\n    host.storage.set(WBI, JSON.stringify(cached));\n  }\n  return request(path, params, cached.key);\n}\n\nfunction track(row) {\n  if (!row || !BV.test(row.bvid) || row.is_ad || (typeof row.type === 'string' && row.type !== 'video')) return null;\n  const title = clean(row.music_title || row.title);\n  if (!title) return null;\n  const archive = row.related_archive && row.related_archive.bvid === row.bvid ? row.related_archive : row;\n  const owner = row.owner || archive.owner || row.upper || {};\n  return {\n    id: row.bvid, title, artist: clean(row.author || owner.name) || '未知 UP 主',\n    album: clean(row.album && (row.album.name || (typeof row.album === 'string' ? row.album : ''))),\n    albumId: row.bvid, cover: cover(row.pic) || cover(row.cover) || cover(archive.pic),\n    duration: duration(row.duration || archive.duration),\n    playCount: count(row.play || row.total_vv || (row.stat && row.stat.view) || (row.cnt_info && row.cnt_info.play))\n  };\n}\nfunction tracks(rows) {\n  const unique = new Map();\n  for (const row of list(rows)) {\n    const item = track(row);\n    if (item && !unique.has(item.id)) unique.set(item.id, item);\n  }\n  return Array.from(unique.values());\n}\nasync function view(bvid) {\n  if (!BV.test(bvid)) fail('E_NOT_FOUND', '无效的 BV 号');\n  const v = await request('/x/web-interface/view', { bvid });\n  const base = track(v);\n  if (!base || base.id !== bvid) fail('E_PARSE', 'B站投稿信息不匹配');\n  const pages = Array.isArray(v.pages) && v.pages.length ? v.pages : [{ cid: v.cid, duration: v.duration }];\n  const parts = pages.map(p => {\n    if (!p || !NUM.test(p.cid)) fail('E_PARSE', 'B站分 P 信息不完整');\n    return Object.assign({}, base, {\n      id: pages.length === 1 ? bvid : bvid + ':' + p.cid,\n      title: pages.length === 1 ? base.title : clean(p.part) || base.title,\n      album: base.title, duration: duration(p.duration || (pages.length === 1 && v.duration)),\n      cover: cover(p.first_frame) || base.cover\n    });\n  });\n  return { id: bvid, name: base.title, cover: base.cover, artist: base.artist, tracks: parts, pages };\n}\n\nfunction videoQuery(keyword) {\n  const m = /^(?:https?:\\/\\/(?:www\\.|m\\.)?bilibili\\.com\\/video\\/)?([Bb][Vv][a-zA-Z0-9]{10})\\/?(?:\\?([^#]*))?(?:#.*)?$/.exec(keyword);\n  if (!m) return null;\n  const bvid = 'BV' + m[1].slice(2);\n  if (!BV.test(bvid)) return null;\n  const page = /(?:^|&)p=(\\d+)(?:&|$)/.exec(m[2] || '');\n  return { bvid, part: page ? Number(page[1]) : 0 };\n}\nfunction pageOf(items, page, limit) {\n  const offset = (page - 1) * limit;\n  return { items: items.slice(offset, offset + limit), hasMore: offset + limit < items.length };\n}\nasync function search(arg) {\n  const keyword = String(arg.keyword || '').trim();\n  const page = count(arg.page) || 1;\n  const limit = Math.min(count(arg.limit) || 20, 100);\n  if (!keyword) return { items: [], hasMore: false };\n  const direct = videoQuery(keyword);\n  if (direct) {\n    const v = await view(direct.bvid);\n    if (direct.part > v.tracks.length) fail('E_NOT_FOUND', '指定的分 P 不存在');\n    const rows = direct.part ? [v.tracks[direct.part - 1]] : v.tracks;\n    return pageOf(rows, page, limit);\n  }\n  // Web 搜索固定每页 20 条。宿主的小页从同一个上游页连续切分，不能丢掉页尾。\n  const size = Math.min(limit, 20);\n  const offset = (page - 1) * size;\n  const first = Math.floor(offset / 20) + 1;\n  const start = offset % 20;\n  const fetchPage = n => signed('/x/web-interface/wbi/search/type', {\n    search_type: 'video', keyword, page: n, order: 'totalrank', tids: 3, duration: 0\n  });\n  const data = await fetchPage(first);\n  const rows = list(data.result == null && data.numResults === 0 ? [] : data.result);\n  let more = hasNextPage(data, first, rows);\n  let slice = rows.slice(start, start + size);\n  if (more && start + size > 20) {\n    const next = await fetchPage(first + 1);\n    const rest = list(next.result);\n    slice = slice.concat(rest.slice(0, start + size - 20));\n    more = rest.length > start + size - 20 || hasNextPage(next, first + 1, rest);\n  }\n  return { items: tracks(slice), hasMore: more || rows.length > start + size };\n}\nfunction hasNextPage(data, page, rows) {\n  if (data.numPages != null) return page < Number(data.numPages);\n  if (data.numResults != null) return page * 20 < Number(data.numResults);\n  return rows.length >= 20;\n}\n\n\n// 只接收媒体白名单中的独立音轨。不要将 durl 等含视频的流交给音乐播放器。\nfunction audioUrl(row) {\n  const backups = row.backupUrl || row.backup_url;\n  return [row.baseUrl, row.base_url].concat(Array.isArray(backups) ? backups : [])\n    .map(https).find(url => /^https:\\/\\/(?:[a-z0-9-]+\\.)+(?:bilivideo\\.com|bilivideo\\.cn|acgvideo\\.com)\\/[^\\s\\\\]+$/i.test(url));\n}\nfunction resolveAudio(data, quality) {\n  const dash = data.dash || {};\n  const lossless = quality === 'lossless' || quality === 'hires';\n  const flac = dash.flac && dash.flac.audio;\n  if (lossless && flac && audioUrl(flac)) return { url: audioUrl(flac), quality: 'FLAC' };\n  const options = [];\n  for (const a of Array.isArray(dash.audio) ? dash.audio : []) {\n    if (!a || (a.codecs && !/^mp4a(?:\\.|$)/i.test(a.codecs))) continue;\n    const mime = a.mimeType || a.mime_type;\n    if (mime && !/^audio\\//i.test(mime)) continue;\n    const url = audioUrl(a);\n    const rate = count(a.bandwidth) || ({30216: 64000, 30232: 132000, 30280: 192000})[a.id] || 0;\n    if (url) options.push({ url, rate });\n  }\n  if (!options.length) fail('E_NOT_FOUND', 'B站没有返回可用的独立音轨');\n  options.sort((a, b) => b.rate - a.rate);\n  const chosen = (quality === 'standard' && options.find(a => a.rate > 0 && a.rate <= 140000)) || options[0];\n  return { url: chosen.url, quality: chosen.rate ? 'AAC ' + Math.round(chosen.rate / 1000) + ' kbps' : 'AAC' };\n}\n\nasync function play(arg) {\n  const ids = String(arg.id || '').split(':');\n  if (!BV.test(ids[0]) || ids.length > 2 || (ids.length === 2 && !NUM.test(ids[1]))) fail('E_NOT_FOUND', '无效的B站曲目标识');\n  const bvid = ids[0];\n  const v = await view(bvid);\n  const page = ids[1] ? v.pages.find(p => String(p.cid) === ids[1]) : v.pages[0];\n  if (!page) fail('E_NOT_FOUND', '分 P 已失效，请重新打开投稿');\n  const data = await signed('/x/player/wbi/playurl', { bvid, cid: page.cid, fnval: 4048, fnver: 0, qn: 0 });\n  const audio = resolveAudio(data, arg.quality);\n  return Object.assign(audio, { headers: HEADERS, entitlement: Number(data.is_preview || data.isPreview) === 1 ? 'preview' : 'full' });\n}\n\nasync function ranking() {\n  const data = await request('/x/web-interface/ranking/v2', { rid: 1003, type: 'all' });\n  const items = tracks(data.list);\n  return { id: 'ranking', name: 'B站音乐榜', subtitle: clean(data.note), cover: items.length ? items[0].cover : '', tracks: items };\n}\nasync function newMusic() {\n  const data = await request('/x/centralization/interface/new/music');\n  return tracks(data.list);\n}\nasync function accountProfile() {\n  const data = await request(NAV);\n  if (!data.isLogin || !NUM.test(data.mid)) return { loggedIn: false };\n  return { loggedIn: true, id: String(data.mid), nickname: clean(data.uname) || 'B站用户',\n    avatar: cover(data.face), subtitle: data.vipStatus === 1 ? '大会员' : '' };\n}\nasync function folders() {\n  const user = await accountProfile();\n  if (!user.loggedIn) fail('E_LOGIN_REQUIRED', '请先登录B站音乐');\n  const data = await request('/x/v3/fav/folder/created/list-all', { up_mid: user.id });\n  return { items: list(data.count === 0 ? [] : data.list)\n    .filter(f => f && NUM.test(f.id) && clean(f.title))\n    .map(f => ({ id: 'fav:' + f.id, name: clean(f.title), cover: cover(f.cover), trackCount: count(f.media_count), isOwned: true }))\n  };\n}\nasync function favoriteDetail(id) {\n  const rows = [];\n  let info;\n  // 桌面端歌单最多展示 500 首，B站每页最多 20 条。以原站 has_more 为准。\n  for (let pn = 1; pn <= 25; pn++) {\n    const d = await request('/x/v3/fav/resource/list', { media_id: id.slice(4), pn, ps: 20, platform: 'web', order: 'mtime', type: 0 });\n    if (!info) info = d.info || {};\n    const media = list(d.medias === null && !d.has_more ? [] : d.medias);\n    for (const row of media) {\n      if (row && row.type === 2 && !(row.attr & 1) && row.title !== '已失效视频') rows.push(row);\n    }\n    if (!d.has_more || !media.length) break;\n  }\n  return { id, name: clean(info.title), cover: cover(info.cover), tracks: tracks(rows) };\n}\nasync function detail(id) {\n  if (/^fav:[1-9]\\d{0,19}$/.test(id)) return favoriteDetail(id);\n  const { name, cover, artist, tracks } = await view(id);\n  return { id, name, cover, artist, tracks };\n}\n\nexport default {\n  search, play, accountProfile,\n  async charts() { return { items: [await ranking()] }; },\n  async newSongs(arg) {\n    const items = await newMusic();\n    return { items: items.slice(0, count(arg && arg.limit) || items.length) };\n  },\n  async album(arg) {\n    if (!BV.test(arg.id)) fail('E_NOT_FOUND', '无效的 BV 号');\n    return detail(arg.id);\n  },\n  async playlistDetail(arg) { return detail(arg.id); },\n  async searchPlaylists(arg) {\n    const keyword = String(arg.keyword || '').trim();\n    const direct = videoQuery(keyword);\n    if (direct) {\n      if (count(arg.page) > 1) return { items: [], hasMore: false };\n      const v = await detail(direct.bvid);\n      return { items: [{ id: v.id, name: v.name, subtitle: v.artist, cover: v.cover, trackCount: v.tracks.length }], hasMore: false };\n    }\n    const query = keyword && !/合集|歌单|合辑/.test(keyword) ? keyword + ' 合集' : keyword;\n    const result = await search({ keyword: query, page: arg.page, limit: arg.limit });\n    return { items: result.items.map(t => ({ id: t.id, name: t.title, subtitle: t.artist, cover: t.cover })), hasMore: result.hasMore };\n  },\n  async accountPlaylists() { return folders(); },\n  async authQrStart() {\n    const d = await request('/x/passport-login/web/qrcode/generate', { source: 'main_web' }, null, PASSPORT);\n    if (!QR.test(d.qrcode_key) || !/^https:\\/\\/(?:passport|account)\\.bilibili\\.com\\//.test(d.url))\n      fail('E_PARSE', 'B站登录二维码无效');\n    return { token: d.qrcode_key, qrUrl: d.url, expiresIn: 180 };\n  },\n  async authQrPoll(arg) {\n    if (!QR.test(arg.token)) return { status: 'failed' };\n    const d = await request('/x/passport-login/web/qrcode/poll', { qrcode_key: arg.token, source: 'main_web' }, null, PASSPORT);\n    if (d.code === 0) {\n      // 宿主接收 Set-Cookie，并按 cookieShare 规则转发给账号 API。\n      const profile = await accountProfile();\n      if (!profile.loggedIn) return { status: 'failed', message: '未取得登录会话，请尝试网页登录' };\n      return { status: 'confirmed' };\n    }\n    return { status: ({86101:'waiting', 86090:'scanned', 86038:'expired'})[d.code] || 'failed' };\n  },\n  async accountLogout() { host.storage.remove(WBI); return { ok: true }; }\n};\n"
+  }
+}

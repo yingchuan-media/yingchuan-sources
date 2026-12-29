@@ -146,6 +146,15 @@
       "description": "游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。"
     },
     {
+      "id": "com.yingchuan.music.bilibili",
+      "name": "B站音乐",
+      "manifest": "music-bilibili.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "游客可搜投稿和合集、浏览音乐榜和新歌速递，输入 BV 号或视频链接可按分 P 收听。非会员登录后可只读浏览本人创建的收藏夹。支持扫码和网页登录，会员音质与付费内容以账号授权和原站返回的独立音轨为准。"
+    },
+    {
       "id": "com.yingchuan.comic.baozimh",
       "name": "包子漫画",
       "manifest": "comic-baozimh.ycplugin",

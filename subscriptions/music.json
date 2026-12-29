@@ -162,6 +162,15 @@
       "adult": false,
       "version": "1.0.0",
       "description": "拆盒子公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。"
+    },
+    {
+      "id": "com.yingchuan.music.bilibili",
+      "name": "B站音乐",
+      "manifest": "../plugins/music-bilibili.ycplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "游客可搜投稿和合集、浏览音乐榜和新歌速递，输入 BV 号或视频链接可按分 P 收听。非会员登录后可只读浏览本人创建的收藏夹。支持扫码和网页登录，会员音质与付费内容以账号授权和原站返回的独立音轨为准。"
     }
   ],
   "cms": []
