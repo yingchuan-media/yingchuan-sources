@@ -63,6 +63,15 @@ class PluginTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, f"requires capability: {required}"):
                         plugins.validate_bundle(invalid)
                 # An old bundle remains valid on its own, never under a cloud offer.
+                if "cloud.oauth2" in manifest.get("requiredCapabilities", {}):
+                    incompatible = copy.deepcopy(bundle)
+                    incompatible["manifest"]["minAppVersion"] = "1.6.51"
+                    with self.assertRaisesRegex(ValueError, "minAppVersion"):
+                        plugins.validate_bundle(incompatible)
+                    manifest["type"] = "video"
+                    with self.assertRaisesRegex(ValueError, "cloud.oauth2"):
+                        plugins.validate_bundle(bundle)
+                    del manifest["requiredCapabilities"]["cloud.oauth2"]
                 manifest["type"] = "video"
                 plugins.validate_bundle(bundle)
                 with self.assertRaisesRegex(ValueError, "type"):
@@ -93,12 +102,15 @@ class PluginTests(unittest.TestCase):
         plugins.validate_bundle(self.bundle)
         for feature, (version, exports) in plugins.VIDEO_FEATURES.items():
             with self.subTest(feature=feature):
+                manifest["type"] = "cloud" if feature == "cloud.oauth2" else "video"
+                manifest["minAppVersion"] = "1.6.52"
                 manifest["requiredCapabilities"] = {feature: version}
                 manifest["capabilities"] = sorted({"detail", "play"} | exports)
                 plugins.validate_bundle(self.bundle)
                 for missing in exports - {"play"}:
                     manifest["capabilities"] = sorted(({"detail", "play"} | exports) - {missing})
-                    with self.assertRaisesRegex(ValueError, "missing exports"):
+                    message = "requires capability: detail" if missing == "detail" else "missing exports"
+                    with self.assertRaisesRegex(ValueError, message):
                         plugins.validate_bundle(self.bundle)
         for value in [None, [], {"unknown": 1}, *({"video.comments": v} for v in (True, 0, -1, 2, 1.0, "1"))]:
             with self.subTest(value=value):

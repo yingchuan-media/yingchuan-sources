@@ -279,6 +279,42 @@
       "adult": false,
       "version": "1.0.1",
       "description": "中国移动云盘个人空间。网页登录后可浏览、搜索、挂载和播放，自动匹配同目录字幕。"
+    },
+    {
+      "id": "com.yingchuan.cloud.123pan",
+      "name": "123 云盘",
+      "manifest": "cloud-123pan.ycplugin",
+      "type": "cloud",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "授权后浏览个人文件、挂载目录和播放原画。原画流量不足时可选择已就绪转码。"
+    },
+    {
+      "id": "com.yingchuan.cloud.googledrive",
+      "name": "Google Drive",
+      "manifest": "cloud-googledrive.ycplugin",
+      "type": "cloud",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "浏览个人云盘、与我共享和共享云端硬盘。支持私有文件和字幕的授权播放。"
+    },
+    {
+      "id": "com.yingchuan.cloud.onedrive",
+      "name": "OneDrive",
+      "manifest": "cloud-onedrive.ycplugin",
+      "type": "cloud",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "通过 Microsoft Graph 授权浏览、搜索和挂载文件，使用短期预授权地址播放。"
+    },
+    {
+      "id": "com.yingchuan.cloud.pcloud",
+      "name": "pCloud",
+      "manifest": "cloud-pcloud.ycplugin",
+      "type": "cloud",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "授权后按账号区域浏览、搜索和挂载目录，播放原画并匹配同目录字幕。"
     }
   ]
 }

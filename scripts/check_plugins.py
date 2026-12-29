@@ -38,6 +38,7 @@ STANDALONE_TYPES = {"rss", "tool"}
 
 # yc1 v1. Each entry lists the host feature version and its prerequisite exports.
 VIDEO_FEATURES = {
+    "cloud.oauth2": (1, {"accountProfile", "accountLogout", "detail", "play"}),
     "playback.externalAudio": (1, {"play"}),
     "playback.externalSubtitles": (1, {"play"}),
     "video.homeContinuation": (1, {"home", "category"}),
@@ -219,6 +220,8 @@ def _validate_manifest_fields(manifest):
     if not isinstance(required, dict):
         raise ValueError("requiredCapabilities must be an object")
     for feature, version in required.items():
+        if feature == "cloud.oauth2" and (kind != "cloud" or tuple(map(int, min_app.split("."))) < (1, 6, 52)):
+            raise ValueError("cloud.oauth2 requires a cloud plugin and minAppVersion >= 1.6.52")
         if feature not in VIDEO_FEATURES:
             raise ValueError(f"Unknown requiredCapabilities feature: {feature}")
         maximum, prerequisites = VIDEO_FEATURES[feature]
