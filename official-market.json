@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "sourceCommit": "4d467f004d987b9cbaf7b42fb1d11cebdea30757",
+  "sourceCommit": "4135eec128b1f358205a9e7d9d6f0103b980176f",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
       "name": "115网盘",
       "type": "cloud",
-      "version": "1.0.2",
+      "version": "1.0.4",
       "adult": false,
       "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。",
       "minAppVersion": "1.6.51",
@@ -27,14 +27,14 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-RrMNhc7sT40IFPSIy3tE3uPcJmsJBLC/GUG2GEkSgw0=",
-      "packageSha256": "c4fad42878947e3cba259b209041ce725713e1fe0c9ed53414c9990fdb2c33ac"
+      "entryIntegrity": "sha256-us3jeg2qNGqfrz+/1ANIlXt1uPWznhME3K+4/wX6SJM=",
+      "packageSha256": "fa7301052d1f776a4f3dd3e7326aaad5476841e86b24e4bedb18a8ec5ffac8ee"
     },
     {
       "id": "com.yingchuan.cloud.aliyun",
       "name": "阿里网盘",
       "type": "cloud",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "adult": false,
       "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录外挂字幕挂载。",
       "minAppVersion": "1.6.51",
@@ -55,14 +55,14 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-IuyK493B23BA4JXFiQWvEzUF1XRNI96i4mYD4KDufZA=",
-      "packageSha256": "6c32f21d605a42aa08108c0e27912a0393bd43c0a68adede9fb87fa2e4447f2f"
+      "entryIntegrity": "sha256-Jr4++rvogouXtVbwF180qGeLKZ6J8RpJJyflqDfkDlM=",
+      "packageSha256": "e06561d34303b591e42fe6aef5081a59032a4b54bb62625de1bc1986425aed54"
     },
     {
       "id": "com.yingchuan.cloud.baidu",
       "name": "百度网盘",
       "type": "cloud",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "adult": false,
       "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录外挂字幕自动挂载。",
       "minAppVersion": "1.6.51",
@@ -83,14 +83,14 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-HBxVq1euopJGsu0PQCWuh6gMZ/iyqQVVD7bPSbwQUbk=",
-      "packageSha256": "04d2674861cd1e33b39f7691d8c880d228c0cf05c94d48261f1e3daa562f162a"
+      "entryIntegrity": "sha256-TVAvXUVmHtF/QN7QEbaOGEClP5Px2Y+FgjzuiAq+ICY=",
+      "packageSha256": "53619b37d9c7f20bdec4c79f66afd09a3d9c1f316fa877faedc602f128e65419"
     },
     {
       "id": "com.yingchuan.cloud.quark",
       "name": "夸克网盘",
       "type": "cloud",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "adult": false,
       "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。",
       "minAppVersion": "1.6.51",
@@ -111,14 +111,14 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-4eiQaeWypupNZ8obdHp9OEKcWzLrTz6whleO80RxsFo=",
-      "packageSha256": "d427d651efa98ec82e4f2d2c77558b760aa5d17f071891691244da2ca9275edd"
+      "entryIntegrity": "sha256-5HlgJjmV6dkySH84CGsBSPVdTFcs4vTuxRvSaKEPWKg=",
+      "packageSha256": "9cf49caa7ad7b1af18cc245e15dfafd04cfe31a2e874972c4f9d39e9b226f7c0"
     },
     {
       "id": "com.yingchuan.cloud.uc",
       "name": "UC网盘",
       "type": "cloud",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "adult": false,
       "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。",
       "minAppVersion": "1.6.51",
@@ -139,8 +139,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-zGOysq4B6J5QbKqwLVZbCXcSzF2J+UBfhbbDD57AkN4=",
-      "packageSha256": "0b1a8c9f51e666af9fec7bcdcf0a0a84a1418392b283ecaf8ad825d9b57c3781"
+      "entryIntegrity": "sha256-neck6PyJtjyQmMJeP/8oVLSusUpK11HqMxj/AqdAFVs=",
+      "packageSha256": "f0d8d23a8d0b9a55d4b19c3bc62827e0a063ec7e71af7e38e81b889ca8ef15ae"
     },
     {
       "id": "com.yingchuan.comic.baozimh",
