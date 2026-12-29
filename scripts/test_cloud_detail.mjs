@@ -120,6 +120,13 @@ for (const service of services) {
     assert.deepEqual(run.calls, Array.from({ length: Math.max(1, Math.ceil(n / 100)) }, (_, i) => i * 100));
     assert.equal(run.peak(), 1);
   }
+  const small = fixture(service, rows(1));
+  const category = await small.context.api.category({ page: 1 });
+  assert.equal(category.items.length, 1);
+  assert.equal(category.hasMore, false);
+  const direct = await small.context.api.detail({ id: category.items[0].id });
+  assert.equal(episodes(direct)[0].id, category.items[0].id);
+  assert.deepEqual(small.calls, [0], 'a file detail should not request the directory again');
   const mixed = rows(601);
   for (let i = 1; i <= 48; i++) mixed[i].name = 'video' + (500 + i) + '.srt';
   mixed[49].name = 'credits.txt';
@@ -178,7 +185,7 @@ for (const service of services) {
   await assert.rejects(throttle.detail(), { code: 'E_RATE_LIMIT' });
   await assert.rejects(throttle.detail(), { code: 'E_RATE_LIMIT' });
   assert.equal(throttle.calls.length, 1);
-  const drift = fixture(service, rows(401), ({ payload, offset, page }) => {
+  const drift = fixture(service, rows(401), ({ payload, offset }) => {
     if (offset !== 100) return;
     if (service === '115') payload.count++;
     else if (service === 'aliyun') payload.next_marker = 'm:100';
@@ -193,4 +200,3 @@ for (const service of services) {
   await assert.rejects(repeat.detail(), { code: 'E_PARSE' });
   console.log(service, 'pagination, subtitles, cache recovery, budgets and faults passed');
 }
-
