@@ -295,8 +295,8 @@
       "manifest": "cloud-googledrive.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.1.2",
-      "description": "浏览个人云盘、与我共享和共享云端硬盘。支持私有文件和字幕的授权播放。"
+      "version": "1.2.0",
+      "description": "浏览个人云盘、与我共享和共享云端硬盘。支持私有文件和字幕的授权播放。 支持读取当前账号有权访问的分享文件和目录。"
     },
     {
       "id": "com.yingchuan.cloud.onedrive",
@@ -304,8 +304,8 @@
       "manifest": "cloud-onedrive.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.1.2",
-      "description": "通过 Microsoft Graph 授权浏览、搜索和挂载文件，使用短期预授权地址播放。"
+      "version": "1.2.0",
+      "description": "通过 Microsoft Graph 授权浏览、搜索和挂载文件，使用短期预授权地址播放。 支持读取有权限且含文件标识的分享链接。"
     },
     {
       "id": "com.yingchuan.cloud.pcloud",
@@ -313,8 +313,8 @@
       "manifest": "cloud-pcloud.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.1.2",
-      "description": "授权后按账号区域浏览、搜索和挂载目录，播放原画并匹配同目录及 Subs 子目录字幕。"
+      "version": "1.2.0",
+      "description": "授权后按账号区域浏览、搜索和挂载目录，播放原画并匹配同目录及 Subs 子目录字幕。 支持公开分享的文件夹浏览和视频播放。"
     }
   ]
 }
