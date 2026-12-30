@@ -370,11 +370,6 @@
       "name": "360 采集",
       "api": "https://360zy.com/api.php/provide/vod"
     },
-    "lovedan.net": {
-      "name": "艾旦影视",
-      "api": "https://lovedan.net/api.php/provide/vod",
-      "detail": "https://lovedan.net"
-    },
     "tvbox-bcd6f62ea15b88740bf1128e": {
       "name": "OK资源",
       "api": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/xml"
@@ -422,14 +417,19 @@
       "detail": ""
     },
     "tvbox-669206549ca535a328f57e7b": {
-      "name": "【不可用】魔都影视",
+      "name": "魔都影视",
       "api": "https://www.moduzy.com/api.php/provide/vod",
       "disabled": false
     },
     "iqiyizyapi.com": {
-      "name": "【不可用】爱奇艺",
+      "name": "爱奇艺",
       "api": "https://iqiyizyapi.com/api.php/provide/vod",
       "detail": "https://iqiyizyapi.com"
+    },
+    "lovedan.net": {
+      "name": "【不可用】艾旦影视",
+      "api": "https://lovedan.net/api.php/provide/vod",
+      "detail": "https://lovedan.net"
     },
     "tvbox-dfaa8e71bccb3d910803980d": {
       "name": "【不可用】43 HG",
