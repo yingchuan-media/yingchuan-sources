@@ -12,7 +12,7 @@
 
 | 分支 | 适用客户端 | 订阅与内容说明 |
 | --- | --- | --- |
-| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 推荐插件订阅（`plugins/subscription.json`，名称 `映川 · 推荐`，29 项精选常规插件）+ 六类 `yc1` 分类订阅（`{ "name", "plugins", "cms" }`：影视、短剧、小说、音乐、漫画、未知 / `18+` 混合订阅）· [MIT License](LICENSE) |
+| **`v2`**（当前分支） | 映川 `v2` 客户端（`0.1.5-v2` 及以上） | 原生 `yc1` 推荐插件订阅（`plugins/subscription.json`，名称 `映川 · 推荐`，35 项精选常规插件）+ 六类 `yc1` 分类订阅（`{ "name", "plugins", "cms" }`：影视、短剧、小说、音乐、漫画、未知 / `18+` 混合订阅）· [MIT License](LICENSE) |
 | **[`main`](https://github.com/yingchuan-media/yingchuan-sources/tree/main)** | 映川旧版 `0.1.x` 客户端 | 旧版 `cache_time` / `api_site` 采集订阅（含原生适配器来源）、内置站源配置（`builtins/native-v1.json`）与每日健康检测写回 |
 
 ## 快速导入（对应程序端 v2）
@@ -50,7 +50,7 @@
 - **影视单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cinema.ycplugin`
 - **红果短剧单插件直链**：`https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-hongguo.ycplugin`
 
-网盘插件使用 yc1 的 `cloud` 类型，需支持该类型的客户端（插件兼容版本至少为 `1.6.51`）。在插件市场选择「网盘」即可查看。原有 `video` 版网盘仍按网盘显示，同来源升级保留插件 ID。使用前请在设置中启用网盘。旧宿主请保留已安装的旧包，先升级应用。用 `node scripts/test_cloud_detail.mjs` 离线核对实际发布入口的分页、字幕缓存与异常响应。测试只使用合成目录和登录状态。
+网盘插件使用 yc1 的 `cloud` 类型，最低插件兼容版本为 `1.6.51`。123 云盘、Google Drive、OneDrive 和 pCloud 另需 `1.6.52` 及 `cloud.oauth2` 第 1 版，请使用自己的应用注册信息或平台允许的授权凭据。在插件市场选择「网盘」即可查看。原有 `video` 版网盘仍按网盘显示，同来源升级保留插件 ID。使用前请在设置中启用网盘。旧宿主请保留已安装的旧包，先升级应用。用 `node scripts/test_cloud_detail.mjs` 离线核对实际发布入口的分页、字幕缓存与异常响应。测试只使用合成目录和登录状态。
 
 新版视频插件通过 `requiredCapabilities` 声明所需的 yc1 功能版本。YouTube、B站和抖音支持独立回复分页，人人视频显示最多 5 条回复预览。YouTube 的回复入口依赖当前视频和会话的短期分页信息，失效后请刷新评论。B站在能获取投稿总数时从投稿列表末尾读取最早作品。抖音未声明全量作品排序。
 

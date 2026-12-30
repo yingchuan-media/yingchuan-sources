@@ -689,7 +689,15 @@ func TestRepositoryHealthInventoryConfiguration(t *testing.T) {
 	if root == "" {
 		t.Fatal("explicit subscription directory is required")
 	}
-	for _, group := range []string{"film-tv", "short-drama", "animation", "unknown"} {
+	// The pinned parser accepts api_site. Feed it every v2 CMS entry, including
+	// animation inside film-tv, without dropping support for the legacy layout.
+	groups := []string{"film-tv", "short-drama", "animation", "unknown"}
+	_, err := os.Stat(filepath.Join(root, "novel.json"))
+	v2 := err == nil
+	if v2 {
+		groups = []string{"film-tv", "short-drama", "novel", "music", "comic", "unknown"}
+	}
+	for _, group := range groups {
 		entries := map[string]json.RawMessage{}
 		adapters := []string{}
 		body, err := os.ReadFile(filepath.Join(root, group+".json"))
@@ -698,9 +706,27 @@ func TestRepositoryHealthInventoryConfiguration(t *testing.T) {
 		}
 		var document struct {
 			Sites map[string]json.RawMessage `json:"api_site"`
+			CMS   []json.RawMessage          `json:"cms"`
 		}
 		if json.Unmarshal(body, &document) != nil {
 			t.Fatal("invalid subscription")
+		}
+		if v2 {
+			if document.CMS == nil || document.Sites != nil {
+				t.Fatalf("%s: expected a v2 CMS array", group)
+			}
+			document.Sites = make(map[string]json.RawMessage, len(document.CMS))
+			for _, raw := range document.CMS {
+				var site struct {
+					Key string `json:"key"`
+				}
+				if json.Unmarshal(raw, &site) != nil || strings.TrimSpace(site.Key) == "" || document.Sites[site.Key] != nil {
+					t.Fatalf("%s: missing or duplicate CMS key", group)
+				}
+				document.Sites[site.Key] = raw
+			}
+		} else if document.Sites == nil {
+			t.Fatalf("%s: expected legacy api_site", group)
 		}
 		for key, raw := range document.Sites {
 			entries[key] = raw
