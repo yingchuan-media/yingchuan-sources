@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "sourceCommit": "4135eec128b1f358205a9e7d9d6f0103b980176f",
+  "sourceCommit": "aad04f50cef537ef4bb9b5e9fab10e5502b3395b",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
       "name": "115网盘",
       "type": "cloud",
-      "version": "1.0.4",
+      "version": "1.0.6",
       "adult": false,
-      "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录外挂字幕自动挂载。",
+      "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录及 Subs 子目录外挂字幕自动挂载。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -27,16 +27,99 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-us3jeg2qNGqfrz+/1ANIlXt1uPWznhME3K+4/wX6SJM=",
-      "packageSha256": "fa7301052d1f776a4f3dd3e7326aaad5476841e86b24e4bedb18a8ec5ffac8ee"
+      "entryIntegrity": "sha256-jlDEko9x+zNIUZcpn1DisUHWi/XJQMrxTbEpqjL7E8Q=",
+      "packageSha256": "22c33ea1cd1acdf8c51b65cbad3195e11d81857a1132cd2b4f0b7de774fd98d5"
+    },
+    {
+      "id": "com.yingchuan.cloud.123pan",
+      "name": "123 云盘",
+      "type": "cloud",
+      "version": "1.1.2",
+      "adult": false,
+      "description": "授权后浏览个人文件、挂载目录和播放原画。原画流量不足时可选择已就绪转码。",
+      "minAppVersion": "1.6.52",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "requiredCapabilities": {
+        "cloud.oauth2": 1
+      },
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-123pan.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-qNtd2cWQqJgzFhqe3y7/5hfvUOa+/lg6mB/aWrHypO4=",
+      "packageSha256": "fd73060b66457d6e4f89bd5a1341ce0cefe077037c359552c65c06c2d6a13404"
+    },
+    {
+      "id": "com.yingchuan.cloud.139",
+      "name": "移动云盘",
+      "type": "cloud",
+      "version": "1.0.3",
+      "adult": false,
+      "description": "中国移动云盘个人空间。网页登录后可浏览、搜索、挂载和播放，自动匹配同目录及 Subs 子目录字幕。",
+      "minAppVersion": "1.6.51",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-139.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-YeI/bF5XVFDC66g2K/KplWjBjq+O2DqfLB8sRmUSIYI=",
+      "packageSha256": "731591ac1be11b992ea2f2172af774b7b695e5195e2121c062a3b6ba9501fe08"
+    },
+    {
+      "id": "com.yingchuan.cloud.189",
+      "name": "天翼云盘",
+      "type": "cloud",
+      "version": "1.1.2",
+      "adult": false,
+      "description": "扫码登录天翼云盘，浏览个人云与家庭云，搜索影片、挂载目录、播放原画和匹配同目录及 Subs 子目录字幕。",
+      "minAppVersion": "1.6.51",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-189.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-mPcQsGDMoJUryw8MKLudUzf0Wm3JB/u483x7QCrm25U=",
+      "packageSha256": "38b7262061c810abfb520f6753d642ffd43f1b9e8a924c3113830b4d64360e3f"
     },
     {
       "id": "com.yingchuan.cloud.aliyun",
       "name": "阿里网盘",
       "type": "cloud",
-      "version": "1.0.3",
+      "version": "1.0.5",
       "adult": false,
-      "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录外挂字幕挂载。",
+      "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录及 Subs 子目录外挂字幕挂载。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -55,16 +138,16 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-Jr4++rvogouXtVbwF180qGeLKZ6J8RpJJyflqDfkDlM=",
-      "packageSha256": "e06561d34303b591e42fe6aef5081a59032a4b54bb62625de1bc1986425aed54"
+      "entryIntegrity": "sha256-tZBKllDyME0HgpXFLD7QxQU0AeVb7a4KunpjUUibG+A=",
+      "packageSha256": "76a8b3f13f717c67c31f09ea62bae7a1920122b3f734072bb09007ae2bd2fe9e"
     },
     {
       "id": "com.yingchuan.cloud.baidu",
       "name": "百度网盘",
       "type": "cloud",
-      "version": "1.0.4",
+      "version": "1.0.6",
       "adult": false,
-      "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录外挂字幕自动挂载。",
+      "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录及 Subs 子目录外挂字幕自动挂载。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -83,16 +166,103 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-TVAvXUVmHtF/QN7QEbaOGEClP5Px2Y+FgjzuiAq+ICY=",
-      "packageSha256": "53619b37d9c7f20bdec4c79f66afd09a3d9c1f316fa877faedc602f128e65419"
+      "entryIntegrity": "sha256-MmVllkCrk3FnEsy6InoPT7qBLZ3v5dQueHFLcvAh3q4=",
+      "packageSha256": "2e169ea3887d9164330a7c03f79688265c84c38ec0ef958c86e4ec6b5042cf46"
+    },
+    {
+      "id": "com.yingchuan.cloud.googledrive",
+      "name": "Google Drive",
+      "type": "cloud",
+      "version": "1.1.2",
+      "adult": false,
+      "description": "浏览个人云盘、与我共享和共享云端硬盘。支持私有文件和字幕的授权播放。",
+      "minAppVersion": "1.6.52",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "requiredCapabilities": {
+        "cloud.oauth2": 1
+      },
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-googledrive.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-WYnFodqFjz7xpWbU2A32WEjQHDoMXeBCcAvszHq2EbU=",
+      "packageSha256": "6578efe4c367bd318dd65d05c67fad53df06c3fe4f58965bdd25833a5a1c326f"
+    },
+    {
+      "id": "com.yingchuan.cloud.onedrive",
+      "name": "OneDrive",
+      "type": "cloud",
+      "version": "1.1.2",
+      "adult": false,
+      "description": "通过 Microsoft Graph 授权浏览、搜索和挂载文件，使用短期预授权地址播放。",
+      "minAppVersion": "1.6.52",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "requiredCapabilities": {
+        "cloud.oauth2": 1
+      },
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-onedrive.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-RlgCoEvaefVjMewgecwWH3aRF8MHfUfI6efeg8kVJKI=",
+      "packageSha256": "80ead11fb0bdbee5fa6f5eb548d860f1e1c86d8e30104562c358ee144cfba815"
+    },
+    {
+      "id": "com.yingchuan.cloud.pcloud",
+      "name": "pCloud",
+      "type": "cloud",
+      "version": "1.1.2",
+      "adult": false,
+      "description": "授权后按账号区域浏览、搜索和挂载目录，播放原画并匹配同目录及 Subs 子目录字幕。",
+      "minAppVersion": "1.6.52",
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "accountProfile",
+        "accountLogout"
+      ],
+      "requiredCapabilities": {
+        "cloud.oauth2": 1
+      },
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-pcloud.ycplugin",
+      "source": "plugins",
+      "subscriptions": [
+        "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
+      ],
+      "entryIntegrity": "sha256-OULPdJuDbby59Y+D7Db9o27Z8yjaFGtP7/r9RZp+L9A=",
+      "packageSha256": "a7a74bf8789d9c9c3fb90c650eb7d29319de1a94ce7b731069631969f537d195"
     },
     {
       "id": "com.yingchuan.cloud.quark",
       "name": "夸克网盘",
       "type": "cloud",
-      "version": "1.0.3",
+      "version": "1.0.6",
       "adult": false,
-      "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。",
+      "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录及 Subs 子目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -111,16 +281,16 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-5HlgJjmV6dkySH84CGsBSPVdTFcs4vTuxRvSaKEPWKg=",
-      "packageSha256": "9cf49caa7ad7b1af18cc245e15dfafd04cfe31a2e874972c4f9d39e9b226f7c0"
+      "entryIntegrity": "sha256-x2+uwMFV1sULP8nHQLe3H+WSflZ5BCKu3DzM1+D/4YA=",
+      "packageSha256": "3cf80bc0063a4e6f1ffe6aa4f4c58d85427dd7005ec909d3b894897ac80d9536"
     },
     {
       "id": "com.yingchuan.cloud.uc",
       "name": "UC网盘",
       "type": "cloud",
-      "version": "1.0.3",
+      "version": "1.0.6",
       "adult": false,
-      "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录外挂字幕自动挂载。",
+      "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录及 Subs 子目录外挂字幕自动挂载。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -139,8 +309,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-neck6PyJtjyQmMJeP/8oVLSusUpK11HqMxj/AqdAFVs=",
-      "packageSha256": "f0d8d23a8d0b9a55d4b19c3bc62827e0a063ec7e71af7e38e81b889ca8ef15ae"
+      "entryIntegrity": "sha256-x1+O4OVCtBkbnjkg7cw5EW2FdQ/0XfnNTl2JYZMVUds=",
+      "packageSha256": "21de610eb2818fb95321e491153c72c7d1d2d23c44975363696dd10cea5e64f8"
     },
     {
       "id": "com.yingchuan.comic.baozimh",
