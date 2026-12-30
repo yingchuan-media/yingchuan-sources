@@ -94,8 +94,8 @@ Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进�
 | 七猫免费小说 | `com.yingchuan.novel.qimao` | 小说 | `1.0.2` | `plugins/novel-qimao.ycplugin` | 七猫免费小说官网（qimao.com）正版小说源：男女频榜单、全部分类书库、搜索、详情、目录与正文阅读 |
 | 哔哩轻小说 | `com.yingchuan.novel.bilinovel` | 小说 | `1.0.2` | `plugins/novel-bilinovel.ycplugin` | 哔哩轻小说（bilinovel.com）中文轻小说源：排行榜、分类文库、搜索、分卷目录、自动拼接分页章节与插图 |
 | 维基文库 | `com.yingchuan.novel.wikisource` | 小说 | `1.0.2` | `plugins/novel-wikisource.ycplugin` | 维基文库（zh.wikisource.org）公共领域中文古籍与古典名著阅读源，官方 MediaWiki API，自动简体中文转换 |
-| 夸克网盘 | `com.yingchuan.cloud.quark` | 网盘 | `1.0.5` | `plugins/cloud-quark.ycplugin` | 夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录及 Subs 子目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。 |
-| UC网盘 | `com.yingchuan.cloud.uc` | 网盘 | `1.0.5` | `plugins/cloud-uc.ycplugin` | UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录及 Subs 子目录外挂字幕自动挂载。 |
+| 夸克网盘 | `com.yingchuan.cloud.quark` | 网盘 | `1.0.6` | `plugins/cloud-quark.ycplugin` | 夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录及 Subs 子目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。 |
+| UC网盘 | `com.yingchuan.cloud.uc` | 网盘 | `1.0.6` | `plugins/cloud-uc.ycplugin` | UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录及 Subs 子目录外挂字幕自动挂载。 |
 | 百度网盘 | `com.yingchuan.cloud.baidu` | 网盘 | `1.0.6` | `plugins/cloud-baidu.ycplugin` | 百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录及 Subs 子目录外挂字幕自动挂载。 |
 | 阿里网盘 | `com.yingchuan.cloud.aliyun` | 网盘 | `1.0.5` | `plugins/cloud-aliyun.ycplugin` | 阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录及 Subs 子目录外挂字幕挂载。 |
 | 115网盘 | `com.yingchuan.cloud.115` | 网盘 | `1.0.6` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录及 Subs 子目录外挂字幕自动挂载。 |

@@ -223,7 +223,7 @@
       "manifest": "cloud-quark.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录及 Subs 子目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。"
     },
     {
@@ -232,7 +232,7 @@
       "manifest": "cloud-uc.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录及 Subs 子目录外挂字幕自动挂载。"
     },
     {
