@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "8a540b941e5609011d242e76ebfd045fbf2254a1",
+  "sourceCommit": "a90c0fc883f98e2e9285fd4d34e3a6876c55805f",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -3726,6 +3726,27 @@
       "packageSha256": "98cb170b8fd3174e12b736401f12228dd3f46919c55be753012661e057df8ec8"
     },
     {
+      "id": "com.yingchuan.rss.cinema",
+      "name": "1905 电影网影片库",
+      "type": "rss",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "最近更新的影片资料、简介和原站链接。资料更新时间与上映日期可能不同。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-cinema.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-HZRvf9p91COECdRdVsaqXj0BCuHeMsLMG8D1ciNQCOA=",
+      "packageSha256": "425f2812811837dbae0b75fa2a9b0e87eb19be3382c4a82753b0ffea6dc8b02c"
+    },
+    {
       "id": "com.yingchuan.rss.daily",
       "name": "新闻与书影音热评",
       "type": "rss",
@@ -3766,6 +3787,27 @@
       "subscriptions": [],
       "entryIntegrity": "sha256-dVcqxgwDFgub5mcU1FCBb9k45Y3eEVVu+lfYOojrFG4=",
       "packageSha256": "7eaaa43b181e917a95364b844c3d262e14183f2708116bc27ba398a28734dbeb"
+    },
+    {
+      "id": "com.yingchuan.rss.games",
+      "name": "Steam 与 Epic 游戏动态",
+      "type": "rss",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "Steam 新闻、Dota 2 与 CS2 公告，另有 Steam 免费游玩精选和 Epic 限免日程。商店采用中国区公开数据，领取以商店为准。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-games.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-VVKATWJBwlHq74VQsa3bHi0hQHT7onm3pE+JA9Z8ygg=",
+      "packageSha256": "ae65580cddf8f4b2c5ef32fea780d9c676ed8d052dc1f92eff4819abec748e00"
     },
     {
       "id": "com.yingchuan.rss.product",
@@ -3829,6 +3871,27 @@
       "subscriptions": [],
       "entryIntegrity": "sha256-5tXwpWV1Yj+JtghUoAZx2c/y23N0meTE/sGaYTkQy5E=",
       "packageSha256": "d1630135fd0856a8c43c9d8aa041f665432b7ca7dcc995a8d6b45a92c42092e5"
+    },
+    {
+      "id": "com.yingchuan.rss.techplus",
+      "name": "科技与开发者社区",
+      "type": "rss",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "博客园首页与新闻、钛媒体、量子位和 Hacker News 讨论。订阅摘要附原站入口。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-techplus.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-ew2iHsBWNsrlbNKVf/OaEYrp63Mj8dbv58Nf5/M9hFM=",
+      "packageSha256": "e652e18854dc45077a327916802fcfa0a7713a2a767ca2ec7cbfcaea0c5d5180"
     },
     {
       "id": "com.yingchuan.rss.techworld",
@@ -4102,6 +4165,26 @@
       "packageSha256": "c2793bec71b6e09a919b0cf68fd92906ab753a203812d7b91bac16918d052e52"
     },
     {
+      "id": "com.yingchuan.tool.appstore",
+      "name": "App Store 应用查询",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "查询中国区 App Store 中的 iPhone 应用版本、开发者、更新时间和商店链接。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-appstore.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-UbtU8Z3WN2mGauoolqGVnFwPmFwajbS4Sc/1E8AoRog=",
+      "packageSha256": "0e47839ee8dbf110bddcd84b7328ff9d84c96a2dacaaa0196c67f8d92e763271"
+    },
+    {
       "id": "com.yingchuan.tool.bangumi",
       "name": "Bangumi 新番放送表",
       "type": "tool",
@@ -4142,6 +4225,46 @@
       "packageSha256": "2bc700b070575500c91f123760332295bbc2c4fec284d475a5d06b57b0fbfbf6"
     },
     {
+      "id": "com.yingchuan.tool.devsearch",
+      "name": "Stack Overflow 与 Hacker News",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按关键词查找 Stack Overflow 问题及 Hacker News 相关文章。展示标题、互动数据与来源。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-devsearch.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-Hh7sAcFUQoyr/afXNFldaJaV7skPYLWChQ44fDAWKXo=",
+      "packageSha256": "4c8f02fbd9dc4689264442c9de6d696a2a4095d9fb235557a5ff801ffab78ed5"
+    },
+    {
+      "id": "com.yingchuan.tool.epic",
+      "name": "Epic 免费游戏查询",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "查看中国区 Epic 免费游戏活动和下期预告，按活动时段区分。未开始的优惠需等到开放后领取。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-epic.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-myzLlkRNCa/6ns6NiIzgW4g65rWC7pxX6+57Vas5q1w=",
+      "packageSha256": "0f46d779d5228d36776991c47b1889ae37f150bdb0bafcb32e390e2dc1486909"
+    },
+    {
       "id": "com.yingchuan.tool.freedictionary",
       "name": "Free Dictionary",
       "type": "tool",
@@ -4180,6 +4303,26 @@
       "subscriptions": [],
       "entryIntegrity": "sha256-SVFvznNK8veAc5Fj6WbT0m2kUeVC7vALrdFDIIdligI=",
       "packageSha256": "3fa04376c785ac3b3eff9b2472f11c70af1232f8503d05acbd32e55347d09d8e"
+    },
+    {
+      "id": "com.yingchuan.tool.github",
+      "name": "GitHub 版本查询",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按公开仓库查看最新正式版本和最近发布记录，区分正式版与预发布版，附发布页链接。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-github.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-aOpyxuD9nQecFh/4UcfZVE+8YszdbbNDvRVQ4v40agk=",
+      "packageSha256": "0ed3648813ed00cf9c5347bb28c047b7a54ecb890977e9c5039f8c33f53a7ec3"
     },
     {
       "id": "com.yingchuan.tool.hko",
@@ -4265,9 +4408,9 @@
       "id": "com.yingchuan.tool.query",
       "name": "实用查询",
       "type": "tool",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "adult": false,
-      "description": "地名坐标、实况天气、汇率和 ISBN 图书查询。",
+      "description": "地名坐标、实况天气、汇率，以及按 ISBN、书名或作者查询 Open Library 图书资料。",
       "minAppVersion": "1.6",
       "capabilities": [
         "catalog"
@@ -4278,8 +4421,48 @@
       "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
-      "entryIntegrity": "sha256-g4zWkDjHDbdgarom5vy8TpvY1tQTMwlOnzsAf/bDwXA=",
-      "packageSha256": "2fd39645c07e9f5996d760bf2aefe194739f4afcd3efe5a7b02905873cf9f359"
+      "entryIntegrity": "sha256-2B4a+sr4jFKE+LS4JduBrT81gvS6okNY+VU4Uh0h9RU=",
+      "packageSha256": "32fbc1fcbc93eeb96ef13ca72e58b18bd31180faa88f9875d2675a63f693c343"
+    },
+    {
+      "id": "com.yingchuan.tool.steam",
+      "name": "Steam 免费游戏查询",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "浏览中国区免费游玩游戏、按名称搜索，或查看限时减免 100% 的游戏。仅显示商店首屏中标为免费的游戏本体。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-steam.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-EMjKC4FBGkouq+lmMJD2veAXRsVuMV+MhFpcQZsuQpQ=",
+      "packageSha256": "51a7f62c0893b6937ce8ffe30396e4bbc3fd22ce9507378e1fcb7a1ce1c20d5b"
+    },
+    {
+      "id": "com.yingchuan.tool.tvmaze",
+      "name": "TVmaze 追剧日历",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "搜索剧名，按编号查看下一集的播出日期与台站时间。TVmaze 数据按 CC BY-SA 提供，中文无结果时可用原名。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-tvmaze.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-b84d9Oz2MMWJ1XoqoU903loJA1nd+YM+I8nRAee22lk=",
+      "packageSha256": "f4350631cbf23ebb3706037898875ee438126034e3472da6262fdb07b78053e9"
     },
     {
       "id": "com.yingchuan.tool.usgs",
@@ -4320,6 +4503,26 @@
       "subscriptions": [],
       "entryIntegrity": "sha256-od8Lh0mxMYuOw/s4uMW32uGqHMbPuzpgR4fxVm8EoWc=",
       "packageSha256": "51bfd8e06f1625dbf4384743aa10cbf4feeb162870dd29d374e4613b3dc37884"
+    },
+    {
+      "id": "com.yingchuan.tool.wikipedia",
+      "name": "中文维基百科",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按关键词查找中文维基百科条目，返回前 10 个页面的标题、编号和原文链接。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-wikipedia.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-QoVKH9Dd7ioRY9Glp6LLWL+r77UPfQEcwnNQ1o3qH+A=",
+      "packageSha256": "fa834e4c8c532d5c1e5fd5c59dcfba1c8acfbcb38759c306237dcc6dfe5167eb"
     },
     {
       "id": "com.yingchuan.video.911bl",
