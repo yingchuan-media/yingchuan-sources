@@ -160,7 +160,14 @@ test('daily feeds paginate without losing link-only stories and surface failed r
 });
 
 for (const [name, ids] of Object.entries({
-  query:['city','exchange','isbn','weather'],
+  query:['city','exchange','isbn','weather','book-title','book-author'],
+  steam:['popular','search','giveaways'],
+  epic:['schedule'],
+  github:['latest','recent'],
+  tvmaze:['search','next'],
+  wikipedia:['search'],
+  devsearch:['stackoverflow','hn'],
+  appstore:['software'],
   calendar:['today','nextHoliday','nextWorkday','year'],
   weather:['forecast','air'],
   bangumi:['week','subject'],

@@ -1,0 +1,36 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.steam",
+    "name": "Steam 免费游戏查询",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "浏览中国区免费游玩游戏、按名称搜索，或查看限时减免 100% 的游戏。仅显示商店首屏中标为免费的游戏本体。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "store.steampowered.com"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-EMjKC4FBGkouq+lmMJD2veAXRsVuMV+MhFpcQZsuQpQ="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-steam.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "export default {\n  catalog() {\n    return {\n      \"categories\": [\n        {\n          \"id\": \"steam\",\n          \"name\": \"Steam 游戏\"\n        }\n      ],\n      \"tools\": [\n        {\n          \"id\": \"popular\",\n          \"name\": \"Steam 免费游玩\",\n          \"description\": \"中国区首屏的免费游戏，可能含游戏内购买。\",\n          \"mode\": \"recipe\",\n          \"featured\": true,\n          \"recipe\": {\n            \"inputs\": [],\n            \"request\": {\n              \"method\": \"GET\",\n              \"url\": \"https://store.steampowered.com/search/?category1=998&maxprice=free&l=schinese&cc=cn\",\n              \"headers\": {\n                \"Accept\": \"text/html\",\n                \"User-Agent\": \"YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)\"\n              },\n              \"responseType\": \"text\",\n              \"timeoutMs\": 20000,\n              \"retries\": 0\n            },\n            \"extract\": {\n              \"type\": \"css\",\n              \"rule\": \"a.search_result_row[href*=\\\"/app/\\\"]:has(.discount_final_price.free):not(:has(.discount_pct)) .title\",\n              \"attr\": \"text\",\n              \"each\": true\n            },\n            \"output\": {\n              \"type\": \"components\",\n              \"components\": [\n                {\n                  \"component\": \"card\",\n                  \"path\": \"$\",\n                  \"data\": true\n                }\n              ],\n              \"empty\": {\n                \"component\": \"empty\",\n                \"title\": \"暂无结果\",\n                \"text\": \"请检查关键词或稍后重试。\"\n              }\n            }\n          },\n          \"category\": \"steam\"\n        },\n        {\n          \"id\": \"search\",\n          \"name\": \"搜索 Steam 免费游戏\",\n          \"description\": \"输入游戏名，按免费游玩标记筛选首屏。试用版、付费游戏和 DLC 不列出。\",\n          \"mode\": \"recipe\",\n          \"featured\": true,\n          \"recipe\": {\n            \"inputs\": [\n              {\n                \"id\": \"term\",\n                \"type\": \"textField\",\n                \"label\": \"游戏名\",\n                \"placeholder\": \"Dota\",\n                \"required\": true,\n                \"action\": \"execute\"\n              }\n            ],\n            \"request\": {\n              \"method\": \"GET\",\n              \"url\": \"https://store.steampowered.com/search/?category1=998&maxprice=free&l=schinese&cc=cn&term={term}\",\n              \"headers\": {\n                \"Accept\": \"text/html\",\n                \"User-Agent\": \"YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)\"\n              },\n              \"responseType\": \"text\",\n              \"timeoutMs\": 20000,\n              \"retries\": 0\n            },\n            \"extract\": {\n              \"type\": \"css\",\n              \"rule\": \"a.search_result_row[href*=\\\"/app/\\\"]:has(.discount_final_price.free):not(:has(.discount_pct)) .title\",\n              \"attr\": \"text\",\n              \"each\": true\n            },\n            \"output\": {\n              \"type\": \"components\",\n              \"components\": [\n                {\n                  \"component\": \"card\",\n                  \"path\": \"$\",\n                  \"data\": true\n                }\n              ],\n              \"empty\": {\n                \"component\": \"empty\",\n                \"title\": \"暂无结果\",\n                \"text\": \"请检查关键词或稍后重试。\"\n              }\n            }\n          },\n          \"category\": \"steam\"\n        },\n        {\n          \"id\": \"giveaways\",\n          \"name\": \"Steam 限时全免\",\n          \"description\": \"仅列出中国区优惠首屏中折扣 100% 且现价为零的游戏。实际领取条件以商店为准。\",\n          \"mode\": \"recipe\",\n          \"featured\": true,\n          \"recipe\": {\n            \"inputs\": [],\n            \"request\": {\n              \"method\": \"GET\",\n              \"url\": \"https://store.steampowered.com/search/?category1=998&maxprice=free&l=schinese&cc=cn&specials=1\",\n              \"headers\": {\n                \"Accept\": \"text/html\",\n                \"User-Agent\": \"YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)\"\n              },\n              \"responseType\": \"text\",\n              \"timeoutMs\": 20000,\n              \"retries\": 0\n            },\n            \"extract\": {\n              \"type\": \"css\",\n              \"rule\": \"a.search_result_row[href*=\\\"/app/\\\"]:has(.discount_block[data-discount=\\\"100\\\"][data-price-final=\\\"0\\\"]) .title\",\n              \"attr\": \"text\",\n              \"each\": true\n            },\n            \"output\": {\n              \"type\": \"components\",\n              \"components\": [\n                {\n                  \"component\": \"card\",\n                  \"path\": \"$\",\n                  \"data\": true\n                }\n              ],\n              \"empty\": {\n                \"component\": \"empty\",\n                \"title\": \"暂无结果\",\n                \"text\": \"当前搜索页没有符合条件的限时全免游戏。\"\n              }\n            }\n          },\n          \"category\": \"steam\"\n        }\n      ]\n    };\n  }\n};\n"
+  }
+}

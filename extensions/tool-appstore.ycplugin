@@ -1,0 +1,36 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.appstore",
+    "name": "App Store 应用查询",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "查询中国区 App Store 中的 iPhone 应用版本、开发者、更新时间和商店链接。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "itunes.apple.com"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-UbtU8Z3WN2mGauoolqGVnFwPmFwajbS4Sc/1E8AoRog="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-appstore.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "export default {\n  catalog() {\n    return {\n      \"categories\": [\n        {\n          \"id\": \"appstore\",\n          \"name\": \"应用资料\"\n        }\n      ],\n      \"tools\": [\n        {\n          \"id\": \"software\",\n          \"name\": \"应用版本查询\",\n          \"description\": \"按应用名称查看中国区至多 10 条结果。仅展示文字资料，价格与可用性以商店为准。\",\n          \"mode\": \"recipe\",\n          \"featured\": true,\n          \"recipe\": {\n            \"inputs\": [\n              {\n                \"id\": \"term\",\n                \"type\": \"textField\",\n                \"label\": \"应用名\",\n                \"placeholder\": \"VLC\",\n                \"required\": true,\n                \"action\": \"execute\"\n              }\n            ],\n            \"request\": {\n              \"method\": \"GET\",\n              \"url\": \"https://itunes.apple.com/search?term={term}&country=cn&entity=software&limit=10\",\n              \"headers\": {\n                \"Accept\": \"application/json\",\n                \"User-Agent\": \"YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)\"\n              },\n              \"responseType\": \"json\",\n              \"timeoutMs\": 20000,\n              \"retries\": 0\n            },\n            \"extract\": {\n              \"type\": \"jsonpath\",\n              \"rule\": \"$\"\n            },\n            \"output\": {\n              \"type\": \"components\",\n              \"components\": [\n                {\n                  \"component\": \"card\",\n                  \"path\": \"$.results\",\n                  \"bind\": {\n                    \"title\": \"$.trackName\"\n                  },\n                  \"components\": [\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"开发者\",\n                      \"path\": \"$.artistName\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"当前版本\",\n                      \"path\": \"$.version\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"更新时间\",\n                      \"path\": \"$.currentVersionReleaseDate\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"最低系统版本\",\n                      \"path\": \"$.minimumOsVersion\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"商店标价\",\n                      \"path\": \"$.formattedPrice\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"App Store 链接\",\n                      \"path\": \"$.trackViewUrl\",\n                      \"data\": true\n                    }\n                  ],\n                  \"data\": true\n                }\n              ],\n              \"empty\": {\n                \"component\": \"empty\",\n                \"title\": \"暂无结果\",\n                \"text\": \"请检查关键词或稍后重试。\"\n              }\n            }\n          },\n          \"category\": \"appstore\"\n        }\n      ]\n    };\n  }\n};\n"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.github",
+    "name": "GitHub 版本查询",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "按公开仓库查看最新正式版本和最近发布记录，区分正式版与预发布版，附发布页链接。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "api.github.com"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-aOpyxuD9nQecFh/4UcfZVE+8YszdbbNDvRVQ4v40agk="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-github.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "export default {\n  catalog() {\n    return {\n      \"categories\": [\n        {\n          \"id\": \"github\",\n          \"name\": \"开源软件\"\n        }\n      ],\n      \"tools\": [\n        {\n          \"id\": \"latest\",\n          \"name\": \"最新正式版本\",\n          \"description\": \"仅查最新正式发布。没有正式版、仓库不存在或未公开时可能返回 404。\",\n          \"mode\": \"recipe\",\n          \"featured\": true,\n          \"recipe\": {\n            \"inputs\": [\n              {\n                \"id\": \"owner\",\n                \"type\": \"textField\",\n                \"label\": \"所有者\",\n                \"placeholder\": \"microsoft\",\n                \"required\": true,\n                \"action\": \"execute\"\n              },\n              {\n                \"id\": \"repo\",\n                \"type\": \"textField\",\n                \"label\": \"仓库名\",\n                \"placeholder\": \"PowerToys\",\n                \"required\": true,\n                \"action\": \"execute\"\n              }\n            ],\n            \"request\": {\n              \"method\": \"GET\",\n              \"url\": \"https://api.github.com/repos/{owner}/{repo}/releases/latest\",\n              \"headers\": {\n                \"Accept\": \"application/json\",\n                \"User-Agent\": \"YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)\"\n              },\n              \"responseType\": \"json\",\n              \"timeoutMs\": 20000,\n              \"retries\": 0\n            },\n            \"extract\": {\n              \"type\": \"jsonpath\",\n              \"rule\": \"$\"\n            },\n            \"output\": {\n              \"type\": \"components\",\n              \"components\": [\n                {\n                  \"component\": \"card\",\n                  \"title\": \"版本标签\",\n                  \"path\": \"$.tag_name\",\n                  \"data\": true\n                },\n                {\n                  \"component\": \"card\",\n                  \"title\": \"发布名称\",\n                  \"path\": \"$.name\",\n                  \"data\": true\n                },\n                {\n                  \"component\": \"text\",\n                  \"path\": \"$.prerelease\",\n                  \"equals\": true,\n                  \"text\": \"预发布版\"\n                },\n                {\n                  \"component\": \"text\",\n                  \"path\": \"$.prerelease\",\n                  \"equals\": false,\n                  \"text\": \"正式版\"\n                },\n                {\n                  \"component\": \"card\",\n                  \"title\": \"发布时间（UTC）\",\n                  \"path\": \"$.published_at\",\n                  \"data\": true\n                },\n                {\n                  \"component\": \"card\",\n                  \"title\": \"GitHub 发布页\",\n                  \"path\": \"$.html_url\",\n                  \"data\": true\n                }\n              ],\n              \"empty\": {\n                \"component\": \"empty\",\n                \"title\": \"暂无结果\",\n                \"text\": \"请检查关键词或稍后重试。\"\n              }\n            }\n          },\n          \"category\": \"github\"\n        },\n        {\n          \"id\": \"recent\",\n          \"name\": \"最近发布记录\",\n          \"description\": \"查看最近 10 条公开发布，可能包含预发布版。\",\n          \"mode\": \"recipe\",\n          \"featured\": true,\n          \"recipe\": {\n            \"inputs\": [\n              {\n                \"id\": \"owner\",\n                \"type\": \"textField\",\n                \"label\": \"所有者\",\n                \"placeholder\": \"microsoft\",\n                \"required\": true,\n                \"action\": \"execute\"\n              },\n              {\n                \"id\": \"repo\",\n                \"type\": \"textField\",\n                \"label\": \"仓库名\",\n                \"placeholder\": \"PowerToys\",\n                \"required\": true,\n                \"action\": \"execute\"\n              }\n            ],\n            \"request\": {\n              \"method\": \"GET\",\n              \"url\": \"https://api.github.com/repos/{owner}/{repo}/releases?per_page=10\",\n              \"headers\": {\n                \"Accept\": \"application/json\",\n                \"User-Agent\": \"YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)\"\n              },\n              \"responseType\": \"json\",\n              \"timeoutMs\": 20000,\n              \"retries\": 0\n            },\n            \"extract\": {\n              \"type\": \"jsonpath\",\n              \"rule\": \"$\"\n            },\n            \"output\": {\n              \"type\": \"components\",\n              \"components\": [\n                {\n                  \"component\": \"card\",\n                  \"path\": \"$\",\n                  \"bind\": {\n                    \"title\": \"$.tag_name\"\n                  },\n                  \"components\": [\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"发布名称\",\n                      \"path\": \"$.name\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"text\",\n                      \"path\": \"$.prerelease\",\n                      \"equals\": true,\n                      \"text\": \"预发布版\"\n                    },\n                    {\n                      \"component\": \"text\",\n                      \"path\": \"$.prerelease\",\n                      \"equals\": false,\n                      \"text\": \"正式版\"\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"发布时间（UTC）\",\n                      \"path\": \"$.published_at\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"GitHub 发布页\",\n                      \"path\": \"$.html_url\",\n                      \"data\": true\n                    }\n                  ],\n                  \"data\": true\n                }\n              ],\n              \"empty\": {\n                \"component\": \"empty\",\n                \"title\": \"暂无结果\",\n                \"text\": \"请检查关键词或稍后重试。\"\n              }\n            }\n          },\n          \"category\": \"github\"\n        }\n      ]\n    };\n  }\n};\n"
+  }
+}

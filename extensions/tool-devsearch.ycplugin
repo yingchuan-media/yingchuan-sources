@@ -1,0 +1,37 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.devsearch",
+    "name": "Stack Overflow 与 Hacker News",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "按关键词查找 Stack Overflow 问题及 Hacker News 相关文章。展示标题、互动数据与来源。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "api.stackexchange.com",
+        "hn.algolia.com"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-Hh7sAcFUQoyr/afXNFldaJaV7skPYLWChQ44fDAWKXo="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-devsearch.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "export default {\n  catalog() {\n    return {\n      \"categories\": [\n        {\n          \"id\": \"devsearch\",\n          \"name\": \"技术检索\"\n        }\n      ],\n      \"tools\": [\n        {\n          \"id\": \"stackoverflow\",\n          \"name\": \"Stack Overflow 问题搜索\",\n          \"description\": \"按相关性查看前 10 个问题，显示回答数和原文。\",\n          \"mode\": \"recipe\",\n          \"featured\": true,\n          \"recipe\": {\n            \"inputs\": [\n              {\n                \"id\": \"term\",\n                \"type\": \"textField\",\n                \"label\": \"关键词\",\n                \"placeholder\": \"Flutter\",\n                \"required\": true,\n                \"action\": \"execute\"\n              }\n            ],\n            \"request\": {\n              \"method\": \"GET\",\n              \"url\": \"https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q={term}&site=stackoverflow&pagesize=10\",\n              \"headers\": {\n                \"Accept\": \"application/json\",\n                \"User-Agent\": \"YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)\"\n              },\n              \"responseType\": \"json\",\n              \"timeoutMs\": 20000,\n              \"retries\": 0\n            },\n            \"extract\": {\n              \"type\": \"jsonpath\",\n              \"rule\": \"$\"\n            },\n            \"output\": {\n              \"type\": \"components\",\n              \"components\": [\n                {\n                  \"component\": \"card\",\n                  \"path\": \"$.items\",\n                  \"bind\": {\n                    \"title\": \"$.title\"\n                  },\n                  \"components\": [\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"提问者\",\n                      \"path\": \"$.owner.display_name\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"回答数\",\n                      \"path\": \"$.answer_count\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"text\",\n                      \"path\": \"$.is_answered\",\n                      \"equals\": true,\n                      \"text\": \"已有有效回答\"\n                    },\n                    {\n                      \"component\": \"text\",\n                      \"path\": \"$.is_answered\",\n                      \"equals\": false,\n                      \"text\": \"尚无有效回答\"\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"Stack Overflow 原文\",\n                      \"path\": \"$.link\",\n                      \"data\": true\n                    }\n                  ],\n                  \"data\": true\n                }\n              ],\n              \"empty\": {\n                \"component\": \"empty\",\n                \"title\": \"暂无结果\",\n                \"text\": \"请检查关键词或稍后重试。\"\n              }\n            }\n          },\n          \"category\": \"devsearch\"\n        },\n        {\n          \"id\": \"hn\",\n          \"name\": \"Hacker News 文章搜索\",\n          \"description\": \"通过 Algolia 查询相关度较高的前 10 篇文章，外部链接由社区用户提交。\",\n          \"mode\": \"recipe\",\n          \"featured\": true,\n          \"recipe\": {\n            \"inputs\": [\n              {\n                \"id\": \"term\",\n                \"type\": \"textField\",\n                \"label\": \"关键词\",\n                \"placeholder\": \"Rust\",\n                \"required\": true,\n                \"action\": \"execute\"\n              }\n            ],\n            \"request\": {\n              \"method\": \"GET\",\n              \"url\": \"https://hn.algolia.com/api/v1/search?query={term}&tags=story&hitsPerPage=10\",\n              \"headers\": {\n                \"Accept\": \"application/json\",\n                \"User-Agent\": \"YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)\"\n              },\n              \"responseType\": \"json\",\n              \"timeoutMs\": 20000,\n              \"retries\": 0\n            },\n            \"extract\": {\n              \"type\": \"jsonpath\",\n              \"rule\": \"$\"\n            },\n            \"output\": {\n              \"type\": \"components\",\n              \"components\": [\n                {\n                  \"component\": \"card\",\n                  \"path\": \"$.hits\",\n                  \"bind\": {\n                    \"title\": \"$.title\"\n                  },\n                  \"components\": [\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"提交者\",\n                      \"path\": \"$.author\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"得分\",\n                      \"path\": \"$.points\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"评论数\",\n                      \"path\": \"$.num_comments\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"发布时间\",\n                      \"path\": \"$.created_at\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"Hacker News 讨论编号\",\n                      \"path\": \"$.objectID\",\n                      \"data\": true\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"原文地址\",\n                      \"path\": \"$.url\",\n                      \"data\": true\n                    }\n                  ],\n                  \"data\": true\n                }\n              ],\n              \"empty\": {\n                \"component\": \"empty\",\n                \"title\": \"暂无结果\",\n                \"text\": \"请检查关键词或稍后重试。\"\n              }\n            }\n          },\n          \"category\": \"devsearch\"\n        }\n      ]\n    };\n  }\n};\n"
+  }
+}

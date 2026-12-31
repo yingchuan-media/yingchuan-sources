@@ -13,17 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ExtensionTests(unittest.TestCase):
     def test_reading_and_tool_contracts(self):
-        for name, kind, required in (
-            ('rss-reading', 'rss', ('feeds', 'articles', 'article')),
-            ('rss-discovery', 'rss', ('feeds', 'articles', 'article')),
-            ('rss-daily', 'rss', ('feeds', 'articles', 'article')),
-            ('tool-query', 'tool', ('catalog',)),
-            ('tool-calendar', 'tool', ('catalog',)),
-            ('tool-weather', 'tool', ('catalog',)),
-            ('tool-bangumi', 'tool', ('catalog',)),
-        ):
-            with self.subTest(name=name):
-                bundle = read_json(ROOT / 'extensions' / f'{name}.ycplugin')
+        contracts = {'rss': ('feeds', 'articles', 'article'), 'tool': ('catalog',)}
+        paths = sorted((ROOT / 'extensions').glob('*.ycplugin'))
+        expected = {'rss-reading', 'rss-discovery', 'rss-daily', 'tool-query',
+                    'tool-calendar', 'tool-weather', 'tool-bangumi'}
+        self.assertTrue(expected.issubset({p.stem for p in paths}))
+        for path in paths:
+            with self.subTest(name=path.stem):
+                kind = path.stem.split('-', 1)[0]
+                required = contracts[kind]
+                bundle = read_json(path)
                 manifest = plugins.validate_bundle(bundle)
                 self.assertEqual(kind, manifest['type'])
                 self.assertFalse(manifest['adult'])

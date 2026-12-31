@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.epic",
+    "name": "Epic 免费游戏查询",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "查看中国区 Epic 免费游戏活动和下期预告，按活动时段区分。未开始的优惠需等到开放后领取。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "store-site-backend-static.ak.epicgames.com"
+      ],
+      "media": [
+        "cdn1.epicgames.com",
+        "cdn2.epicgames.com",
+        "cdn3.epicgames.com",
+        "cdn4.epicgames.com",
+        "cdn1-epicgames-1251447533.file.myqcloud.com"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-myzLlkRNCa/6ns6NiIzgW4g65rWC7pxX6+57Vas5q1w="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-epic.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "export default {\n  catalog() {\n    return {\n      \"categories\": [\n        {\n          \"id\": \"epic\",\n          \"name\": \"Epic 游戏商城\"\n        }\n      ],\n      \"tools\": [\n        {\n          \"id\": \"schedule\",\n          \"name\": \"Epic 本期限免与下期预告\",\n          \"description\": \"活动时间为 UTC，北京时间需加 8 小时。请在商城确认实际价格和领取条件。\",\n          \"mode\": \"recipe\",\n          \"featured\": true,\n          \"recipe\": {\n            \"inputs\": [],\n            \"request\": {\n              \"method\": \"GET\",\n              \"url\": \"https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=zh-CN&country=CN&allowCountries=CN\",\n              \"headers\": {\n                \"Accept\": \"application/json\",\n                \"User-Agent\": \"YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)\"\n              },\n              \"responseType\": \"json\",\n              \"timeoutMs\": 20000,\n              \"retries\": 0\n            },\n            \"extract\": {\n              \"type\": \"jsonpath\",\n              \"rule\": \"$\"\n            },\n            \"output\": {\n              \"type\": \"components\",\n              \"components\": [\n                {\n                  \"component\": \"text\",\n                  \"text\": \"Epic 游戏商城 · 中国区\\n请核对活动时间，未公布时段的项目不计入限免。\\nhttps://store.epicgames.com/zh-CN/free-games\"\n                },\n                {\n                  \"component\": \"card\",\n                  \"path\": \"$.data.Catalog.searchStore.elements\",\n                  \"bind\": {\n                    \"title\": \"$.title\"\n                  },\n                  \"components\": [\n                    {\n                      \"component\": \"image\",\n                      \"path\": \"$.keyImages[0]\",\n                      \"bind\": {\n                        \"src\": \"$.url\"\n                      },\n                      \"alt\": \"游戏封面\"\n                    },\n                    {\n                      \"component\": \"column\",\n                      \"path\": \"$.promotions.promotionalOffers\",\n                      \"components\": [\n                        {\n                          \"component\": \"column\",\n                          \"path\": \"$.promotionalOffers\",\n                          \"components\": [\n                            {\n                              \"component\": \"heading\",\n                              \"path\": \"$.discountSetting.discountPercentage\",\n                              \"equals\": 0,\n                              \"text\": \"本期活动\"\n                            },\n                            {\n                              \"component\": \"card\",\n                              \"title\": \"开始时间（UTC）\",\n                              \"path\": \"$.startDate\",\n                              \"data\": true\n                            },\n                            {\n                              \"component\": \"card\",\n                              \"title\": \"结束时间（UTC）\",\n                              \"path\": \"$.endDate\",\n                              \"data\": true\n                            }\n                          ]\n                        }\n                      ]\n                    },\n                    {\n                      \"component\": \"column\",\n                      \"path\": \"$.promotions.upcomingPromotionalOffers\",\n                      \"components\": [\n                        {\n                          \"component\": \"column\",\n                          \"path\": \"$.promotionalOffers\",\n                          \"components\": [\n                            {\n                              \"component\": \"heading\",\n                              \"path\": \"$.discountSetting.discountPercentage\",\n                              \"equals\": 0,\n                              \"text\": \"下期预告\"\n                            },\n                            {\n                              \"component\": \"card\",\n                              \"title\": \"开始时间（UTC）\",\n                              \"path\": \"$.startDate\",\n                              \"data\": true\n                            },\n                            {\n                              \"component\": \"card\",\n                              \"title\": \"结束时间（UTC）\",\n                              \"path\": \"$.endDate\",\n                              \"data\": true\n                            }\n                          ]\n                        }\n                      ]\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"本期截止（UTC）\",\n                      \"bind\": {\n                        \"text\": {\n                          \"path\": \"$.promotions.promotionalOffers[0].promotionalOffers[0].endDate\",\n                          \"default\": \"暂无本期活动\"\n                        }\n                      }\n                    },\n                    {\n                      \"component\": \"card\",\n                      \"title\": \"商店商品路径\",\n                      \"path\": \"$.productSlug\",\n                      \"data\": true\n                    }\n                  ],\n                  \"data\": true\n                },\n                {\n                  \"component\": \"text\",\n                  \"text\": \"另见 Epic 常驻免费榜单\\nhttps://store.epicgames.com/collection/top-free-to-play?lang=zh-CN\"\n                }\n              ],\n              \"empty\": {\n                \"component\": \"empty\",\n                \"title\": \"暂无结果\",\n                \"text\": \"当前没有公布的免费游戏安排。\"\n              }\n            }\n          },\n          \"category\": \"epic\"\n        }\n      ]\n    };\n  }\n};\n"
+  }
+}
