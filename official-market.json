@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "ca84c5df5207c718b05f4fa89d7e6734f39658f1",
+  "sourceCommit": "8a540b941e5609011d242e76ebfd045fbf2254a1",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -3726,6 +3726,27 @@
       "packageSha256": "98cb170b8fd3174e12b736401f12228dd3f46919c55be753012661e057df8ec8"
     },
     {
+      "id": "com.yingchuan.rss.daily",
+      "name": "新闻与书影音热评",
+      "type": "rss",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "中新网要闻、财经、社会与文化生活，联合国中文新闻，以及豆瓣热门影评、书评和乐评。阅读订阅摘要并打开原文。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-daily.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-iy50GpGPIEthJaNp7n87dYxMLTUO9x/EW3zPvoAxjwo=",
+      "packageSha256": "4a80cbf11ead366be5f2487fed8e1888d07735ed240d3c00f41a719f8e4ea8be"
+    },
+    {
       "id": "com.yingchuan.rss.discovery",
       "name": "音乐、短剧与频道发现",
       "type": "rss",
@@ -4081,6 +4102,46 @@
       "packageSha256": "c2793bec71b6e09a919b0cf68fd92906ab753a203812d7b91bac16918d052e52"
     },
     {
+      "id": "com.yingchuan.tool.bangumi",
+      "name": "Bangumi 新番放送表",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按星期浏览每日放送，复制编号查条目简介、首播日期、集数与评分。仅供查阅。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-bangumi.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-XlPZ4KP6K7Psd9GT1Js7X1ySXnTzUXQ3u0HPl+R9r5w=",
+      "packageSha256": "34ede6a71c0dd5b5b28bd86d71c563ec7d704070ee8c2aae76c7310d66275863"
+    },
+    {
+      "id": "com.yingchuan.tool.calendar",
+      "name": "放假与调休",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "查今天是否上班、下个节假日和下个工作日，按年份查看中国内地放假与补班安排。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-calendar.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-XHCQtOiEHLv5JoD3z7tEkaGmMFmKXD13OwNINFuktxo=",
+      "packageSha256": "2bc700b070575500c91f123760332295bbc2c4fec284d475a5d06b57b0fbfbf6"
+    },
+    {
       "id": "com.yingchuan.tool.freedictionary",
       "name": "Free Dictionary",
       "type": "tool",
@@ -4239,6 +4300,26 @@
       "subscriptions": [],
       "entryIntegrity": "sha256-WIB+fl4W8CkH/fL9yw5frv5GfiekOWJCOQj/rZVo27w=",
       "packageSha256": "3fc7caff7ea8e02f62d16228563997485146c9d55a5261cbeb2e649b0a717342"
+    },
+    {
+      "id": "com.yingchuan.tool.weather",
+      "name": "城市天气与空气质量",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按城市查天气、三日预报和日出日落，按经纬度查空气质量与紫外线。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-weather.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-od8Lh0mxMYuOw/s4uMW32uGqHMbPuzpgR4fxVm8EoWc=",
+      "packageSha256": "51bfd8e06f1625dbf4384743aa10cbf4feeb162870dd29d374e4613b3dc37884"
     },
     {
       "id": "com.yingchuan.video.911bl",
