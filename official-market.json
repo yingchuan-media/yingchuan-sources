@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "sourceCommit": "072962dccb0d3f63b0509feb4434edc386405a69",
+  "sourceCommit": "ca84c5df5207c718b05f4fa89d7e6734f39658f1",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
       "name": "115网盘",
       "type": "cloud",
-      "version": "1.0.6",
+      "version": "1.2.0",
       "adult": false,
-      "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录及 Subs 子目录外挂字幕自动挂载。",
+      "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录及 Subs 子目录外挂字幕自动挂载。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -19,7 +19,8 @@
         "authQrStart",
         "authQrPoll",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-115.ycplugin",
@@ -28,16 +29,16 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-jlDEko9x+zNIUZcpn1DisUHWi/XJQMrxTbEpqjL7E8Q=",
-      "packageSha256": "22c33ea1cd1acdf8c51b65cbad3195e11d81857a1132cd2b4f0b7de774fd98d5"
+      "entryIntegrity": "sha256-d8kEJDxKQIiHe9b43o6EwTH3i2QljT2SZM5T0jgMtK4=",
+      "packageSha256": "196ba2e8808e303307016557aafebc4bca779f27d74898ad4ec9bb85edf81d04"
     },
     {
       "id": "com.yingchuan.cloud.123pan",
       "name": "123 云盘",
       "type": "cloud",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "adult": false,
-      "description": "授权后浏览个人文件、挂载目录和播放原画。原画流量不足时可选择已就绪转码。",
+      "description": "授权后浏览个人文件、挂载目录和播放原画。原画流量不足时可选择已就绪转码。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。",
       "minAppVersion": "1.6.52",
       "capabilities": [
         "home",
@@ -46,7 +47,8 @@
         "detail",
         "play",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "requiredCapabilities": {
         "cloud.oauth2": 1
@@ -58,16 +60,16 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-qNtd2cWQqJgzFhqe3y7/5hfvUOa+/lg6mB/aWrHypO4=",
-      "packageSha256": "fd73060b66457d6e4f89bd5a1341ce0cefe077037c359552c65c06c2d6a13404"
+      "entryIntegrity": "sha256-T+SfskQjZ9RWb1Pc73mBcFggh2el6UTNlLQk8PIm6Cs=",
+      "packageSha256": "21389eae97f9dc3eb1acd48df0ba4db591353850e1e8fa6690f4b5e711216bb7"
     },
     {
       "id": "com.yingchuan.cloud.139",
       "name": "移动云盘",
       "type": "cloud",
-      "version": "1.0.3",
+      "version": "1.2.0",
       "adult": false,
-      "description": "中国移动云盘个人空间。网页登录后可浏览、搜索、挂载和播放，自动匹配同目录及 Subs 子目录字幕。",
+      "description": "中国移动云盘个人空间。网页登录后可浏览、搜索、挂载和播放，自动匹配同目录及 Subs 子目录字幕。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -76,7 +78,8 @@
         "detail",
         "play",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-139.ycplugin",
@@ -85,16 +88,16 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-YeI/bF5XVFDC66g2K/KplWjBjq+O2DqfLB8sRmUSIYI=",
-      "packageSha256": "731591ac1be11b992ea2f2172af774b7b695e5195e2121c062a3b6ba9501fe08"
+      "entryIntegrity": "sha256-BtVnC20A4/pSf3qQX+ZwKM8gS63Me75nHwEvkvDtYI8=",
+      "packageSha256": "f63542f0e153f4a4d2e89ab9f45fcb7e4cdf3bf63ee592d0b8263f0cdac9e60c"
     },
     {
       "id": "com.yingchuan.cloud.189",
       "name": "天翼云盘",
       "type": "cloud",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "adult": false,
-      "description": "扫码登录天翼云盘，浏览个人云与家庭云，搜索影片、挂载目录、播放原画和匹配同目录及 Subs 子目录字幕。",
+      "description": "扫码登录天翼云盘，浏览个人云与家庭云，搜索影片、挂载目录、播放原画和匹配同目录及 Subs 子目录字幕。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -105,7 +108,8 @@
         "authQrStart",
         "authQrPoll",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-189.ycplugin",
@@ -114,16 +118,16 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-mPcQsGDMoJUryw8MKLudUzf0Wm3JB/u483x7QCrm25U=",
-      "packageSha256": "38b7262061c810abfb520f6753d642ffd43f1b9e8a924c3113830b4d64360e3f"
+      "entryIntegrity": "sha256-jS4kHtS3ij6szc560ZDhOyvdvLrREtKFKgCvca3q91Q=",
+      "packageSha256": "0b10857143d07f9924511e67edac3bf52a9dcd32f5ce8e83fb8a323ff5219edb"
     },
     {
       "id": "com.yingchuan.cloud.aliyun",
       "name": "阿里网盘",
       "type": "cloud",
-      "version": "1.0.5",
+      "version": "1.2.0",
       "adult": false,
-      "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录及 Subs 子目录外挂字幕挂载。",
+      "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录及 Subs 子目录外挂字幕挂载。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -134,7 +138,8 @@
         "authQrStart",
         "authQrPoll",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-aliyun.ycplugin",
@@ -143,16 +148,16 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-tZBKllDyME0HgpXFLD7QxQU0AeVb7a4KunpjUUibG+A=",
-      "packageSha256": "76a8b3f13f717c67c31f09ea62bae7a1920122b3f734072bb09007ae2bd2fe9e"
+      "entryIntegrity": "sha256-uI6nGSpg4L4bEjOdY0W/7IMPfsmxvFlLAsSTC0NmpsQ=",
+      "packageSha256": "ece68f925073d5513573f0bc6618bb1a73590ed518bc26f7f40d2304a56bc755"
     },
     {
       "id": "com.yingchuan.cloud.baidu",
       "name": "百度网盘",
       "type": "cloud",
-      "version": "1.0.6",
+      "version": "1.2.0",
       "adult": false,
-      "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录及 Subs 子目录外挂字幕自动挂载。",
+      "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录及 Subs 子目录外挂字幕自动挂载。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -163,7 +168,8 @@
         "authQrStart",
         "authQrPoll",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-baidu.ycplugin",
@@ -172,8 +178,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-MmVllkCrk3FnEsy6InoPT7qBLZ3v5dQueHFLcvAh3q4=",
-      "packageSha256": "2e169ea3887d9164330a7c03f79688265c84c38ec0ef958c86e4ec6b5042cf46"
+      "entryIntegrity": "sha256-NFGgnDVY4dHU+p18QcJGeb30wRPUPi7yepSrBWRGupo=",
+      "packageSha256": "2d352896b51760653934893b616cd9f439210d0806f762d4710be6771cda0620"
     },
     {
       "id": "com.yingchuan.cloud.googledrive",
@@ -272,9 +278,9 @@
       "id": "com.yingchuan.cloud.quark",
       "name": "夸克网盘",
       "type": "cloud",
-      "version": "1.0.6",
+      "version": "1.2.0",
       "adult": false,
-      "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录及 Subs 子目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。",
+      "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录及 Subs 子目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -285,7 +291,8 @@
         "authQrStart",
         "authQrPoll",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-quark.ycplugin",
@@ -294,16 +301,16 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-x2+uwMFV1sULP8nHQLe3H+WSflZ5BCKu3DzM1+D/4YA=",
-      "packageSha256": "3cf80bc0063a4e6f1ffe6aa4f4c58d85427dd7005ec909d3b894897ac80d9536"
+      "entryIntegrity": "sha256-5FFxuGJzfb4zxElfwYOLppa8sSQcy2emVy8j+kQudoQ=",
+      "packageSha256": "15a4d0ee1c747502097fe8e3df05010e13bc370063471dfeea1ef0c4529ddef7"
     },
     {
       "id": "com.yingchuan.cloud.uc",
       "name": "UC网盘",
       "type": "cloud",
-      "version": "1.0.6",
+      "version": "1.2.0",
       "adult": false,
-      "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录及 Subs 子目录外挂字幕自动挂载。",
+      "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录及 Subs 子目录外挂字幕自动挂载。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。",
       "minAppVersion": "1.6.51",
       "capabilities": [
         "home",
@@ -314,7 +321,8 @@
         "authQrStart",
         "authQrPoll",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-uc.ycplugin",
@@ -323,8 +331,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-x1+O4OVCtBkbnjkg7cw5EW2FdQ/0XfnNTl2JYZMVUds=",
-      "packageSha256": "21de610eb2818fb95321e491153c72c7d1d2d23c44975363696dd10cea5e64f8"
+      "entryIntegrity": "sha256-0pO052pMsFStiznUAhoUFCsCGUyMuRUylCOTbW0NjS8=",
+      "packageSha256": "de0cd5f121b38643b658a5bd45069dae11f9dbf6e9952332683ea4a6df3dfb1d"
     },
     {
       "id": "com.yingchuan.comic.baozimh",
@@ -4352,9 +4360,9 @@
       "id": "com.yingchuan.video.bilibili",
       "name": "B站",
       "type": "video",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "adult": false,
-      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。 支持投稿相关推荐和按分 P 查看 B 站提供的 AI 总结。",
+      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。 支持投稿相关推荐和按分 P 查看 B 站提供的 AI 总结。 支持确认后发弹幕、评论、点赞、投币和三连，可打开消息中心。",
       "minAppVersion": "1.6.50",
       "capabilities": [
         "home",
@@ -4375,7 +4383,9 @@
         "accountReportProgress",
         "accountSetFavorite",
         "accountLogout",
-        "videoSummary"
+        "videoSummary",
+        "videoAction",
+        "videoMessages"
       ],
       "requiredCapabilities": {
         "playback.externalAudio": 1,
@@ -4391,8 +4401,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-rj09DiJrvyMSYUFrZ9ctyQkee1qw7mcVdOneIEacX6M=",
-      "packageSha256": "5cd98f8159c1d73ab3439622d99e9a5bebb2963c3e0501ac45e8280e11a0c7b5"
+      "entryIntegrity": "sha256-NvRgQohutkHcRg2ZK7EfqWnqNSrsa0kTbIKYW/zyCxg=",
+      "packageSha256": "5b031ce8c6a00420dee9f8e9fcaf897c6e1d96452a7c03ac7e45b356a511a9e1"
     },
     {
       "id": "com.yingchuan.video.blender",
@@ -4549,9 +4559,9 @@
       "id": "com.yingchuan.video.cinema",
       "name": "影视",
       "type": "video",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "adult": false,
-      "description": "游客可搜片和使用公开线路。非会员登录后仅看剧 AI 线路使用该账号会话。会员权益不跨线路共享，插件会过滤标记为 VIP 的线路。支持影视筛选、每日放送、演员资料和线路优选。可复用网页会话或用已保存的本人账号自动登录。",
+      "description": "游客可搜片和使用公开线路。非会员登录后仅看剧 AI 线路使用该账号会话。会员权益不跨线路共享，插件会过滤标记为 VIP 的线路。支持影视筛选、每日放送、演员资料和线路优选。可复用网页会话或用已保存的本人账号自动登录。 可在详情页查看豆瓣预告片。",
       "minAppVersion": "1.0.18",
       "capabilities": [
         "home",
@@ -4564,7 +4574,8 @@
         "peopleRank",
         "person",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "videoTrailer"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cinema.ycplugin",
@@ -4573,8 +4584,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-nLaICyUFxkghRmK1wDPtzR1lWsDqzhcuVsPabVV7jzA=",
-      "packageSha256": "7e28abc095b3644f9c8e4791717d4be7f0668ac626df98c7f01aefb504f8f019"
+      "entryIntegrity": "sha256-Kwmmd2z1+ea448oLDWrjrQynzHLFu1r5AKt09qau1+4=",
+      "packageSha256": "a4422418eadf1cd587d36f9c51a31aa4ddd380e6e36d3190dfb332078c9cd6e4"
     },
     {
       "id": "com.yingchuan.video.douyin",
@@ -5561,7 +5572,9 @@
       {
         "name": "猫窝 · 公共 IPTV",
         "description": "upchr / Meow · 央视、卫视和地方频道，多线路聚合",
-        "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/iptv/live.m3u"
+        "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/iptv/live.m3u",
+        "mirror": "https://upchr.github.io/meow-sources-hub/iptv/live",
+        "status": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/iptv/live-status.json"
       },
       {
         "name": "IPTV-org · 中文频道",
@@ -5582,24 +5595,29 @@
         "name": "猫窝 · 网页频道",
         "format": "webview",
         "description": "upchr / Meow · 确认网址后在浏览器中打开频道网页",
-        "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live-web"
+        "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live-web",
+        "mirror": "https://upchr.github.io/meow-sources-hub/live-web"
       }
     ],
     "vod": [
       {
         "name": "公共点播多仓",
         "description": "先预览子仓，再选择要用的仓库",
-        "url": "https://upchr.github.io/meow-sources-hub/vod"
+        "url": "https://upchr.github.io/meow-sources-hub/vod",
+        "mirror": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/vod-raw",
+        "status": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/health.json"
       },
       {
         "name": "HPP 站源",
         "description": "HPP 视频站点与直播分组",
-        "url": "https://upchr.github.io/meow-sources-hub/packs/hpp/config.all.json"
+        "url": "https://upchr.github.io/meow-sources-hub/packs/hpp/config.all.json",
+        "status": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/health-hpp.json"
       },
       {
         "name": "Park 站源",
         "description": "Park 视频站点目录",
-        "url": "https://upchr.github.io/meow-sources-hub/packs/park/config.all.json"
+        "url": "https://upchr.github.io/meow-sources-hub/packs/park/config.all.json",
+        "status": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/health-park.json"
       },
       {
         "name": "脚本站源",
@@ -5607,14 +5625,21 @@
         "url": "https://upchr.github.io/meow-sources-hub/packs/scripts/config.all.json"
       },
       {
+        "name": "aiwex 站源",
+        "description": "含点播和直播列表，JAR 站点需先核对运行环境并授权",
+        "url": "https://upchr.github.io/meow-sources-hub/packs/aiwex/config.all.json"
+      },
+      {
         "name": "LunaTV 采集站",
         "description": "LunaTV 影视采集目录",
-        "url": "https://upchr.github.io/meow-sources-hub/packs/lunatv/config.all.json"
+        "url": "https://upchr.github.io/meow-sources-hub/packs/lunatv/config.all.json",
+        "status": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/health-lunatv.json"
       },
       {
         "name": "Fndepot 采集站",
         "description": "Fndepot 影视采集目录",
-        "url": "https://upchr.github.io/meow-sources-hub/packs/fndepot/config.all.json"
+        "url": "https://upchr.github.io/meow-sources-hub/packs/fndepot/config.all.json",
+        "status": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/health-fndepot.json"
       }
     ]
   }
