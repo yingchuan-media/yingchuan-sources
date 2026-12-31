@@ -39,6 +39,30 @@ const readings = [
       feed('steam-570','Dota 2 公告','news',steam+'feeds/news/app/570/?l=schinese','news'),
       feed('steam-730','CS2 公告','news',steam+'feeds/news/app/730/?l=schinese','news')
     ], media:[...steamMedia,...epicMedia]
+  },
+  {
+    key:'deals', name:'软件限免与优惠资讯', description:'反斗限免、免费资源网络社群、AI 羊毛牧场、V2EX 免费赠送，以及海外软件与英国优惠。历史记录可能过期，付费折扣和试用请看原文。',
+    groups:{resources:'中文限免与资源', overseas:'海外优惠'},
+    feeds:[
+      feed('apprcn','反斗限免','resources','https://free.apprcn.com/feed/','firstImage'),
+      feed('apprcn-net','反斗限免网络工具','resources','https://free.apprcn.com/category/net/feed/','firstImage'),
+      feed('ai-welfare','AI 羊毛牧场','resources','https://ai-yangmao.com/rss.xml'),
+      feed('free-resources','免费资源网络社群','resources','https://free.com.tw/feed/'),
+      feed('v2-free','V2EX 免费赠送','resources','https://www.v2ex.com/feed/free.xml','atom'),
+      feed('gotd','Giveaway of the Day 软件限免','overseas','https://feeds.feedburner.com/giveawayoftheday/feed','summaryImage','www.giveawayoftheday.com'),
+      feed('gotd-games','Game Giveaway of the Day','overseas','https://feeds.feedburner.com/GameGiveawayOfTheDay','summaryImage','game.giveawayoftheday.com'),
+      feed('hotuk','HotUKDeals 英国热门优惠','overseas','https://www.hotukdeals.com/rss/trending','mediaImage')
+    ], media:['freeapp.macapp8.com','giveawayoftheday.com','images.hotukdeals.com']
+  },
+  {
+    key:'gameoffers', name:'游戏赠送与折扣榜', description:'来自 GamerPower 的游戏本体赠送、CheapShark 的 Steam 美元折扣榜。不同平台和地区的领取条件以活动原文为准。',
+    groups:{giveaway:'游戏赠送',price:'付费折扣'},
+    feeds:[
+      ...Object.entries({all:'热门游戏赠送',pc:'PC',steam:'Steam','epic-games-store':'Epic',gog:'GOG'}).map(([platform,name])=>
+        feed('gp-'+platform,'GamerPower '+name,'giveaway','https://www.gamerpower.com/api/giveaways?'+
+          (platform==='all'?'':'platform='+platform+'&')+'type=game&sort-by=popularity','giveaway')),
+      feed('steam-prices','CheapShark Steam 美元折扣','price','https://www.cheapshark.com/api/1.0/deals?storeID=1&onSale=1&pageSize=20&sortBy=DealRating','prices')
+    ], media:['www.gamerpower.com','shared.fastly.steamstatic.com','shared.akamai.steamstatic.com','shared.cloudflare.steamstatic.com','cdn.akamai.steamstatic.com','cdn.cloudflare.steamstatic.com','cdn.fastly.steamstatic.com','cdn.cheapshark.com']
   }
 ];
 
@@ -59,14 +83,17 @@ function makePackage(type, {key, name, description, media = [], version = '1.0.0
 
 export function build() {
   const packages = [];
-  const runtime = read('reading.js');
+  const api = read('reader-api.js');
   for (const entry of readings) {
     const groups = Object.entries(entry.groups).map(([id,name]) => ({id,name}));
+    const parsers = {games:'games.js', deals:'deals.js', gameoffers:'offers.js'};
+    const parser = parsers[entry.key];
     const code = ['const groups = ' + JSON.stringify(groups) + ';',
       'const sources = ' + JSON.stringify(entry.feeds) + ';',
       'const media = ' + JSON.stringify(entry.media || []) + ';',
-      entry.key === 'games' ? read('games.js') : 'const parseFeed = fromXml;',
-      runtime, ''].join('\n');
+      parser ? read(parser) : 'const parseFeed = fromXml;',
+      ...(entry.key === 'gameoffers' ? [] : [read('reading.js')]),
+      '', api, ''].join('\n');
     const hosts = entry.feeds.flatMap(f => [new URL(f.url).hostname, f.site]);
     packages.push(makePackage('rss', entry, hosts, code));
   }

@@ -1,0 +1,48 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.rss.gameoffers",
+    "name": "游戏赠送与折扣榜",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "来自 GamerPower 的游戏本体赠送、CheapShark 的 Steam 美元折扣榜。不同平台和地区的领取条件以活动原文为准。",
+    "type": "rss",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.gamerpower.com",
+        "www.cheapshark.com"
+      ],
+      "media": [
+        "www.gamerpower.com",
+        "shared.fastly.steamstatic.com",
+        "shared.akamai.steamstatic.com",
+        "shared.cloudflare.steamstatic.com",
+        "cdn.akamai.steamstatic.com",
+        "cdn.cloudflare.steamstatic.com",
+        "cdn.fastly.steamstatic.com",
+        "cdn.cheapshark.com"
+      ]
+    },
+    "capabilities": [
+      "feeds",
+      "articles",
+      "article"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-myKPBPAJ/I2Y16R9sWR5AOb2prtTDeLqLs5ER5vsCKw="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-gameoffers.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "const groups = [{\"id\":\"giveaway\",\"name\":\"游戏赠送\"},{\"id\":\"price\",\"name\":\"付费折扣\"}];\nconst sources = [{\"id\":\"gp-all\",\"name\":\"GamerPower 热门游戏赠送\",\"groupId\":\"giveaway\",\"url\":\"https://www.gamerpower.com/api/giveaways?type=game&sort-by=popularity\",\"format\":\"giveaway\",\"site\":\"www.gamerpower.com\"},{\"id\":\"gp-pc\",\"name\":\"GamerPower PC\",\"groupId\":\"giveaway\",\"url\":\"https://www.gamerpower.com/api/giveaways?platform=pc&type=game&sort-by=popularity\",\"format\":\"giveaway\",\"site\":\"www.gamerpower.com\"},{\"id\":\"gp-steam\",\"name\":\"GamerPower Steam\",\"groupId\":\"giveaway\",\"url\":\"https://www.gamerpower.com/api/giveaways?platform=steam&type=game&sort-by=popularity\",\"format\":\"giveaway\",\"site\":\"www.gamerpower.com\"},{\"id\":\"gp-epic-games-store\",\"name\":\"GamerPower Epic\",\"groupId\":\"giveaway\",\"url\":\"https://www.gamerpower.com/api/giveaways?platform=epic-games-store&type=game&sort-by=popularity\",\"format\":\"giveaway\",\"site\":\"www.gamerpower.com\"},{\"id\":\"gp-gog\",\"name\":\"GamerPower GOG\",\"groupId\":\"giveaway\",\"url\":\"https://www.gamerpower.com/api/giveaways?platform=gog&type=game&sort-by=popularity\",\"format\":\"giveaway\",\"site\":\"www.gamerpower.com\"},{\"id\":\"steam-prices\",\"name\":\"CheapShark Steam 美元折扣\",\"groupId\":\"price\",\"url\":\"https://www.cheapshark.com/api/1.0/deals?storeID=1&onSale=1&pageSize=20&sortBy=DealRating\",\"format\":\"prices\",\"site\":\"www.cheapshark.com\"}];\nconst media = [\"www.gamerpower.com\",\"shared.fastly.steamstatic.com\",\"shared.akamai.steamstatic.com\",\"shared.cloudflare.steamstatic.com\",\"cdn.akamai.steamstatic.com\",\"cdn.cloudflare.steamstatic.com\",\"cdn.fastly.steamstatic.com\",\"cdn.cheapshark.com\"];\n// Activity pages carry attribution. Never fetch a claim or purchase URL here.\nfunction publicUrl(value, hosts) {\n  const host = typeof value === 'string' && value.match(/^https:\\/\\/([a-z0-9.-]+)\\/[^\\s<>\"'\\\\\\u0000-\\u001f]*$/i)?.[1];\n  return host && hosts.includes(host.toLowerCase()) ? value : '';\n}\n\nfunction giveaway(item) {\n  const link = publicUrl(item.gamerpower_url,['www.gamerpower.com']);\n  const id = String(item.id || '');\n  if (!/^\\d+$/.test(id) || !link || item.type !== 'Game' || item.status !== 'Active') return;\n  const end = item.end_date && item.end_date !== 'N/A' ? item.end_date + '（原站时间）' : '未说明';\n  const content = ['GamerPower · 游戏本体赠送', '平台　' + (item.platforms || '见活动说明'),\n    '截止　' + end, '请到原文确认地区、账号和领取条件。历史记录可能已经过期。', item.description]\n    .filter(Boolean).join('\\n');\n  return {id, link, author:'GamerPower', content, cover:publicUrl(item.thumbnail,media),\n    publishedAtMs:Date.parse(String(item.published_date || '').replace(' ','T')) || 0};\n}\n\nfunction price(item) {\n  // CheapShark returns an already percent-encoded deal ID. Do not double encode it.\n  const id = item.dealID;\n  if (String(item.storeID) !== '1' || String(item.isOnSale) !== '1' ||\n      typeof id !== 'string' || !/^(?:[a-zA-Z0-9._~-]|%[0-9a-fA-F]{2}){1,256}$/.test(id) ||\n      !/^\\d+(?:\\.\\d{1,2})?$/.test(String(item.salePrice))) return;\n  const content = ['Steam · 折后 ' + item.salePrice + ' 美元',\n    item.normalPrice ? '原价 ' + item.normalPrice + ' 美元' : '',\n    '按 CheapShark 折扣评分取前 20 项。币种、区域和价格以实际商店为准，可能含附加内容。']\n    .filter(Boolean).join('\\n');\n  return {id, link:'https://www.cheapshark.com/redirect?dealID=' + id, author:'CheapShark',\n    cover:publicUrl(item.thumb,media),content,publishedAtMs:Number(item.lastChange) * 1000 || 0};\n}\n\nasync function listing(feedId) {\n  const feed = sources.find(f => f.id === feedId);\n  if (!feed) throw host.error('E_NOT_FOUND','没有此订阅');\n  const {status,body} = await host.http.get(feed.url,{timeout:20000,headers:{\n    Accept:'application/json','User-Agent':'YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)'\n  }});\n  const games = feed.format === 'giveaway';\n  if (status === 429) throw host.error('E_RATE_LIMIT','请求过于频繁，请稍后再试');\n  if (status !== 200 && !(games && status === 201)) throw host.error('E_HTTP','订阅请求失败 ' + status);\n  let doc;\n  try { doc = JSON.parse(body); } catch { throw host.error('E_PARSE','订阅返回的格式有误'); }\n  if (games && status === 201 && doc?.status === 0 && /no active giveaways/i.test(doc.status_message)) return [];\n  if (status !== 200 || !Array.isArray(doc)) throw host.error('E_PARSE','没有收到有效的活动列表');\n  const entries = new Map();\n  for (const item of doc) {\n    if (typeof item?.title !== 'string' || !item.title.trim()) continue;\n    const row = games ? giveaway(item) : price(item);\n    if (!row || entries.has(row.id)) continue;\n    entries.set(row.id, {...row, id:feedId + ':' + row.id, feedId, title:item.title.trim(),\n      summary:row.content.slice(0,600), tags:[feed.name]});\n  }\n  if (doc.length && !entries.size) throw host.error('E_PARSE','未解析到有效活动，请稍后重试');\n  return [...entries.values()];\n}\n\nexport default {\n  feeds() {\n    return {groups, feeds:sources.map(({id, name, groupId, url}) => ({id, name, groupId, url}))};\n  },\n  async articles({feedId, page = 1, query, filter}) {\n    if (filter && filter !== 'all') throw host.error('E_UNSUPPORTED', '请在本地筛选阅读状态');\n    const key = String(query || '').trim().toLowerCase();\n    const entries = (await listing(feedId)).filter(row => !key ||\n      [row.title, row.summary, row.author, ...row.tags].join(' ').toLowerCase().includes(key));\n    const start = (Math.max(1,page) - 1) * 500;\n    return {items:entries.slice(start, start + 500), hasMore:start + 500 < entries.length};\n  },\n  async article({feedId, id}) {\n    const row = (await listing(feedId)).find(item => item.id === id);\n    if (!row) throw host.error('E_NOT_FOUND', '此条目已移出当前列表，请查看原文');\n    return row;\n  }\n};\n"
+  }
+}

@@ -1,21 +1,7 @@
-// Keep the recipes declarative so the same package runs on desktop and Android.
-const input = (id, label, placeholder) => ({id, type:'textField', label, placeholder, required:true, action:'execute'});
-const field = (key, title) => ({component:'card', title, path:'$.' + key, data:true});
-const label = (key, equals, text) => ({component:'text', path:'$.' + key, equals, text});
-const picture = (path, src, alt) => ({component:'image', path, bind:{src}, alt});
-const card = (path, title, components) => ({component:'card', path, bind:{title}, components, data:true});
-const note = text => ({component:'text', text});
-const ua = 'YingchuanSources/1.0 (+https://github.com/yingchuan-media/yingchuan-sources)';
-
-function query(id, name, description, url, inputs, components, options = {}) {
-  const {css, empty = '请检查关键词或稍后重试。'} = options;
-  const headers = {Accept:css ? 'text/html' : 'application/json', 'User-Agent':ua};
-  return {id, name, description, mode:'recipe', featured:true, recipe:{
-    inputs, request:{method:'GET', url, headers, responseType:css ? 'text' : 'json', timeoutMs:20000, retries:0},
-    extract:css ? {type:'css', rule:css, attr:'text', each:true} : {type:'jsonpath',rule:'$'},
-    output:{type:'components', components, empty:{component:'empty', title:'暂无结果', text:empty}}
-  }};
-}
+import {card, field, input, label, note, picture, query} from './recipe.mjs';
+import {bargains} from './bargains.mjs';
+import {trends} from './trends.mjs';
+import {daily} from './daily.mjs';
 
 const steamSearch = 'https://store.steampowered.com/search/?category1=998&maxprice=free&l=schinese&cc=cn';
 const steamRow = 'a.search_result_row[href*="/app/"]';
@@ -140,5 +126,5 @@ const appstore = {
 };
 
 export function tools(epicUrl,epicMedia) {
-  return [steam, epicSchedule(epicUrl,epicMedia), github, tvmaze, wikipedia, developer, appstore];
+  return [steam, epicSchedule(epicUrl,epicMedia), github, tvmaze, wikipedia, developer, appstore, ...bargains, ...trends, daily];
 }
