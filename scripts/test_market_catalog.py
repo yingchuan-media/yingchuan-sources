@@ -2,10 +2,11 @@ import hashlib
 import json
 import shutil
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
-from market_catalog import BASE, ROOT, catalog, read_json
+from market_catalog import BASE, MARKET_RESOURCES, ROOT, catalog, market_resources, read_json
 
 
 class MarketCatalogTests(unittest.TestCase):
@@ -23,10 +24,57 @@ class MarketCatalogTests(unittest.TestCase):
             manifest = read_json(path)["manifest"]
             for key in ("id", "type", "version", "adult", "minAppVersion"):
                 self.assertEqual(row[key], manifest[key])
+            self.assertEqual(row["author"], manifest["author"]["name"].strip())
+            self.assertNotIn("contact", row)
             self.assertEqual(row["packageSha256"], hashlib.sha256(path.read_bytes()).hexdigest())
             self.assertEqual(row["entryIntegrity"], manifest["integrity"]["files"][manifest["entry"]])
             self.assertEqual(bool(row["subscriptions"]), path.parent.name == "plugins")
             self.assertTrue({"files", "settings", "permissions", "cms"}.isdisjoint(row))
+
+    def test_resources_are_metadata_only(self):
+        doc = catalog(ROOT, "fixture")
+        expected = tomllib.loads((ROOT / MARKET_RESOURCES).read_text(encoding="utf-8"))
+        resources = doc["resources"]
+        for key in ("featured", "recommended", "live", "vod"):
+            self.assertEqual(resources[key], expected.get(key, []))
+        visible = {r["id"] for r in doc["plugins"] if not r["adult"]}
+        self.assertTrue(set(resources["featured"]) <= visible)
+        for row in resources["recommended"]:
+            self.assertIn(row["id"], visible)
+            self.assertEqual(set(row), {"id", "name", "subtitle"})
+
+    def test_reject_unsafe_or_ambiguous_resources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / MARKET_RESOURCES
+            path.parent.mkdir()
+            plugins = {"visible": {"adult": False}, "restricted": {"adult": True}}
+            def parse(contents):
+                path.write_text(contents, encoding="utf-8")
+                return market_resources(root, plugins)
+
+            self.assertEqual(parse("")["live"], [])
+            sample = 'name="Example"\ndescription="Channel"\nurl="https://example.org/list"\n'
+            self.assertEqual(parse("[[live]]\n" + sample)["live"][0]["name"], "Example")
+            web = parse("[[live]]\n" + sample + 'format="webview"')
+            self.assertEqual(web["live"][0]["format"], "webview")
+            for url in ("http://example.org/x", "https://127.0.0.1/test", "https://a.local/test",
+                        "https://user@example.org/x", "https://example.org/x?key=1", "https://example.org/x#f"):
+                with self.subTest(url=url), self.assertRaises(ValueError):
+                    parse("[[vod]]\n" + sample.replace("https://example.org/list", url))
+            for contents in (
+                "[[live]]\n" + sample + "[[vod]]\n" + sample.replace("example.org/list", "EXAMPLE.org:443/list/"),
+                "[[live]]\n" + sample + 'script="ignored"',
+                "[[live]]\n" + sample + 'format="unknown"',
+                "[[vod]]\n" + sample + 'format="webview"',
+                'featured=["visible","visible"]',
+                'featured=["restricted"]',
+                'unexpected=[]',
+                '[[recommended]]\nid="missing"\nname="Title"\nsubtitle="Description"',
+                '[[recommended]]\nid="visible"\nname="Title"\nsubtitle="Description"\nurl="https://example.org"',
+            ):
+                with self.subTest(contents=contents), self.assertRaises(ValueError):
+                    parse(contents)
 
     def test_reject_invalid_sources(self):
         with tempfile.TemporaryDirectory() as tmp:

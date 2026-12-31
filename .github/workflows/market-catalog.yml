@@ -7,6 +7,7 @@ on:
       - 'plugins/**'
       - 'extensions/**'
       - 'subscriptions/**'
+      - 'builtins/market.toml'
       - 'scripts/market_catalog.py'
       - 'scripts/test_market_catalog.py'
       - 'scripts/check_plugins.py'
@@ -49,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags origin refs/heads/v2
-          if ! git diff --quiet HEAD FETCH_HEAD -- plugins extensions subscriptions scripts/market_catalog.py; then
+          if ! git diff --quiet HEAD FETCH_HEAD -- plugins extensions subscriptions builtins/market.toml scripts/market_catalog.py; then
             echo "Newer inputs are waiting for publication"
             exit 0
           fi
