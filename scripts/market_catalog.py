@@ -51,7 +51,7 @@ def market_resources(root, plugins):
                 if group == "live" and isinstance(row, dict) and row.get("format") == "webview":
                     expected += ("format",)
                 if isinstance(row, dict):
-                    if group == "vod" and "mirror" in row:
+                    if "mirror" in row:
                         expected += ("mirror",)
                     if "status" in row:
                         expected += ("status",)

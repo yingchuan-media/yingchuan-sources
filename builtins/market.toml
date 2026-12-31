@@ -48,6 +48,7 @@ subtitle = "书城推荐、排行榜与清爽正文阅读"
 name = "猫窝 · 公共 IPTV"
 description = "upchr / Meow · 央视、卫视和地方频道，多线路聚合"
 url = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/iptv/live.m3u"
+mirror = "https://upchr.github.io/meow-sources-hub/iptv/live"
 status = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/iptv/live-status.json"
 
 [[live]]
@@ -70,6 +71,7 @@ name = "猫窝 · 网页频道"
 format = "webview"
 description = "upchr / Meow · 确认网址后在浏览器中打开频道网页"
 url = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live-web"
+mirror = "https://upchr.github.io/meow-sources-hub/live-web"
 
 [[vod]]
 name = "公共点播多仓"

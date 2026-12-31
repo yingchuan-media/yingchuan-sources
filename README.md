@@ -26,6 +26,14 @@
 
 > 首次导入仅新增缺失项，更新已有订阅时客户端会展示差异并由使用者确认；个人启停、排序、账号 Cookie、观看历史与下载资料均由客户端本地及 WebDAV Sync v2 自行管理，仓库更新不会覆盖个人状态。
 
+## 市场公共源与分享
+
+[市场目录](builtins/market.toml) 统一维护公共点播、IPTV 和网页频道。启用 TVBox 后，在市场选择来源并确认导入，或手动填写自己的配置。公共多仓已包含多个子仓，只需要 aiwex 时可单独导入。执行第三方脚本和 JAR 前请核对来源与授权，部分站点还需要 Android 运行环境。
+
+公共多仓、猫窝 IPTV 和网页频道提供备用地址。主地址不可用时可手动切换。桌面端的「上游检测」只显示发布方的统计和检测时间，实际播放情况请以本机测试为准。
+
+TVBox 识别夸克、UC、阿里、百度、115、123、天翼和移动云盘的分享链接。请安装对应插件并登录，按提示输入提取码。客户端只读浏览分享，服务商返回账号获准使用的地址时可直接播放，其他情况可打开原分享页。切换账号后需要重新打开分享。
+
 ## 订阅链接分类与内容总览
 
 仓库 `v2` 分支提供以下 **7 条**官方订阅链接（按内容类型与分级严格隔离：**常规插件总订阅与影视/短剧/小说/音乐/漫画分类订阅均不含 `18+` 插件及成人采集站，全部 `18+` 插件与成人采集站统一收归「未知 / 18+ 混合订阅」**；其中小说、音乐、漫画分类订阅与常规插件总订阅共享对应常规插件，可按需整包导入或仅订阅单个分类）：
@@ -70,10 +78,10 @@ Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进�
 
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
-| B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.4.12` | `plugins/video-bilibili.ycplugin` | 游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。 |
+| B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.6.0` | `plugins/video-bilibili.ycplugin` | 游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。支持投稿相关推荐和按分 P 查看 B 站提供的 AI 总结。支持确认后发弹幕、评论、点赞、投币和三连，可打开消息中心。 |
 | YouTube | `com.yingchuan.video.youtube` | 长视频 | `1.0.15` | `plugins/video-youtube.ycplugin` | 游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持章节分段、字幕、评论与 DASH/HLS 播放。 |
 | 抖音 | `com.yingchuan.video.douyin` | 长视频 | `1.0.10` | `plugins/video-douyin.ycplugin` | 游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、视频章节断点、作者主页、评论和弹幕。 |
-| 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.2.4` | `plugins/video-cinema.ycplugin` | 游客可搜片和使用公开线路。非会员登录后仅看剧 AI 线路使用该账号会话。会员权益不跨线路共享，插件会过滤标记为 VIP 的线路。支持影视筛选、每日放送、演员资料和线路优选。可复用网页会话或用已保存的本人账号自动登录。 |
+| 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.2.5` | `plugins/video-cinema.ycplugin` | 游客可搜片和使用公开线路。非会员登录后仅看剧 AI 线路使用该账号会话。会员权益不跨线路共享，插件会过滤标记为 VIP 的线路。支持影视筛选、每日放送、演员资料和线路优选。可复用网页会话或用已保存的本人账号自动登录。 可在详情页查看豆瓣预告片。 |
 | 人人视频 | `com.yingchuan.video.renren` | 长视频 | `1.0.4` | `plugins/video-renren.ycplugin` | 游客可浏览剧集和网页端免费集。非会员登录后可同步收藏、历史和进度。会员只能看网页版对该账号开放的集数和画质，版权限制仍适用。支持扫码登录、多季选集、弹幕和评论。 |
 | 虎牙直播 | `com.yingchuan.video.huya` | 直播 | `1.0.5` | `plugins/video-huya.ycplugin` | 虎牙直播免登录源：热门/分区房间、全部分区导航、关键词搜索、房间详情与多 CDN 多线路 FLV/HLS 拉流（纯 MD5 签名）。 |
 | 斗鱼直播 | `com.yingchuan.video.douyu` | 直播 | `1.0.7` | `plugins/video-douyu.ycplugin` | 斗鱼直播免登录源：热门/分区房间、分区导航、关键词搜索、房间详情与多清晰度 FLV 拉流（getEncryption + getH5PlayV1 纯 MD5 签名）。 |
@@ -94,14 +102,14 @@ Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进�
 | 七猫免费小说 | `com.yingchuan.novel.qimao` | 小说 | `1.0.2` | `plugins/novel-qimao.ycplugin` | 七猫免费小说官网（qimao.com）正版小说源：男女频榜单、全部分类书库、搜索、详情、目录与正文阅读 |
 | 哔哩轻小说 | `com.yingchuan.novel.bilinovel` | 小说 | `1.0.2` | `plugins/novel-bilinovel.ycplugin` | 哔哩轻小说（bilinovel.com）中文轻小说源：排行榜、分类文库、搜索、分卷目录、自动拼接分页章节与插图 |
 | 维基文库 | `com.yingchuan.novel.wikisource` | 小说 | `1.0.2` | `plugins/novel-wikisource.ycplugin` | 维基文库（zh.wikisource.org）公共领域中文古籍与古典名著阅读源，官方 MediaWiki API，自动简体中文转换 |
-| 夸克网盘 | `com.yingchuan.cloud.quark` | 网盘 | `1.0.6` | `plugins/cloud-quark.ycplugin` | 夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录及 Subs 子目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。 |
-| UC网盘 | `com.yingchuan.cloud.uc` | 网盘 | `1.0.6` | `plugins/cloud-uc.ycplugin` | UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录及 Subs 子目录外挂字幕自动挂载。 |
-| 百度网盘 | `com.yingchuan.cloud.baidu` | 网盘 | `1.0.6` | `plugins/cloud-baidu.ycplugin` | 百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录及 Subs 子目录外挂字幕自动挂载。 |
-| 阿里网盘 | `com.yingchuan.cloud.aliyun` | 网盘 | `1.0.5` | `plugins/cloud-aliyun.ycplugin` | 阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录及 Subs 子目录外挂字幕挂载。 |
-| 115网盘 | `com.yingchuan.cloud.115` | 网盘 | `1.0.6` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录及 Subs 子目录外挂字幕自动挂载。 |
-| 天翼云盘 | `com.yingchuan.cloud.189` | 网盘 | `1.1.2` | `plugins/cloud-189.ycplugin` | 扫码登录天翼云盘，浏览个人云与家庭云，搜索影片、挂载目录、播放原画和匹配同目录及 Subs 子目录字幕。 |
-| 移动云盘 | `com.yingchuan.cloud.139` | 网盘 | `1.0.3` | `plugins/cloud-139.ycplugin` | 中国移动云盘个人空间。网页登录后可浏览、搜索、挂载和播放，自动匹配同目录及 Subs 子目录字幕。 |
-| 123 云盘 | `com.yingchuan.cloud.123pan` | 网盘 | `1.1.2` | `plugins/cloud-123pan.ycplugin` | 授权后浏览个人文件、挂载目录和播放原画。原画流量不足时可选择已就绪转码。 |
+| 夸克网盘 | `com.yingchuan.cloud.quark` | 网盘 | `1.2.0` | `plugins/cloud-quark.ycplugin` | 夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录及 Subs 子目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。 支持只读浏览 TVBox 分享。 |
+| UC网盘 | `com.yingchuan.cloud.uc` | 网盘 | `1.2.0` | `plugins/cloud-uc.ycplugin` | UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录及 Subs 子目录外挂字幕自动挂载。 支持只读浏览 TVBox 分享。 |
+| 百度网盘 | `com.yingchuan.cloud.baidu` | 网盘 | `1.2.0` | `plugins/cloud-baidu.ycplugin` | 百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录及 Subs 子目录外挂字幕自动挂载。 支持只读浏览 TVBox 分享。 |
+| 阿里网盘 | `com.yingchuan.cloud.aliyun` | 网盘 | `1.2.0` | `plugins/cloud-aliyun.ycplugin` | 阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录及 Subs 子目录外挂字幕挂载。 支持只读浏览 TVBox 分享。 |
+| 115网盘 | `com.yingchuan.cloud.115` | 网盘 | `1.2.0` | `plugins/cloud-115.ycplugin` | 115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录及 Subs 子目录外挂字幕自动挂载。 支持只读浏览 TVBox 分享。 |
+| 天翼云盘 | `com.yingchuan.cloud.189` | 网盘 | `1.2.0` | `plugins/cloud-189.ycplugin` | 扫码登录天翼云盘，浏览个人云与家庭云，搜索影片、挂载目录、播放原画和匹配同目录及 Subs 子目录字幕。 支持只读浏览 TVBox 分享。 |
+| 移动云盘 | `com.yingchuan.cloud.139` | 网盘 | `1.2.0` | `plugins/cloud-139.ycplugin` | 中国移动云盘个人空间。网页登录后可浏览、搜索、挂载和播放，自动匹配同目录及 Subs 子目录字幕。 支持只读浏览 TVBox 分享。 |
+| 123 云盘 | `com.yingchuan.cloud.123pan` | 网盘 | `1.2.0` | `plugins/cloud-123pan.ycplugin` | 授权后浏览个人文件、挂载目录和播放原画。原画流量不足时可选择已就绪转码。 支持只读浏览 TVBox 分享。 |
 | Google Drive | `com.yingchuan.cloud.googledrive` | 网盘 | `1.1.2` | `plugins/cloud-googledrive.ycplugin` | 浏览个人云盘、与我共享和共享云端硬盘。支持私有文件和字幕的授权播放。 |
 | OneDrive | `com.yingchuan.cloud.onedrive` | 网盘 | `1.1.2` | `plugins/cloud-onedrive.ycplugin` | 通过 Microsoft Graph 授权浏览、搜索和挂载文件，使用短期预授权地址播放。 |
 | pCloud | `com.yingchuan.cloud.pcloud` | 网盘 | `1.1.2` | `plugins/cloud-pcloud.ycplugin` | 授权后按账号区域浏览、搜索和挂载目录，播放原画并匹配同目录及 Subs 子目录字幕。 |

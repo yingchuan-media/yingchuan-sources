@@ -64,8 +64,10 @@ class MarketCatalogTests(unittest.TestCase):
                     parse("[[vod]]\n" + sample.replace("https://example.org/list", url))
             extra = 'mirror="https://mirror.example/vod"\nstatus="https://status.example/health"'
             self.assertEqual(parse("[[vod]]\n" + sample + extra)["vod"][0]["mirror"], "https://mirror.example/vod")
+            self.assertEqual(parse("[[live]]\n" + sample + extra)["live"][0]["mirror"], "https://mirror.example/vod")
             for contents in (
-                "[[live]]\n" + sample + extra,
+                "[[live]]\n" + sample + 'mirror="https://example.org/list"',
+                "[[live]]\n" + sample + 'mirror="https://invalid.local/list"',
                 "[[vod]]\n" + sample + 'mirror="https://example.org/list"',
                 "[[vod]]\n" + sample + 'status="https://127.0.0.1/health"',
                 "[[vod]]\n" + sample + 'mirror="https://example.org/r?k=1"',
