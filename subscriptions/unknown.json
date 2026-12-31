@@ -16,7 +16,7 @@
       "manifest": "../plugins/video-javgg.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.8",
+      "version": "1.0.9",
       "description": "游客可搜索、播放和匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。"
     },
     {

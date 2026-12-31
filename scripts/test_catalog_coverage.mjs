@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 
 const plugins=new URL('../plugins/',import.meta.url);
-function load(name,respond=()=>{throw new Error('unexpected request')},patch='') {
+function load(name,respond=()=>{throw new Error('unexpected request')},patch='',extraHost={}) {
   const {manifest,files}=JSON.parse(readFileSync(new URL(name+'.ycplugin',plugins)));
   const store=new Map();
   const host={
+    ...extraHost,
     settings:{}, error:(code,message)=>Object.assign(new Error(message),{code}),
     storage:{get:k=>store.get(k),set:(k,v)=>store.set(k,v)},
+    url:{resolve:(base,path)=>new URL(path,base).href},
     http:{request:({url,...opts})=>host.http.get(url,opts),get:async(url,opts)=>{
       const u=new URL(url);
       assert.equal(u.protocol,'https:');
@@ -18,6 +20,102 @@ function load(name,respond=()=>{throw new Error('unexpected request')},patch='')
   };
   return new Function('host',files[manifest.entry].replace('export default',patch+'\nreturn'))(host);
 }
+
+test('JAVGG keeps homepage navigation and resolves cached categories without refetching facets',async()=>{
+  const requests=[];
+  const card='<article><a href="/jav/demo/"><img alt="示例" data-src="/poster.jpg"></a></article>';
+  const api=load('video-javgg',url=>{
+    requests.push(url.pathname);
+    if(url.pathname==='/jav/')return '<a href="/genre/landscape/">风景</a>'+card;
+    if(url.pathname==='/wp-json/wp/v2/genres')return JSON.stringify([{id:7,name:'旅行',link:'/genre/trip/'}]);
+    if(url.pathname.startsWith('/wp-json/'))return '[]';
+    return card;
+  });
+  const home=await api.home();
+  assert.ok(home.categories.some(c=>c.id==='genres:7'));
+  assert.ok(home.categories.some(c=>c.id==='html_genre:landscape'));
+  assert.equal(home.items.length,1);
+  assert.equal(home.items[0].cover,'https://javgg.net/poster.jpg');
+  assert.equal(requests.length,4);
+  await api.home();
+  await api.category({id:'genres:7'});
+  await api.category({id:'html_genre:landscape',page:2});
+  assert.deepEqual(requests.slice(4),['/jav/','/genre/trip/','/genre/landscape/page/2/']);
+});
+
+test('JAVGG opens a saved category directly and keeps the homepage when optional lookups fail',async()=>{
+  const requests=[];
+  const api=load('video-javgg',url=>{
+    requests.push(url.pathname);
+    if(url.pathname==='/wp-json/wp/v2/genres/4')return JSON.stringify({link:'/genre/demo/'});
+    if(url.pathname.startsWith('/wp-json/'))throw Error('temporary network failure');
+    return '<a href="/genre/broken%ZZ/">invalid</a><a href="/tag/test/">示例标签</a>';
+  });
+  await api.category({id:'genres:4'});
+  assert.deepEqual(requests,['/wp-json/wp/v2/genres/4','/genre/demo/']);
+  const home=await api.home();
+  assert.ok(home.categories.some(c=>c.id==='html_tag:test'));
+  assert.equal(new Set(home.categories.map(c=>c.id)).size,home.categories.length);
+});
+
+test('JAVGG caps slow optional category requests and can parse a category after a damaged item',async()=>{
+  let now = 100;
+  let probes = 0;
+  const api=load('video-javgg',(url,options)=>{
+    if(url.pathname.startsWith('/wp-json/')){
+      probes++;
+      now += options.timeout;
+      throw Error('slow facet');
+    }
+    return '<a href="/tag/ok/">示例</a><article><a href="/jav/bad%ZZ/">invalid</a></article>'+
+      '<article><a href="/jav/demo/"><img alt="示例" data-src="data:image/gif;base64,xx" data-lazy-src="/good.jpg"></a></article>';
+  },'const Date={now:()=>host.clock()};',{clock:()=>now});
+  const home=await api.home();
+  assert.equal(probes,1);
+  assert.equal(home.items.length,1);
+  assert.equal(home.items[0].cover,'https://javgg.net/good.jpg');
+  assert.ok(home.categories.some(c=>c.id==='html_tag:ok'));
+});
+
+test('JAVGG subtitle lookups share one time budget and still accept fast matches',async()=>{
+  const patch='const Date={now:()=>host.clock()}; return {lookup:fetchSubtitleCatSubtitles};';
+  const search='<a href="/subs/demo.html">DEMO-101</a>';
+  const detail='<a href="/subs/demo-zh-cn.srt">中文</a>';
+  let now=0;
+  const timeouts=[];
+  const slow=load('video-javgg',(url,opts)=>{
+    timeouts.push(opts.timeout);
+    now+=Math.min(2600,opts.timeout);
+    return url.pathname==='/index.php'?search:detail;
+  },patch,{clock:()=>now});
+  assert.deepEqual(await slow.lookup('DEMO-101'),[]);
+  assert.deepEqual(timeouts,[4000,1400]);
+  assert.equal(now,4000);
+
+  now=0;
+  const fast=load('video-javgg',url=>{
+    now+=100;
+    if(url.pathname==='/index.php')return search;
+    if(url.pathname==='/subs/demo.html')return detail;
+    return '00:00:01,000 --> 00:00:03,000';
+  },patch,{clock:()=>now});
+  const subs=await fast.lookup('DEMO-101');
+  assert.equal(subs.length,1);
+  assert.equal(subs[0].lang,'zh-CN');
+  assert.equal(now,300);
+  await fast.lookup('DEMO-101');
+  assert.equal(now,300);
+});
+
+test('JAVGG forwards a homepage transport failure without issuing category requests',async()=>{
+  let calls=0;
+  const api=load('video-javgg',()=>{
+    calls++;
+    throw Object.assign(new Error('TLS_HANDSHAKE_TERMINATED'),{code:'E_NETWORK'});
+  });
+  await assert.rejects(api.home(),{code:'E_NETWORK'});
+  assert.equal(calls,1);
+});
 
 const BRIDGE=`
   __ensureSetup=async()=>{};

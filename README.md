@@ -293,7 +293,7 @@ Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进�
 | Jable | `com.yingchuan.video.jable` | 长视频 | `1.0.4` | `plugins/video-jable.ycplugin` | 游客可播放公开视频并匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 |
 | JASMR | `com.yingchuan.hp.jasmr` | 长视频 | `1.0.3` | `plugins/hp-jasmr.ycplugin` | 游客可搜索和收听公开音声。非会员登录后可请求限登录音轨。会员抢先听须有原站授权，仍标记为锁定的音轨无法播放。自动复用本站有效会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | JavCT | `com.yingchuan.video.javct` | 长视频 | `1.0.1` | `plugins/video-javct.ycplugin` | JavCT 直连视频插件：支持有码/无码/中文字幕/素人分类、搜索、多线路嵌入解包与 SubtitleCat 中文字幕自动匹配。 |
-| JAVGG | `com.yingchuan.video.javgg` | 长视频 | `1.0.8` | `plugins/video-javgg.ycplugin` | 游客可搜索、播放和匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 |
+| JAVGG | `com.yingchuan.video.javgg` | 长视频 | `1.0.9` | `plugins/video-javgg.ycplugin` | 游客可搜索、播放和匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 |
 | KoreanBJ.club 录播 | `com.yingchuan.hp.koreanbj-recording` | 长视频 | `1.0.3` | `plugins/hp-koreanbj-recording.ycplugin` | 游客可浏览热门录播。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | Literotica Audio | `com.yingchuan.hp.literotica-audio` | 长视频 | `1.0.1` | `plugins/hp-literotica-audio.ycplugin` | Literotica 英文有声故事站，支持分类、搜索与音频在线播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | MissAV | `com.yingchuan.video.missav` | 长视频 | `1.0.7` | `plugins/video-missav.ycplugin` | 游客可播放公开视频并匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。 |
