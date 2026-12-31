@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "50091030d46b4ce60302e3e6e6821f446cdacfaf",
+  "sourceCommit": "c8d85f1bb799c1ec2ef60af692a22625e86096a0",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -5348,7 +5348,7 @@
       "id": "com.yingchuan.video.javgg",
       "name": "JAVGG",
       "type": "video",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "adult": true,
       "description": "游客可搜索、播放和匹配字幕。登录入口用于网页验证，非会员通过验证后可继续访问公开内容。插件未接入会员专属功能。",
       "minAppVersion": "1.0.18",
@@ -5366,8 +5366,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
       ],
-      "entryIntegrity": "sha256-c5XoWFILeQmfBb1zQBxonCfxQG6dKKfuntMfe+bFUpU=",
-      "packageSha256": "0f63baef9ab6f50517b865cc733d1cddbf89ac1cf6ef6f74ad7a706bc1e1f23d"
+      "entryIntegrity": "sha256-FTFAxASq+agK51vX9DSO3auOBrzntrWwK/kMDW/CXsI=",
+      "packageSha256": "82b93144f8bc6ec7d5454818fc52fc4ed42afe1599a9ea3cdede3a40eb4bd000"
     },
     {
       "id": "com.yingchuan.video.jianpian",
