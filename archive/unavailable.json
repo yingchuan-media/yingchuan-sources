@@ -1,10 +1,10 @@
 {
-  "last_checked_at": "2026-12-30T02:44:08+00:00",
+  "last_checked_at": "2026-12-31T02:43:47+00:00",
   "pending": {
-    "tvbox-dfaa8e71bccb3d910803980d": {
-      "fingerprint": "c3b68f6a6cf45a6c8753eee037761018d181c054fd7cff3818ce94bf7c5eae77",
-      "first_failed": "2026-12-25",
-      "last_failed": "2026-12-30"
+    "api_41": {
+      "fingerprint": "81306f363704fd83cc369a79726b21f623f4ee36cc8a62397e2196e8c40c067c",
+      "first_failed": "2026-12-31",
+      "last_failed": "2026-12-31"
     }
   },
   "archived": [
@@ -545,6 +545,16 @@
       },
       "first_failed": "2026-12-19",
       "last_failed": "2026-12-25"
+    },
+    {
+      "group": "film-tv",
+      "key": "tvbox-dfaa8e71bccb3d910803980d",
+      "site": {
+        "name": "43 HG",
+        "api": "https://hong.hgyx.vip/api.php/provide/vod"
+      },
+      "first_failed": "2026-12-25",
+      "last_failed": "2026-12-31"
     }
   ]
 }

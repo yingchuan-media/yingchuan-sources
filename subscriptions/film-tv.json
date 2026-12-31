@@ -411,11 +411,6 @@
         ]
       }
     },
-    "api_41": {
-      "name": "量子资源2",
-      "api": "https://cj.lziapi.com/api.php/provide/vod",
-      "detail": ""
-    },
     "tvbox-669206549ca535a328f57e7b": {
       "name": "魔都影视",
       "api": "https://www.moduzy.com/api.php/provide/vod",
@@ -426,14 +421,15 @@
       "api": "https://iqiyizyapi.com/api.php/provide/vod",
       "detail": "https://iqiyizyapi.com"
     },
+    "api_41": {
+      "name": "【不可用】量子资源2",
+      "api": "https://cj.lziapi.com/api.php/provide/vod",
+      "detail": ""
+    },
     "lovedan.net": {
       "name": "【不可用】艾旦影视",
       "api": "https://lovedan.net/api.php/provide/vod",
       "detail": "https://lovedan.net"
-    },
-    "tvbox-dfaa8e71bccb3d910803980d": {
-      "name": "【不可用】43 HG",
-      "api": "https://hong.hgyx.vip/api.php/provide/vod"
     },
     "p2100.net": {
       "name": "【不可用】飘零资源",
