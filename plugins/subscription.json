@@ -223,8 +223,8 @@
       "manifest": "cloud-quark.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.0.6",
-      "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录及 Subs 子目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。"
+      "version": "1.2.0",
+      "description": "夸克网盘 yc1 插件：扫码或 Cookie 登录、目录浏览与子文件夹下钻、盘内搜索、同目录及 Subs 子目录外挂字幕自动挂载，以及原画并发分块加速与云端多清晰度播放。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。"
     },
     {
       "id": "com.yingchuan.cloud.uc",
@@ -232,8 +232,8 @@
       "manifest": "cloud-uc.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.0.6",
-      "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录及 Subs 子目录外挂字幕自动挂载。"
+      "version": "1.2.0",
+      "description": "UC网盘 yc1 插件：UC 浏览器扫码或 Cookie 登录、多级子文件夹下钻与搜片、原画并发分块预取加速与云端多清晰度转码、同目录及 Subs 子目录外挂字幕自动挂载。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。"
     },
     {
       "id": "com.yingchuan.cloud.baidu",
@@ -241,8 +241,8 @@
       "manifest": "cloud-baidu.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.0.6",
-      "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录及 Subs 子目录外挂字幕自动挂载。"
+      "version": "1.2.0",
+      "description": "百度网盘 yc1 插件：百度网盘 App 扫码或 Cookie 登录、多级目录浏览与全盘搜索、原画 dlink/PCS 直链并发分块加速与 M3U8 转码播放、同目录及 Subs 子目录外挂字幕自动挂载。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。"
     },
     {
       "id": "com.yingchuan.cloud.aliyun",
@@ -250,8 +250,8 @@
       "manifest": "cloud-aliyun.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.0.5",
-      "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录及 Subs 子目录外挂字幕挂载。"
+      "version": "1.2.0",
+      "description": "阿里网盘 yc1 插件：阿里云盘 App 扫码或 refresh_token 登录、资源盘/备份盘多级目录浏览与搜片、原画并发分块加速与云端多清晰度转码、内嵌/同目录及 Subs 子目录外挂字幕挂载。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。"
     },
     {
       "id": "com.yingchuan.cloud.115",
@@ -259,8 +259,8 @@
       "manifest": "cloud-115.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.0.6",
-      "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录及 Subs 子目录外挂字幕自动挂载。"
+      "version": "1.2.0",
+      "description": "115网盘 yc1 插件：115 App 扫码或 Cookie 登录、多级目录浏览与文件搜索、原画 RSA/XOR 加密直链解析（并发分块预取）与云端转码多清晰度、同目录及 Subs 子目录外挂字幕自动挂载。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。"
     },
     {
       "id": "com.yingchuan.cloud.189",
@@ -268,8 +268,8 @@
       "manifest": "cloud-189.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.1.2",
-      "description": "扫码登录天翼云盘，浏览个人云与家庭云，搜索影片、挂载目录、播放原画和匹配同目录及 Subs 子目录字幕。"
+      "version": "1.2.0",
+      "description": "扫码登录天翼云盘，浏览个人云与家庭云，搜索影片、挂载目录、播放原画和匹配同目录及 Subs 子目录字幕。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。"
     },
     {
       "id": "com.yingchuan.cloud.139",
@@ -277,8 +277,8 @@
       "manifest": "cloud-139.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.0.3",
-      "description": "中国移动云盘个人空间。网页登录后可浏览、搜索、挂载和播放，自动匹配同目录及 Subs 子目录字幕。"
+      "version": "1.2.0",
+      "description": "中国移动云盘个人空间。网页登录后可浏览、搜索、挂载和播放，自动匹配同目录及 Subs 子目录字幕。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。"
     },
     {
       "id": "com.yingchuan.cloud.123pan",
@@ -286,8 +286,8 @@
       "manifest": "cloud-123pan.ycplugin",
       "type": "cloud",
       "adult": false,
-      "version": "1.1.2",
-      "description": "授权后浏览个人文件、挂载目录和播放原画。原画流量不足时可选择已就绪转码。"
+      "version": "1.2.0",
+      "description": "授权后浏览个人文件、挂载目录和播放原画。原画流量不足时可选择已就绪转码。 支持从 TVBox 只读浏览分享，在服务商授权并返回可用地址时直接播放。"
     },
     {
       "id": "com.yingchuan.cloud.googledrive",
