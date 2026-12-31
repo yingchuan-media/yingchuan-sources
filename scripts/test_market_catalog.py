@@ -62,7 +62,13 @@ class MarketCatalogTests(unittest.TestCase):
                         "https://user@example.org/x", "https://example.org/x?key=1", "https://example.org/x#f"):
                 with self.subTest(url=url), self.assertRaises(ValueError):
                     parse("[[vod]]\n" + sample.replace("https://example.org/list", url))
+            extra = 'mirror="https://mirror.example/vod"\nstatus="https://status.example/health"'
+            self.assertEqual(parse("[[vod]]\n" + sample + extra)["vod"][0]["mirror"], "https://mirror.example/vod")
             for contents in (
+                "[[live]]\n" + sample + extra,
+                "[[vod]]\n" + sample + 'mirror="https://example.org/list"',
+                "[[vod]]\n" + sample + 'status="https://127.0.0.1/health"',
+                "[[vod]]\n" + sample + 'mirror="https://example.org/r?k=1"',
                 "[[live]]\n" + sample + "[[vod]]\n" + sample.replace("example.org/list", "EXAMPLE.org:443/list/"),
                 "[[live]]\n" + sample + 'script="ignored"',
                 "[[live]]\n" + sample + 'format="unknown"',

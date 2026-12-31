@@ -48,6 +48,7 @@ subtitle = "书城推荐、排行榜与清爽正文阅读"
 name = "猫窝 · 公共 IPTV"
 description = "upchr / Meow · 央视、卫视和地方频道，多线路聚合"
 url = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/iptv/live.m3u"
+status = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/iptv/live-status.json"
 
 [[live]]
 name = "IPTV-org · 中文频道"
@@ -74,16 +75,20 @@ url = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live-w
 name = "公共点播多仓"
 description = "先预览子仓，再选择要用的仓库"
 url = "https://upchr.github.io/meow-sources-hub/vod"
+mirror = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/vod-raw"
+status = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/health.json"
 
 [[vod]]
 name = "HPP 站源"
 description = "HPP 视频站点与直播分组"
 url = "https://upchr.github.io/meow-sources-hub/packs/hpp/config.all.json"
+status = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/health-hpp.json"
 
 [[vod]]
 name = "Park 站源"
 description = "Park 视频站点目录"
 url = "https://upchr.github.io/meow-sources-hub/packs/park/config.all.json"
+status = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/health-park.json"
 
 [[vod]]
 name = "脚本站源"
@@ -91,11 +96,18 @@ description = "JavaScript、Python 和采集站"
 url = "https://upchr.github.io/meow-sources-hub/packs/scripts/config.all.json"
 
 [[vod]]
+name = "aiwex 站源"
+description = "含点播和直播列表，JAR 站点需先核对运行环境并授权"
+url = "https://upchr.github.io/meow-sources-hub/packs/aiwex/config.all.json"
+
+[[vod]]
 name = "LunaTV 采集站"
 description = "LunaTV 影视采集目录"
 url = "https://upchr.github.io/meow-sources-hub/packs/lunatv/config.all.json"
+status = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/health-lunatv.json"
 
 [[vod]]
 name = "Fndepot 采集站"
 description = "Fndepot 影视采集目录"
 url = "https://upchr.github.io/meow-sources-hub/packs/fndepot/config.all.json"
+status = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/health-fndepot.json"

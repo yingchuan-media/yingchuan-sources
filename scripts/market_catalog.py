@@ -37,7 +37,7 @@ def market_resources(root, plugins):
 
     def fields(row, expected):
         return (isinstance(row, dict) and row.keys() == set(expected)
-                and all(text(row[key], 2048 if key == "url" else 160) for key in expected))
+                and all(text(row[key], 2048 if key in ("url", "mirror", "status") else 160) for key in expected))
 
     seen_urls = set()
     for group in groups:
@@ -50,18 +50,26 @@ def market_resources(root, plugins):
                 expected = ("name", "description", "url")
                 if group == "live" and isinstance(row, dict) and row.get("format") == "webview":
                     expected += ("format",)
+                if isinstance(row, dict):
+                    if group == "vod" and "mirror" in row:
+                        expected += ("mirror",)
+                    if "status" in row:
+                        expected += ("status",)
                 if not fields(row, expected):
                     raise ValueError(f"Invalid public {group} source")
-                url = row["url"]
-                parsed = check_subscriptions.public_url(url)
-                if (parsed.scheme != "https" or parsed.port not in (443, None)
-                        or not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", parsed.hostname)
-                        or parsed.query or "?" in url or "#" in url):
-                    raise ValueError("Expected public HTTPS URL without parameters")
-                identity = (parsed.hostname, parsed.path.rstrip("/"))
-                if identity in seen_urls:
-                    raise ValueError("Duplicate public source URL")
-                seen_urls.add(identity)
+                for key in ("url", "mirror", "status"):
+                    if key not in row:
+                        continue
+                    url = row[key]
+                    parsed = check_subscriptions.public_url(url)
+                    if (parsed.scheme != "https" or parsed.port not in (443, None)
+                            or not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", parsed.hostname)
+                            or parsed.query or "?" in url or "#" in url):
+                        raise ValueError("Expected public HTTPS URL without parameters")
+                    identity = (parsed.hostname, parsed.path.rstrip("/"))
+                    if identity in seen_urls:
+                        raise ValueError("Duplicate public source URL")
+                    seen_urls.add(identity)
                 continue
             if group == "recommended" and not fields(row, ("id", "name", "subtitle")):
                 raise ValueError("Invalid recommendation")

@@ -380,6 +380,8 @@ python -B -m unittest discover -s scripts -p "test_*.py"
 在 `builtins/market.toml` 维护市场的公共资源与展示顺序。修改后运行 `python3 -B -m unittest discover -s scripts -p 'test_market_catalog.py'`，使用 Python 3.11 或更高版本。
 
 - `live` 与 `vod` 分别提供直播列表和点播配置。每项填写名称、说明与公开 HTTPS 地址。网页频道另标注 `format = "webview"`，仅由支持网页频道的客户端展示。目录不含频道内容、脚本、账号或临时凭据。
+- 点播可选 `mirror` 提供受同一地址校验约束的备用入口。直播和点播可用 `status` 指向上游 JSON 检测摘要。上游统计单独展示，不修改本地检测记录或授权。
+- 在本地运行 `python3 -B scripts/review_cms.py <配置文件> ...` 比较 TVBox 采集站与现有订阅和归档。可重复添加 `--probe 站名` 抽查未收录地址的目录、搜索和详情。工具不会写订阅或请求封面和媒体。
 - `recommended` 用插件 ID 关联首次引导、首页和推荐源入口。下载地址和版本均取自已校验的插件条目。`featured` 按顺序列出发现页的精选 ID。两组都只能引用已收录的非成人插件。
 - 更新 `v2` 上的这些输入会触发目录发布。客户端刷新官方市场后读取新目录，使用者自行决定是否添加或安装。
 
