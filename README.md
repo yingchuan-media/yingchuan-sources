@@ -205,6 +205,10 @@ Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进�
 
 桌面端和 Android 可单独导入下列阅读和工具插件。为保持 iOS 对分类订阅的兼容性，这些插件不写入通用订阅。
 
+- [新闻与书影音热评](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-daily.ycplugin) 收录[中新网](https://www.chinanews.com.cn/rss/)的要闻、国际、财经、社会、东西问、文化、体育、教育和生活，另有[联合国中文新闻](https://news.un.org/feed/subscribe/zh/news/all/rss.xml)及豆瓣热门影评、书评和乐评。安装后在阅读模块添加插件订阅并刷新，点原文查看完整内容。只看新闻和文化生活时，Android 可改用 [新闻 OPML](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/feeds/daily.opml) 导入前两组，避免与插件重复。豆瓣热评由插件清理摘要格式，封面加载取决于原站访问限制。
+- [放假与调休](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-calendar.ycplugin) 可直接查今天是否上班、下个节假日和下个工作日，也可输入年份查看中国内地放假与补班清单。当天及后续日期来自 [Timor](https://timor.tech/api/holiday)，年份发送至 jsDelivr 获取 [holiday-cn](https://github.com/NateScarlet/holiday-cn) 数据，普通周末不单列。
+- [城市天气与空气质量](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-weather.ycplugin) 将城市名发送至 [wttr.in](https://github.com/chubin/wttr.in) 查询当前天气、三日预报和日出日落。核对匹配地点后，可将经纬度填入另一个工具，向 [Open-Meteo](https://open-meteo.com/en/docs/air-quality-api) 查询 CAMS 空气质量估算值和紫外线指数。
+- [Bangumi 新番放送表](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-bangumi.ycplugin) 按星期列出[每日放送](https://bgm.tv/calendar)。复制条目编号，在「番剧条目查询」中查看封面、简介、首播日期、集数与评分。查询编号发送至 Bangumi，只提供公开资料。
 - [中文阅读插件](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-reading.ycplugin) 提供 17 份 RSS 和 Atom。进入阅读模块添加插件订阅并刷新。Android 也可下载 [阅读 OPML](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/feeds/reading.opml) 批量导入其中 16 份。V2EX 仅在阅读插件中提供。两种方式任选其一可避免重复。
 - [音乐、短剧与频道发现](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-discovery.ycplugin) 在阅读模块显示 Audius、酷我音乐、街声、Radio Browser 的目录、ShortMax 繁中剧目以及 Telegram News 和 Solidot 的公开消息。点原文前往官方页面。该插件不提供音乐流、ShortMax 站内播放和私有频道同步。
 - [iTunes 音乐资料](https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-itunes.ycplugin) 可按歌手或专辑名检索香港区专辑，复制专辑编号后查询曲目。查询词发给 Apple，结果提供原站链接，不提供歌曲播放。
@@ -381,6 +385,7 @@ python -B scripts/check_plugins.py
 python -B scripts/check_builtins.py
 python -B scripts/check_subscriptions.py
 python -B -m unittest discover -s scripts -p "test_*.py"
+node --test scripts/test_feeds.mjs scripts/test_feed_coverage.mjs
 ```
 
 校验范围包括全部 `yc1` 插件包（SHA-256 完整性、manifest 域名白名单与权限边界）、六份 `yc1` 分类订阅 JSON（`name`、`plugins`、`cms`）、旧版内置兼容配置与归档文件、字段及 `adult` 分类一致性、动态分类数量、256 项单订阅上限、稳定键及接口去重、名称与公开地址规范；同时拒绝旧版 `api_site` / `adapter` / `native` / `disabled` 字段。所有单元测试均采用合成夹具离线执行，不访问真实站源。

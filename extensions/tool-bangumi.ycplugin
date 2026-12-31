@@ -1,0 +1,39 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.bangumi",
+    "name": "Bangumi 新番放送表",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "按星期浏览每日放送，复制编号查条目简介、首播日期、集数与评分。仅供查阅。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "api.bgm.tv"
+      ],
+      "media": [
+        "lain.bgm.tv"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-XlPZ4KP6K7Psd9GT1Js7X1ySXnTzUXQ3u0HPl+R9r5w="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-bangumi.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "function lookup(id, name, description, path, inputs, components) {\n  return {id, name, description, category:'anime', mode:'recipe', featured:id === 'week',\n    recipe:{\n      inputs,\n      request:{\n        method:'GET', url:'https://api.bgm.tv/' + path,\n        headers:{Accept:'application/json', 'User-Agent':'yingchuan-media/yingchuan-sources/1.0 (https://github.com/yingchuan-media/yingchuan-sources)'},\n        responseType:'json', timeoutMs:15000, retries:0\n      },\n      extract:{type:'jsonpath', rule:'$'},\n      output:{type:'components', components, empty:{component:'empty', title:'暂无公开条目', text:'请检查编号或稍后重试。'}}\n    }};\n}\nfunction field(path, title) {\n  return {component:'card', path:'$.' + path, title, data:true};\n}\nexport default {\n  catalog() {\n    return {categories:[{id:'anime', name:'番剧资料'}], tools:[\n      lookup('week','新番每周放送表','按星期查看 Bangumi 每日放送。复制条目编号可进一步查询简介和评分。','calendar',[],[\n        {component:'column', path:'$', components:[\n          {component:'heading', path:'$.weekday.cn'},\n          {component:'card', path:'$.items', bind:{title:'$.name_cn'}, data:true, components:[\n            {component:'text', path:'$.name'}, field('id','条目编号')\n          ]}\n        ]}\n      ]),\n      lookup('subject','番剧条目查询','输入 Bangumi 条目编号查看公开资料。条目集数与数据库收录的章节数可能不同。','v0/subjects/{id}',\n        [{id:'id', type:'textField', label:'条目编号', placeholder:'253', required:true, action:'execute'}], [\n          field('name_cn','中文名'), field('name','原名'),\n          {component:'image', path:'$.images', bind:{src:'$.medium'}, alt:'条目封面'},\n          field('date','首播日期'), field('eps','条目集数'), field('total_episodes','已收录章节数'),\n          field('rating.score','评分'), field('rating.total','评分人数'),\n          field('summary','简介')\n        ])\n    ]};\n  }\n};\n"
+  }
+}

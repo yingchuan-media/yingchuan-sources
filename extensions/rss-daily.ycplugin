@@ -1,0 +1,46 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.rss.daily",
+    "name": "新闻与书影音热评",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "中新网要闻、财经、社会与文化生活，联合国中文新闻，以及豆瓣热门影评、书评和乐评。阅读订阅摘要并打开原文。",
+    "type": "rss",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.chinanews.com.cn",
+        "news.un.org",
+        "www.douban.com",
+        "movie.douban.com",
+        "book.douban.com",
+        "music.douban.com"
+      ],
+      "media": [
+        "global.unitednations.entermediadb.net",
+        "*.doubanio.com"
+      ]
+    },
+    "capabilities": [
+      "feeds",
+      "articles",
+      "article"
+    ],
+    "integrity": {
+      "files": {
+        "main.js": "sha256-iy50GpGPIEthJaNp7n87dYxMLTUO9x/EW3zPvoAxjwo="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-daily.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "const groups = [\n  {id:'news', name:'综合新闻'},\n  {id:'life', name:'文化生活'},\n  {id:'reviews', name:'豆瓣热评'}\n];\nconst feeds = [\n  ...[\n    ['importnews','要闻导读','news'], ['world','国际','news'],\n    ['finance','财经','news'], ['society','社会','news'],\n    ['dxw','东西问','life'], ['culture','文化','life'],\n    ['sports','体育','life'], ['edu','教育','life'], ['life','生活','life']\n  ].map(([key, label, groupId]) => ({\n    id:'cns-' + key, name:'中新网' + label, groupId,\n    url:'https://www.chinanews.com.cn/rss/' + key + '.xml'\n  })),\n  {id:'un', name:'联合国新闻中文', groupId:'news', url:'https://news.un.org/feed/subscribe/zh/news/all/rss.xml'},\n  ...[['movie','影评'], ['book','书评'], ['music','乐评']].map(([kind, label]) => ({\n    id:kind, name:'豆瓣热门' + label, groupId:'reviews',\n    url:'https://www.douban.com/feed/review/' + kind\n  }))\n];\n\nfunction decode(text) {\n  const named = {amp:'&',lt:'<',gt:'>',quot:'\"',apos:\"'\",nbsp:' '};\n  return text.replace(/&(amp|lt|gt|quot|apos|nbsp|#\\d{1,7}|#x[\\da-fA-F]{1,6});/g, (_, entity) => {\n    if (entity[0] !== '#') return named[entity];\n    const n = entity[1] === 'x' ? parseInt(entity.slice(2), 16) : Number(entity.slice(1));\n    return n > 0 && n <= 0x10ffff && (n < 0xd800 || n > 0xdfff) ? String.fromCodePoint(n) : '';\n  });\n}\nfunction field(item, tag) {\n  const match = item.match(new RegExp('<' + tag + '(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)</' + tag + '>', 'i'));\n  const raw = (match?.[1] || '').trim();\n  return raw.startsWith('<![CDATA[') && raw.endsWith(']]>') ? raw.slice(9,-3).trim() : decode(raw);\n}\nfunction plain(text) {\n  return decode(text).replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, ' ')\n    .replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();\n}\nfunction timestamp(value) {\n  // QuickJS does not consistently parse RSS dates with a numeric time zone.\n  const m = value.match(/^(?:[A-Za-z]{3},\\s*)?(\\d{1,2}) ([A-Za-z]{3}) (\\d{4}) (\\d\\d):(\\d\\d):(\\d\\d) (GMT|UTC|[+-]\\d{4})$/);\n  if (!m) return Date.parse(value) || 0;\n  const month = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').indexOf(m[2]);\n  if (month < 0) return 0;\n  const zone = m[7].length === 5 ? m[7].slice(0,3) + ':' + m[7].slice(3) : 'Z';\n  return Date.parse(m[3] + '-' + String(month + 1).padStart(2,'0') + '-' + m[1].padStart(2,'0')\n    + 'T' + m[4] + ':' + m[5] + ':' + m[6] + zone) || 0;\n}\nfunction thumbnail(feed, item, html) {\n  if (feed.groupId === 'reviews') {\n    const src = html.match(/<img\\b[^>]*?\\ssrc=[\"'](https:\\/\\/img\\d+\\.doubanio\\.com\\/view\\/[^\"'\\s<>\\\\]+)[\"']/i);\n    return src ? decode(src[1]) : '';\n  }\n  if (feed.id === 'un') {\n    const image = (item.match(/<enclosure\\b[^>]*>/gi) || []).find(tag => /\\stype=[\"']image\\//i.test(tag));\n    const url = image?.match(/\\surl=[\"'](https:\\/\\/global\\.unitednations\\.entermediadb\\.net\\/[^\"'\\s<>\\\\]+)[\"']/i);\n    return url ? decode(url[1]) : '';\n  }\n  return '';\n}\nfunction parse(feed, item) {\n  const reviews = feed.groupId === 'reviews';\n  const domain = reviews ? feed.id + '.douban.com' : feed.id === 'un' ? 'news.un.org' : 'www.chinanews.com.cn';\n  const link = field(item, 'link').replace(/^http:\\/\\//, 'https://');\n  const title = plain(field(item, 'title'));\n  if (!title || !link.startsWith('https://' + domain + '/') || /[\\s<>\"\\\\]/.test(link)) return;\n  const id = feed.id + ':' + (plain(field(item, 'guid')) || link);\n  const encoded = field(item, 'content:encoded');\n  // Douban descriptions may end in a truncated editor document. The HTML includes the work and rating.\n  const description = field(item, 'description');\n  const text = plain(encoded || description);\n  const content = (reviews ? text.split(/\\{\\s*\"(?:blocks|entityMap)\"/)[0].trim().replace(/\\s*评价[:：]\\s*$/, '') : text) || title;\n  return {\n    id, feedId:feed.id, title, link, author:plain(field(item,'dc:creator')),\n    publishedAtMs:timestamp(field(item,'pubDate')), tags:[feed.name],\n    summary:content.slice(0,600), content, cover:thumbnail(feed, item, encoded)\n  };\n}\nasync function listing(feedId) {\n  const feed = feeds.find(f => f.id === feedId);\n  if (!feed) throw host.error('E_NOT_FOUND', '没有此订阅');\n  const {status, body} = await host.http.get(feed.url, {timeout:15000});\n  if (status === 429) throw host.error('E_RATE_LIMIT', '请求过于频繁，请稍后刷新');\n  if (status !== 200) throw host.error('E_HTTP', '订阅请求失败 ' + status);\n  if (!body || /<!DOCTYPE|<!ENTITY/i.test(body) || !/<rss\\b[^>]*>\\s*<channel\\b/i.test(body) || !/<\\/rss>\\s*$/i.test(body))\n    throw host.error('E_PARSE', '未收到有效的 RSS 文档');\n  const rows = new Map();\n  for (const item of body.match(/<item\\b[^>]*>[\\s\\S]*?<\\/item>/gi) || []) {\n    const row = parse(feed, item);\n    if (row && !rows.has(row.id)) rows.set(row.id, row);\n  }\n  if (!rows.size) throw host.error('E_PARSE', '未解析到有效文章');\n  return [...rows.values()];\n}\nexport default {\n  feeds() { return {groups, feeds}; },\n  async articles({feedId, page = 1, query, filter}) {\n    if (filter && filter !== 'all') throw host.error('E_UNSUPPORTED', '请在本地文章列表筛选阅读状态');\n    const key = String(query || '').trim().toLowerCase();\n    const rows = (await listing(feedId)).filter(a => !key ||\n      [a.title, a.summary, a.author, ...a.tags].join(' ').toLowerCase().includes(key));\n    const start = (Math.max(1, page) - 1) * 500;\n    return {items:rows.slice(start, start + 500), hasMore:start + 500 < rows.length};\n  },\n  async article({feedId, id}) {\n    const article = (await listing(feedId)).find(row => row.id === id);\n    if (!article) throw host.error('E_NOT_FOUND', '文章已移出最新列表，请打开原文');\n    return article;\n  }\n};\n"
+  }
+}

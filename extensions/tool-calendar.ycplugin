@@ -1,0 +1,37 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.yingchuan.tool.calendar",
+    "name": "放假与调休",
+    "version": "1.0.0",
+    "author": {
+      "name": "YingChuan"
+    },
+    "description": "查今天是否上班、下个节假日和下个工作日，按年份查看中国内地放假与补班安排。",
+    "type": "tool",
+    "adult": false,
+    "minAppVersion": "1.6",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "timor.tech",
+        "cdn.jsdelivr.net"
+      ]
+    },
+    "capabilities": [
+      "catalog"
+    ],
+    "toolApiVersion": 1,
+    "integrity": {
+      "files": {
+        "main.js": "sha256-XHCQtOiEHLv5JoD3z7tEkaGmMFmKXD13OwNINFuktxo="
+      }
+    },
+    "update": {
+      "url": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-calendar.ycplugin"
+    }
+  },
+  "files": {
+    "main.js": "const category = 'calendar';\nfunction lookup(id, name, description, url, components, inputs = []) {\n  return {id, name, description, category, mode:'recipe', featured:id === 'year',\n    recipe:{\n      inputs,\n      request:{method:'GET', url, headers:{Accept:'application/json'}, responseType:'json', timeoutMs:15000, retries:0},\n      extract:{type:'jsonpath', rule:'$'},\n      output:{type:'components', components, empty:{component:'empty', title:'暂无日历数据', text:'请确认年份已公布，或稍后再试。'}}\n    }};\n}\nfunction card(path, title) {\n  return {component:'card', path, title, data:true};\n}\nfunction status(path, equals, text) {\n  return {component:'badge', path, equals, text, data:true};\n}\nconst base = 'https://timor.tech/api/holiday/';\nexport default {\n  catalog() {\n    return {categories:[{id:category, name:'放假与调休'}], tools:[\n      lookup('today', '今天上班吗', '按北京时间查中国内地的工作日、周末、节假日或调休补班。', base + 'info', [\n        ...['工作日','周末休息','节假日','调休补班'].map((name,i) => status('$.type.type', i, name)),\n        card('$.type.name', '今日日历'), card('$.holiday.date', '日期')\n      ]),\n      lookup('nextHoliday', '下个节假日', '从今天起查下个假期的日期与倒计时。', base + 'next', [\n        card('$.holiday.name','节假日'), card('$.holiday.date','放假日期'), card('$.holiday.rest','还有几天')\n      ]),\n      lookup('nextWorkday', '下个工作日', '查询下一次上班日期，包含周末补班。', base + 'workday/next', [\n        card('$.workday.date','上班日期'), card('$.workday.name','工作日'), card('$.workday.rest','还有几天')\n      ]),\n      lookup('year', '全年放假与补班', '按年份查中国内地公布的假期和补班日。普通周末不单列，数据来自 holiday-cn。',\n        'https://cdn.jsdelivr.net/gh/NateScarlet/holiday-cn@master/{year}.json', [\n          {component:'card', path:'$.days', bind:{title:'$.name'}, data:true, components:[\n            {component:'text', path:'$.date'},\n            status('$.isOffDay', true, '放假'), status('$.isOffDay', false, '补班')\n          ]}\n        ], [{id:'year', type:'textField', label:'年份', placeholder:'2027', required:true, action:'execute'}])\n    ]};\n  }\n};\n"
+  }
+}

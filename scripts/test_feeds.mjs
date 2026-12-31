@@ -81,19 +81,136 @@ test('discovery catalog uses official pages, never track or stream URLs', async 
   }
 });
 
-test('read-only tool recipes require all dynamic fields and use declared HTTPS hosts', async () => {
-  const {tools} = await load('tool-query').catalog();
-  assert.deepEqual(tools.map(t=>t.id).sort(),['city','exchange','isbn','weather']);
-  const bundle = JSON.parse(read('extensions/tool-query.ycplugin'));
+test('daily news OPML matches the directly importable groups, excluding editor-formatted reviews', () => {
+  const {groups, feeds} = load('rss-daily').feeds();
+  const opml = read('feeds/daily.opml');
+  const urls = [...opml.matchAll(/xmlUrl="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(urls, groups.filter(g => g.id !== 'reviews')
+    .flatMap(g => feeds.filter(f => f.groupId === g.id).map(f => f.url)));
+  assert.equal(new Set(feeds.map(f => f.id)).size, feeds.length);
+  assert.equal(new Set(feeds.map(f => f.url)).size, feeds.length);
+  assert.ok(feeds.every(f => groups.some(g => g.id === f.groupId)));
+  const existing = new Set(load('rss-reading').feeds().feeds.map(f => f.url));
+  assert.ok(feeds.every(f => !existing.has(f.url)));
+});
+
+test('daily feeds isolate IDs, keep dates and covers, and open the selected story', async () => {
+  const {feeds} = load('rss-daily').feeds();
+  const ids = new Set();
+  for (const {id:feedId, groupId, url} of feeds) {
+    const reviews = groupId === 'reviews';
+    const host = reviews ? feedId + '.douban.com' : new URL(url).hostname;
+    const cover = reviews ? 'https://img3.doubanio.com/view/subject/s.jpg' :
+      feedId === 'un' ? 'https://global.unitednations.entermediadb.net/assets/cover.jpg' : '';
+    const extra = reviews ? '<dc:creator>Writer</dc:creator><content:encoded><![CDATA[<img src="' + cover +
+      '"/><a>Writer</a>评论: A &#38; B<br/>评价: 推荐]]></content:encoded>' :
+      '<enclosure type="image/jpeg" url="' + (cover || 'https://invalid.example/banner.jpg') + '"/>';
+    const row = '<item><guid>one</guid><title>阅读 &amp; 生活</title><link>https://' + host +
+      '/post?a=1&amp;b=2</link><description>摘要&amp;nbsp;内容</description>' + extra +
+      '<pubDate>Fri, 02 Jan 2026 08:00:00 +0800</pubDate></item>';
+    const xml = '<rss><channel>' + row.repeat(2) +
+      row.replace('>one<','>wrong<').replace(host + '/', host + '.invalid/') + '</channel></rss>';
+    const api = load('rss-daily', xml);
+    const {items, hasMore} = await api.articles({feedId});
+    assert.equal(items.length, 1);
+    assert.equal(hasMore, false);
+    const [a] = items;
+    ids.add(a.id);
+    assert.equal(a.feedId, feedId);
+    assert.equal(a.title, '阅读 & 生活');
+    assert.equal(a.link, 'https://' + host + '/post?a=1&b=2');
+    assert.equal(a.cover, cover);
+    assert.equal(a.publishedAtMs, Date.UTC(2026,0,2));
+    assert.equal(a.content, reviews ? 'Writer 评论: A & B 评价: 推荐' : '摘要 内容');
+    assert.deepEqual(await api.article({feedId, id:a.id}), a);
+    assert.deepEqual((await api.articles({feedId, query:reviews ? 'WRITER' : '摘要'})).items, [a]);
+    assert.deepEqual((await api.articles({feedId, query:'unmatched'})).items, []);
+  }
+  assert.equal(ids.size, feeds.length);
+});
+
+test('daily reviews never show truncated editor data or use an unrelated image host', async () => {
+  const api = load('rss-daily', '<rss><channel><item><title>书评</title><link>https://book.douban.com/review/1/</link>' +
+    '<description><![CDATA[评论: 书名\n{&#34;blocks&#34;:[...]]></description><pubDate>Fri, 02 Jan 2026 00:00:00 GMT</pubDate></item>' +
+    '<item><title>另一篇</title><link>https://book.douban.com/review/2/</link>' +
+    '<content:encoded><![CDATA[<img src="https://img2.doubanio.com.invalid/view/a.jpg"/>文字]]></content:encoded></item></channel></rss>');
+  const {items} = await api.articles({feedId:'book'});
+  assert.equal(items[0].publishedAtMs, Date.UTC(2026,0,2));
+  assert.deepEqual(items.map(a => a.summary), ['评论: 书名','文字']);
+  assert.ok(items.every(a => !a.cover));
+});
+
+test('daily feeds paginate without losing link-only stories and surface failed requests', async () => {
+  const feedId = 'cns-world';
+  const rows = Array.from({length:501}, (_, i) => '<item><title>标题</title><link>https://www.chinanews.com.cn/post/' + i + '</link></item>');
+  const api = load('rss-daily', '<rss><channel>' + rows.join('') + '</channel></rss>');
+  const first = await api.articles({feedId});
+  const last = await api.articles({feedId,page:2});
+  assert.ok(first.hasMore && !last.hasMore);
+  assert.equal(new Set([...first.items, ...last.items].map(a => a.id)).size, rows.length);
+  await assert.rejects(api.article({feedId,id:'gone'}), {code:'E_NOT_FOUND'});
+  await assert.rejects(api.articles({feedId:'missing'}), {code:'E_NOT_FOUND'});
+  await assert.rejects(api.articles({feedId,filter:'starred'}), {code:'E_UNSUPPORTED'});
+  for (const xml of ['<html>blocked</html>', '<!DOCTYPE rss><rss><channel/></rss>', '<rss><channel></channel></rss>'])
+    await assert.rejects(load('rss-daily', xml).articles({feedId}), {code:'E_PARSE'});
+  for (const status of [403,429,500]) {
+    const failing = load('rss-daily', '', {http:{get:async () => ({status})}});
+    await assert.rejects(failing.articles({feedId}), {code:status === 429 ? 'E_RATE_LIMIT' : 'E_HTTP'});
+  }
+});
+
+for (const [name, ids] of Object.entries({
+  query:['city','exchange','isbn','weather'],
+  calendar:['today','nextHoliday','nextWorkday','year'],
+  weather:['forecast','air'],
+  bangumi:['week','subject'],
+})) test(name + ' recipes require all dynamic fields and use declared HTTPS hosts', async () => {
+  const {tools, categories} = await load('tool-' + name).catalog();
+  assert.deepEqual(tools.map(t=>t.id).sort(),ids.sort());
+  const bundle = JSON.parse(read('extensions/tool-' + name + '.ycplugin'));
+  const hasData = c => c.data || c.components?.some(hasData);
   for (const tool of tools) {
+    assert.ok(categories.some(c => c.id === tool.category));
+    assert.equal(tool.mode, 'recipe');
     const {request, inputs, output} = tool.recipe;
     assert.equal(request.method,'GET');
     assert.equal(new URL(request.url).protocol,'https:');
     assert.ok(bundle.manifest.permissions.http.includes(new URL(request.url).hostname));
     assert.deepEqual([...request.url.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort(),inputs.map(i=>i.id).sort());
     assert.ok(inputs.every(i=>i.required));
-    assert.ok(output.components.some(c=>c.data));
+    assert.ok(output.components.some(hasData));
+    assert.equal(output.empty.component, 'empty');
   }
+});
+
+function recipes(name) {
+  return Object.fromEntries(load('tool-' + name).catalog().tools.map(t => [t.id, t.recipe.output.components]));
+}
+
+test('calendar distinguishes a makeup workday from a holiday', () => {
+  const {today, year} = recipes('calendar');
+  assert.deepEqual(today.filter(c => c.path === '$.type.type').map(c => [c.equals, c.text]),
+    [[0,'工作日'],[1,'周末休息'],[2,'节假日'],[3,'调休补班']]);
+  const days = year.find(c => c.path === '$.days');
+  assert.deepEqual(days.components.filter(c => c.path === '$.isOffDay').map(c => [c.equals,c.text]), [[true,'放假'],[false,'补班']]);
+});
+
+test('Bangumi keeps all weekdays and separates listed episodes from recorded chapters', () => {
+  const {week, subject} = recipes('bangumi');
+  const group = week.find(c => c.path === '$');
+  assert.ok(group.components.some(c => c.path === '$.weekday.cn'));
+  assert.ok(group.components.find(c => c.path === '$.items').components.some(c => c.path === '$.id'));
+  assert.ok(subject.some(c => c.path === '$.images' && c.bind.src === '$.medium'));
+  assert.equal(subject.find(c => c.path === '$.eps').title, '条目集数');
+  assert.equal(subject.find(c => c.path === '$.total_episodes').title, '已收录章节数');
+});
+
+test('forecast binds the daily dates, sunrise and air quality data', () => {
+  const {forecast, air} = recipes('weather');
+  const daily = forecast.find(c => c.path === '$.weather');
+  assert.equal(daily.bind.title, '$.date');
+  assert.ok(daily.components.some(c => c.path === '$.astronomy[0].sunrise'));
+  assert.ok(air.some(c => c.path === '$.current.pm2_5'));
 });
 
 test('Story FM accepts HTTPS podcast enclosures only, keeps stable IDs and resolves the selected episode', async () => {

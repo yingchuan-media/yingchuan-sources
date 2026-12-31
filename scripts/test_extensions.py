@@ -16,7 +16,11 @@ class ExtensionTests(unittest.TestCase):
         for name, kind, required in (
             ('rss-reading', 'rss', ('feeds', 'articles', 'article')),
             ('rss-discovery', 'rss', ('feeds', 'articles', 'article')),
+            ('rss-daily', 'rss', ('feeds', 'articles', 'article')),
             ('tool-query', 'tool', ('catalog',)),
+            ('tool-calendar', 'tool', ('catalog',)),
+            ('tool-weather', 'tool', ('catalog',)),
+            ('tool-bangumi', 'tool', ('catalog',)),
         ):
             with self.subTest(name=name):
                 bundle = read_json(ROOT / 'extensions' / f'{name}.ycplugin')
@@ -40,7 +44,11 @@ class ExtensionTests(unittest.TestCase):
                 self.assertNotIn(item['type'], ('rss', 'tool'), item['id'])
 
     def test_reading_opml(self):
-        path = ROOT / 'feeds/reading.opml'
+        for name in ('reading', 'daily'):
+            with self.subTest(name=name):
+                self.check_opml(ROOT / 'feeds' / f'{name}.opml')
+
+    def check_opml(self, path):
         raw = path.read_text(encoding='utf-8')
         self.assertNotRegex(raw.upper(), r'<!DOCTYPE|<!ENTITY')
         root = ElementTree.fromstring(raw)
