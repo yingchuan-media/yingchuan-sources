@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "aad04f50cef537ef4bb9b5e9fab10e5502b3395b",
+  "sourceCommit": "072962dccb0d3f63b0509feb4434edc386405a69",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -23,6 +23,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-115.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -52,6 +53,7 @@
       },
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-123pan.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -78,6 +80,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-139.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -106,6 +109,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-189.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -134,6 +138,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-aliyun.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -162,6 +167,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-baidu.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -173,9 +179,9 @@
       "id": "com.yingchuan.cloud.googledrive",
       "name": "Google Drive",
       "type": "cloud",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "adult": false,
-      "description": "浏览个人云盘、与我共享和共享云端硬盘。支持私有文件和字幕的授权播放。",
+      "description": "浏览个人云盘、与我共享和共享云端硬盘。支持私有文件和字幕的授权播放。 支持读取当前账号有权访问的分享文件和目录。",
       "minAppVersion": "1.6.52",
       "capabilities": [
         "home",
@@ -184,27 +190,29 @@
         "detail",
         "play",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "requiredCapabilities": {
         "cloud.oauth2": 1
       },
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-googledrive.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-WYnFodqFjz7xpWbU2A32WEjQHDoMXeBCcAvszHq2EbU=",
-      "packageSha256": "6578efe4c367bd318dd65d05c67fad53df06c3fe4f58965bdd25833a5a1c326f"
+      "entryIntegrity": "sha256-m1C3WRpP6smCy26yOIv/+lxOTuYbumRYjvRv0S8qL8o=",
+      "packageSha256": "4aff5857063cf957fdea20afdb0f869a187472beff68e3ed8d90d25aac804cff"
     },
     {
       "id": "com.yingchuan.cloud.onedrive",
       "name": "OneDrive",
       "type": "cloud",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "adult": false,
-      "description": "通过 Microsoft Graph 授权浏览、搜索和挂载文件，使用短期预授权地址播放。",
+      "description": "通过 Microsoft Graph 授权浏览、搜索和挂载文件，使用短期预授权地址播放。 支持读取有权限且含文件标识的分享链接。",
       "minAppVersion": "1.6.52",
       "capabilities": [
         "home",
@@ -213,27 +221,29 @@
         "detail",
         "play",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "requiredCapabilities": {
         "cloud.oauth2": 1
       },
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-onedrive.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-RlgCoEvaefVjMewgecwWH3aRF8MHfUfI6efeg8kVJKI=",
-      "packageSha256": "80ead11fb0bdbee5fa6f5eb548d860f1e1c86d8e30104562c358ee144cfba815"
+      "entryIntegrity": "sha256-D24Yi7Pe3E+4ClnPu79dnqCJjeE7uy5o58sVV2cs/JY=",
+      "packageSha256": "aa1ffc2e6674accc3096c32de2a8db22b2be9ec2e1cf6f065c51998d626d86fe"
     },
     {
       "id": "com.yingchuan.cloud.pcloud",
       "name": "pCloud",
       "type": "cloud",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "adult": false,
-      "description": "授权后按账号区域浏览、搜索和挂载目录，播放原画并匹配同目录及 Subs 子目录字幕。",
+      "description": "授权后按账号区域浏览、搜索和挂载目录，播放原画并匹配同目录及 Subs 子目录字幕。 支持公开分享的文件夹浏览和视频播放。",
       "minAppVersion": "1.6.52",
       "capabilities": [
         "home",
@@ -242,19 +252,21 @@
         "detail",
         "play",
         "accountProfile",
-        "accountLogout"
+        "accountLogout",
+        "cloudShare"
       ],
       "requiredCapabilities": {
         "cloud.oauth2": 1
       },
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-pcloud.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-OULPdJuDbby59Y+D7Db9o27Z8yjaFGtP7/r9RZp+L9A=",
-      "packageSha256": "a7a74bf8789d9c9c3fb90c650eb7d29319de1a94ce7b731069631969f537d195"
+      "entryIntegrity": "sha256-LtBo2lleUoLxJkJBnshVssiqGBmo9OkAy3C7MpNf5+k=",
+      "packageSha256": "1709ad7145c8285608a8bf718ce6fd5ce27f4fe4ad48dc79586a0549ef4811aa"
     },
     {
       "id": "com.yingchuan.cloud.quark",
@@ -277,6 +289,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-quark.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -305,6 +318,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/cloud-uc.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -329,6 +343,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-baozimh.ycplugin",
+      "author": "iDuanJu",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -354,6 +369,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-dongman.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -378,6 +394,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-existential.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -402,6 +419,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-girlgenius.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -426,6 +444,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-jm18comic.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -450,6 +469,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-komikindo.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -474,6 +494,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-kuaikan.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -498,6 +519,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-manga18fx.ycplugin",
+      "author": "i短剧",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -522,6 +544,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-mangadex.ycplugin",
+      "author": "iDuanJu",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -547,6 +570,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-manwa.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -571,6 +595,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-oatmeal.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -595,6 +620,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-pennyarcade.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -619,6 +645,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-peppercarrot.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -643,6 +670,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-phdcomics.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -668,6 +696,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-smartedu.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -692,6 +721,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-smbc.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -716,6 +746,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-warandpeas.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -740,6 +771,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-webtoon.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -764,6 +796,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/comic-xkcd.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/comic.json"
@@ -806,6 +839,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-hongguo.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -831,6 +865,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-asmrgay.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -855,6 +890,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-asmrhoney.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -880,6 +916,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-asmrmoon.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -904,6 +941,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-av123.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -929,6 +967,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-book18.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -953,6 +992,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-cam4.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -977,6 +1017,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-camwhoresbay-recording.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1002,6 +1043,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-canovel.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1028,6 +1070,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-cool18.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1052,6 +1095,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-cosplaytele.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1076,6 +1120,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-danbooru.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1100,6 +1145,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-drama91.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1125,6 +1171,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-ehentai.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1149,6 +1196,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-eroasmr.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1174,6 +1222,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-fanbox.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1200,6 +1249,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-fansly.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1224,6 +1274,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-feed51cg.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1248,6 +1299,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-feedheiliao.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1272,6 +1324,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-feedmrds.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1296,6 +1349,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-fyptt.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1320,6 +1374,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-gelbooru.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1344,6 +1399,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-hanime.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1368,6 +1424,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-hentaiasmr.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1392,6 +1449,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-hentaihaven.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1416,6 +1474,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-huangdou.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1440,6 +1499,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-iwara.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1464,6 +1524,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-ixxx.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1489,6 +1550,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-jasmr.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1513,6 +1575,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-koreanbj-recording.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1538,6 +1601,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-literotica.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1562,6 +1626,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-literotica-audio.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1587,6 +1652,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-lushstories.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1612,6 +1678,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-myfans.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1636,6 +1703,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-nhentai.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1660,6 +1728,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-nudecosplay.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1684,6 +1753,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-pica.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1708,6 +1778,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-pixibb.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1734,6 +1805,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-pixiv.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -1759,6 +1831,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-popkontv-recording.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1783,6 +1856,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-popkontv-shortvideo.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1807,6 +1881,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-pornpics.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1831,6 +1906,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-redgifs.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1855,6 +1931,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-rouvideo.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1879,6 +1956,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-rouvideo-drama.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1903,6 +1981,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-rule34video.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1927,6 +2006,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-shorties.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1950,6 +2030,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-sinparty.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1974,6 +2055,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-soop.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -1998,6 +2080,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-soop-recording.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2022,6 +2105,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-soop-shortvideo.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2046,6 +2130,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-spankbang.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2072,6 +2157,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-storiesonline.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2096,6 +2182,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-story69.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2119,6 +2206,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-stripchat-asia.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2143,6 +2231,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-supjav.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2167,6 +2256,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-swag-shortvideo.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2191,6 +2281,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-thumbzilla.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2215,6 +2306,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-tikporn.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2239,6 +2331,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-tubesafari.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2263,6 +2356,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-wnacg.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2287,6 +2381,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-xhamster.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2311,6 +2406,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-xiuren.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2335,6 +2431,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-xlovecam.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2359,6 +2456,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-yandere.ycplugin",
+      "author": "twobirdsfly (Hentai-Park)",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2383,6 +2481,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-huangguo.ycplugin",
+      "author": "iDuanJu",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -2407,6 +2506,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-abcnews.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -2431,6 +2531,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-ipanda.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -2455,6 +2556,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-kuaishou.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -2479,6 +2581,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-tagesschau.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -2505,6 +2608,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/live-twitch.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -2536,6 +2640,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-bilibili.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -2569,6 +2674,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-catalog.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -2594,6 +2700,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-changelog.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -2618,6 +2725,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-jjld.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -2647,6 +2755,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-kugou.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -2695,6 +2804,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-netease.ycplugin",
+      "author": "iDuanJu",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -2720,6 +2830,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-noledge.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -2744,6 +2855,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-pixelperfect.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -2768,6 +2880,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-pythonhunter.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -2798,6 +2911,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-qishui.ycplugin",
+      "author": "iDuanJu",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -2833,6 +2947,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-qq.ycplugin",
+      "author": "iDuanJu",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -2858,6 +2973,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-shengdongjixi.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -2882,6 +2998,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-sspai.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -2906,6 +3023,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-storyfm.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -2930,6 +3048,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-sv101.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -2954,6 +3073,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-typechat.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -2978,6 +3098,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-watchoutside.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/music.json"
@@ -3008,6 +3129,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-ximalaya.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -3035,6 +3157,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/music-ytmusic.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -3061,6 +3184,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-17k.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3086,6 +3210,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-aozora.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3111,6 +3236,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-bilinovel.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -3137,6 +3263,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-chineseclassic.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3162,6 +3289,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-dushu.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3188,6 +3316,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-fanqie.ycplugin",
+      "author": "iDuanJu",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -3214,6 +3343,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-grimm.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3239,6 +3369,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-gushiji.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3264,6 +3395,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-gutenberg.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3289,6 +3421,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-guwendao.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3314,6 +3447,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-jjwxc.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3339,6 +3473,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-kakuyomu.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3364,6 +3499,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-linovel.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3389,6 +3525,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-melolo.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3414,6 +3551,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-qimao.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -3440,6 +3578,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-standardebooks.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3465,6 +3604,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-syosetu.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3490,6 +3630,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-tadu.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3515,6 +3656,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-wikisource.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json",
@@ -3541,6 +3683,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-zdic.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3566,6 +3709,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/novel-zongheng.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/novel.json"
@@ -3588,6 +3732,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-discovery.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-dVcqxgwDFgub5mcU1FCBb9k45Y3eEVVu+lfYOojrFG4=",
@@ -3608,6 +3753,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-product.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-w/47dkMoobeXB2kk09FcZQX7LIfI3NeIoKB+SP/drKU=",
@@ -3628,6 +3774,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-reading.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-Ji3+COEn0zCgxnCJgpEhJ/HW2HwWngAbOZDJ123jwRU=",
@@ -3648,6 +3795,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-techcn.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-5tXwpWV1Yj+JtghUoAZx2c/y23N0meTE/sGaYTkQy5E=",
@@ -3668,6 +3816,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-techworld.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-AFbJDtXXp5K07mI2eq2lCquzcKNjyQ5FhlSECQ2RUnQ=",
@@ -3690,6 +3839,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-duanjujui.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
@@ -3714,6 +3864,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-duanjutv.ycplugin",
+      "author": "linlemon519",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
@@ -3738,6 +3889,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-flextv.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
@@ -3762,6 +3914,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-gdjct.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
@@ -3786,6 +3939,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-gzjjjc.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
@@ -3810,6 +3964,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-moboreels.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
@@ -3834,6 +3989,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-netshort.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
@@ -3858,6 +4014,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-reelshort.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
@@ -3882,6 +4039,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-shanekids.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -3906,6 +4064,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-subvod.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
@@ -3927,6 +4086,7 @@
       "toolApiVersion": 1,
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-freedictionary.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-Mi61qrlWw6y/0NAPcljrElP1CG7H1W0CpcWJ4j8IGNA=",
@@ -3946,6 +4106,7 @@
       "toolApiVersion": 1,
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-freetogame.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-SVFvznNK8veAc5Fj6WbT0m2kUeVC7vALrdFDIIdligI=",
@@ -3965,6 +4126,7 @@
       "toolApiVersion": 1,
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-hko.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-k2fh2ygLHGnq3OFoQPu7wcun/edemRxpT6IQztsmq5I=",
@@ -3984,6 +4146,7 @@
       "toolApiVersion": 1,
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-itunes.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-r6EOf4/zq2W6OtGBp6EYkFfY2AitwQc+3BklFOl77ZA=",
@@ -4003,6 +4166,7 @@
       "toolApiVersion": 1,
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-moedict.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-h685OQzYo1aNuIPg7KJC5uyNOnzYAbVAQ0KcY6wYCt8=",
@@ -4022,6 +4186,7 @@
       "toolApiVersion": 1,
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-pokeapi.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-+BczoC3Z+L2Zfn8t0W81CkGebTvcsdauXOIHO4SP+I8=",
@@ -4041,6 +4206,7 @@
       "toolApiVersion": 1,
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-query.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-g4zWkDjHDbdgarom5vy8TpvY1tQTMwlOnzsAf/bDwXA=",
@@ -4060,6 +4226,7 @@
       "toolApiVersion": 1,
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-usgs.ycplugin",
+      "author": "YingChuan",
       "source": "extensions",
       "subscriptions": [],
       "entryIntegrity": "sha256-WIB+fl4W8CkH/fL9yw5frv5GfiekOWJCOQj/rZVo27w=",
@@ -4082,6 +4249,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-911bl.ycplugin",
+      "author": "s949492225",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4108,6 +4276,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-91porn.ycplugin",
+      "author": "s949492225",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4145,6 +4314,7 @@
       },
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-acfun.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4170,6 +4340,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-av01.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4181,9 +4352,9 @@
       "id": "com.yingchuan.video.bilibili",
       "name": "B站",
       "type": "video",
-      "version": "1.4.12",
+      "version": "1.5.0",
       "adult": false,
-      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。",
+      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。 支持投稿相关推荐和按分 P 查看 B 站提供的 AI 总结。",
       "minAppVersion": "1.6.50",
       "capabilities": [
         "home",
@@ -4203,7 +4374,8 @@
         "accountFavorites",
         "accountReportProgress",
         "accountSetFavorite",
-        "accountLogout"
+        "accountLogout",
+        "videoSummary"
       ],
       "requiredCapabilities": {
         "playback.externalAudio": 1,
@@ -4214,12 +4386,13 @@
       },
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-bilibili.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-R0gz+rUpiqBs73ff7YqGQWxKVyps0AgY3gbHILoPg9U=",
-      "packageSha256": "d5e00e1da3f4018e2abf1ac66c6eb9986c103f24cb19e42ac34d2963485fd398"
+      "entryIntegrity": "sha256-rj09DiJrvyMSYUFrZ9ctyQkee1qw7mcVdOneIEacX6M=",
+      "packageSha256": "5cd98f8159c1d73ab3439622d99e9a5bebb2963c3e0501ac45e8280e11a0c7b5"
     },
     {
       "id": "com.yingchuan.video.blender",
@@ -4238,6 +4411,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-blender.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4263,6 +4437,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cc.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -4287,6 +4462,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ccctalks.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4311,6 +4487,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cctv.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4335,6 +4512,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cgtn.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4359,6 +4537,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-chinanews.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4389,6 +4568,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-cinema.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -4427,6 +4607,7 @@
       },
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-douyin.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -4452,6 +4633,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-douyu.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -4476,6 +4658,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-eporner.ycplugin",
+      "author": "i短剧",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4500,6 +4683,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-fcjav.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4524,6 +4708,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-hanime1.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4548,6 +4733,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-hqporner.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4573,6 +4759,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-huya.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -4597,6 +4784,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-icac.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4621,6 +4809,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ifeng.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4645,6 +4834,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-jable.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4669,6 +4859,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-javct.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4693,6 +4884,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-javgg.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4718,6 +4910,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-jianpian.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4747,6 +4940,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-kanju.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4774,6 +4968,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-kanju-adult.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4798,6 +4993,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-knews.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4822,6 +5018,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-missav.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4846,6 +5043,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-nasa.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4870,6 +5068,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-open163.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -4894,6 +5093,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-playav.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4918,6 +5118,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-pornhub.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4942,6 +5143,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-redtube.ycplugin",
+      "author": "i短剧",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -4982,6 +5184,7 @@
       },
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-renren.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -5006,6 +5209,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-rthk.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -5031,6 +5235,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-smartedu.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -5055,6 +5260,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-ted.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -5079,6 +5285,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-thdh.ycplugin",
+      "author": "iDuanJu",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -5103,6 +5310,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-thepaper.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -5129,6 +5337,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-tx634.ycplugin",
+      "author": "YG",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -5153,6 +5362,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-weathernews.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -5177,6 +5387,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-xinhua.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/film-tv.json"
@@ -5201,6 +5412,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-xnxx.ycplugin",
+      "author": "i短剧",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -5225,6 +5437,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-xvideos.ycplugin",
+      "author": "i短剧",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -5249,6 +5462,7 @@
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-youporn.ycplugin",
+      "author": "i短剧",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
@@ -5287,6 +5501,7 @@
       },
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/video-youtube.ycplugin",
+      "author": "YingChuan",
       "source": "plugins",
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
@@ -5294,5 +5509,113 @@
       "entryIntegrity": "sha256-5mHF0kqIo03J2ceukJZOKj9o5SqrqKHFksV3X7fPA7A=",
       "packageSha256": "4320f1832dc454a0f8e8018a3c9027b8fde5a3d19bee4629d39f67fb76122e04"
     }
-  ]
+  ],
+  "resources": {
+    "featured": [
+      "com.yingchuan.video.bilibili",
+      "com.yingchuan.video.youtube",
+      "com.yingchuan.music.netease",
+      "com.yingchuan.hongguo",
+      "com.yingchuan.novel.fanqie",
+      "com.yingchuan.cloud.quark",
+      "com.yingchuan.video.douyin",
+      "com.yingchuan.comic.kuaikan",
+      "com.yingchuan.music.qq",
+      "com.yingchuan.video.cctv",
+      "com.yingchuan.live.twitch",
+      "com.yingchuan.video.acfun"
+    ],
+    "recommended": [
+      {
+        "id": "com.yingchuan.video.bilibili",
+        "name": "B站插件",
+        "subtitle": "视频、番剧、直播与弹幕，支持扫码同步"
+      },
+      {
+        "id": "com.yingchuan.video.cinema",
+        "name": "聚合影视插件",
+        "subtitle": "电影、剧集、综艺与动漫，多线路流畅播放"
+      },
+      {
+        "id": "com.yingchuan.hongguo",
+        "name": "红果插件",
+        "subtitle": "热门免费短剧榜单、弹幕与自动连播"
+      },
+      {
+        "id": "com.yingchuan.cloud.quark",
+        "name": "夸克插件",
+        "subtitle": "扫码登录夸克网盘，直接播放云端视频"
+      },
+      {
+        "id": "com.yingchuan.music.catalog",
+        "name": "全平台音乐",
+        "subtitle": "免登录搜歌、榜单、歌词与直连播放"
+      },
+      {
+        "id": "com.yingchuan.novel.fanqie",
+        "name": "番茄小说插件",
+        "subtitle": "书城推荐、排行榜与清爽正文阅读"
+      }
+    ],
+    "live": [
+      {
+        "name": "猫窝 · 公共 IPTV",
+        "description": "upchr / Meow · 央视、卫视和地方频道，多线路聚合",
+        "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/iptv/live.m3u"
+      },
+      {
+        "name": "IPTV-org · 中文频道",
+        "description": "iptv-org · 按中文语言筛选的全球频道",
+        "url": "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      },
+      {
+        "name": "国内直播 · IPv4",
+        "description": "vbskycn · 适合使用 IPv4 网络的设备",
+        "url": "https://raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u"
+      },
+      {
+        "name": "IPTV-API · 综合",
+        "description": "Guovin · 多来源频道与备用线路",
+        "url": "https://guovin.github.io/iptv-api/result.m3u"
+      },
+      {
+        "name": "猫窝 · 网页频道",
+        "format": "webview",
+        "description": "upchr / Meow · 确认网址后在浏览器中打开频道网页",
+        "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live-web"
+      }
+    ],
+    "vod": [
+      {
+        "name": "公共点播多仓",
+        "description": "先预览子仓，再选择要用的仓库",
+        "url": "https://upchr.github.io/meow-sources-hub/vod"
+      },
+      {
+        "name": "HPP 站源",
+        "description": "HPP 视频站点与直播分组",
+        "url": "https://upchr.github.io/meow-sources-hub/packs/hpp/config.all.json"
+      },
+      {
+        "name": "Park 站源",
+        "description": "Park 视频站点目录",
+        "url": "https://upchr.github.io/meow-sources-hub/packs/park/config.all.json"
+      },
+      {
+        "name": "脚本站源",
+        "description": "JavaScript、Python 和采集站",
+        "url": "https://upchr.github.io/meow-sources-hub/packs/scripts/config.all.json"
+      },
+      {
+        "name": "LunaTV 采集站",
+        "description": "LunaTV 影视采集目录",
+        "url": "https://upchr.github.io/meow-sources-hub/packs/lunatv/config.all.json"
+      },
+      {
+        "name": "Fndepot 采集站",
+        "description": "Fndepot 影视采集目录",
+        "url": "https://upchr.github.io/meow-sources-hub/packs/fndepot/config.all.json"
+      }
+    ]
+  }
 }
