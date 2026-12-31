@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "a90c0fc883f98e2e9285fd4d34e3a6876c55805f",
+  "sourceCommit": "50091030d46b4ce60302e3e6e6821f446cdacfaf",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -3768,6 +3768,27 @@
       "packageSha256": "4a80cbf11ead366be5f2487fed8e1888d07735ed240d3c00f41a719f8e4ea8be"
     },
     {
+      "id": "com.yingchuan.rss.deals",
+      "name": "软件限免与优惠资讯",
+      "type": "rss",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "反斗限免、免费资源网络社群、AI 羊毛牧场、V2EX 免费赠送，以及海外软件与英国优惠。历史记录可能过期，付费折扣和试用请看原文。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-deals.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-/QnLG9KBLf/oTUdEd3wkDHZLpnIU8cH5BaU5kUOw1UA=",
+      "packageSha256": "2730294ac522871c43370d7a9eb5d1a7aa7abe19836359cd0956d13d20361e21"
+    },
+    {
       "id": "com.yingchuan.rss.discovery",
       "name": "音乐、短剧与频道发现",
       "type": "rss",
@@ -3787,6 +3808,27 @@
       "subscriptions": [],
       "entryIntegrity": "sha256-dVcqxgwDFgub5mcU1FCBb9k45Y3eEVVu+lfYOojrFG4=",
       "packageSha256": "7eaaa43b181e917a95364b844c3d262e14183f2708116bc27ba398a28734dbeb"
+    },
+    {
+      "id": "com.yingchuan.rss.gameoffers",
+      "name": "游戏赠送与折扣榜",
+      "type": "rss",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "来自 GamerPower 的游戏本体赠送、CheapShark 的 Steam 美元折扣榜。不同平台和地区的领取条件以活动原文为准。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "feeds",
+        "articles",
+        "article"
+      ],
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/rss-gameoffers.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-myKPBPAJ/I2Y16R9sWR5AOb2prtTDeLqLs5ER5vsCKw=",
+      "packageSha256": "0898dcf419803b9212db9102c9c553fc8b897d1cfdb243f59d766e1df41d397f"
     },
     {
       "id": "com.yingchuan.rss.games",
@@ -4165,6 +4207,26 @@
       "packageSha256": "c2793bec71b6e09a919b0cf68fd92906ab753a203812d7b91bac16918d052e52"
     },
     {
+      "id": "com.yingchuan.tool.aiwelfare",
+      "name": "AI 羊毛与免费额度",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "查看 AI 羊毛牧场的免付费权益、即将截止的活动和原始依据。只查询公开信息，不代领或收集个人资格。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-aiwelfare.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-RHwuwDMloZlu5h0/HAxaXJ2xu3XYWWkDp3g5hS7FWlg=",
+      "packageSha256": "8e075f6fd7ba75586dde0b51a6604a70f917a6579e55735e5f3aa2c37ec6d575"
+    },
+    {
       "id": "com.yingchuan.tool.appstore",
       "name": "App Store 应用查询",
       "type": "tool",
@@ -4183,6 +4245,26 @@
       "subscriptions": [],
       "entryIntegrity": "sha256-UbtU8Z3WN2mGauoolqGVnFwPmFwajbS4Sc/1E8AoRog=",
       "packageSha256": "0e47839ee8dbf110bddcd84b7328ff9d84c96a2dacaaa0196c67f8d92e763271"
+    },
+    {
+      "id": "com.yingchuan.tool.baidutop",
+      "name": "百度热搜榜",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按官网顺序浏览实时、文娱、民生、财经、体育、国际、小说、电影和电视剧九个榜单。仅列公开榜页标题，含原站置顶项。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-baidutop.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-qJrn74iwXPWkD1bSR1b5ePmc51CDjJtKZDRwQJO/dY8=",
+      "packageSha256": "b203f992805c3d0bf1de7a83fb1b07204d66135ccc92a8ed900f8e43c6530f70"
     },
     {
       "id": "com.yingchuan.tool.bangumi",
@@ -4223,6 +4305,26 @@
       "subscriptions": [],
       "entryIntegrity": "sha256-XHCQtOiEHLv5JoD3z7tEkaGmMFmKXD13OwNINFuktxo=",
       "packageSha256": "2bc700b070575500c91f123760332295bbc2c4fec284d475a5d06b57b0fbfbf6"
+    },
+    {
+      "id": "com.yingchuan.tool.daily",
+      "name": "每日一言、诗词与英语",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按需刷新古诗词和一言，阅读今日英语或往日双语例句，按日期查看历史事件和农历。以工具卡片展示。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-daily.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-WcRvP4iiD+UppCJaj1M4KE+YQqtF/j+8HJW20Gs7XFk=",
+      "packageSha256": "a0ceee46b4b17ad64815b36bf2deade8839d4e3b7969e07bb502f41fe3990f96"
     },
     {
       "id": "com.yingchuan.tool.devsearch",
@@ -4325,6 +4427,26 @@
       "packageSha256": "0ed3648813ed00cf9c5347bb28c047b7a54ecb890977e9c5039f8c33f53a7ec3"
     },
     {
+      "id": "com.yingchuan.tool.headlines",
+      "name": "Readhub 热榜与知乎日报",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "浏览 Readhub 24 小时热榜、热门话题、早报、AI 等五个资讯频道，以及知乎日报首页标题。仅展示标题和栏目入口。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-headlines.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-THwGqbSMmow56RIXCqkwr/7QrijSHc2EVM/Ai7qyEKw=",
+      "packageSha256": "1de5d01250a6ddc4e3d09c9f93b2d3a37fce822e3a030036b31c6adb9785e13b"
+    },
+    {
       "id": "com.yingchuan.tool.hko",
       "name": "香港天文台",
       "type": "tool",
@@ -4343,6 +4465,46 @@
       "subscriptions": [],
       "entryIntegrity": "sha256-k2fh2ygLHGnq3OFoQPu7wcun/edemRxpT6IQztsmq5I=",
       "packageSha256": "febc171c46c950d4828ec798103ac62c1842974b4b56e82f086d1cd546b307cd"
+    },
+    {
+      "id": "com.yingchuan.tool.hotlist",
+      "name": "应用与开发热榜",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "查看中国区 App Store 免费和付费应用、GitHub 每日到每月趋势、Hacker News 首页热门讨论。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-hotlist.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-tcFG+ycT5rvTNK4io6clqAfbpMew/bDiiphaUEIjGR4=",
+      "packageSha256": "6c2518ae652501b35b419263fe36f62cdc54f441ff77bf10950e817c3e93c48d"
+    },
+    {
+      "id": "com.yingchuan.tool.huibao",
+      "name": "惠报雷达优惠查询",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按茶咖、话费、消费券、红包、银行支付、AI 和电商专题查询。可查活动说明，注意区分抽奖和直接领取。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-huibao.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-LnRWdKfepWwmk7O003FYOc77atQ/4BUrT0IjntVjnXM=",
+      "packageSha256": "25f8133a2a01b0a5e0e5032b51696f95352dfdc630b0fb2ccc3db36179c8fff5"
     },
     {
       "id": "com.yingchuan.tool.itunes",
@@ -4523,6 +4685,26 @@
       "subscriptions": [],
       "entryIntegrity": "sha256-QoVKH9Dd7ioRY9Glp6LLWL+r77UPfQEcwnNQ1o3qH+A=",
       "packageSha256": "fa834e4c8c532d5c1e5fd5c59dcfba1c8acfbcb38759c306237dcc6dfe5167eb"
+    },
+    {
+      "id": "com.yingchuan.tool.xianbao",
+      "name": "线报酷优惠榜",
+      "type": "tool",
+      "version": "1.0.0",
+      "adult": false,
+      "description": "按 13 个时间段浏览热门线报，查询关键词、价格区间、生活权益和好单。优惠条件与活动时间以原站为准。",
+      "minAppVersion": "1.6",
+      "capabilities": [
+        "catalog"
+      ],
+      "toolApiVersion": 1,
+      "entry": "main.js",
+      "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/extensions/tool-xianbao.ycplugin",
+      "author": "YingChuan",
+      "source": "extensions",
+      "subscriptions": [],
+      "entryIntegrity": "sha256-m88TPJYhDw5R+Ph/CDAEu5mRdf1OslE6aovOD4BthQY=",
+      "packageSha256": "bf26db9d63fd0fbf85eb9fa3f7414c4a66518e4f185ca8a569873c97b43d8953"
     },
     {
       "id": "com.yingchuan.video.911bl",
