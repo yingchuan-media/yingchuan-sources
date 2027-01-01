@@ -104,50 +104,6 @@
         "warning": "需要支持 beabox 适配器的新版客户端。仅对配置允许的 HTTPS 域名切换或发现镜像，新增域名需更新订阅并确认。不绕过登录、付费、年龄确认或访问拒绝。当前仅完成合成协议验证，特殊封面封包仅用合成资料验证，未验证真实站源播放。"
       }
     },
-    "cloudfront": {
-      "name": "黄果旧版",
-      "api": "https://d2pypzndaqisk.cloudfront.net",
-      "adapter": "cloudfront",
-      "native": {
-        "version": 1,
-        "description": "旧 API 剧库",
-        "warning": "旧版使用固定入口与接口发现协议，地址不可修改",
-        "apiUrl": "https://dr6skssi3nxbk.cloudfront.net",
-        "endpoints": {
-          "api": "https://dr6skssi3nxbk.cloudfront.net",
-          "coverPrimary": "https://pic.zdmhyg.cn",
-          "coverFallback": "https://zzzznnn.lkkwip.cn",
-          "apiBackup1": "https://d18ka9rqpfd3lo.cloudfront.net",
-          "apiBackup2": "https://d37n0wjehmw08f.cloudfront.net",
-          "coverReferer": "https://huangguoai.com"
-        },
-        "cdnUrl": "https://sjljsla.lkkwip.cn",
-        "aliases": [
-          "cloudfront"
-        ],
-        "allowedSuffixes": [
-          ".cloudfront.net",
-          ".tuafjz.cn",
-          ".zdmhyg.cn",
-          ".lkkwip.cn",
-          ".bnfuiu.cn"
-        ],
-        "allowedHosts": [
-          "dr6skssi3nxbk.cloudfront.net",
-          "pic.zdmhyg.cn",
-          "zzzznnn.lkkwip.cn",
-          "d18ka9rqpfd3lo.cloudfront.net",
-          "d37n0wjehmw08f.cloudfront.net",
-          "sjljsla.lkkwip.cn",
-          "d2pypzndaqisk.cloudfront.net",
-          "pic.tuafjz.cn"
-        ],
-        "coverRefererHosts": [
-          ".zdmhyg.cn",
-          "pic.tuafjz.cn"
-        ]
-      }
-    },
     "xiaojizy.live": {
       "name": "小鸡资源",
       "api": "https://api.xiaojizy.live/provide/vod",
@@ -266,6 +222,50 @@
       "name": "奥斯卡资源",
       "api": "https://aosikazy.com/api.php/provide/vod",
       "detail": "https://aosikazy.com"
+    },
+    "cloudfront": {
+      "name": "【不可用】黄果旧版",
+      "api": "https://d2pypzndaqisk.cloudfront.net",
+      "adapter": "cloudfront",
+      "native": {
+        "version": 1,
+        "description": "旧 API 剧库",
+        "warning": "旧版使用固定入口与接口发现协议，地址不可修改",
+        "apiUrl": "https://dr6skssi3nxbk.cloudfront.net",
+        "endpoints": {
+          "api": "https://dr6skssi3nxbk.cloudfront.net",
+          "coverPrimary": "https://pic.zdmhyg.cn",
+          "coverFallback": "https://zzzznnn.lkkwip.cn",
+          "apiBackup1": "https://d18ka9rqpfd3lo.cloudfront.net",
+          "apiBackup2": "https://d37n0wjehmw08f.cloudfront.net",
+          "coverReferer": "https://huangguoai.com"
+        },
+        "cdnUrl": "https://sjljsla.lkkwip.cn",
+        "aliases": [
+          "cloudfront"
+        ],
+        "allowedSuffixes": [
+          ".cloudfront.net",
+          ".tuafjz.cn",
+          ".zdmhyg.cn",
+          ".lkkwip.cn",
+          ".bnfuiu.cn"
+        ],
+        "allowedHosts": [
+          "dr6skssi3nxbk.cloudfront.net",
+          "pic.zdmhyg.cn",
+          "zzzznnn.lkkwip.cn",
+          "d18ka9rqpfd3lo.cloudfront.net",
+          "d37n0wjehmw08f.cloudfront.net",
+          "sjljsla.lkkwip.cn",
+          "d2pypzndaqisk.cloudfront.net",
+          "pic.tuafjz.cn"
+        ],
+        "coverRefererHosts": [
+          ".zdmhyg.cn",
+          "pic.tuafjz.cn"
+        ]
+      }
     }
   }
 }

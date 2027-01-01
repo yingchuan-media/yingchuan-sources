@@ -55,11 +55,6 @@
       "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
       "detail": "http://caiji.dyttzyapi.com"
     },
-    "cj.lzcaiji.com": {
-      "name": "量子资源",
-      "api": "https://cj.lzcaiji.com/api.php/provide/vod",
-      "detail": "https://cj.lzcaiji.com"
-    },
     "360zy.com": {
       "name": "360资源",
       "api": "https://360zyzz.com/api.php/provide/vod",
@@ -422,9 +417,14 @@
       "detail": "https://iqiyizyapi.com"
     },
     "api_41": {
-      "name": "【不可用】量子资源2",
+      "name": "量子资源2",
       "api": "https://cj.lziapi.com/api.php/provide/vod",
       "detail": ""
+    },
+    "cj.lzcaiji.com": {
+      "name": "【不可用】量子资源",
+      "api": "https://cj.lzcaiji.com/api.php/provide/vod",
+      "detail": "https://cj.lzcaiji.com"
     },
     "lovedan.net": {
       "name": "【不可用】艾旦影视",

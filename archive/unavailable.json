@@ -1,10 +1,20 @@
 {
-  "last_checked_at": "2026-12-31T02:43:47+00:00",
+  "last_checked_at": "2027-01-01T02:46:33+00:00",
   "pending": {
-    "api_41": {
-      "fingerprint": "81306f363704fd83cc369a79726b21f623f4ee36cc8a62397e2196e8c40c067c",
-      "first_failed": "2026-12-31",
-      "last_failed": "2026-12-31"
+    "cj.lzcaiji.com": {
+      "fingerprint": "fe70de6eca2580c24eed34080315b50025cfa874bfaeb836b9f1745e35cbb99a",
+      "first_failed": "2027-01-01",
+      "last_failed": "2027-01-01"
+    },
+    "sorani": {
+      "fingerprint": "78c44390f37f353c6217ddda5fc0347c0460804aa12fbf85d83c90a633754b3a",
+      "first_failed": "2027-01-01",
+      "last_failed": "2027-01-01"
+    },
+    "cloudfront": {
+      "fingerprint": "8722ac928163551374c3640e5acdbd15798fb241a0a9ad60e2eee0f077ae61ff",
+      "first_failed": "2027-01-01",
+      "last_failed": "2027-01-01"
     }
   },
   "archived": [
