@@ -80,7 +80,7 @@ Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进�
 
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
-| B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.6.0` | `plugins/video-bilibili.ycplugin` | 游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。支持投稿相关推荐和按分 P 查看 B 站提供的 AI 总结。支持确认后发弹幕、评论、点赞、投币和三连，可打开消息中心。 |
+| B站 | `com.yingchuan.video.bilibili` | 长视频 | `1.7.0` | `plugins/video-bilibili.ycplugin` | 游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。支持充电专属标记、UP 主合集、投稿相关推荐和按分 P 查看 B 站提供的 AI 总结。支持确认后发弹幕、评论、点赞、投币和三连，可打开消息中心。 |
 | YouTube | `com.yingchuan.video.youtube` | 长视频 | `1.0.15` | `plugins/video-youtube.ycplugin` | 游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持章节分段、字幕、评论与 DASH/HLS 播放。 |
 | 抖音 | `com.yingchuan.video.douyin` | 长视频 | `1.0.10` | `plugins/video-douyin.ycplugin` | 游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、视频章节断点、作者主页、评论和弹幕。 |
 | 影视 | `com.yingchuan.video.cinema` | 长视频 | `1.2.5` | `plugins/video-cinema.ycplugin` | 游客可搜片和使用公开线路。非会员登录后仅看剧 AI 线路使用该账号会话。会员权益不跨线路共享，插件会过滤标记为 VIP 的线路。支持影视筛选、每日放送、演员资料和线路优选。可复用网页会话或用已保存的本人账号自动登录。 可在详情页查看豆瓣预告片。 |
@@ -121,9 +121,9 @@ Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进�
 | 插件名称 | 插件 ID | 类型 | 所属订阅 | 版本 | 来源文件 |
 | --- | --- | --- | --- | --- | --- |
 | 看剧AI | `com.yingchuan.video.kanju` | 长视频 | `subscriptions/film-tv.json`（映川 · 影视） | `1.0.5` | `plugins/video-kanju.ycplugin` |
-| SUB影视 | `com.yingchuan.shortdrama.subvod` | 短剧 | `subscriptions/short-drama.json`（映川 · 短剧） | `1.1.5` | `plugins/shortdrama-subvod.ycplugin` |
-| 短剧TV | `com.yingchuan.shortdrama.duanjutv` | 短剧 | `subscriptions/short-drama.json`（映川 · 短剧） | `1.0.1` | `plugins/shortdrama-duanjutv.ycplugin` |
-| 短剧剧 | `com.yingchuan.shortdrama.duanjujui` | 短剧 | `subscriptions/short-drama.json`（映川 · 短剧） | `1.0.1` | `plugins/shortdrama-duanjujui.ycplugin` |
+| SUB影视 | `com.yingchuan.shortdrama.subvod` | 短剧 | `subscriptions/short-drama.json`（映川 · 短剧） | `1.1.7` | `plugins/shortdrama-subvod.ycplugin` |
+| 短剧TV | `com.yingchuan.shortdrama.duanjutv` | 短剧 | `subscriptions/short-drama.json`（映川 · 短剧） | `1.1.0` | `plugins/shortdrama-duanjutv.ycplugin` |
+| 短剧剧 | `com.yingchuan.shortdrama.duanjujui` | 短剧 | `subscriptions/short-drama.json`（映川 · 短剧） | `1.0.3` | `plugins/shortdrama-duanjujui.ycplugin` |
 | 古腾堡书库 | `com.yingchuan.novel.gutenberg` | 小说 | `subscriptions/novel.json`（映川 · 小说） | `1.0.1` | `plugins/novel-gutenberg.ycplugin` |
 
 ### 公开站源
@@ -269,7 +269,7 @@ Twitch 支持网页登录。在 Twitch 插件中选择「网页登录」，进�
 
 | 插件名称 | 插件 ID | 类型 | 版本 | 来源文件 | 能力说明 |
 | --- | --- | --- | --- | --- | --- |
-| 123AV | `com.yingchuan.hp.av123` | 长视频 | `1.0.3` | `plugins/hp-av123.ycplugin` | JAV 视频，支持推荐、热门、搜索与 HLS 播放，支持 SubtitleCat 中文字幕自动匹配 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
+| 123AV | `com.yingchuan.hp.av123` | 长视频 | `1.0.5` | `plugins/hp-av123.ycplugin` | JAV 视频，支持推荐、热门、搜索与 HLS 播放，支持 SubtitleCat 中文字幕自动匹配 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 51吃瓜网 | `com.yingchuan.hp.feed51cg` | 长视频 | `1.0.1` | `plugins/hp-feed51cg.ycplugin` | 51吃瓜图文视频资讯流，支持分类搜索、正文图文 AES 解密与内嵌多视频播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park |
 | 634影视 | `com.yingchuan.video.tx634` | 长视频 | `1.1.3` | `plugins/video-tx634.ycplugin` | 634.tv：12 分区、排序筛选、搜索联想、多线路按码率择优 ｜ 18+ |
 | 911爆料 | `com.yingchuan.video.911bl` | 长视频 | `1.0.13` | `plugins/video-911bl.ycplugin` | 911爆料：首页、今日大瓜、正文图文与多视频卡片、搜索和 HLS 播放。 |

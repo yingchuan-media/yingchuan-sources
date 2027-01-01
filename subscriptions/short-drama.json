@@ -7,7 +7,7 @@
       "manifest": "../plugins/shortdrama-subvod.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.1.5",
+      "version": "1.1.7",
       "description": "短剧聚合站：首页、分类、搜索、详情、播放"
     },
     {
@@ -16,8 +16,8 @@
       "manifest": "../plugins/shortdrama-duanjutv.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.1",
-      "description": "短剧聚合站：分类/搜索/详情/播放"
+      "version": "1.1.0",
+      "description": "华语短剧全集，支持按片名搜索、翻页和播放。"
     },
     {
       "id": "com.yingchuan.shortdrama.duanjujui",
@@ -25,7 +25,7 @@
       "manifest": "../plugins/shortdrama-duanjujui.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.1",
+      "version": "1.0.3",
       "description": "短剧聚合站：首页/分类/搜索/详情/播放"
     },
     {

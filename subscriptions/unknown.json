@@ -124,7 +124,7 @@
       "manifest": "../plugins/hp-av123.ycplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
+      "version": "1.0.5",
       "description": "JAV 视频，支持推荐、热门、搜索与 HLS 播放，支持 SubtitleCat 中文字幕自动匹配 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
