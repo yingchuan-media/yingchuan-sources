@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "c8d85f1bb799c1ec2ef60af692a22625e86096a0",
+  "sourceCommit": "0a4b6470136fae0696a9d2fba35ee45a324b526b",
   "plugins": [
     {
       "id": "com.yingchuan.cloud.115",
@@ -936,7 +936,7 @@
       "id": "com.yingchuan.hp.av123",
       "name": "123AV",
       "type": "video",
-      "version": "1.0.3",
+      "version": "1.0.5",
       "adult": true,
       "description": "JAV 视频，支持推荐、热门、搜索与 HLS 播放，支持 SubtitleCat 中文字幕自动匹配 ｜ 来源：github.com/twobirdsfly/Hentai-Park",
       "minAppVersion": "1.6",
@@ -945,7 +945,8 @@
         "category",
         "search",
         "detail",
-        "play"
+        "play",
+        "filterPanel"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/hp-av123.ycplugin",
@@ -954,8 +955,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/unknown.json"
       ],
-      "entryIntegrity": "sha256-S/E8hVM1FIMew9B83YIK7HYkTLqCwwQ5QrwN0m2P+A4=",
-      "packageSha256": "42d50a9251ebc7c233de3e8d01def3ad48e54183b1a63ec74e34eb4c69504088"
+      "entryIntegrity": "sha256-Lhbzy7s2N0/FchBB7MksvlVwcPugBLgVPV9jiaOpE3s=",
+      "packageSha256": "f0a093ef411c5b622382cb57e9e83cac0d96d347c7758ed2ca5f759b7b066dc1"
     },
     {
       "id": "com.yingchuan.hp.book18",
@@ -3960,7 +3961,7 @@
       "id": "com.yingchuan.shortdrama.duanjujui",
       "name": "短剧剧",
       "type": "shortdrama",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "adult": false,
       "description": "短剧聚合站：首页/分类/搜索/详情/播放",
       "minAppVersion": "1.5",
@@ -3969,7 +3970,8 @@
         "category",
         "search",
         "detail",
-        "play"
+        "play",
+        "filterPanel"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-duanjujui.ycplugin",
@@ -3978,16 +3980,16 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
       ],
-      "entryIntegrity": "sha256-UvOdzjH+kjRHv6DKJfKaOdP1GXlpEoPOLujL/eEOOek=",
-      "packageSha256": "ee884c8bc5a95386f5b84eeeedfcee7bf4972f13a4f6851e00ec147f99a65e1e"
+      "entryIntegrity": "sha256-2lYIerGDOzuJvX4zDJLSCSyz0mo2+8MRfLxR/ARrj/E=",
+      "packageSha256": "ae10d8e3a207e6e679cbe89ac3ed7edc90041793906600cee8185acf95fd4a93"
     },
     {
       "id": "com.yingchuan.shortdrama.duanjutv",
       "name": "短剧TV",
       "type": "shortdrama",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "adult": false,
-      "description": "短剧聚合站：分类/搜索/详情/播放",
+      "description": "华语短剧全集，支持按片名搜索、翻页和播放。",
       "minAppVersion": "1.5",
       "capabilities": [
         "home",
@@ -4003,8 +4005,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
       ],
-      "entryIntegrity": "sha256-diRxonJpAPA/PNcPBer8sfnvvi+pFZHdwPqHYi+iKJc=",
-      "packageSha256": "ea64e14d2bd98cbf52f6c5e26ca79f05eef19ea99e16309ff1c3bd29a88af687"
+      "entryIntegrity": "sha256-zQViX7b1dJHyyjf5ByFgQ2WQVJ3ayDV0d+bqOoYWz10=",
+      "packageSha256": "53202fb0fda92a1df975b188d74d18cc078aa7203555dfc62e6054fafe813e66"
     },
     {
       "id": "com.yingchuan.shortdrama.flextv",
@@ -4185,7 +4187,7 @@
       "id": "com.yingchuan.shortdrama.subvod",
       "name": "SUB影视",
       "type": "shortdrama",
-      "version": "1.1.5",
+      "version": "1.1.7",
       "adult": false,
       "description": "短剧聚合站：首页、分类、搜索、详情、播放",
       "minAppVersion": "1.5",
@@ -4194,7 +4196,8 @@
         "category",
         "search",
         "detail",
-        "play"
+        "play",
+        "filterPanel"
       ],
       "entry": "main.js",
       "manifest": "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/shortdrama-subvod.ycplugin",
@@ -4203,8 +4206,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/subscriptions/short-drama.json"
       ],
-      "entryIntegrity": "sha256-eXAePODK67ec2MtT+i5XhOz8+s23l8Q7mhfS1I0N5kg=",
-      "packageSha256": "c2793bec71b6e09a919b0cf68fd92906ab753a203812d7b91bac16918d052e52"
+      "entryIntegrity": "sha256-0cWWWRQXPnyjVscG3LOiTWMxAIa2+pYQK01e0Tgo55A=",
+      "packageSha256": "5cd8abb657df6c37c79d3f444d807e6c65124d09421b9889577462b5dca21f5f"
     },
     {
       "id": "com.yingchuan.tool.aiwelfare",
@@ -4826,9 +4829,9 @@
       "id": "com.yingchuan.video.bilibili",
       "name": "B站",
       "type": "video",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "adult": false,
-      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。 支持投稿相关推荐和按分 P 查看 B 站提供的 AI 总结。 支持确认后发弹幕、评论、点赞、投币和三连，可打开消息中心。",
+      "description": "游客可看公开投稿、番剧和直播。非会员登录后可同步历史、收藏、追番和播放进度。大会员可看账号获授权的番剧和画质，单独付费影片需另购。支持扫码登录、分 P、进度条章节看点、弹幕、字幕、评论和 DASH 双轨播放。 支持充电专属标记、UP 主合集、投稿相关推荐和按分 P 查看 B 站提供的 AI 总结。 支持确认后发弹幕、评论、点赞、投币和三连，可打开消息中心。",
       "minAppVersion": "1.6.50",
       "capabilities": [
         "home",
@@ -4867,8 +4870,8 @@
       "subscriptions": [
         "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/plugins/subscription.json"
       ],
-      "entryIntegrity": "sha256-NvRgQohutkHcRg2ZK7EfqWnqNSrsa0kTbIKYW/zyCxg=",
-      "packageSha256": "5b031ce8c6a00420dee9f8e9fcaf897c6e1d96452a7c03ac7e45b356a511a9e1"
+      "entryIntegrity": "sha256-FEEp5HZCPHX9MOHBnUuEA8AhsPWsL0+Yd1AUuMMoEzY=",
+      "packageSha256": "b3c01ec4312570715b47320c660c79d9ff9e015713af8ceabda8f15de6a73cc2"
     },
     {
       "id": "com.yingchuan.video.blender",
