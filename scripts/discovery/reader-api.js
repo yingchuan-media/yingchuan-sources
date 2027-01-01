@@ -1,3 +1,13 @@
+// Keep UTF-16 limits without expanding long strings into arrays of code points.
+function clipText(text, limit = text.length) {
+  if (text.length > limit) {
+    const last = text.charCodeAt(limit - 1);
+    text = text.slice(0, last >= 0xd800 && last <= 0xdbff ? limit - 1 : limit);
+  }
+  // In Unicode mode a valid pair is one non-BMP character, outside this range.
+  return /[\ud800-\udfff]/u.test(text) ? text.replace(/[\ud800-\udfff]/gu, '\ufffd') : text;
+}
+
 export default {
   feeds() {
     return {groups, feeds:sources.map(({id, name, groupId, url}) => ({id, name, groupId, url}))};

@@ -23,26 +23,32 @@ const steam = {
 };
 
 function epicSchedule(url,media) {
+  const freeOffer = (path = '$') => ({
+    [path + '.discountSetting.discountType']:'PERCENTAGE',
+    [path + '.discountSetting.discountPercentage']:0
+  });
+  const first = '$.promotions.promotionalOffers[0].promotionalOffers[0]';
   const period = (key,title) => ({
     component:'column', path:'$.promotions.' + key, components:[{
-      component:'column', path:'$.promotionalOffers', components:[
+      component:'column', path:'$.promotionalOffers', where:freeOffer(), components:[
         {component:'heading', path:'$.discountSetting.discountPercentage', equals:0, text:title},
         field('startDate','开始时间（UTC）'), field('endDate','结束时间（UTC）')
       ]
     }]
   });
   return {
-    key:'epic', name:'Epic 免费游戏查询', category:'Epic 游戏商城',
+    key:'epic', version:'1.0.1', name:'Epic 免费游戏查询', category:'Epic 游戏商城',
     description:'查看中国区 Epic 免费游戏活动和下期预告，按活动时段区分。未开始的优惠需等到开放后领取。',
     media,
-    items:[query('schedule','Epic 本期限免与下期预告','活动时间为 UTC，北京时间需加 8 小时。请在商城确认实际价格和领取条件。',
+    items:[query('schedule','Epic 本期优惠与下期预告','活动时间为 UTC，北京时间需加 8 小时。请在商城确认实际价格和领取条件。',
       url,[],[
-        note('Epic 游戏商城 · 中国区\n请核对活动时间，未公布时段的项目不计入限免。\nhttps://store.epicgames.com/zh-CN/free-games'),
+        note('Epic 游戏商城 · 中国区\n优惠时段可能包含普通折扣，不代表免费。请在商城确认实际价格和领取条件。\nhttps://store.epicgames.com/zh-CN/free-games'),
         card('$.data.Catalog.searchStore.elements','$.title',[
           picture('$.keyImages[0]','$.url','游戏封面'),
-          period('promotionalOffers','本期活动'),period('upcomingPromotionalOffers','下期预告'),
-          {component:'card',title:'本期截止（UTC）',bind:{text:{
-            path:'$.promotions.promotionalOffers[0].promotionalOffers[0].endDate',default:'暂无本期活动'
+          period('promotionalOffers','本期优惠'),period('upcomingPromotionalOffers','下期优惠预告'),
+          // Older engines ignore where. The label must also be true for a paid offer.
+          {component:'card',title:'首条优惠截止（UTC）',where:freeOffer(first),bind:{text:{
+            path:first + '.endDate',default:'暂无本期活动'
           }}},
           field('productSlug','商店商品路径')
         ]),

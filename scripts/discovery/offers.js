@@ -48,8 +48,9 @@ async function listing(feedId) {
     if (typeof item?.title !== 'string' || !item.title.trim()) continue;
     const row = games ? giveaway(item) : price(item);
     if (!row || entries.has(row.id)) continue;
-    entries.set(row.id, {...row, id:feedId + ':' + row.id, feedId, title:item.title.trim(),
-      summary:row.content.slice(0,600), tags:[feed.name]});
+    const content = clipText(row.content);
+    entries.set(row.id, {...row, id:feedId + ':' + row.id, feedId, title:clipText(item.title.trim()),
+      content, summary:clipText(content,600), tags:[feed.name]});
   }
   if (doc.length && !entries.size) throw host.error('E_PARSE','未解析到有效活动，请稍后重试');
   return [...entries.values()];

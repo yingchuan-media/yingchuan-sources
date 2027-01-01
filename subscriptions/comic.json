@@ -16,7 +16,7 @@
       "manifest": "../plugins/comic-baozimh.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可搜漫画、读公开章节。非会员登录后可在当前站点请求限登录章节。会员仍需原站返回章节图片，镜像之间不共享登录状态。自动复用本站有效会话。"
     },
     {
@@ -25,7 +25,7 @@
       "manifest": "../plugins/hp-pixiv.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "游客可看全年龄排行、搜索和多页作品。非会员登录后可查看原站向账号开放的限登录作品。会员也受作者公开范围和账号分级设置限制，付费赞助另计。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -133,7 +133,7 @@
       "manifest": "../plugins/comic-smartedu.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "支持国家中小学智慧教育平台网页登录。插件不区分会员和非会员，游客和登录用户均可按学段、年级、学科、版别和册次检索教材，阅读公开图片预览。完整 PDF 请在原站阅读。"
     }
   ],

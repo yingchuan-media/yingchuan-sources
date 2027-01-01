@@ -25,7 +25,7 @@
       "manifest": "../plugins/novel-bilinovel.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "哔哩轻小说（bilinovel.com）中文轻小说源：排行榜、分类文库、搜索、分卷目录、自动拼接分页章节与插图"
     },
     {

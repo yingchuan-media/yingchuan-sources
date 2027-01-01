@@ -79,13 +79,13 @@ function fromXml(feed, body) {
       cover = attr(image || '', 'url');
     }
     link = allowed(link, [feed.site]);
-    const title = plain(field(item, 'title'));
+    const title = clipText(plain(field(item, 'title')));
     if (!title || !link) continue;
-    const text = plain(content) || title;
+    const text = clipText(plain(content)) || title;
     const key = field(item, atom ? 'id' : 'guid') || link;
     rows.push({id:feed.id + ':' + key, title, link, author:plain(author),
       publishedAtMs:dateMs(field(item, atom ? 'published' : 'pubDate') || field(item, 'updated')),
-      cover:allowed(cover, media), content:text, summary:text.slice(0,600)});
+      cover:allowed(cover, media), content:text, summary:clipText(text,600)});
   }
   if (!rows.length) throw host.error('E_PARSE', '未解析到有效条目');
   return rows;

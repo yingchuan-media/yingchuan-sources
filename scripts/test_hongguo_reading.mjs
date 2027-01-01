@@ -15,7 +15,8 @@ function encrypted(plain, key) {
 function instance({ordinary = false, denied = false, invalid = false, jsonPages = false, encryptedPages = false, invalidImageKey = false, gzip = true, cryptStatus = 1} = {}) {
   const requests = [];
   const store = {};
-  const book = (id, genre) => ({book_id: id, book_name: 'Synthetic book', genre, thumb_url: '', serial_count: '2'});
+  const book = (id, genre) => ({book_id: id, book_name: 'Synthetic book', genre, thumb_url: '', serial_count: '2',
+    abstract: id === '102' ? undefined : '合成简介'});
   const fake = async (origin, path, pairs, body) => {
     requests.push({path, pairs, body});
     const p = new Map(pairs);
@@ -118,6 +119,20 @@ test('search filters real upstream book genres instead of returning videos', asy
   const {p} = instance();
   assert.deepEqual((await p.search({kind:'comic',keyword:'test'})).items.map(x=>x.id),['comic:101']);
   assert.deepEqual((await p.search({kind:'novel',keyword:'test'})).items.map(x=>x.id),['novel:102','novel:103']);
+});
+test('novel lists and details keep the standard desc and legacy description in sync', async () => {
+  const {p} = instance({ordinary:true});
+  const home = await p.home({kind:'novel'});
+  const category = await p.category({kind:'novel',id:'reading:11',page:1});
+  const search = await p.search({kind:'novel',keyword:'合成'});
+  const detail = await p.detail({kind:'novel',id:'novel:103'});
+  for (const item of [home.items[0], category.items[0], search.items[1], detail]) {
+    assert.equal(item.description, '合成简介');
+    assert.equal(item.desc, item.description);
+  }
+  assert.equal(search.items[0].id, 'novel:102');
+  assert.equal(search.items[0].description, '');
+  assert.equal(search.items[0].desc, '');
 });
 test('refused or invalid chapters fail explicitly without empty success', async () => {
   for (const opts of [{denied:true},{invalid:true}]) {

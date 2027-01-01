@@ -104,6 +104,9 @@ class PluginTests(unittest.TestCase):
             with self.subTest(feature=feature):
                 manifest["type"] = "cloud" if feature == "cloud.oauth2" else "video"
                 manifest["minAppVersion"] = "1.6.52"
+                if feature == "playback.webPage":
+                    manifest["permissions"] = {"http": ["www.example.org"], "media": ["www.example.org"]}
+                    manifest.pop("loginUrl", None)
                 manifest["requiredCapabilities"] = {feature: version}
                 manifest["capabilities"] = sorted({"detail", "play"} | exports)
                 plugins.validate_bundle(self.bundle)
@@ -117,6 +120,56 @@ class PluginTests(unittest.TestCase):
                 manifest["requiredCapabilities"] = value
                 with self.assertRaisesRegex(ValueError, "requiredCapabilities"):
                     plugins.validate_bundle(self.bundle)
+
+    def test_web_playback_requires_video_and_identical_explicit_hosts(self):
+        manifest = self.bundle["manifest"]
+        manifest.pop("loginUrl", None)
+        manifest["capabilities"] = ["detail", "play"]
+        manifest["requiredCapabilities"] = {"playback.webPage": 1}
+        for kind, http, media in [
+            ("shortdrama", "www.example.org", "www.example.org"),
+            ("video", "*.example.org", "*.example.org"),
+            ("video", "www.example.org", "other.example.org"),
+            ("video", "*.example.org", "www.example.org"),
+            ("video", "video.internal", "video.internal"),
+            ("video", "video.test", "video.test"),
+            ("video", "video.123", "video.123"),
+            ("video", "x" * 64 + ".org", "x" * 64 + ".org"),
+        ]:
+            with self.subTest(kind=kind, http=http, media=media):
+                manifest["type"] = kind
+                manifest["permissions"] = {"http": [http], "media": [media]}
+                with self.assertRaisesRegex(ValueError, "playback.webPage"):
+                    plugins.validate_bundle(self.bundle)
+
+    def test_web_playback_rejects_extra_hosts_permissions_and_secrets(self):
+        manifest = self.bundle["manifest"]
+        manifest.pop("loginUrl", None)
+        manifest.update(type="video", capabilities=["detail", "play"],
+                        requiredCapabilities={"playback.webPage": 1})
+        hosts = ["www.example.org", "video.example.org"]
+        good = {"http": hosts, "media": hosts[::-1], "storage": False}
+        manifest["permissions"] = good
+        plugins.validate_bundle(self.bundle)
+        legacy_cloud = copy.deepcopy(self.bundle)
+        legacy_cloud["manifest"]["id"] = "org.cloud.video"
+        with self.assertRaisesRegex(ValueError, "playback.webPage"):
+            plugins.validate_bundle(legacy_cloud)
+        for change in ({"http": hosts[:1]}, {"media": hosts[:1]},
+                       {"http": hosts + ["*.example.org"], "media": hosts + ["*.example.org"]},
+                       {"storage": True}, {"login": True}, {"cloudflare": True}):
+            with self.subTest(change=change):
+                manifest["permissions"] = {**good, **change}
+                with self.assertRaisesRegex(ValueError, "playback.webPage"):
+                    plugins.validate_bundle(self.bundle)
+        manifest["permissions"] = good
+        for change in ({"loginUrl": "https://www.example.org/login"},
+                       {"settings": [{"key": "token", "name": "Token", "type": "secret"}]}):
+            with self.subTest(change=change):
+                bundle = copy.deepcopy(self.bundle)
+                bundle["manifest"].update(change)
+                with self.assertRaisesRegex(ValueError, "playback.webPage"):
+                    plugins.validate_bundle(bundle)
 
     def test_tampered_script_fails_integrity_check(self):
         self.bundle["files"]["main.js"] += "\n// tampered"

@@ -52,3 +52,32 @@ for (const method of ['home', 'search']) {
     }
   });
 }
+
+for (const [key, domain] of [['video-fcjav', 'fcjav.com'], ['video-javct', 'javct.net']]) {
+  const card = (id, slug = id) => {
+    const link = '<a href="/v/' + slug + '">';
+    const pic = image(domain, id);
+    return key === 'video-fcjav'
+      ? '<div class="ml-item">' + link + '<img data-original="' + pic + '"><h2>' + title(id) + '</h2></a></div>'
+      : '<div class="card">' + link + '<img data-src="' + pic + '" alt="' + title(id) + '"></a></div>';
+  };
+  for (const method of ['home', 'category', 'search']) {
+    test(key + ' ' + method + ' skips only a malformed card and preserves pagination', async () => {
+      for (const slug of ['10102', 'bad%ZZ', 'bad%', 'bad%E0%A4', 'bad%ED%A0%80']) {
+        const html = card(ids[0]) + card(ids[1], slug) + card(ids[2]) + '<a href="/pg-2">Next</a>';
+        const { items, hasMore } = await load(key, html)[method]({ keyword: '合成', page: 1 });
+        const expected = slug === '10102' ? ids : [ids[0], ids[2]];
+        assert.deepEqual(items.map(i => [i.id, i.title, i.cover]),
+          expected.map(id => [id, id + ' ' + title(id), image(domain, id)]));
+        assert.equal(hasMore, true);
+      }
+    });
+  }
+
+  test(key + ' still decodes valid UTF-8 once and deduplicates decoded IDs', async () => {
+    const html = card(ids[0], '%E7%94%B2') + card(ids[1], '甲') + card(ids[2], '%25ZZ');
+    const { items } = await load(key, html).home();
+    assert.deepEqual(items.map(i => [i.id, i.cover]),
+      [['甲', image(domain, ids[0])], ['%ZZ', image(domain, ids[2])]]);
+  });
+}

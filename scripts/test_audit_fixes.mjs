@@ -273,6 +273,53 @@ test('Login HP plugins clear park.cookies on accountLogout and accountProfile re
   }
 });
 
+test('Ximalaya keeps explicit milliseconds and legacy durations aligned for short and long tracks', async () => {
+  const seconds = [8, 10, 11, 120, 10000, 10001];
+  const docs = seconds.map((duration, i) => ({id: i + 1, title: 'Test', duration, isFree: true}));
+  const {api} = loadPlugin('../plugins/music-ximalaya.ycplugin', {
+    handler: async req => {
+      assert.equal(new URL(req.url).pathname, '/revision/search');
+      return {status: 200, body: {data: {result: {response: {docs}}}}};
+    },
+  });
+  const {items} = await api.search({keyword: 'Test'});
+  assert.equal(items.length, docs.length);
+  items.forEach((track, i) => {
+    assert.equal(track.durationMs, seconds[i] * 1000);
+    assert.equal(track.duration > 10000 ? track.duration : track.duration * 1000, track.durationMs);
+    assert.equal(track.entitlement, 'full');
+  });
+});
+
+test('Ximalaya guest metadata and public results respect paid flags even with a URL', async () => {
+  const docs = [
+    {id: 1, title: 'Free', isPaid: false, isFree: true},
+    {id: 2, title: 'Paid', isPaid: true, isFree: false},
+    {id: 3, title: 'Paid', isPaid: 1, isFree: '0'},
+    {id: 4, title: 'Free episode', isPaid: true, isFree: true},
+  ];
+  const {api} = loadPlugin('../plugins/music-ximalaya.ycplugin', {
+    handler: async req => {
+      const path = new URL(req.url).pathname;
+      if (path === '/revision/search') return {status: 200, body: {data: {result: {docs}}}};
+      assert.match(path, /^\/mobile\/track\/[1-4]$/);
+      const trackInfo = {...docs[Number(path.at(-1)) - 1], playUrl64: 'https://fixture.xmcdn.com/unused'};
+      return {status: 200, body: {data: {trackInfo}}};
+    },
+  });
+  const {items} = await api.search({keyword: 'Test'});
+  assert.equal(items.length, docs.length);
+  for (const t of items) {
+    if (t.id === '1' || t.id === '4') {
+      assert.equal(t.entitlement, 'full');
+      assert.equal((await api.play({id: t.id})).entitlement, 'full');
+    } else {
+      assert.equal(t.entitlement, 'unavailable');
+      await assert.rejects(api.play({id: t.id}), {code: 'E_LOGIN_REQUIRED'});
+    }
+  }
+});
+
 test('Ximalaya sends session cookies via req.cookies instead of forbidden Cookie header', async () => {
   const {api, storage, requests} = loadPlugin('../plugins/music-ximalaya.ycplugin', {
     handler: async req => {

@@ -30,6 +30,68 @@ function fixture(name, reply, tabs = []) {
   return { api, calls };
 }
 
+test('Knews excludes literal and Nuxt-referenced articles but keeps referenced videos', async () => {
+  const html = ['text1', 'text2', 'clip1', 'clip2'].map(id =>
+    '<a href="/detail/' + id + '"><img src="/fixture" alt="Story ' + id + '"></a>').join('') +
+    '<script>window.__NUXT__=(function(a,b,c,d){return {list:[' +
+    '{content_id:"text1",video_info:null,title:a},{content_id:b,video_info:c,title:a},' +
+    '{content_id:d,video_info:{play_url:""},title:a},{content_id:"clip2",video_info:{},title:a}' +
+    ']}}("one, two","text2",null,"clip1"))</script>';
+  const { api, calls } = fixture('video-knews', u => [200, u.pathname === '/' ? html : '<html></html>']);
+  const ids = result => result.items.map(item => item.id);
+  assert.deepEqual(ids(await api.home()), ['clip1', 'clip2']);
+  assert.deepEqual(ids(await api.category({ id: 'all' })), ['clip1', 'clip2']);
+  assert.deepEqual(ids(await api.search({ keyword: 'text' })), []);
+  assert.ok(!calls.some(c => c.path.startsWith('/detail/')));
+});
+
+test('Knews still resolves programme titles and covers without executing page scripts', async () => {
+  const html = '<script>window.__NUXT__=(function(a,b){throw Error("fixture");' +
+    'var share_info={title:a,share_cover:b,cover:b,pc_share_url:"https://www.kankanews.com/detail/clip1"};' +
+    'return {layout:"default"}}("One, Two","https://p.statickksmg.com/fixture"))</script>';
+  const { api } = fixture('video-knews', () => [200, html]);
+  const { items } = await api.category({ id: 'tv-show1' });
+  assert.deepEqual(items.map(i => [i.id, i.title, i.cover]),
+    [['clip1', 'One, Two', 'https://p.statickksmg.com/fixture']]);
+});
+
+test('Baozimh stops immediately on a denial or human verification', async () => {
+  for (const [status, body, code] of [[403, '', 'E_PERMISSION'], [429, '', 'E_RATE_LIMIT'],
+    [200, 'challenge_required', 'E_HTTP'], [401, '', 'E_LOGIN_REQUIRED']]) {
+    const { api, calls } = fixture('comic-baozimh', () => [status, body]);
+    await assert.rejects(api.home(), { code });
+    assert.equal(calls.length, 1);
+  }
+  const { api, calls } = fixture('comic-baozimh', () => { throw { code: 'E_CF_REQUIRED' }; });
+  await assert.rejects(api.home(), { code: 'E_CF_REQUIRED' });
+  assert.equal(calls.length, 1);
+});
+
+test('Baozimh keeps transient failover within the host deadline and validates the catalog', async () => {
+  let attempt = 0;
+  const { api, calls } = fixture('comic-baozimh', () => {
+    if (++attempt < 4) throw { code: 'E_TIMEOUT' };
+    return [200, '{"items":[{"comic_id":"a","name":"Example"}],"next":""}'];
+  });
+  const result = await api.home();
+  assert.equal(result.items[0].id, 'a');
+  assert.ok(calls.reduce((ms, c) => ms + c.timeout, 0) < 25000);
+  assert.equal(result.hasMore, false);
+  const invalid = fixture('comic-baozimh', () => [200, '<html>unexpected</html>']);
+  await assert.rejects(invalid.api.home(), { code: 'E_PARSE' });
+});
+
+test('Linovel propagates timeouts and keeps the two-page title search scoped to catalog links', async () => {
+  const { api } = fixture('novel-linovel', u => {
+    if (u.pathname !== '/cat/-1.html') throw { code: 'E_TIMEOUT' };
+    const n = u.searchParams.get('page');
+    return [200, '<a class="book-name" href="/book/' + n + '.html">Title ' + n +
+      '</a><a href="/cat/-1.html?page=2">Next</a>'];
+  });
+  assert.deepEqual((await api.search({ keyword: 'Title' })).items.map(i => i.id), ['1', '2']);
+  await assert.rejects(api.detail({ id: '1' }), { code: 'E_TIMEOUT' });
+});
+
 test('Duanjujui has exactly one home tab even if the home ID is on the page', async () => {
   for (const tabs of [[], ['new', 'duan-ju', 'duan-ju']]) {
     const { api } = fixture('shortdrama-duanjujui', () => [200, '<title>短剧剧</title>'], tabs);
@@ -186,4 +248,27 @@ test('Subvod does not borrow titles or covers from adjacent cards', async () => 
     assert.deepEqual(result.items.map(i => [i.id, i.title, new URL(i.cover).pathname]),
       [['first', 'first', '/first'], ['second', 'second', '/second']]);
   }
+});
+
+test('Kanju reports denied home feeds and does not retry host verification errors', async () => {
+  for (const [status, body, code] of [[403, 'CloudFront', 'E_PERMISSION'], [403, '', 'E_PERMISSION'],
+    [429, '', 'E_RATE_LIMIT'], [401, '', 'E_LOGIN_REQUIRED']]) {
+    const { api, calls } = fixture('video-kanju', () => [status, body]);
+    await assert.rejects(api.home(), { code });
+    assert.equal(calls.length, 1);
+  }
+  const { api, calls } = fixture('video-kanju', () => { throw { code: 'E_CF_BLOCKED' }; });
+  await assert.rejects(api.home(), { code: 'E_CF_BLOCKED' });
+  assert.equal(calls.length, 1);
+});
+
+test('Kanju reports exhausted feed failures and keeps static tabs on genuine empty pages', async () => {
+  const transient = fixture('video-kanju', () => [503]);
+  await assert.rejects(transient.api.home(), { code: 'E_HTTP' });
+  assert.equal(new Set(transient.calls.map(c => c.host)).size, transient.calls.length);
+  const empty = fixture('video-kanju', () => [200, JSON.stringify({ sections: [] })]);
+  assert.ok((await empty.api.home()).categories.some(c => c.id === 'series'));
+  const card = { id: 'example', title: 'Example' };
+  const { api } = fixture('video-kanju', () => [200, JSON.stringify({ sections: [{ cards: [card, card] }] })]);
+  assert.deepEqual((await api.home()).items.map(i => i.id), ['example']);
 });

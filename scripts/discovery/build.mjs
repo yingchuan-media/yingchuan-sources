@@ -15,11 +15,11 @@ const epicMedia = ['cdn1.epicgames.com','cdn2.epicgames.com','cdn3.epicgames.com
 const steamMedia = ['clan.fastly.steamstatic.com','clan.akamai.steamstatic.com','shared.fastly.steamstatic.com','shared.akamai.steamstatic.com','shared.cloudflare.steamstatic.com'];
 const readings = [
   {
-    key:'cinema', name:'1905 电影网影片库', description:'最近更新的影片资料、简介和原站链接。资料更新时间与上映日期可能不同。',
+    key:'cinema', version:'1.0.1', name:'1905 电影网影片库', description:'最近更新的影片资料、简介和原站链接。资料更新时间与上映日期可能不同。',
     groups:{film:'电影资料'}, feeds:[feed('film','1905 影片库更新','film','https://www.1905.com/rss.php?rssid=73')]
   },
   {
-    key:'techplus', name:'科技与开发者社区', description:'博客园首页与新闻、钛媒体、量子位和 Hacker News 讨论。订阅摘要附原站入口。',
+    key:'techplus', version:'1.0.1', name:'科技与开发者社区', description:'博客园首页与新闻、钛媒体、量子位和 Hacker News 讨论。订阅摘要附原站入口。',
     groups:{tech:'科技与产业', dev:'开发者社区'},
     feeds:[
       feed('tmt','钛媒体','tech','https://www.tmtpost.com/rss.xml','firstImage'),
@@ -30,7 +30,7 @@ const readings = [
     ], media:['images.tmtpost.com']
   },
   {
-    key:'games', name:'Steam 与 Epic 游戏动态', description:'Steam 新闻、Dota 2 与 CS2 公告，另有 Steam 免费游玩精选和 Epic 限免日程。商店采用中国区公开数据，领取以商店为准。',
+    key:'games', version:'1.0.1', name:'Steam 与 Epic 游戏动态', description:'Steam 新闻、Dota 2 与 CS2 公告，另有 Steam 免费游玩精选和 Epic 限免日程。商店采用中国区公开数据，领取以商店为准。',
     groups:{free:'免费游戏', news:'游戏公告'},
     feeds:[
       feed('steam-free','Steam 免费游玩精选','free',steam+'search/results/?category1=998&maxprice=free&l=schinese&cc=cn&start=0&count=50&infinite=1','steam'),
@@ -41,7 +41,7 @@ const readings = [
     ], media:[...steamMedia,...epicMedia]
   },
   {
-    key:'deals', name:'软件限免与优惠资讯', description:'反斗限免、免费资源网络社群、AI 羊毛牧场、V2EX 免费赠送，以及海外软件与英国优惠。历史记录可能过期，付费折扣和试用请看原文。',
+    key:'deals', version:'1.0.1', name:'软件限免与优惠资讯', description:'反斗限免、免费资源网络社群、AI 羊毛牧场、V2EX 免费赠送，以及海外软件与英国优惠。历史记录可能过期，付费折扣和试用请看原文。',
     groups:{resources:'中文限免与资源', overseas:'海外优惠'},
     feeds:[
       feed('apprcn','反斗限免','resources','https://free.apprcn.com/feed/','firstImage'),
@@ -55,7 +55,7 @@ const readings = [
     ], media:['freeapp.macapp8.com','giveawayoftheday.com','images.hotukdeals.com']
   },
   {
-    key:'gameoffers', name:'游戏赠送与折扣榜', description:'来自 GamerPower 的游戏本体赠送、CheapShark 的 Steam 美元折扣榜。不同平台和地区的领取条件以活动原文为准。',
+    key:'gameoffers', version:'1.0.1', name:'游戏赠送与折扣榜', description:'来自 GamerPower 的游戏本体赠送、CheapShark 的 Steam 美元折扣榜。不同平台和地区的领取条件以活动原文为准。',
     groups:{giveaway:'游戏赠送',price:'付费折扣'},
     feeds:[
       ...Object.entries({all:'热门游戏赠送',pc:'PC',steam:'Steam','epic-games-store':'Epic',gog:'GOG'}).map(([platform,name])=>

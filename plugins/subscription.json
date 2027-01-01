@@ -16,7 +16,7 @@
       "manifest": "video-youtube.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.15",
+      "version": "1.0.16",
       "description": "游客可看公开视频和直播。非会员登录后可看订阅动态、历史和账号获准观看的视频。Premium 会员仍需另行加入频道才能看频道会员专享内容。支持章节分段、字幕、评论与 DASH/HLS 播放。"
     },
     {
@@ -25,8 +25,26 @@
       "manifest": "video-douyin.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.10",
+      "version": "1.0.11",
       "description": "游客可看公开短视频和直播。非会员登录后可查看关注、喜欢、收藏、稍后再看和历史。会员专享内容须有对应账号授权，付费作品须另购。支持合集、视频章节断点、作者主页、评论和弹幕。"
+    },
+    {
+      "id": "com.yingchuan.video.kuaishou",
+      "name": "快手短视频",
+      "manifest": "video-kuaishou.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "在快手官网浏览短视频、推荐、同城、小剧场、关注和直播。可粘贴分享整句、作者主页或作品 ID。关键词搜索、观看、评论与登录均在官网完成。"
+    },
+    {
+      "id": "com.yingchuan.video.tiktok",
+      "name": "TikTok",
+      "manifest": "video-tiktok.ycplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "粘贴 TikTok 视频、图文、合集或分享链接，输入 @账号、#话题 或关键词。支持官方静音播放器和公开作品、作者资料。推荐、探索、直播、搜索、评论和登录后操作均在官网完成。"
     },
     {
       "id": "com.yingchuan.video.cinema",
@@ -34,7 +52,7 @@
       "manifest": "video-cinema.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.2.5",
+      "version": "1.2.6",
       "description": "游客可搜片和使用公开线路。非会员登录后仅看剧 AI 线路使用该账号会话。会员权益不跨线路共享，插件会过滤标记为 VIP 的线路。支持影视筛选、每日放送、演员资料和线路优选。可复用网页会话或用已保存的本人账号自动登录。 可在详情页查看豆瓣预告片。"
     },
     {
@@ -43,7 +61,7 @@
       "manifest": "video-renren.ycplugin",
       "type": "video",
       "adult": false,
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "游客可浏览剧集和网页端免费集。非会员登录后可同步收藏、历史和进度。会员只能看网页版对该账号开放的集数和画质，版权限制仍适用。支持扫码登录、多季选集、弹幕和评论。"
     },
     {
@@ -70,7 +88,7 @@
       "manifest": "video-cc.ycplugin",
       "type": "live",
       "adult": false,
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "网易CC直播免登录源：热门/游戏分区、关键词本地检索、房间详情与蓝光/超清/高清/标清多清晰度 HLS 拉流。"
     },
     {
@@ -79,7 +97,7 @@
       "manifest": "shortdrama-hongguo.ycplugin",
       "type": "shortdrama",
       "adult": false,
-      "version": "2.0.35",
+      "version": "2.0.36",
       "description": "游客可浏览免费短剧、漫画和小说。非会员扫码登录后可同步收藏、历史和播放进度。会员与非会员使用相同的插件功能，仅展示平台授权内容。支持榜单、搜索、多季切换和弹幕。"
     },
     {
@@ -133,7 +151,7 @@
       "manifest": "music-catalog.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、搜歌单、热榜、分类歌单、新歌速递、新碟上架、热门歌手、歌手/专辑详情、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链"
     },
     {
@@ -142,7 +160,7 @@
       "manifest": "music-ximalaya.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。"
     },
     {
@@ -160,7 +178,7 @@
       "manifest": "comic-baozimh.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可搜漫画、读公开章节。非会员登录后可在当前站点请求限登录章节。会员仍需原站返回章节图片，镜像之间不共享登录状态。自动复用本站有效会话。"
     },
     {
@@ -178,7 +196,7 @@
       "manifest": "hp-pixiv.ycplugin",
       "type": "comic",
       "adult": false,
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "游客可看全年龄排行、搜索和多页作品。非会员登录后可查看原站向账号开放的限登录作品。会员也受作者公开范围和账号分级设置限制，付费赞助另计。自动校验已保存的原站会话。 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -205,7 +223,7 @@
       "manifest": "novel-bilinovel.ycplugin",
       "type": "novel",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "哔哩轻小说（bilinovel.com）中文轻小说源：排行榜、分类文库、搜索、分卷目录、自动拼接分页章节与插图"
     },
     {

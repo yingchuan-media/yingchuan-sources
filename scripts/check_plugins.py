@@ -41,6 +41,7 @@ VIDEO_FEATURES = {
     "cloud.oauth2": (1, {"accountProfile", "accountLogout", "detail", "play"}),
     "playback.externalAudio": (1, {"play"}),
     "playback.externalSubtitles": (1, {"play"}),
+    "playback.webPage": (1, {"detail", "play"}),
     "video.homeContinuation": (1, {"home", "category"}),
     "video.comments": (1, {"comments"}),
     "video.commentReplies": (1, {"comments", "commentReplies"}),
@@ -152,6 +153,14 @@ def _validate_permissions(permissions, login_url):
                     raise ValueError(f"Invalid cookieShare cookie name: {name!r}")
 
 
+def _web_playback_host(host):
+    # General validation already requires lowercase, well-formed DNS rules.
+    labels = host.split(".")
+    reserved = {"local", "localhost", "internal", "lan", "home", "arpa", "invalid", "test", "onion", "localdomain"}
+    return (not host.startswith("*.") and len(host) <= 253 and all(len(label) <= 63 for label in labels)
+            and labels[-1] not in reserved and re.fullmatch(r"[a-z]{2,}", labels[-1]) is not None)
+
+
 def _validate_manifest_fields(manifest):
     if not isinstance(manifest, dict):
         raise ValueError("Plugin manifest must be an object")
@@ -220,6 +229,16 @@ def _validate_manifest_fields(manifest):
     if not isinstance(required, dict):
         raise ValueError("requiredCapabilities must be an object")
     for feature, version in required.items():
+        if feature == "playback.webPage":
+            if kind != "video" or plugin_id.startswith("cloud.") or ".cloud." in plugin_id:
+                raise ValueError("playback.webPage requires a non-cloud video plugin")
+            permissions = manifest["permissions"]
+            hosts = set(permissions["http"])
+            if hosts != set(permissions.get("media") or []) or not all(map(_web_playback_host, hosts)):
+                raise ValueError("playback.webPage requires identical explicit public hosts in http and media")
+            if (any(permissions.get(key) for key in ("storage", "login", "cloudflare", "cookieShare"))
+                    or manifest.get("loginUrl")):
+                raise ValueError("playback.webPage does not allow storage, login or verification permissions")
         if feature == "cloud.oauth2" and (kind != "cloud" or tuple(map(int, min_app.split("."))) < (1, 6, 52)):
             raise ValueError("cloud.oauth2 requires a cloud plugin and minAppVersion >= 1.6.52")
         if feature not in VIDEO_FEATURES:
@@ -240,6 +259,8 @@ def _validate_manifest_fields(manifest):
                     or not isinstance(setting.get("name"), str) or not setting["name"].strip()
                     or setting.get("type") not in {"text", "select", "secret"}):
                 raise ValueError("Invalid plugin setting definition")
+            if "playback.webPage" in required and setting["type"] == "secret":
+                raise ValueError("playback.webPage does not allow secret settings")
 
     update = manifest.get("update")
     if update is not None:

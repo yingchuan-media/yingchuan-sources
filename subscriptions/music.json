@@ -43,7 +43,7 @@
       "manifest": "../plugins/music-catalog.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、搜歌单、热榜、分类歌单、新歌速递、新碟上架、热门歌手、歌手/专辑详情、歌词与直连播放，同时兼容洛雪自定义音源（.js）解析无损直链"
     },
     {
@@ -61,7 +61,7 @@
       "manifest": "../plugins/music-ximalaya.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "游客可搜索专辑和收听公开单集。非会员登录后可同步订阅专辑、请求已购单集。会员仅可收听授权范围内的声音，单独付费专辑需另购。支持扫码登录、榜单、选集和单集文稿。"
     },
     {
@@ -70,8 +70,8 @@
       "manifest": "../plugins/music-storyfm.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "公开播客的最新节目、分页合辑、标题搜索和单集解析，排除标注为显式内容的节目。"
+      "version": "1.0.2",
+      "description": "公开播客。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.sv101",
@@ -79,8 +79,8 @@
       "manifest": "../plugins/music-sv101.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。"
+      "version": "1.0.2",
+      "description": "公开播客。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.shengdongjixi",
@@ -88,8 +88,8 @@
       "manifest": "../plugins/music-shengdongjixi.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。"
+      "version": "1.0.2",
+      "description": "公开播客。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.jjld",
@@ -97,8 +97,8 @@
       "manifest": "../plugins/music-jjld.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "公开播客单集、标题搜索、最新节目与分页合辑，过滤标为显式内容的单集。"
+      "version": "1.0.2",
+      "description": "公开播客。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.sspai",
@@ -106,8 +106,8 @@
       "manifest": "../plugins/music-sspai.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "数码与生活访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。"
+      "version": "1.0.2",
+      "description": "数码与生活访谈。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.typechat",
@@ -115,8 +115,8 @@
       "manifest": "../plugins/music-typechat.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "中文字体和排印访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。"
+      "version": "1.0.2",
+      "description": "中文字体和排印访谈。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.changelog",
@@ -124,8 +124,8 @@
       "manifest": "../plugins/music-changelog.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.1",
-      "description": "英语软件开发访谈。按合辑浏览及搜索公开节目，过滤标记为 explicit 的单集和非 HTTPS 音频。"
+      "version": "1.0.2",
+      "description": "英语软件开发访谈。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.noledge",
@@ -133,8 +133,8 @@
       "manifest": "../plugins/music-noledge.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
-      "description": "无知无用 Noledge公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。"
+      "version": "1.0.1",
+      "description": "无知无用 Noledge公开播客。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.pixelperfect",
@@ -142,8 +142,8 @@
       "manifest": "../plugins/music-pixelperfect.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
-      "description": "新新人类 Pixel Perfect公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。"
+      "version": "1.0.1",
+      "description": "新新人类 Pixel Perfect公开播客。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.pythonhunter",
@@ -151,8 +151,8 @@
       "manifest": "../plugins/music-pythonhunter.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
-      "description": "捕蛇者说公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。"
+      "version": "1.0.1",
+      "description": "捕蛇者说公开播客。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.watchoutside",
@@ -160,8 +160,8 @@
       "manifest": "../plugins/music-watchoutside.ycplugin",
       "type": "music",
       "adult": false,
-      "version": "1.0.0",
-      "description": "拆盒子公开播客，按订阅顺序分组合辑，可检索全部普通单集。排除原站标为 explicit 的单集。"
+      "version": "1.0.1",
+      "description": "拆盒子公开播客。可搜索单集标题、查看最新节目和分页合辑，显示可用的单集封面。排除标为 explicit 的单集，仅解析已授权域名的 HTTPS 音频。"
     },
     {
       "id": "com.yingchuan.music.bilibili",
