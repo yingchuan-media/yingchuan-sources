@@ -369,8 +369,28 @@
       "name": "OK资源",
       "api": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/xml"
     },
+    "tvbox-669206549ca535a328f57e7b": {
+      "name": "魔都影视",
+      "api": "https://www.moduzy.com/api.php/provide/vod",
+      "disabled": false
+    },
+    "iqiyizyapi.com": {
+      "name": "爱奇艺",
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "detail": "https://iqiyizyapi.com"
+    },
+    "api_41": {
+      "name": "量子资源2",
+      "api": "https://cj.lziapi.com/api.php/provide/vod",
+      "detail": ""
+    },
+    "cj.lzcaiji.com": {
+      "name": "量子资源",
+      "api": "https://cj.lzcaiji.com/api.php/provide/vod",
+      "detail": "https://cj.lzcaiji.com"
+    },
     "hanxiaoquan": {
-      "name": "韩小圈",
+      "name": "【不可用】韩小圈",
       "api": "https://www.jennyhow.com",
       "adapter": "hanxiaoquan",
       "native": {
@@ -405,26 +425,6 @@
           }
         ]
       }
-    },
-    "tvbox-669206549ca535a328f57e7b": {
-      "name": "魔都影视",
-      "api": "https://www.moduzy.com/api.php/provide/vod",
-      "disabled": false
-    },
-    "iqiyizyapi.com": {
-      "name": "爱奇艺",
-      "api": "https://iqiyizyapi.com/api.php/provide/vod",
-      "detail": "https://iqiyizyapi.com"
-    },
-    "api_41": {
-      "name": "量子资源2",
-      "api": "https://cj.lziapi.com/api.php/provide/vod",
-      "detail": ""
-    },
-    "cj.lzcaiji.com": {
-      "name": "【不可用】量子资源",
-      "api": "https://cj.lzcaiji.com/api.php/provide/vod",
-      "detail": "https://cj.lzcaiji.com"
     },
     "lovedan.net": {
       "name": "【不可用】艾旦影视",
